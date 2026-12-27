@@ -1,0 +1,246 @@
+// Generated Code Do Not Modify
+
+//@class JcStreamUtil class
+//@sel Z_jinit__JcStreamUtil_0
+//@sel Z_jm__get_3
+//@sel Z_jm__getByteArray_3
+//@sel Z_jm__close_1
+//@fld Q_f__logUtil
+const X_JcStreamUtil_f_instance: u64 = 0
+fn jsd_JcStreamUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcStreamUtil] = jsv
+}
+fn jdesc_JcStreamUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcStreamUtil] {
+        return K_JcStreamUtil
+    }
+    jr_desc_new(mut rt, K_JcStreamUtil, "JcStreamUtil", "org.allbinary.logic.io", "class", jhas_JcStreamUtil, jdisp_JcStreamUtil, jnewi_JcStreamUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcStreamUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcStreamUtil, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcStreamUtil)
+    K_JcStreamUtil
+}
+fn jss_JcStreamUtil(mut rt: Rt) {
+    let _ = s_JcStreamUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcStreamUtil(mut rt: Rt) -> JV {
+    s_JcStreamUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcStreamUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcStreamUtil_0 => true
+        Z_jm__get_3 => true
+        Z_jm__getByteArray_3 => true
+        Z_jm__close_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcStreamUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcStreamUtil_0 => i_JcStreamUtil_m_jinit__JcStreamUtil_0(mut rt, jthis)
+        Z_jm__get_3 => i_JcStreamUtil_m_jm__get_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getByteArray_3 => i_JcStreamUtil_m_jm__getByteArray_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__close_1 => i_JcStreamUtil_m_jm__close_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcStreamUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcStreamUtil] {
+        rt.ci[K_JcStreamUtil] = true
+        jt1 = s_JcStreamUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcStreamUtil][X_JcStreamUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcStreamUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStreamUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcStreamUtil][X_JcStreamUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcStreamUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStreamUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcStreamUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcStreamUtil, false)
+    jdz = i_JcStreamUtil_m_jinit__JcStreamUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStreamUtil_m_jinit__JcStreamUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStreamUtil_m_jm__get_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__inputStream: JV = a1
+    let v_l__outputStream: JV = a2
+    let v_l__buffer: JV = a3
+    let (v_l__len, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__len = jI(0)
+    while true {
+        jt1 = jr_alen(mut rt, v_l__buffer)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__inputStream, Z_jm__read_3, [v_l__buffer, jI(0), jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__len = jt2
+        jt1 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, v_l__len, jt1) {
+        } else {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__outputStream, Z_jm__write_3, [v_l__buffer, jI(0), v_l__len])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__outputStream
+    JNULL
+}
+fn i_JcStreamUtil_m_jm__getByteArray_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__inputStream: JV = a1
+    let v_l__outputStream2: JV = a2
+    let v_l__byteArray: JV = a3
+    let (v_l__outputStream, v_l__e, jt1, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2): (JV, JV, JV, i64, JV, i64, JV, bool, JV, JV) = (JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL, JNULL)
+    v_l__outputStream = v_l__outputStream2
+    jfs1 = 0
+    while true {
+        while true {
+            jt1 = jr_send(mut rt, jthis, Z_jm__get_3, [v_l__inputStream, v_l__outputStream, v_l__byteArray])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__outputStream, Z_jm__toByteArray_0, [])
+            if rt.xp {
+                break
+            }
+            jfr1 = jt1
+            jfs1 = 1
+            jbk = 2
+            break
+            break
+        }
+        if jbk == 2 {
+            jbk = 0
+            break
+        }
+        if rt.xp {
+            jex2 = rt.xv
+            if jr_catch_match(mut rt, jex2, ["JcException"]) {
+                jr_clear(mut rt)
+                v_l__e = jex2
+                jr_throw(mut rt, v_l__e)
+                if rt.xp {
+                    break
+                }
+            }
+        }
+        if rt.xp {
+            break
+        }
+        break
+    }
+    jfe1 = rt.xp
+    jfv1 = rt.xv
+    jr_clear(mut rt)
+    jt1 = jr_send(mut rt, jthis, Z_jm__close_1, [v_l__outputStream])
+    if rt.xp {
+        return JNULL
+    }
+    if jfe1 {
+        jr_rethrow(mut rt, jfv1)
+        return JNULL
+    }
+    if jfs1 == 1 {
+        return jfr1
+    }
+    JNULL
+}
+fn i_JcStreamUtil_m_jm__close_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__closeable: JV = a1
+    let (v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        if !jr_jeq(mut rt, v_l__closeable, JNULL) {
+            jt1 = jr_send(mut rt, v_l__closeable, Z_jm__close_0, [])
+            if rt.xp {
+                break
+            }
+        }
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__CLOSE)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

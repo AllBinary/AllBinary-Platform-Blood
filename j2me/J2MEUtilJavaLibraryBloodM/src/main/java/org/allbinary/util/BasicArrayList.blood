@@ -1,0 +1,1451 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicArrayList class
+//@sel Z_jinit__JcBasicArrayList_1
+//@sel Z_jm__addAt_2
+//@sel Z_jm__add_1
+//@sel Z_jm__removeAt_1
+//@sel Z_jm__remove_1
+//@sel Z_jm__removeAll2_1
+//@sel Z_jm__addAll2_1
+//@sel Z_jm__addAllList_1
+//@sel Z_jm__addAll_1
+//@sel Z_jm__ensureCapacity_1
+//@sel Z_jm__trimToSize_0
+//@sel Z_jm__indexOf_1
+//@sel Z_jm__lastIndexOf_1
+//@sel Z_jm__get_1
+//@sel Z_jm__set_2
+//@sel Z_jm__clear_0
+//@sel Z_jm__size_0
+//@sel Z_jm__isEmpty_0
+//@sel Z_jm__contains_1
+//@sel Z_jm__toArray_0
+//@sel Z_jm__toArrayType_1
+//@sel Z_jm__clone_0
+//@sel Z_jm__toString_0
+//@fld Q_f__arrayUtil
+//@fld Q_f__objectArray
+//@fld Q_f__currentIndex
+const X_JcBasicArrayList_f_SIZE: u64 = 0
+fn jsd_JcBasicArrayList(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBasicArrayList] = jsv
+}
+fn jdesc_JcBasicArrayList(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicArrayList] {
+        return K_JcBasicArrayList
+    }
+    jr_desc_new(mut rt, K_JcBasicArrayList, "JcBasicArrayList", "org.allbinary.util", "class", jhas_JcBasicArrayList, jdisp_JcBasicArrayList, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasicArrayList, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicArrayList, Q_f__arrayUtil, JNULL)
+    jr_add_slot(mut rt, K_JcBasicArrayList, Q_f__objectArray, JNULL)
+    jr_add_slot(mut rt, K_JcBasicArrayList, Q_f__currentIndex, jI(0))
+    jr_link(mut rt, K_JcBasicArrayList)
+    K_JcBasicArrayList
+}
+fn jss_JcBasicArrayList(mut rt: Rt) {
+    let _ = s_JcBasicArrayList_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasicArrayList(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicArrayList_1 => true
+        Z_jm__addAt_2 => true
+        Z_jm__add_1 => true
+        Z_jm__removeAt_1 => true
+        Z_jm__remove_1 => true
+        Z_jm__removeAll2_1 => true
+        Z_jm__addAll2_1 => true
+        Z_jm__addAllList_1 => true
+        Z_jm__addAll_1 => true
+        Z_jm__ensureCapacity_1 => true
+        Z_jm__trimToSize_0 => true
+        Z_jm__indexOf_1 => true
+        Z_jm__lastIndexOf_1 => true
+        Z_jm__get_1 => true
+        Z_jm__set_2 => true
+        Z_jm__clear_0 => true
+        Z_jm__size_0 => true
+        Z_jm__isEmpty_0 => true
+        Z_jm__contains_1 => true
+        Z_jm__toArray_0 => true
+        Z_jm__toArrayType_1 => true
+        Z_jm__clone_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicArrayList(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicArrayList_1 => i_JcBasicArrayList_m_jinit__JcBasicArrayList_1(mut rt, jthis, a[0])
+        Z_jm__addAt_2 => i_JcBasicArrayList_m_jm__addAt_2(mut rt, jthis, a[0], a[1])
+        Z_jm__add_1 => i_JcBasicArrayList_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__removeAt_1 => i_JcBasicArrayList_m_jm__removeAt_1(mut rt, jthis, a[0])
+        Z_jm__remove_1 => i_JcBasicArrayList_m_jm__remove_1(mut rt, jthis, a[0])
+        Z_jm__removeAll2_1 => i_JcBasicArrayList_m_jm__removeAll2_1(mut rt, jthis, a[0])
+        Z_jm__addAll2_1 => i_JcBasicArrayList_m_jm__addAll2_1(mut rt, jthis, a[0])
+        Z_jm__addAllList_1 => i_JcBasicArrayList_m_jm__addAllList_1(mut rt, jthis, a[0])
+        Z_jm__addAll_1 => i_JcBasicArrayList_m_jm__addAll_1(mut rt, jthis, a[0])
+        Z_jm__ensureCapacity_1 => i_JcBasicArrayList_m_jm__ensureCapacity_1(mut rt, jthis, a[0])
+        Z_jm__trimToSize_0 => i_JcBasicArrayList_m_jm__trimToSize_0(mut rt, jthis)
+        Z_jm__indexOf_1 => i_JcBasicArrayList_m_jm__indexOf_1(mut rt, jthis, a[0])
+        Z_jm__lastIndexOf_1 => i_JcBasicArrayList_m_jm__lastIndexOf_1(mut rt, jthis, a[0])
+        Z_jm__get_1 => i_JcBasicArrayList_m_jm__get_1(mut rt, jthis, a[0])
+        Z_jm__set_2 => i_JcBasicArrayList_m_jm__set_2(mut rt, jthis, a[0], a[1])
+        Z_jm__clear_0 => i_JcBasicArrayList_m_jm__clear_0(mut rt, jthis)
+        Z_jm__size_0 => i_JcBasicArrayList_m_jm__size_0(mut rt, jthis)
+        Z_jm__isEmpty_0 => i_JcBasicArrayList_m_jm__isEmpty_0(mut rt, jthis)
+        Z_jm__contains_1 => i_JcBasicArrayList_m_jm__contains_1(mut rt, jthis, a[0])
+        Z_jm__toArray_0 => i_JcBasicArrayList_m_jm__toArray_0(mut rt, jthis)
+        Z_jm__toArrayType_1 => i_JcBasicArrayList_m_jm__toArrayType_1(mut rt, jthis, a[0])
+        Z_jm__clone_0 => i_JcBasicArrayList_m_jm__clone_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcBasicArrayList_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicArrayList_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicArrayList] {
+        rt.ci[K_JcBasicArrayList] = true
+        jt1 = jr_s(mut rt, ", Size: ")
+        rt.sv[K_JcBasicArrayList][X_JcBasicArrayList_f_SIZE] = jt1
+    }
+    JNULL
+}
+fn s_JcBasicArrayList_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__objectArray: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicArrayList_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicArrayList_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicArrayList, false)
+    jdz = i_JcBasicArrayList_m_jinit__JcBasicArrayList_1(mut rt, jt1, v_l__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicArrayList_m_jinit__JcBasicArrayList_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__objectArray: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcArrayUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__arrayUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__objectArray, v_l__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__addAt_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__index: JV = a1
+    let v_l__element: JV = a2
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, v_l__index, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if !jb3 {
+        jb2 = jr_lt(mut rt, v_l__index, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    if jb3 {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__stringBuffer = jt1
+        jt1 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__INDEX__LABEL)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcBasicArrayList][X_JcBasicArrayList_f_SIZE]
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcIndexOutOfBoundsException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__ensureCapacity_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, v_l__index, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_sub_i(mut rt, jt4, v_l__index)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_rt_arraycopy_5(mut rt, jt1, v_l__index, jt2, jt3, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, v_l__index, v_l__element)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_incf(mut rt, jthis, Q_f__currentIndex, 'i', jI(1), false)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__anyType: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__ensureCapacity_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_incf(mut rt, jthis, Q_f__currentIndex, 'i', jI(1), true)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jt2, v_l__anyType)
+    if rt.xp {
+        return JNULL
+    }
+    return jB(true)
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__removeAt_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__index: JV = a1
+    let (v_l__stringBuffer, v_l__oldValue, v_l__numMoved, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, v_l__index, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__stringBuffer = jt1
+        jt1 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__INDEX__LABEL)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcBasicArrayList][X_JcBasicArrayList_f_SIZE]
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcIndexOutOfBoundsException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_aget(mut rt, jt1, v_l__index)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__oldValue = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_i(mut rt, jt1, v_l__index)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__numMoved = jt3
+    jb1 = jr_gt(mut rt, v_l__numMoved, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, v_l__index, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_rt_arraycopy_5(mut rt, jt1, jt2, jt3, v_l__index, v_l__numMoved)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_incf(mut rt, jthis, Q_f__currentIndex, 'i', jI(-1), false)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jt2, JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__oldValue
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__remove_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__anyType: JV = a1
+    let (v_l__index, v_l__numMoved, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    if jr_jeq(mut rt, v_l__anyType, JNULL) {
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt2, JNULL) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_sub_i(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_op_sub_i(mut rt, jt2, jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__numMoved = jt3
+                jb1 = jr_gt(mut rt, v_l__numMoved, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_op_add_i(mut rt, v_l__index, jI(1))
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt3 = jr_getf(mut rt, jthis, Q_f__objectArray)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt4 = jr_rt_arraycopy_5(mut rt, jt1, jt2, jt3, v_l__index, v_l__numMoved)
+                    if rt.xp {
+                        return JNULL
+                    }
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_incf(mut rt, jthis, Q_f__currentIndex, 'i', jI(-1), false)
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt1, jt2, JNULL)
+                if rt.xp {
+                    return JNULL
+                }
+                return jB(true)
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    } else {
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_jeq(mut rt, v_l__anyType, jt2)
+            if !jb1 {
+                jt3 = jr_getf(mut rt, jthis, Q_f__objectArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_aget(mut rt, jt3, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_send(mut rt, v_l__anyType, Z_jm__equals_1, [jt4])
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_tb(mut rt, jt5)
+            }
+            if jb1 {
+                jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_sub_i(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_op_sub_i(mut rt, jt2, jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__numMoved = jt3
+                jb1 = jr_gt(mut rt, v_l__numMoved, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_op_add_i(mut rt, v_l__index, jI(1))
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt3 = jr_getf(mut rt, jthis, Q_f__objectArray)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt4 = jr_rt_arraycopy_5(mut rt, jt1, jt2, jt3, v_l__index, v_l__numMoved)
+                    if rt.xp {
+                        return JNULL
+                    }
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_incf(mut rt, jthis, Q_f__currentIndex, 'i', jI(-1), false)
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt1, jt2, JNULL)
+                if rt.xp {
+                    return JNULL
+                }
+                return jB(true)
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    return jB(false)
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__removeAll2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__list: JV = a1
+    let (v_l__result, v_l__size, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__result = jB(true)
+    jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__list, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__remove_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt2) {
+        } else {
+            v_l__result = jB(false)
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__result
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__addAll2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__list: JV = a1
+    let (v_l__listSize, v_l__index, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__list, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__ensureCapacity_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__list, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__listSize = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__listSize)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_incf(mut rt, jthis, Q_f__currentIndex, 'i', jI(1), true)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, v_l__list, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_aget(mut rt, jt3, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, jt2, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return jB(true)
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__addAllList_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__list: JV = a1
+    let (v_l__newObjectArray, jt1, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__list, Z_jm__toArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__newObjectArray = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__addAll_1, [v_l__newObjectArray])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__addAll_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__newObjectArray: JV = a1
+    let (v_l__numSize, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_alen(mut rt, v_l__newObjectArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__numSize = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, jt1, v_l__numSize)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__ensureCapacity_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_rt_arraycopy_5(mut rt, v_l__newObjectArray, jI(0), jt1, jt2, v_l__numSize)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, jt1, v_l__numSize)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentIndex, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    return jB(!jr_jeq(mut rt, v_l__numSize, jI(0)))
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__ensureCapacity_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__minSize: JV = a1
+    let (v_l__oldCapacity, v_l__newCapacity, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__oldCapacity = jt2
+    jb1 = jr_gt(mut rt, v_l__minSize, v_l__oldCapacity)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_op_mul_i(mut rt, v_l__oldCapacity, jI(3))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_shr_i(mut rt, jt1, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_add_i(mut rt, jt2, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__newCapacity = jt3
+        jb1 = jr_lt(mut rt, v_l__newCapacity, v_l__minSize)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            v_l__newCapacity = v_l__minSize
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__arrayUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__copyOf_2, [jt2, v_l__newCapacity])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__objectArray, jt3)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__trimToSize_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__oldCapacity, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__oldCapacity = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, v_l__oldCapacity)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__arrayUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__copyOf_2, [jt2, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__objectArray, jt4)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__indexOf_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__anyType: JV = a1
+    let (v_l__i, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    if jr_jeq(mut rt, v_l__anyType, JNULL) {
+        v_l__i = jI(0)
+        while true {
+            jt1 = v_l__i
+            jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__i)
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt2, JNULL) {
+                return v_l__i
+            }
+            v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    } else {
+        v_l__i = jI(0)
+        while true {
+            jt1 = v_l__i
+            jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__i)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__anyType, Z_jm__equals_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt3) {
+                return v_l__i
+            }
+            v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__lastIndexOf_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__anyType: JV = a1
+    let (v_l__i, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    if jr_jeq(mut rt, v_l__anyType, JNULL) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_sub_i(mut rt, jt1, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__i = jt2
+        while true {
+            jt1 = v_l__i
+            jb1 = jr_ge(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__i)
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt2, JNULL) {
+                return v_l__i
+            }
+            v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(-1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    } else {
+        jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_sub_i(mut rt, jt1, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__i = jt2
+        while true {
+            jt1 = v_l__i
+            jb1 = jr_ge(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__i)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__anyType, Z_jm__equals_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt3) {
+                return v_l__i
+            }
+            v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(-1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__index: JV = a1
+    let (v_l__stringBuffer, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, v_l__index, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__stringBuffer = jt1
+        jt1 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__INDEX__LABEL)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcBasicArrayList][X_JcBasicArrayList_f_SIZE]
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcIndexOutOfBoundsException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_aget(mut rt, jt1, v_l__index)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__set_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__index: JV = a1
+    let v_l__element: JV = a2
+    let (v_l__stringBuffer, v_l__oldValue, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, v_l__index, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__stringBuffer = jt1
+        jt1 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__INDEX__LABEL)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcBasicArrayList][X_JcBasicArrayList_f_SIZE]
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcIndexOutOfBoundsException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_aget(mut rt, jt1, v_l__index)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__oldValue = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, v_l__index, v_l__element)
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__oldValue
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__clear_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__i, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__i = jI(0)
+    while true {
+        jt1 = v_l__i
+        jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__i, JNULL)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__size_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__isEmpty_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    return jB(jr_jeq(mut rt, jt1, jI(0)))
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__contains_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__anyType: JV = a1
+    let (jt1, jb1, jbk, jdz): (JV, bool, i64, JV) = (JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__indexOf_1, [v_l__anyType])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, jt1, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    return jB(jb1)
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__toArray_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__arrayUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__copyOf_2, [jt2, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    return jt4
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__toArrayType_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__objectArray: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_alen(mut rt, v_l__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__arrayUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__objectArray, Z_jm__getClass_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__copyOfType_3, [jt2, jt3, jt4])
+        if rt.xp {
+            return JNULL
+        }
+        return jt5
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_rt_arraycopy_5(mut rt, jt1, jI(0), v_l__objectArray, jI(0), jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alen(mut rt, v_l__objectArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__objectArray, jt1, JNULL)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__objectArray
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__clone_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__size, v_l__list, v_l__anyType, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    jt1 = s_JcBasicArrayListS_m_jnew_1(mut rt, v_l__size)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__list = jt1
+    v_l__anyType = JNULL
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__anyType = jt2
+        jt1 = jr_send(mut rt, v_l__list, Z_jm__add_1, [v_l__anyType])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__list
+    JNULL
+}
+fn i_JcBasicArrayList_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__COMMA__SEP, v_l__stringBuffer, v_l__index, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__COMMA__SEP)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__COMMA__SEP = jt2
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jt2 = jr_getf(mut rt, jthis, Q_f__currentIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__COMMA__SEP])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

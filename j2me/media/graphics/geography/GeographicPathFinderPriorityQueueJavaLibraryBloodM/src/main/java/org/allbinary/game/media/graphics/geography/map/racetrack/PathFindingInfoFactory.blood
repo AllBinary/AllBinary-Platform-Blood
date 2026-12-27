@@ -1,0 +1,309 @@
+// Generated Code Do Not Modify
+
+//@class JcPathFindingInfoFactory class
+//@sel Z_jinit__JcPathFindingInfoFactory_0
+//@sel Z_jm__getInstancePathFindingInfo_2
+//@sel Z_jm__init_3
+//@sel Z_jm__buildPathFindingNodesForCellPosition_4
+//@sel Z_jm__buildPathFindingNodes_3
+//@fld Q_f__pathFindingInfo
+//@fld Q_f__pathFinder
+const X_JcPathFindingInfoFactory_f_instance: u64 = 0
+const X_JcPathFindingInfoFactory_f_MAX: u64 = 1
+fn jsd_JcPathFindingInfoFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(jI(0))
+    rt.sv[K_JcPathFindingInfoFactory] = jsv
+}
+fn jdesc_JcPathFindingInfoFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPathFindingInfoFactory] {
+        return K_JcPathFindingInfoFactory
+    }
+    jr_desc_new(mut rt, K_JcPathFindingInfoFactory, "JcPathFindingInfoFactory", "org.allbinary.game.media.graphics.geography.map.racetrack", "class", jhas_JcPathFindingInfoFactory, jdisp_JcPathFindingInfoFactory, jnewi_JcPathFindingInfoFactory)
+    let jsup: u64 = jdesc_JcBasePathFindingInfoFactory(mut rt)
+    jr_set_super(mut rt, K_JcPathFindingInfoFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPathFindingInfoFactory, Q_f__pathFindingInfo, JNULL)
+    jr_add_slot(mut rt, K_JcPathFindingInfoFactory, Q_f__pathFinder, JNULL)
+    jr_link(mut rt, K_JcPathFindingInfoFactory)
+    K_JcPathFindingInfoFactory
+}
+fn jss_JcPathFindingInfoFactory(mut rt: Rt) {
+    let _ = s_JcPathFindingInfoFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPathFindingInfoFactory(mut rt: Rt) -> JV {
+    s_JcPathFindingInfoFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcPathFindingInfoFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPathFindingInfoFactory_0 => true
+        Z_jm__getInstancePathFindingInfo_2 => true
+        Z_jm__init_3 => true
+        Z_jm__buildPathFindingNodesForCellPosition_4 => true
+        Z_jm__buildPathFindingNodes_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcPathFindingInfoFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPathFindingInfoFactory_0 => i_JcPathFindingInfoFactory_m_jinit__JcPathFindingInfoFactory_0(mut rt, jthis)
+        Z_jm__getInstancePathFindingInfo_2 => i_JcPathFindingInfoFactory_m_jm__getInstancePathFindingInfo_2(mut rt, jthis, a[0], a[1])
+        Z_jm__init_3 => i_JcPathFindingInfoFactory_m_jm__init_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__buildPathFindingNodesForCellPosition_4 => i_JcPathFindingInfoFactory_m_jm__buildPathFindingNodesForCellPosition_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__buildPathFindingNodes_3 => i_JcPathFindingInfoFactory_m_jm__buildPathFindingNodes_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPathFindingInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcPathFindingInfoFactory] {
+        rt.ci[K_JcPathFindingInfoFactory] = true
+        jt1 = s_JcBasePathFindingInfoFactory_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcPathFindingInfoFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPathFindingInfoFactory][X_JcPathFindingInfoFactory_f_instance] = jt1
+        rt.sv[K_JcPathFindingInfoFactory][X_JcPathFindingInfoFactory_f_MAX] = jI(32768)
+    }
+    JNULL
+}
+fn s_JcPathFindingInfoFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPathFindingInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPathFindingInfoFactory][X_JcPathFindingInfoFactory_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcPathFindingInfoFactory_m_jm__initMax_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__max: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = s_JcPathFindingInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPathFindingInfoFactory][X_JcPathFindingInfoFactory_f_MAX] = v_l__max
+    JNULL
+}
+fn s_JcPathFindingInfoFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPathFindingInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPathFindingInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPathFindingInfoFactory, false)
+    jdz = i_JcPathFindingInfoFactory_m_jinit__JcPathFindingInfoFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPathFindingInfoFactory_m_jinit__JcPathFindingInfoFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBasePathFindingInfoFactory_m_jinit__JcBasePathFindingInfoFactory_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPathFindingInfoFactory][X_JcPathFindingInfoFactory_f_MAX]
+    jt2 = s_JcPathFindingNodeCostInfoFactory_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcBasicArrayListS_m_jnew_1(mut rt, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcBasicArrayListS_m_jnew_1(mut rt, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcPathFindingInfo_m_jnew_3(mut rt, jt2, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pathFindingInfo, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPathFinder_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pathFinder, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPathFindingInfoFactory_m_jm__getInstancePathFindingInfo_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__geographicMapInterface: JV = a1
+    let v_l__mapArray: JV = a2
+    let (v_l__pathFindingInfo, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__geographicMapInterface, JNULL) && !(jr_inst(mut rt, v_l__geographicMapInterface, "JcBasicGeographicMap"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasePathFindingInfoFactory, Z_jm__getInstancePathFindingInfo_2, [v_l__geographicMapInterface, v_l__mapArray])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingInfo)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getPathFindingNodeCostInfoFactoryInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcBasicArrayListS_m_jnew_1(mut rt, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcBasicArrayListS_m_jnew_1(mut rt, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcPathFindingInfo_m_jnew_3(mut rt, jt2, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pathFindingInfo = jt5
+    jt1 = s_JcRaceTrackRoadsGeographicMapCellHistoryFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__init_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__init_3, [v_l__geographicMapInterface, v_l__pathFindingInfo, v_l__mapArray])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__pathFinder)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__init_1, [v_l__geographicMapInterface])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__pathFinder)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__pathFindingInfo, Z_jm__setPathFinder_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__pathFindingInfo
+    JNULL
+}
+fn i_JcPathFindingInfoFactory_m_jm__init_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__geographicMapInterface: JV = a1
+    let v_l__pathFindingInfo: JV = a2
+    let v_l__mapArray: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if ((!jr_jeq(mut rt, v_l__geographicMapInterface, JNULL) && !(jr_inst(mut rt, v_l__geographicMapInterface, "JcBasicGeographicMap"))) || (!jr_jeq(mut rt, v_l__pathFindingInfo, JNULL) && !(jr_inst(mut rt, v_l__pathFindingInfo, "JcPathFindingInfo")))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasePathFindingInfoFactory, Z_jm__init_3, [v_l__geographicMapInterface, v_l__pathFindingInfo, v_l__mapArray])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasePathFindingInfoFactory, Z_jm__init_3, [v_l__geographicMapInterface, v_l__pathFindingInfo, v_l__mapArray])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__buildPathFindingNodes_3, [v_l__geographicMapInterface, v_l__pathFindingInfo, v_l__mapArray])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPathFindingInfoFactory_m_jm__buildPathFindingNodesForCellPosition_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__geographicMapInterface: JV = a1
+    let v_l__pathFindingInfo: JV = a2
+    let v_l__mapArray: JV = a3
+    let v_l__cellPosition: JV = a4
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcPathFindingInfoFactory_m_jm__buildPathFindingNodes_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__geographicMapInterface: JV = a1
+    let v_l__pathFindingInfo: JV = a2
+    let v_l__mapArray: JV = a3
+    let (v_l__geographicMapCellPositionFactory, v_l__allBinaryTiledLayer, v_l__totalColumns, v_l__totalRows, v_l__column, v_l__row, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__geographicMapInterface, Z_jm__getGeographicMapCellPositionFactory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__geographicMapCellPositionFactory = jt1
+    jt1 = jr_send(mut rt, v_l__geographicMapInterface, Z_jm__getAllBinaryTiledLayer_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__allBinaryTiledLayer = jt1
+    jt1 = jr_send(mut rt, v_l__allBinaryTiledLayer, Z_jm__getColumns_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__totalColumns = jt1
+    jt1 = jr_send(mut rt, v_l__allBinaryTiledLayer, Z_jm__getRows_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__totalRows = jt1
+    v_l__column = jI(0)
+    while true {
+        jt1 = v_l__column
+        jb1 = jr_lt(mut rt, jt1, v_l__totalColumns)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        v_l__row = jI(0)
+        while true {
+            jt1 = v_l__row
+            jb1 = jr_lt(mut rt, jt1, v_l__totalRows)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__geographicMapCellPositionFactory, Z_jm__getAt_2, [v_l__column, v_l__row])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jthis, Z_jm__buildPathFindingNodesForCellPosition_4, [v_l__geographicMapInterface, v_l__pathFindingInfo, v_l__mapArray, jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__row = jr_inc(mut rt, v_l__row, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__column = jr_inc(mut rt, v_l__column, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

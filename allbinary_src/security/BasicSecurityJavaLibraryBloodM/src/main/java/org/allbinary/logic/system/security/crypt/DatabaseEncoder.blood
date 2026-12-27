@@ -1,0 +1,304 @@
+// Generated Code Do Not Modify
+
+//@class JcDatabaseEncoder class
+//@sel Z_jinit__JcDatabaseEncoder_0
+fn jsd_JcDatabaseEncoder(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcDatabaseEncoder] = jsv
+}
+fn jdesc_JcDatabaseEncoder(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDatabaseEncoder] {
+        return K_JcDatabaseEncoder
+    }
+    jr_desc_new(mut rt, K_JcDatabaseEncoder, "JcDatabaseEncoder", "org.allbinary.logic.system.security.crypt", "class", jhas_JcDatabaseEncoder, jdisp_JcDatabaseEncoder, jnewi_JcDatabaseEncoder)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcDatabaseEncoder, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcDatabaseEncoder)
+    K_JcDatabaseEncoder
+}
+fn jss_JcDatabaseEncoder(mut rt: Rt) {
+    let _ = s_JcDatabaseEncoder_m_jclinit_0(mut rt)
+}
+fn jnewi_JcDatabaseEncoder(mut rt: Rt) -> JV {
+    s_JcDatabaseEncoder_m_jnew_0(mut rt)
+}
+fn jhas_JcDatabaseEncoder(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDatabaseEncoder_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcDatabaseEncoder(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDatabaseEncoder_0 => i_JcDatabaseEncoder_m_jinit__JcDatabaseEncoder_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDatabaseEncoder_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcDatabaseEncoder] {
+        rt.ci[K_JcDatabaseEncoder] = true
+    }
+    JNULL
+}
+fn s_JcDatabaseEncoder_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDatabaseEncoder_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDatabaseEncoder_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDatabaseEncoder, false)
+    jdz = i_JcDatabaseEncoder_m_jinit__JcDatabaseEncoder_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDatabaseEncoder_m_jinit__JcDatabaseEncoder_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcDatabaseEncoder_m_jm__encode_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (v_l__array, v_l__stringBuffer, v_l__index, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    jdz = s_JcDatabaseEncoder_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    while true {
+        v_l__array = v_l__value
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__stringBuffer = jt1
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_alen(mut rt, v_l__array)
+            if rt.xp {
+                break
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__array, v_l__index)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_alen(mut rt, v_l__array)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_op_sub_i(mut rt, jt1, jI(1))
+            if rt.xp {
+                break
+            }
+            jb1 = jr_lt(mut rt, v_l__index, jt2)
+            if rt.xp {
+                break
+            }
+            if jb1 {
+                jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    break
+                }
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "DatabaseEncoder")
+            jt3 = jr_s(mut rt, "decode")
+            jt4 = s_JcPreLogUtil_m_jm__putOE_4(mut rt, jt1, jt2, jt3, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+            if rt.xp {
+                return JNULL
+            }
+            return jt2
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcDatabaseEncoder_m_jm__decode_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (v_l__tokenizer, v_l__vector, v_l__size, v_l__decode, v_l__byteOfData, v_l__index, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    jdz = s_JcDatabaseEncoder_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    while true {
+        jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcTokenizer_m_jnew_1(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        v_l__tokenizer = jt3
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__tokenizer, Z_jm__getTokensFromString_2, [v_l__value, jt1])
+        if rt.xp {
+            break
+        }
+        v_l__vector = jt2
+        jt1 = jr_send(mut rt, v_l__vector, Z_jm__size_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__size = jt1
+        jt1 = jr_newarr(mut rt, [v_l__size], jI(0))
+        if rt.xp {
+            break
+        }
+        v_l__decode = jt1
+        v_l__byteOfData = JNULL
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jb1 = jr_lt(mut rt, jt1, v_l__size)
+            if rt.xp {
+                break
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, v_l__vector, Q_f__objectArray)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index)
+            if rt.xp {
+                break
+            }
+            v_l__byteOfData = jt2
+            jt1 = s_JcByte_m_jm__parseByte_1(mut rt, v_l__byteOfData)
+            if rt.xp {
+                break
+            }
+            jdz = jr_aset(mut rt, v_l__decode, v_l__index, jt1)
+            if rt.xp {
+                break
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        return v_l__decode
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "DatabaseEncoder")
+            jt3 = jr_s(mut rt, "decode")
+            jt4 = s_JcPreLogUtil_m_jm__putSE_4(mut rt, jt1, jt2, jt3, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__NULL__BYTE__ARRAY)
+            if rt.xp {
+                return JNULL
+            }
+            return jt2
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

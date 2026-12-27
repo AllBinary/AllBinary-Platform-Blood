@@ -1,0 +1,386 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicWeaponPart class
+//@sel Z_jinit__JcBasicWeaponPart_5
+//@sel Z_jm__init_4
+//@sel Z_jm__process_3
+//@sel Z_jm__processScore_5
+//@sel Z_jm__getOwnerLayerInterface_0
+//@sel Z_jm__setOwnerLayerInterface_1
+//@sel Z_jm__getAnimationInterface_0
+//@sel Z_jm__setAnimationInterface_1
+//@sel Z_jm__paint_1
+//@sel Z_jm__paintThreed_1
+//@sel Z_jm__getWeaponProperties_0
+//@sel Z_jm__setWeaponProperties_1
+//@fld Q_f__animationInterface
+//@fld Q_f__ownerLayerInterface
+//@fld Q_f__weaponProperties
+//@fld Q_f__scoreableInterface
+//@fld Q_f__relativeRelationship
+const X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART: u64 = 0
+fn jsd_JcBasicWeaponPart(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBasicWeaponPart] = jsv
+}
+fn jdesc_JcBasicWeaponPart(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicWeaponPart] {
+        return K_JcBasicWeaponPart
+    }
+    jr_desc_new(mut rt, K_JcBasicWeaponPart, "JcBasicWeaponPart", "org.allbinary.game.part.weapon", "class", jhas_JcBasicWeaponPart, jdisp_JcBasicWeaponPart, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasicWeaponPart, jsup)
+    jr_add_interface_name(mut rt, K_JcBasicWeaponPart, "JcPartInterface")
+    jr_add_interface_name(mut rt, K_JcBasicWeaponPart, "JcSalvoInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicWeaponPart, Q_f__animationInterface, JNULL)
+    jr_add_slot(mut rt, K_JcBasicWeaponPart, Q_f__ownerLayerInterface, JNULL)
+    jr_add_slot(mut rt, K_JcBasicWeaponPart, Q_f__weaponProperties, JNULL)
+    jr_add_slot(mut rt, K_JcBasicWeaponPart, Q_f__scoreableInterface, JNULL)
+    jr_add_slot(mut rt, K_JcBasicWeaponPart, Q_f__relativeRelationship, JNULL)
+    jr_link(mut rt, K_JcBasicWeaponPart)
+    K_JcBasicWeaponPart
+}
+fn jss_JcBasicWeaponPart(mut rt: Rt) {
+    let _ = s_JcBasicWeaponPart_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasicWeaponPart(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicWeaponPart_5 => true
+        Z_jm__init_4 => true
+        Z_jm__process_3 => true
+        Z_jm__processScore_5 => true
+        Z_jm__getOwnerLayerInterface_0 => true
+        Z_jm__setOwnerLayerInterface_1 => true
+        Z_jm__getAnimationInterface_0 => true
+        Z_jm__setAnimationInterface_1 => true
+        Z_jm__paint_1 => true
+        Z_jm__paintThreed_1 => true
+        Z_jm__getWeaponProperties_0 => true
+        Z_jm__setWeaponProperties_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicWeaponPart(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicWeaponPart_5 => i_JcBasicWeaponPart_m_jinit__JcBasicWeaponPart_5(mut rt, jthis, a[0], a[1], a[2], a[3], a[4])
+        Z_jm__init_4 => i_JcBasicWeaponPart_m_jm__init_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__process_3 => i_JcBasicWeaponPart_m_jm__process_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__processScore_5 => i_JcBasicWeaponPart_m_jm__processScore_5(mut rt, jthis, a[0], a[1], a[2], a[3], a[4])
+        Z_jm__getOwnerLayerInterface_0 => i_JcBasicWeaponPart_m_jm__getOwnerLayerInterface_0(mut rt, jthis)
+        Z_jm__setOwnerLayerInterface_1 => i_JcBasicWeaponPart_m_jm__setOwnerLayerInterface_1(mut rt, jthis, a[0])
+        Z_jm__getAnimationInterface_0 => i_JcBasicWeaponPart_m_jm__getAnimationInterface_0(mut rt, jthis)
+        Z_jm__setAnimationInterface_1 => i_JcBasicWeaponPart_m_jm__setAnimationInterface_1(mut rt, jthis, a[0])
+        Z_jm__paint_1 => i_JcBasicWeaponPart_m_jm__paint_1(mut rt, jthis, a[0])
+        Z_jm__paintThreed_1 => i_JcBasicWeaponPart_m_jm__paintThreed_1(mut rt, jthis, a[0])
+        Z_jm__getWeaponProperties_0 => i_JcBasicWeaponPart_m_jm__getWeaponProperties_0(mut rt, jthis)
+        Z_jm__setWeaponProperties_1 => i_JcBasicWeaponPart_m_jm__setWeaponProperties_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicWeaponPart_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicWeaponPart] {
+        rt.ci[K_JcBasicWeaponPart] = true
+        jt1 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [jI(0)])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcBasicWeaponPart_m_jm__createBasicWeaponPart_1(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasicWeaponPart][X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART] = jt3
+    }
+    JNULL
+}
+fn s_JcBasicWeaponPart_m_jm__createBasicWeaponPart_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__animationInterface: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcBasicWeaponPart_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcAllBinaryLayer(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
+    jss_JcWeaponProperties(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES]
+    jt3 = s_JcNoScoreable_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcRelativeRelationship(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = rt.sv[K_JcRelativeRelationship][X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP]
+    jt5 = s_JcBasicWeaponPart_m_jnew_5(mut rt, v_l__animationInterface, jt1, jt2, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    return jt5
+    JNULL
+}
+fn s_JcBasicWeaponPart_m_jnew_5(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__animationInterface: JV = a1
+    let v_l__sourceLayerInterface: JV = a2
+    let v_l__weaponProperties: JV = a3
+    let v_l__scoreableInterface: JV = a4
+    let v_l__relativeRelationship: JV = a5
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicWeaponPart_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicWeaponPart_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicWeaponPart, false)
+    jdz = i_JcBasicWeaponPart_m_jinit__JcBasicWeaponPart_5(mut rt, jt1, v_l__animationInterface, v_l__sourceLayerInterface, v_l__weaponProperties, v_l__scoreableInterface, v_l__relativeRelationship)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jinit__JcBasicWeaponPart_5(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__animationInterface: JV = a1
+    let v_l__sourceLayerInterface: JV = a2
+    let v_l__weaponProperties: JV = a3
+    let v_l__scoreableInterface: JV = a4
+    let v_l__relativeRelationship: JV = a5
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__animationInterface, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcAllBinaryLayer(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
+    jdz = jr_setf(mut rt, jthis, Q_f__ownerLayerInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcWeaponProperties(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES]
+    jdz = jr_setf(mut rt, jthis, Q_f__weaponProperties, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNoScoreable_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__scoreableInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcRelativeRelationship(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcRelativeRelationship][X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP]
+    jdz = jr_setf(mut rt, jthis, Q_f__relativeRelationship, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__init_4, [v_l__sourceLayerInterface, v_l__weaponProperties, v_l__scoreableInterface, v_l__relativeRelationship])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setAnimationInterface_1, [v_l__animationInterface])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__init_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__sourceLayerInterface: JV = a1
+    let v_l__weaponProperties: JV = a2
+    let v_l__scoreableInterface: JV = a3
+    let v_l__relativeRelationship: JV = a4
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__setOwnerLayerInterface_1, [v_l__sourceLayerInterface])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setWeaponProperties_1, [v_l__weaponProperties])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__scoreableInterface, v_l__scoreableInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__relativeRelationship, v_l__relativeRelationship)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__process_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__allbinaryLayerManager: JV = a1
+    let v_l__angle: JV = a2
+    let v_l__otherAngle: JV = a3
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getWeaponProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__scoreableInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__processScore_5, [v_l__allbinaryLayerManager, v_l__angle, v_l__otherAngle, jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__processScore_5(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__allbinaryLayerManager: JV = a1
+    let v_l__angle: JV = a2
+    let v_l__otherAngle: JV = a3
+    let v_l__weaponProperties: JV = a4
+    let v_l__scoreableInterface: JV = a5
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NOT__IMPLEMENTED)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcException_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__getOwnerLayerInterface_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__ownerLayerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__setOwnerLayerInterface_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__ownerLayerInterface: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__ownerLayerInterface, v_l__ownerLayerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__getAnimationInterface_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__animationInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__setAnimationInterface_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__animationInterface: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__animationInterface, v_l__animationInterface)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (v_l__viewPosition, v_l__viewX, v_l__viewY, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getViewPosition_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__viewPosition = jt2
+    jt1 = jr_send(mut rt, v_l__viewPosition, Z_jm__getX_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__viewX = jt1
+    jt1 = jr_send(mut rt, v_l__viewPosition, Z_jm__getY_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__viewY = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__animationInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paintXY_3, [v_l__graphics, v_l__viewX, v_l__viewY])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__paintThreed_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__getWeaponProperties_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__weaponProperties)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicWeaponPart_m_jm__setWeaponProperties_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__weaponProperties: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__weaponProperties, v_l__weaponProperties)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

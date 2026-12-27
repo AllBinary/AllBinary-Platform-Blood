@@ -1,0 +1,160 @@
+// Generated Code Do Not Modify
+
+//@class JcRealTimeStoreFrontStatistics class
+//@sel Z_jinit__JcRealTimeStoreFrontStatistics_1
+//@sel Z_jm__getAdvertisements_0
+//@sel Z_jm__getUsers_0
+//@sel Z_jm__getInventory_0
+//@sel Z_jm__getOrders_0
+//@fld Q_f__storeFrontAdvertisementsStatisticsInterface
+//@fld Q_f__storeFrontUsersStatisticsInterface
+//@fld Q_f__storeFrontInventoryStatisticsInterface
+//@fld Q_f__storeFrontOrderHistoryStatisticsInterface
+fn jsd_JcRealTimeStoreFrontStatistics(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcRealTimeStoreFrontStatistics] = jsv
+}
+fn jdesc_JcRealTimeStoreFrontStatistics(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcRealTimeStoreFrontStatistics] {
+        return K_JcRealTimeStoreFrontStatistics
+    }
+    jr_desc_new(mut rt, K_JcRealTimeStoreFrontStatistics, "JcRealTimeStoreFrontStatistics", "org.allbinary.business.context.modules.storefront.statistics", "class", jhas_JcRealTimeStoreFrontStatistics, jdisp_JcRealTimeStoreFrontStatistics, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcRealTimeStoreFrontStatistics, jsup)
+    jr_add_interface_name(mut rt, K_JcRealTimeStoreFrontStatistics, "JcStoreFrontStatisticsInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcRealTimeStoreFrontStatistics, Q_f__storeFrontAdvertisementsStatisticsInterface, JNULL)
+    jr_add_slot(mut rt, K_JcRealTimeStoreFrontStatistics, Q_f__storeFrontUsersStatisticsInterface, JNULL)
+    jr_add_slot(mut rt, K_JcRealTimeStoreFrontStatistics, Q_f__storeFrontInventoryStatisticsInterface, JNULL)
+    jr_add_slot(mut rt, K_JcRealTimeStoreFrontStatistics, Q_f__storeFrontOrderHistoryStatisticsInterface, JNULL)
+    jr_link(mut rt, K_JcRealTimeStoreFrontStatistics)
+    K_JcRealTimeStoreFrontStatistics
+}
+fn jss_JcRealTimeStoreFrontStatistics(mut rt: Rt) {
+    let _ = s_JcRealTimeStoreFrontStatistics_m_jclinit_0(mut rt)
+}
+fn jhas_JcRealTimeStoreFrontStatistics(s: i64) -> bool {
+    match s {
+        Z_jinit__JcRealTimeStoreFrontStatistics_1 => true
+        Z_jm__getAdvertisements_0 => true
+        Z_jm__getUsers_0 => true
+        Z_jm__getInventory_0 => true
+        Z_jm__getOrders_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcRealTimeStoreFrontStatistics(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcRealTimeStoreFrontStatistics_1 => i_JcRealTimeStoreFrontStatistics_m_jinit__JcRealTimeStoreFrontStatistics_1(mut rt, jthis, a[0])
+        Z_jm__getAdvertisements_0 => i_JcRealTimeStoreFrontStatistics_m_jm__getAdvertisements_0(mut rt, jthis)
+        Z_jm__getUsers_0 => i_JcRealTimeStoreFrontStatistics_m_jm__getUsers_0(mut rt, jthis)
+        Z_jm__getInventory_0 => i_JcRealTimeStoreFrontStatistics_m_jm__getInventory_0(mut rt, jthis)
+        Z_jm__getOrders_0 => i_JcRealTimeStoreFrontStatistics_m_jm__getOrders_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcRealTimeStoreFrontStatistics_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcRealTimeStoreFrontStatistics] {
+        rt.ci[K_JcRealTimeStoreFrontStatistics] = true
+    }
+    JNULL
+}
+fn s_JcRealTimeStoreFrontStatistics_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__storeFrontInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcRealTimeStoreFrontStatistics_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcRealTimeStoreFrontStatistics_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcRealTimeStoreFrontStatistics, false)
+    jdz = i_JcRealTimeStoreFrontStatistics_m_jinit__JcRealTimeStoreFrontStatistics_1(mut rt, jt1, v_l__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRealTimeStoreFrontStatistics_m_jinit__JcRealTimeStoreFrontStatistics_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__storeFrontInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStoreFrontAdvertisementsStatistics_m_jnew_1(mut rt, v_l__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__storeFrontAdvertisementsStatisticsInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStoreFrontUsersStatistics_m_jnew_1(mut rt, v_l__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__storeFrontUsersStatisticsInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStoreFrontInventoryStatistics_m_jnew_1(mut rt, v_l__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__storeFrontInventoryStatisticsInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStoreFrontOrdersHistoryStatistics_m_jnew_1(mut rt, v_l__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__storeFrontOrderHistoryStatisticsInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRealTimeStoreFrontStatistics_m_jm__getAdvertisements_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__storeFrontAdvertisementsStatisticsInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRealTimeStoreFrontStatistics_m_jm__getUsers_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__storeFrontUsersStatisticsInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRealTimeStoreFrontStatistics_m_jm__getInventory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__storeFrontInventoryStatisticsInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRealTimeStoreFrontStatistics_m_jm__getOrders_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__storeFrontOrderHistoryStatisticsInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

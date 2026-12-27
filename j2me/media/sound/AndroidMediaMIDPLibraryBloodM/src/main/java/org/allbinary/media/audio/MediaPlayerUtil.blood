@@ -1,0 +1,144 @@
+// Generated Code Do Not Modify
+
+//@class JcMediaPlayerUtil class
+//@sel Z_jinit__JcMediaPlayerUtil_0
+//@sel Z_jm__waitForMediaPlayer_1
+//@fld Q_f__logUtil
+const X_JcMediaPlayerUtil_f_instance: u64 = 0
+fn jsd_JcMediaPlayerUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcMediaPlayerUtil] = jsv
+}
+fn jdesc_JcMediaPlayerUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcMediaPlayerUtil] {
+        return K_JcMediaPlayerUtil
+    }
+    jr_desc_new(mut rt, K_JcMediaPlayerUtil, "JcMediaPlayerUtil", "org.allbinary.media.audio", "class", jhas_JcMediaPlayerUtil, jdisp_JcMediaPlayerUtil, jnewi_JcMediaPlayerUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcMediaPlayerUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcMediaPlayerUtil, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcMediaPlayerUtil)
+    K_JcMediaPlayerUtil
+}
+fn jss_JcMediaPlayerUtil(mut rt: Rt) {
+    let _ = s_JcMediaPlayerUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcMediaPlayerUtil(mut rt: Rt) -> JV {
+    s_JcMediaPlayerUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcMediaPlayerUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcMediaPlayerUtil_0 => true
+        Z_jm__waitForMediaPlayer_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcMediaPlayerUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcMediaPlayerUtil_0 => i_JcMediaPlayerUtil_m_jinit__JcMediaPlayerUtil_0(mut rt, jthis)
+        Z_jm__waitForMediaPlayer_1 => i_JcMediaPlayerUtil_m_jm__waitForMediaPlayer_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcMediaPlayerUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcMediaPlayerUtil] {
+        rt.ci[K_JcMediaPlayerUtil] = true
+        jt1 = s_JcMediaPlayerUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcMediaPlayerUtil][X_JcMediaPlayerUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcMediaPlayerUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcMediaPlayerUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcMediaPlayerUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcMediaPlayerUtil, false)
+    jdz = i_JcMediaPlayerUtil_m_jinit__JcMediaPlayerUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMediaPlayerUtil_m_jinit__JcMediaPlayerUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcMediaPlayerUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcMediaPlayerUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcMediaPlayerUtil][X_JcMediaPlayerUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcMediaPlayerUtil_m_jm__waitForMediaPlayer_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__mediaPlayer: JV = a1
+    let (v_l__MESSAGE, v_l__METHOD__NAME, v_l__index, jt1, jt2, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
+    v_l__MESSAGE = jr_s(mut rt, "Not Stopped Waiting")
+    v_l__METHOD__NAME = jr_s(mut rt, "wait")
+    v_l__index = jI(0)
+    while true {
+        jt1 = jr_send(mut rt, v_l__mediaPlayer, Z_jm__isPlaying_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_tb(mut rt, jt1)
+        if jb2 {
+            jt2 = v_l__index
+            jb1 = jr_lt(mut rt, jt2, jI(50))
+            if rt.xp {
+                return JNULL
+            }
+            jb2 = jb1
+        }
+        if !(jb2) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__putF_3, [v_l__MESSAGE, jthis, v_l__METHOD__NAME])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcThread_m_jm__sleep_1(mut rt, jI(100))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

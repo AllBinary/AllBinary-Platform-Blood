@@ -1,0 +1,280 @@
+// Generated Code Do Not Modify
+
+//@class JcImageRotationUtil class
+//@sel Z_jinit__JcImageRotationUtil_0
+//@sel Z_jm__rotateImage_3
+//@sel Z_jm__createRotatedImage_2
+//@fld Q_f__imageSwtRotationUtil
+//@fld Q_f__features
+const X_JcImageRotationUtil_f_instance: u64 = 0
+fn jsd_JcImageRotationUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcImageRotationUtil] = jsv
+}
+fn jdesc_JcImageRotationUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImageRotationUtil] {
+        return K_JcImageRotationUtil
+    }
+    jr_desc_new(mut rt, K_JcImageRotationUtil, "JcImageRotationUtil", "org.allbinary.media.image", "class", jhas_JcImageRotationUtil, jdisp_JcImageRotationUtil, jnewi_JcImageRotationUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcImageRotationUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcImageRotationUtil, Q_f__imageSwtRotationUtil, JNULL)
+    jr_add_slot(mut rt, K_JcImageRotationUtil, Q_f__features, JNULL)
+    jr_link(mut rt, K_JcImageRotationUtil)
+    K_JcImageRotationUtil
+}
+fn jss_JcImageRotationUtil(mut rt: Rt) {
+    let _ = s_JcImageRotationUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcImageRotationUtil(mut rt: Rt) -> JV {
+    s_JcImageRotationUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcImageRotationUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImageRotationUtil_0 => true
+        Z_jm__rotateImage_3 => true
+        Z_jm__createRotatedImage_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcImageRotationUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImageRotationUtil_0 => i_JcImageRotationUtil_m_jinit__JcImageRotationUtil_0(mut rt, jthis)
+        Z_jm__rotateImage_3 => i_JcImageRotationUtil_m_jm__rotateImage_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__createRotatedImage_2 => i_JcImageRotationUtil_m_jm__createRotatedImage_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImageRotationUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcImageRotationUtil] {
+        rt.ci[K_JcImageRotationUtil] = true
+        jt1 = s_JcImageRotationUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcImageRotationUtil][X_JcImageRotationUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcImageRotationUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageRotationUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcImageRotationUtil][X_JcImageRotationUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcImageRotationUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageRotationUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImageRotationUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImageRotationUtil, false)
+    jdz = i_JcImageRotationUtil_m_jinit__JcImageRotationUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageRotationUtil_m_jinit__JcImageRotationUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcImageSwtRotationUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageSwtRotationUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__features, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageRotationUtil_m_jm__rotateImage_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__originalImage: JV = a1
+    let v_l__image: JV = a2
+    let v_l__totalAngle: JV = a3
+    let (v_l__originalImage2, v_l__openGLESImage, v_l__originalSwtImage, v_l__gc, v_l__copySwtImage, v_l__swtImage, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__originalImage2 = v_l__originalImage
+    jt1 = jr_getf(mut rt, jthis, Q_f__features)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcOpenGLFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__OPENGL)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__isFeature_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_send(mut rt, v_l__image, Z_jm__getType_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcOpenGLESImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_TYPE]
+        jb1 = jr_ge(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = s_JcSwtOpenGLESImageBridge_m_jm__getOpenGLESImage_1(mut rt, v_l__image)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__openGLESImage = jt1
+            jt1 = jr_getf(mut rt, v_l__openGLESImage, Q_f__openGLESImageProperties)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jt1, Q_f__angle, v_l__totalAngle)
+            if rt.xp {
+                return JNULL
+            }
+            return JNULL
+        } else {
+            jt1 = jr_s(mut rt, "OpenGL but image is: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__image)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_s(mut rt, " type: ")
+            jt7 = jr_str(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_cat(mut rt, jt5, jt7)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_str(mut rt, jt8)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, v_l__image, Z_jm__getType_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt11 = jr_str(mut rt, jt10)
+            if rt.xp {
+                return JNULL
+            }
+            jt12 = jr_cat(mut rt, jt9, jt11)
+            if rt.xp {
+                return JNULL
+            }
+            jt13 = jr_s(mut rt, "rotateImage")
+            jt14 = s_JcPreLogUtil_m_jm__put_3(mut rt, jt12, jthis, jt13)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__originalImage2, Z_jm__getImage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__originalSwtImage = jt1
+    v_l__gc = JNULL
+    v_l__copySwtImage = JNULL
+    jt1 = jr_send(mut rt, v_l__image, Z_jm__isMutable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        v_l__swtImage = v_l__image
+        jt1 = jr_send(mut rt, v_l__swtImage, Z_jm__getImage_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__copySwtImage = jt1
+        jt1 = jr_send(mut rt, v_l__swtImage, Z_jm__getGc_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__gc = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__imageSwtRotationUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__rotateImage_4, [v_l__originalSwtImage, v_l__copySwtImage, v_l__gc, v_l__totalAngle])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_s(mut rt, "No rotation for: ")
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__image, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_str(mut rt, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt2, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_s(mut rt, "rotateImage")
+        jt7 = s_JcPreLogUtil_m_jm__put_3(mut rt, jt5, jthis, jt6)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcImageRotationUtil_m_jm__createRotatedImage_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__originalImage: JV = a1
+    let v_l__rotationInDegrees: JV = a2
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return v_l__originalImage
+    JNULL
+}
+

@@ -1,0 +1,218 @@
+// Generated Code Do Not Modify
+
+//@class JcAnyRandomDropCellPositionGenerator class
+//@sel Z_jinit__JcAnyRandomDropCellPositionGenerator_0
+//@sel Z_jm__update_2
+//@sel Z_jm__processTick_1
+//@fld Q_f__list
+//@fld Q_f__geographicMapInterface
+fn jsd_JcAnyRandomDropCellPositionGenerator(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnyRandomDropCellPositionGenerator] = jsv
+}
+fn jdesc_JcAnyRandomDropCellPositionGenerator(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnyRandomDropCellPositionGenerator] {
+        return K_JcAnyRandomDropCellPositionGenerator
+    }
+    jr_desc_new(mut rt, K_JcAnyRandomDropCellPositionGenerator, "JcAnyRandomDropCellPositionGenerator", "org.allbinary.media.graphics.geography.map.drop", "class", jhas_JcAnyRandomDropCellPositionGenerator, jdisp_JcAnyRandomDropCellPositionGenerator, jnewi_JcAnyRandomDropCellPositionGenerator)
+    let jsup: u64 = jdesc_JcBaseDropCellPositionGenerator(mut rt)
+    jr_set_super(mut rt, K_JcAnyRandomDropCellPositionGenerator, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnyRandomDropCellPositionGenerator, Q_f__list, JNULL)
+    jr_add_slot(mut rt, K_JcAnyRandomDropCellPositionGenerator, Q_f__geographicMapInterface, JNULL)
+    jr_link(mut rt, K_JcAnyRandomDropCellPositionGenerator)
+    K_JcAnyRandomDropCellPositionGenerator
+}
+fn jss_JcAnyRandomDropCellPositionGenerator(mut rt: Rt) {
+    let _ = s_JcAnyRandomDropCellPositionGenerator_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAnyRandomDropCellPositionGenerator(mut rt: Rt) -> JV {
+    s_JcAnyRandomDropCellPositionGenerator_m_jnew_0(mut rt)
+}
+fn jhas_JcAnyRandomDropCellPositionGenerator(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAnyRandomDropCellPositionGenerator_0 => true
+        Z_jm__update_2 => true
+        Z_jm__processTick_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnyRandomDropCellPositionGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAnyRandomDropCellPositionGenerator_0 => i_JcAnyRandomDropCellPositionGenerator_m_jinit__JcAnyRandomDropCellPositionGenerator_0(mut rt, jthis)
+        Z_jm__update_2 => i_JcAnyRandomDropCellPositionGenerator_m_jm__update_2(mut rt, jthis, a[0], a[1])
+        Z_jm__processTick_1 => i_JcAnyRandomDropCellPositionGenerator_m_jm__processTick_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAnyRandomDropCellPositionGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAnyRandomDropCellPositionGenerator] {
+        rt.ci[K_JcAnyRandomDropCellPositionGenerator] = true
+        jt1 = s_JcBaseDropCellPositionGenerator_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcAnyRandomDropCellPositionGenerator_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAnyRandomDropCellPositionGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAnyRandomDropCellPositionGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAnyRandomDropCellPositionGenerator, false)
+    jdz = i_JcAnyRandomDropCellPositionGenerator_m_jinit__JcAnyRandomDropCellPositionGenerator_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAnyRandomDropCellPositionGenerator_m_jinit__JcAnyRandomDropCellPositionGenerator_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBaseDropCellPositionGenerator_m_jinit__JcBaseDropCellPositionGenerator_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__list, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__geographicMapInterface, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAnyRandomDropCellPositionGenerator_m_jm__update_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__allBinaryGameLayerManager: JV = a1
+    let v_l__geographicMapInterface: JV = a2
+    let (v_l__basicGeographicMapCellPositionFactory, v_l__randomFactory, v_l__tiledLayer, v_l__total, v_l__randomColumn, v_l__randomRow, v_l__geographicMapCellPosition, v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    if ((!jr_jeq(mut rt, v_l__allBinaryGameLayerManager, JNULL) && !(jr_inst(mut rt, v_l__allBinaryGameLayerManager, "JcAllBinaryGameLayerManager"))) || (!jr_jeq(mut rt, v_l__geographicMapInterface, JNULL) && !(jr_inst(mut rt, v_l__geographicMapInterface, "JcBasicGeographicMap")))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBaseDropCellPositionGenerator, Z_jm__update_2, [v_l__allBinaryGameLayerManager, v_l__geographicMapInterface])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__geographicMapInterface, v_l__geographicMapInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__geographicMapInterface, Z_jm__getGeographicMapCellPositionFactory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__basicGeographicMapCellPositionFactory = jt1
+    jt1 = s_JcMyRandomFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__randomFactory = jt1
+    jt1 = jr_send(mut rt, v_l__geographicMapInterface, Z_jm__getAllBinaryTiledLayer_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__tiledLayer = jt1
+    jt1 = jr_send(mut rt, v_l__tiledLayer, Z_jm__getColumns_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__tiledLayer, Z_jm__getRows_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_mul_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__total = jt3
+    v_l__randomColumn = jI(0)
+    v_l__randomRow = jI(0)
+    v_l__geographicMapCellPosition = JNULL
+    v_l__index = v_l__total
+    while true {
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(-1))
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = v_l__index
+        jb1 = jr_ge(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__tiledLayer, Z_jm__getColumns_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__randomFactory, Z_jm__getAbsoluteNextInt_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__randomColumn = jt2
+        jt1 = jr_send(mut rt, v_l__tiledLayer, Z_jm__getRows_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__randomFactory, Z_jm__getAbsoluteNextInt_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__randomRow = jt2
+        jt1 = jr_send(mut rt, v_l__basicGeographicMapCellPositionFactory, Z_jm__getAt_2, [v_l__randomColumn, v_l__randomRow])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__geographicMapCellPosition = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__isDropAllowedAt_1, [v_l__geographicMapCellPosition])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt1) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__list)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__geographicMapCellPosition])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcAnyRandomDropCellPositionGenerator_m_jm__processTick_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryLayerManager: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__allBinaryLayerManager, JNULL) && !(jr_inst(mut rt, v_l__allBinaryLayerManager, "JcAllBinaryLayerManager"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBaseDropCellPositionGenerator, Z_jm__processTick_1, [v_l__allBinaryLayerManager])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    JNULL
+}
+

@@ -1,0 +1,98 @@
+// Generated Code Do Not Modify
+
+//@class JcOpenGLESGL11ExtImageFactory class
+//@sel Z_jinit__JcOpenGLESGL11ExtImageFactory_0
+//@sel Z_jm__getInstance_3
+fn jsd_JcOpenGLESGL11ExtImageFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcOpenGLESGL11ExtImageFactory] = jsv
+}
+fn jdesc_JcOpenGLESGL11ExtImageFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcOpenGLESGL11ExtImageFactory] {
+        return K_JcOpenGLESGL11ExtImageFactory
+    }
+    jr_desc_new(mut rt, K_JcOpenGLESGL11ExtImageFactory, "JcOpenGLESGL11ExtImageFactory", "org.allbinary.image.opengles", "class", jhas_JcOpenGLESGL11ExtImageFactory, jdisp_JcOpenGLESGL11ExtImageFactory, jnewi_JcOpenGLESGL11ExtImageFactory)
+    let jsup: u64 = jdesc_JcOpenGLImageFactory(mut rt)
+    jr_set_super(mut rt, K_JcOpenGLESGL11ExtImageFactory, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcOpenGLESGL11ExtImageFactory)
+    K_JcOpenGLESGL11ExtImageFactory
+}
+fn jss_JcOpenGLESGL11ExtImageFactory(mut rt: Rt) {
+    let _ = s_JcOpenGLESGL11ExtImageFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcOpenGLESGL11ExtImageFactory(mut rt: Rt) -> JV {
+    s_JcOpenGLESGL11ExtImageFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcOpenGLESGL11ExtImageFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcOpenGLESGL11ExtImageFactory_0 => true
+        Z_jm__getInstance_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcOpenGLESGL11ExtImageFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcOpenGLESGL11ExtImageFactory_0 => i_JcOpenGLESGL11ExtImageFactory_m_jinit__JcOpenGLESGL11ExtImageFactory_0(mut rt, jthis)
+        Z_jm__getInstance_3 => i_JcOpenGLESGL11ExtImageFactory_m_jm__getInstance_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcOpenGLESGL11ExtImageFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcOpenGLESGL11ExtImageFactory] {
+        rt.ci[K_JcOpenGLESGL11ExtImageFactory] = true
+        jt1 = s_JcOpenGLImageFactory_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcOpenGLESGL11ExtImageFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcOpenGLESGL11ExtImageFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcOpenGLESGL11ExtImageFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcOpenGLESGL11ExtImageFactory, false)
+    jdz = i_JcOpenGLESGL11ExtImageFactory_m_jinit__JcOpenGLESGL11ExtImageFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcOpenGLESGL11ExtImageFactory_m_jinit__JcOpenGLESGL11ExtImageFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcOpenGLImageFactory_m_jinit__JcOpenGLImageFactory_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOpenGLESGL11ExtImageFactory_m_jm__getInstance_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__image: JV = a1
+    let v_l__bitmapFactory: JV = a2
+    let v_l__textureFactory: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (((!jr_jeq(mut rt, v_l__image, JNULL) && !(jr_inst(mut rt, v_l__image, "JcImage"))) || (!jr_jeq(mut rt, v_l__bitmapFactory, JNULL) && !(jr_inst(mut rt, v_l__bitmapFactory, "JcPlatformBitmapBaseFactory")))) || (!jr_jeq(mut rt, v_l__textureFactory, JNULL) && !(jr_inst(mut rt, v_l__textureFactory, "JcPlatformTextureBaseFactory")))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcOpenGLImageFactory, Z_jm__getInstance_3, [v_l__image, v_l__bitmapFactory, v_l__textureFactory])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcOpenGLESGL11ExtImage_m_jnew_3(mut rt, v_l__image, v_l__bitmapFactory, v_l__textureFactory)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

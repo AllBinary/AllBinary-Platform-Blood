@@ -1,0 +1,105 @@
+// Generated Code Do Not Modify
+
+//@class JcPacePatrolAIFactory class
+//@sel Z_jinit__JcPacePatrolAIFactory_0
+//@sel Z_jm__getInstance_3
+fn jsd_JcPacePatrolAIFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcPacePatrolAIFactory] = jsv
+}
+fn jdesc_JcPacePatrolAIFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPacePatrolAIFactory] {
+        return K_JcPacePatrolAIFactory
+    }
+    jr_desc_new(mut rt, K_JcPacePatrolAIFactory, "JcPacePatrolAIFactory", "org.allbinary.game.ag.ai.scroller", "class", jhas_JcPacePatrolAIFactory, jdisp_JcPacePatrolAIFactory, jnewi_JcPacePatrolAIFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPacePatrolAIFactory, jsup)
+    jr_add_interface_name(mut rt, K_JcPacePatrolAIFactory, "JcArtificialIntelligenceInterfaceFactoryInterface")
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcPacePatrolAIFactory)
+    K_JcPacePatrolAIFactory
+}
+fn jss_JcPacePatrolAIFactory(mut rt: Rt) {
+    let _ = s_JcPacePatrolAIFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPacePatrolAIFactory(mut rt: Rt) -> JV {
+    s_JcPacePatrolAIFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcPacePatrolAIFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPacePatrolAIFactory_0 => true
+        Z_jm__getInstance_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcPacePatrolAIFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPacePatrolAIFactory_0 => i_JcPacePatrolAIFactory_m_jinit__JcPacePatrolAIFactory_0(mut rt, jthis)
+        Z_jm__getInstance_3 => i_JcPacePatrolAIFactory_m_jm__getInstance_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPacePatrolAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcPacePatrolAIFactory] {
+        rt.ci[K_JcPacePatrolAIFactory] = true
+    }
+    JNULL
+}
+fn s_JcPacePatrolAIFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPacePatrolAIFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPacePatrolAIFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPacePatrolAIFactory, false)
+    jdz = i_JcPacePatrolAIFactory_m_jinit__JcPacePatrolAIFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPacePatrolAIFactory_m_jinit__JcPacePatrolAIFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPacePatrolAIFactory_m_jm__getInstance_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__hashtable: JV = a1
+    let v_l__ownerLayerInterface: JV = a2
+    let v_l__gameInput: JV = a3
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jss_JcBasePatrolAI(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBasePatrolAI][X_JcBasePatrolAI_f_MAX__DISTANCE]
+    jt2 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getAt_1, [jI(220)])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__hashtable, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPacePatrolAI_m_jnew_3(mut rt, v_l__hashtable, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

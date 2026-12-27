@@ -1,0 +1,281 @@
+// Generated Code Do Not Modify
+
+//@class JcRequestHandler class
+//@sel Z_jinit__JcRequestHandler_0
+//@sel Z_jm__init_1
+//@sel Z_jm__destroy_0
+//@sel Z_jm__processRequest_2
+//@sel Z_jm__doGet_2
+//@sel Z_jm__doPost_2
+//@sel Z_jm__getServletInfo_0
+//@fld Q_f__logUtil
+fn jsd_JcRequestHandler(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcRequestHandler] = jsv
+}
+fn jdesc_JcRequestHandler(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcRequestHandler] {
+        return K_JcRequestHandler
+    }
+    jr_desc_new(mut rt, K_JcRequestHandler, "JcRequestHandler", "servlet.request", "class", jhas_JcRequestHandler, jdisp_JcRequestHandler, jnewi_JcRequestHandler)
+    let jsup: u64 = jdesc_JcHttpServlet(mut rt)
+    jr_set_super(mut rt, K_JcRequestHandler, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcRequestHandler, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcRequestHandler)
+    K_JcRequestHandler
+}
+fn jss_JcRequestHandler(mut rt: Rt) {
+    let _ = s_JcRequestHandler_m_jclinit_0(mut rt)
+}
+fn jnewi_JcRequestHandler(mut rt: Rt) -> JV {
+    s_JcRequestHandler_m_jnew_0(mut rt)
+}
+fn jhas_JcRequestHandler(s: i64) -> bool {
+    match s {
+        Z_jinit__JcRequestHandler_0 => true
+        Z_jm__init_1 => true
+        Z_jm__destroy_0 => true
+        Z_jm__processRequest_2 => true
+        Z_jm__doGet_2 => true
+        Z_jm__doPost_2 => true
+        Z_jm__getServletInfo_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcRequestHandler(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcRequestHandler_0 => i_JcRequestHandler_m_jinit__JcRequestHandler_0(mut rt, jthis)
+        Z_jm__init_1 => i_JcRequestHandler_m_jm__init_1(mut rt, jthis, a[0])
+        Z_jm__destroy_0 => i_JcRequestHandler_m_jm__destroy_0(mut rt, jthis)
+        Z_jm__processRequest_2 => i_JcRequestHandler_m_jm__processRequest_2(mut rt, jthis, a[0], a[1])
+        Z_jm__doGet_2 => i_JcRequestHandler_m_jm__doGet_2(mut rt, jthis, a[0], a[1])
+        Z_jm__doPost_2 => i_JcRequestHandler_m_jm__doPost_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getServletInfo_0 => i_JcRequestHandler_m_jm__getServletInfo_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcRequestHandler_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcRequestHandler] {
+        rt.ci[K_JcRequestHandler] = true
+        jt1 = s_JcHttpServlet_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcRequestHandler_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcRequestHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcRequestHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcRequestHandler, false)
+    jdz = i_JcRequestHandler_m_jinit__JcRequestHandler_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRequestHandler_m_jinit__JcRequestHandler_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcHttpServlet_m_jinit__JcHttpServlet_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRequestHandler_m_jm__init_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__config: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcHttpServlet, Z_jm__init_1, [v_l__config])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRequestHandler_m_jm__destroy_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcRequestHandler_m_jm__processRequest_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__request: JV = a1
+    let v_l__response: JV = a2
+    let (v_l__out, v_l__workflowInterface, v_l__e, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_s(mut rt, "text/html")
+        jt2 = jr_send(mut rt, v_l__response, Z_jm__setContentType_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__response, Z_jm__getWriter_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__out = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__getServletConfig_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__getServletContext_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcRequestWorkFlowFactory_m_jm__getInstance_4(mut rt, v_l__request, v_l__response, jt1, jt2)
+        if rt.xp {
+            break
+        }
+        v_l__workflowInterface = jt3
+        if !jr_jeq(mut rt, v_l__workflowInterface, JNULL) {
+            jt1 = jr_send(mut rt, v_l__workflowInterface, Z_jm__process_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__out, Z_jm__print_1, [jt1])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__out, Z_jm__flush_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__out, Z_jm__close_0, [])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SERVLETERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_s(mut rt, "Servlet LicensingException")
+                jt3 = jr_s(mut rt, "processRequest()")
+                jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jss_JcURLGLOBALS(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcURLGLOBALS][X_JcURLGLOBALS_f_LICENSEERRORPAGE]
+            jt2 = jr_send(mut rt, v_l__response, Z_jm__sendRedirect_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SERVLETERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_s(mut rt, "Servlet Exception")
+                jt3 = jr_s(mut rt, "processRequest()")
+                jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jss_JcURLGLOBALS(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcURLGLOBALS][X_JcURLGLOBALS_f_ERRORPAGE]
+            jt2 = jr_send(mut rt, v_l__response, Z_jm__sendRedirect_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRequestHandler_m_jm__doGet_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__request: JV = a1
+    let v_l__response: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__processRequest_2, [v_l__request, v_l__response])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRequestHandler_m_jm__doPost_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__request: JV = a1
+    let v_l__response: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__processRequest_2, [v_l__request, v_l__response])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRequestHandler_m_jm__getServletInfo_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return jr_s(mut rt, "WorkFlow Request Handler")
+    JNULL
+}
+

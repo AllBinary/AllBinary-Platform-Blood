@@ -1,0 +1,260 @@
+// Generated Code Do Not Modify
+
+//@class JcJarUtil class
+//@sel Z_jinit__JcJarUtil_1
+//@sel Z_jm__show_0
+//@fld Q_f__jarURL
+fn jsd_JcJarUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcJarUtil] = jsv
+}
+fn jdesc_JcJarUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcJarUtil] {
+        return K_JcJarUtil
+    }
+    jr_desc_new(mut rt, K_JcJarUtil, "JcJarUtil", "org.allbinary.logic.java.jar", "class", jhas_JcJarUtil, jdisp_JcJarUtil, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcJarUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcJarUtil, Q_f__jarURL, JNULL)
+    jr_link(mut rt, K_JcJarUtil)
+    K_JcJarUtil
+}
+fn jss_JcJarUtil(mut rt: Rt) {
+    let _ = s_JcJarUtil_m_jclinit_0(mut rt)
+}
+fn jhas_JcJarUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcJarUtil_1 => true
+        Z_jm__show_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcJarUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcJarUtil_1 => i_JcJarUtil_m_jinit__JcJarUtil_1(mut rt, jthis, a[0])
+        Z_jm__show_0 => i_JcJarUtil_m_jm__show_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcJarUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcJarUtil] {
+        rt.ci[K_JcJarUtil] = true
+    }
+    JNULL
+}
+fn s_JcJarUtil_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__jarURL: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcJarUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcJarUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcJarUtil, false)
+    jdz = i_JcJarUtil_m_jinit__JcJarUtil_1(mut rt, jt1, v_l__jarURL)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcJarUtil_m_jinit__JcJarUtil_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__jarURL: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__jarURL, v_l__jarURL)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcJarUtil_m_jm__show_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__cache, v_l__conn, v_l__jis, v_l__entry, v_l__offset, v_l__i, v_l__newcache, v_l__tmp, v_l__ex, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    jt1 = jr_newarr(mut rt, [jI(1024)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__cache = jt1
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__jarURL)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__openConnection_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__conn = jt2
+        jt1 = jr_send(mut rt, v_l__conn, Z_jm__getInputStream_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcJarInputStream_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__jis = jt2
+        while true {
+            jt1 = jr_send(mut rt, v_l__jis, Z_jm__getNextJarEntry_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__entry = jt1
+            if !jr_jeq(mut rt, v_l__entry, JNULL) {
+                jt1 = jr_send(mut rt, v_l__entry, Z_jm__isDirectory_0, [])
+                if rt.xp {
+                    break
+                }
+                if !(jr_tb(mut rt, jt1)) {
+                    v_l__offset = jI(0)
+                    v_l__i = jI(0)
+                    while true {
+                        jt1 = jr_alen(mut rt, v_l__cache)
+                        if rt.xp {
+                            break
+                        }
+                        jt2 = jr_op_sub_i(mut rt, jt1, v_l__offset)
+                        if rt.xp {
+                            break
+                        }
+                        jt3 = jr_send(mut rt, v_l__jis, Z_jm__read_3, [v_l__cache, v_l__offset, jt2])
+                        if rt.xp {
+                            break
+                        }
+                        v_l__i = jt3
+                        jt4 = v_l__i
+                        jt5 = jr_neg(mut rt, jI(1), 'i')
+                        if rt.xp {
+                            break
+                        }
+                        if !(!jr_jeq(mut rt, jt4, jt5)) {
+                            break
+                        }
+                        jt1 = jr_op_add_i(mut rt, v_l__offset, v_l__i)
+                        if rt.xp {
+                            break
+                        }
+                        v_l__offset = jt1
+                        jt1 = jr_alen(mut rt, v_l__cache)
+                        if rt.xp {
+                            break
+                        }
+                        jb1 = jr_ge(mut rt, v_l__offset, jt1)
+                        if rt.xp {
+                            break
+                        }
+                        if jb1 {
+                            jt1 = jr_alen(mut rt, v_l__cache)
+                            if rt.xp {
+                                break
+                            }
+                            jt2 = jr_op_add_i(mut rt, jt1, jI(1024))
+                            if rt.xp {
+                                break
+                            }
+                            jt3 = jr_newarr(mut rt, [jt2], jI(0))
+                            if rt.xp {
+                                break
+                            }
+                            v_l__newcache = jt3
+                            jt1 = jr_alen(mut rt, v_l__cache)
+                            if rt.xp {
+                                break
+                            }
+                            jt2 = jr_rt_arraycopy_5(mut rt, v_l__cache, jI(0), v_l__newcache, jI(0), jt1)
+                            if rt.xp {
+                                break
+                            }
+                            v_l__cache = v_l__newcache
+                        }
+                    }
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_newarr(mut rt, [v_l__offset], jI(0))
+                    if rt.xp {
+                        break
+                    }
+                    v_l__tmp = jt1
+                    jt1 = jr_rt_arraycopy_5(mut rt, v_l__cache, jI(0), v_l__tmp, jI(0), v_l__offset)
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_send(mut rt, v_l__entry, Z_jm__getName_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_str(mut rt, jt1)
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_rt_println_1(mut rt, jt2)
+                    if rt.xp {
+                        break
+                    }
+                }
+            } else {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcIOException"]) {
+            jr_clear(mut rt)
+            v_l__ex = jex1
+            jt1 = jr_str(mut rt, v_l__ex)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_rt_println_1(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__ex, Z_jm__printStackTrace_0, [])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcJarUtil_m_jm__main_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__args: JV = a1
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcJarUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar")
+    jt2 = s_JcURL_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcJarUtil_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__show_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

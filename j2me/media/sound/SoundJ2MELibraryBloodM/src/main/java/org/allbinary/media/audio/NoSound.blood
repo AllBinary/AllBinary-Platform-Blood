@@ -1,0 +1,110 @@
+// Generated Code Do Not Modify
+
+//@class JcNoSound class
+//@sel Z_jinit__JcNoSound_0
+const X_JcNoSound_f_instance: u64 = 0
+fn jsd_JcNoSound(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcNoSound] = jsv
+}
+fn jdesc_JcNoSound(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcNoSound] {
+        return K_JcNoSound
+    }
+    jr_desc_new(mut rt, K_JcNoSound, "JcNoSound", "org.allbinary.media.audio", "class", jhas_JcNoSound, jdisp_JcNoSound, jnewi_JcNoSound)
+    let jsup: u64 = jdesc_JcSound(mut rt)
+    jr_set_super(mut rt, K_JcNoSound, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcNoSound)
+    K_JcNoSound
+}
+fn jss_JcNoSound(mut rt: Rt) {
+    let _ = s_JcNoSound_m_jclinit_0(mut rt)
+}
+fn jnewi_JcNoSound(mut rt: Rt) -> JV {
+    s_JcNoSound_m_jnew_0(mut rt)
+}
+fn jhas_JcNoSound(s: i64) -> bool {
+    match s {
+        Z_jinit__JcNoSound_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcNoSound(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcNoSound_0 => i_JcNoSound_m_jinit__JcNoSound_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcNoSound_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcNoSound] {
+        rt.ci[K_JcNoSound] = true
+        jt1 = s_JcSound_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcNoSound_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcNoSound][X_JcNoSound_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcNoSound_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNoSound_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNoSound][X_JcNoSound_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcNoSound_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNoSound_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcNoSound_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcNoSound, false)
+    jdz = i_JcNoSound_m_jinit__JcNoSound_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNoSound_m_jinit__JcNoSound_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = i_JcSound_m_jinit__JcSound_1(mut rt, jthis, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcNoPlayer(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNoPlayer][X_JcNoPlayer_f_NO__PLAYER]
+    jt2 = jr_send(mut rt, jthis, Z_jm__setPlayerP_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

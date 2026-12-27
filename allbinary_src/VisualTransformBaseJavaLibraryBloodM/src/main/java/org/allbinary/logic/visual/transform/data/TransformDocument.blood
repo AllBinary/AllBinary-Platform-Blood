@@ -1,0 +1,317 @@
+// Generated Code Do Not Modify
+
+//@class JcTransformDocument class
+//@sel Z_jinit__JcTransformDocument_0
+//@sel Z_jm__getBaseNode_0
+//@sel Z_jm__getDoc_0
+//@sel Z_jm__log_0
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__baseNode
+//@fld Q_f__document
+fn jsd_JcTransformDocument(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcTransformDocument] = jsv
+}
+fn jdesc_JcTransformDocument(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTransformDocument] {
+        return K_JcTransformDocument
+    }
+    jr_desc_new(mut rt, K_JcTransformDocument, "JcTransformDocument", "org.allbinary.logic.visual.transform.data", "class", jhas_JcTransformDocument, jdisp_JcTransformDocument, jnewi_JcTransformDocument)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcTransformDocument, jsup)
+    jr_add_interface_name(mut rt, K_JcTransformDocument, "JcTransformDocumentInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcTransformDocument, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcTransformDocument, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcTransformDocument, Q_f__baseNode, JNULL)
+    jr_add_slot(mut rt, K_JcTransformDocument, Q_f__document, JNULL)
+    jr_link(mut rt, K_JcTransformDocument)
+    K_JcTransformDocument
+}
+fn jss_JcTransformDocument(mut rt: Rt) {
+    let _ = s_JcTransformDocument_m_jclinit_0(mut rt)
+}
+fn jnewi_JcTransformDocument(mut rt: Rt) -> JV {
+    s_JcTransformDocument_m_jnew_0(mut rt)
+}
+fn jhas_JcTransformDocument(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTransformDocument_0 => true
+        Z_jm__getBaseNode_0 => true
+        Z_jm__getDoc_0 => true
+        Z_jm__log_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcTransformDocument(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTransformDocument_0 => i_JcTransformDocument_m_jinit__JcTransformDocument_0(mut rt, jthis)
+        Z_jm__getBaseNode_0 => i_JcTransformDocument_m_jm__getBaseNode_0(mut rt, jthis)
+        Z_jm__getDoc_0 => i_JcTransformDocument_m_jm__getDoc_0(mut rt, jthis)
+        Z_jm__log_0 => i_JcTransformDocument_m_jm__log_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTransformDocument_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcTransformDocument] {
+        rt.ci[K_JcTransformDocument] = true
+    }
+    JNULL
+}
+fn s_JcTransformDocument_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTransformDocument_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTransformDocument_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTransformDocument, false)
+    jdz = i_JcTransformDocument_m_jinit__JcTransformDocument_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTransformDocument_m_jinit__JcTransformDocument_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__allbinaryNode, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    while true {
+        jt1 = s_JcDomDocumentHelper_m_jm__create_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__document, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__document)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_s(mut rt, "allbinary")
+        jt3 = jr_send(mut rt, jt1, Z_jm__createElement_1, [jt2])
+        if rt.xp {
+            break
+        }
+        v_l__allbinaryNode = jt3
+        jdz = jr_setf(mut rt, jthis, Q_f__baseNode, v_l__allbinaryNode)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__document)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__baseNode)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__appendChild_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jthis, Z_jm__log_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_getf(mut rt, jt3, Q_f__CONSTRUCTOR)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+            if rt.xp {
+                break
+            }
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_getf(mut rt, jt4, Q_f__CONSTRUCTOR)
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt5, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTransformDocument_m_jm__getBaseNode_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__baseNode)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTransformDocument_m_jm__getDoc_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__document)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTransformDocument_m_jm__log_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__baseNode)
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, jt1, JNULL) {
+        jt1 = jr_s(mut rt, "BaseNode: ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__baseNode)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getNodeName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_s(mut rt, "Log-Error: BaseNode is Null")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_s(mut rt, "\nDocument: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__document)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcXmlDocumentHelper_m_jm__toString_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

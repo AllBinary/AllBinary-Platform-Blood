@@ -1,0 +1,385 @@
+// Generated Code Do Not Modify
+
+//@class JcLayerPlacer class
+//@sel Z_jinit__JcLayerPlacer_2
+//@sel Z_jm__processList_1
+//@sel Z_jm__process_1
+//@sel Z_jm__getPoint_1
+//@fld Q_f__enumerationUtil
+//@fld Q_f__layerInterfaceVisitor
+//@fld Q_f__dimension
+fn jsd_JcLayerPlacer(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcLayerPlacer] = jsv
+}
+fn jdesc_JcLayerPlacer(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcLayerPlacer] {
+        return K_JcLayerPlacer
+    }
+    jr_desc_new(mut rt, K_JcLayerPlacer, "JcLayerPlacer", "org.allbinary.game.layer", "class", jhas_JcLayerPlacer, jdisp_JcLayerPlacer, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcLayerPlacer, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcLayerPlacer, Q_f__enumerationUtil, JNULL)
+    jr_add_slot(mut rt, K_JcLayerPlacer, Q_f__layerInterfaceVisitor, JNULL)
+    jr_add_slot(mut rt, K_JcLayerPlacer, Q_f__dimension, JNULL)
+    jr_link(mut rt, K_JcLayerPlacer)
+    K_JcLayerPlacer
+}
+fn jss_JcLayerPlacer(mut rt: Rt) {
+    let _ = s_JcLayerPlacer_m_jclinit_0(mut rt)
+}
+fn jhas_JcLayerPlacer(s: i64) -> bool {
+    match s {
+        Z_jinit__JcLayerPlacer_2 => true
+        Z_jm__processList_1 => true
+        Z_jm__process_1 => true
+        Z_jm__getPoint_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcLayerPlacer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcLayerPlacer_2 => i_JcLayerPlacer_m_jinit__JcLayerPlacer_2(mut rt, jthis, a[0], a[1])
+        Z_jm__processList_1 => i_JcLayerPlacer_m_jm__processList_1(mut rt, jthis, a[0])
+        Z_jm__process_1 => i_JcLayerPlacer_m_jm__process_1(mut rt, jthis, a[0])
+        Z_jm__getPoint_1 => i_JcLayerPlacer_m_jm__getPoint_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcLayerPlacer_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcLayerPlacer] {
+        rt.ci[K_JcLayerPlacer] = true
+    }
+    JNULL
+}
+fn s_JcLayerPlacer_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__layerInterfaceVisitor: JV = a1
+    let v_l__dimension: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLayerPlacer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcLayerPlacer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcLayerPlacer, false)
+    jdz = i_JcLayerPlacer_m_jinit__JcLayerPlacer_2(mut rt, jt1, v_l__layerInterfaceVisitor, v_l__dimension)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcLayerPlacer_m_jinit__JcLayerPlacer_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__layerInterfaceVisitor: JV = a1
+    let v_l__dimension: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcEnumerationUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__enumerationUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__layerInterfaceVisitor, v_l__layerInterfaceVisitor)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__dimension, v_l__dimension)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcLayerPlacer_m_jm__processList_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__list: JV = a1
+    let (v_l__size, v_l__layerPlacementInterface, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__layerPlacementInterface = JNULL
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__list, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__layerPlacementInterface = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__process_1, [v_l__layerPlacementInterface])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcLayerPlacer_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__layerPlacementInterface: JV = a1
+    let (v_l__relativePoint, v_l__layerInterfaceFactory, v_l__hashtable, v_l__enumeration, v_l__point, v_l__layerHashtable, v_l__x, v_l__y, v_l__z, v_l__layerInterface, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getPoint_1, [v_l__layerPlacementInterface])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__relativePoint = jt1
+    jt1 = s_JcLayerInterfaceFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__layerInterfaceFactory = jt1
+    jt1 = jr_send(mut rt, v_l__layerPlacementInterface, Z_jm__getInstance_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hashtable = jt1
+    jt1 = jr_send(mut rt, v_l__hashtable, Z_jm__keys_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__enumeration = jt1
+    v_l__point = JNULL
+    v_l__layerHashtable = JNULL
+    v_l__x = jI(0)
+    v_l__y = jI(0)
+    v_l__z = jI(0)
+    v_l__layerInterface = JNULL
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__enumerationUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__hasMoreElements_1, [v_l__enumeration])
+        if rt.xp {
+            return JNULL
+        }
+        if !(jr_tb(mut rt, jt2)) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__enumerationUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__nextElement_1, [v_l__enumeration])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__point = jt2
+        jt1 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [v_l__point])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__layerHashtable = jt1
+        jt1 = jr_send(mut rt, v_l__point, Z_jm__getX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__relativePoint, Z_jm__getX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_add_i(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__x = jt3
+        jt1 = jr_send(mut rt, v_l__point, Z_jm__getY_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__relativePoint, Z_jm__getY_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_add_i(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__y = jt3
+        jt1 = jr_send(mut rt, v_l__point, Z_jm__getZ_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__relativePoint, Z_jm__getZ_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_add_i(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__z = jt3
+        jt1 = jr_send(mut rt, v_l__layerInterfaceFactory, Z_jm__getNexInstance_4, [v_l__layerHashtable, v_l__x, v_l__y, v_l__z])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__layerInterface = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__layerInterfaceVisitor)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__visit_1, [v_l__layerInterface])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcLayerPlacer_m_jm__getPoint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__layerPlacementInterface: JV = a1
+    let (v_l__pointFactory, v_l__layerPlacementType, v_l__width, v_l__height, v_l__x, v_l__y, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcPointFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pointFactory = jt1
+    jt1 = jr_send(mut rt, v_l__layerPlacementInterface, Z_jm__getLayerType_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__layerPlacementType = jt1
+    jt1 = s_JcLayerPlacementTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__MAP)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, v_l__layerPlacementType, jt2) {
+        jt1 = jr_send(mut rt, v_l__layerPlacementInterface, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__width = jt1
+        jt1 = jr_send(mut rt, v_l__layerPlacementInterface, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__height = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__dimension)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_sub_i(mut rt, jt2, v_l__width)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_div_i(mut rt, jt3, jI(2))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__x = jt4
+        jt1 = jr_getf(mut rt, jthis, Q_f__dimension)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getY_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_sub_i(mut rt, jt2, v_l__height)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_div_i(mut rt, jt3, jI(2))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__y = jt4
+        jt1 = jr_send(mut rt, v_l__pointFactory, Z_jm__createXY_2, [v_l__x, v_l__y])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    } else {
+        jt1 = s_JcLayerPlacementTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__UP)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__layerPlacementType, jt2) {
+            jt1 = jr_send(mut rt, v_l__layerPlacementInterface, Z_jm__getWidth_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__width = jt1
+            jt1 = jr_send(mut rt, v_l__layerPlacementInterface, Z_jm__getHeight_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__height = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__dimension)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getX_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_op_sub_i(mut rt, jt2, v_l__width)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_op_div_i(mut rt, jt3, jI(2))
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt4
+            jt1 = jr_neg(mut rt, v_l__height, 'i')
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+            jt1 = jr_send(mut rt, v_l__pointFactory, Z_jm__createXY_2, [v_l__x, v_l__y])
+            if rt.xp {
+                return JNULL
+            }
+            return jt1
+        } else {
+            jt1 = jr_s(mut rt, "PlacementType Not Recognized")
+            jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+

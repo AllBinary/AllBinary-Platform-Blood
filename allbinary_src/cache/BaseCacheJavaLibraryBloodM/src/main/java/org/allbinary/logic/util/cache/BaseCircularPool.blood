@@ -1,0 +1,213 @@
+// Generated Code Do Not Modify
+
+//@class JcBaseCircularPool class
+//@sel Z_jinit__JcBaseCircularPool_0
+//@sel Z_jm__getNextInstance_0
+//@sel Z_jm__init_1
+//@sel Z_jm__getInstance_1
+//@fld Q_f__lockObject
+//@fld Q_f__circularIndexUtil
+//@fld Q_f__OBJECT__ARRAY
+fn jsd_JcBaseCircularPool(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBaseCircularPool] = jsv
+}
+fn jdesc_JcBaseCircularPool(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBaseCircularPool] {
+        return K_JcBaseCircularPool
+    }
+    jr_desc_new(mut rt, K_JcBaseCircularPool, "JcBaseCircularPool", "org.allbinary.logic.util.cache", "class", jhas_JcBaseCircularPool, jdisp_JcBaseCircularPool, jnewi_JcBaseCircularPool)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBaseCircularPool, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBaseCircularPool, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcBaseCircularPool, Q_f__circularIndexUtil, JNULL)
+    jr_add_slot(mut rt, K_JcBaseCircularPool, Q_f__OBJECT__ARRAY, JNULL)
+    jr_link(mut rt, K_JcBaseCircularPool)
+    K_JcBaseCircularPool
+}
+fn jss_JcBaseCircularPool(mut rt: Rt) {
+    let _ = s_JcBaseCircularPool_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBaseCircularPool(mut rt: Rt) -> JV {
+    s_JcBaseCircularPool_m_jnew_0(mut rt)
+}
+fn jhas_JcBaseCircularPool(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBaseCircularPool_0 => true
+        Z_jm__getNextInstance_0 => true
+        Z_jm__init_1 => true
+        Z_jm__getInstance_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcBaseCircularPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBaseCircularPool_0 => i_JcBaseCircularPool_m_jinit__JcBaseCircularPool_0(mut rt, jthis)
+        Z_jm__getNextInstance_0 => i_JcBaseCircularPool_m_jm__getNextInstance_0(mut rt, jthis)
+        Z_jm__init_1 => i_JcBaseCircularPool_m_jm__init_1(mut rt, jthis, a[0])
+        Z_jm__getInstance_1 => i_JcBaseCircularPool_m_jm__getInstance_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBaseCircularPool_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcBaseCircularPool] {
+        rt.ci[K_JcBaseCircularPool] = true
+    }
+    JNULL
+}
+fn s_JcBaseCircularPool_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBaseCircularPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBaseCircularPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBaseCircularPool, false)
+    jdz = i_JcBaseCircularPool_m_jinit__JcBaseCircularPool_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBaseCircularPool_m_jinit__JcBaseCircularPool_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCircularIndexUtil(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCircularIndexUtil][X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL]
+    jdz = jr_setf(mut rt, jthis, Q_f__circularIndexUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT__ARRAY)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__OBJECT__ARRAY, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseCircularPool_m_jm__getNextInstance_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__anyType, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__OBJECT__ARRAY)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__circularIndexUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getIndex_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_aget(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__anyType = jt4
+    jt1 = jr_getf(mut rt, jthis, Q_f__circularIndexUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__next_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__anyType
+    JNULL
+}
+fn i_JcBaseCircularPool_m_jm__init_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryObjectFactoryInterface: JV = a1
+    let (v_l__size, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__circularIndexUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__setIndex_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__circularIndexUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getSize_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt2
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__OBJECT__ARRAY)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__allBinaryObjectFactoryInterface, Z_jm__getInstance_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBaseCircularPool_m_jm__getInstance_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__index: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__OBJECT__ARRAY)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_aget(mut rt, jt1, v_l__index)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+

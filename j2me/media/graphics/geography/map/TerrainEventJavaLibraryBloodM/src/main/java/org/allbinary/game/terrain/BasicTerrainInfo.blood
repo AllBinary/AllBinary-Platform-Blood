@@ -1,0 +1,116 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicTerrainInfo class
+//@sel Z_jinit__JcBasicTerrainInfo_1
+//@sel Z_jm__getAngle_0
+//@sel Z_jm__setAngle_1
+//@fld Q_f__angle
+const X_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO: u64 = 0
+fn jsd_JcBasicTerrainInfo(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBasicTerrainInfo] = jsv
+}
+fn jdesc_JcBasicTerrainInfo(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicTerrainInfo] {
+        return K_JcBasicTerrainInfo
+    }
+    jr_desc_new(mut rt, K_JcBasicTerrainInfo, "JcBasicTerrainInfo", "org.allbinary.game.terrain", "class", jhas_JcBasicTerrainInfo, jdisp_JcBasicTerrainInfo, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasicTerrainInfo, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicTerrainInfo, Q_f__angle, JNULL)
+    jr_link(mut rt, K_JcBasicTerrainInfo)
+    K_JcBasicTerrainInfo
+}
+fn jss_JcBasicTerrainInfo(mut rt: Rt) {
+    let _ = s_JcBasicTerrainInfo_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasicTerrainInfo(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicTerrainInfo_1 => true
+        Z_jm__getAngle_0 => true
+        Z_jm__setAngle_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicTerrainInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicTerrainInfo_1 => i_JcBasicTerrainInfo_m_jinit__JcBasicTerrainInfo_1(mut rt, jthis, a[0])
+        Z_jm__getAngle_0 => i_JcBasicTerrainInfo_m_jm__getAngle_0(mut rt, jthis)
+        Z_jm__setAngle_1 => i_JcBasicTerrainInfo_m_jm__setAngle_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicTerrainInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicTerrainInfo] {
+        rt.ci[K_JcBasicTerrainInfo] = true
+        jt1 = s_JcAngleFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__NOT__ANGLE)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcBasicTerrainInfo_m_jnew_1(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasicTerrainInfo][X_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO] = jt3
+    }
+    JNULL
+}
+fn s_JcBasicTerrainInfo_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__angle: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicTerrainInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicTerrainInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicTerrainInfo, false)
+    jdz = i_JcBasicTerrainInfo_m_jinit__JcBasicTerrainInfo_1(mut rt, jt1, v_l__angle)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicTerrainInfo_m_jinit__JcBasicTerrainInfo_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__angle: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__angle, v_l__angle)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicTerrainInfo_m_jm__getAngle_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__angle)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicTerrainInfo_m_jm__setAngle_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__angle: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__angle, v_l__angle)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

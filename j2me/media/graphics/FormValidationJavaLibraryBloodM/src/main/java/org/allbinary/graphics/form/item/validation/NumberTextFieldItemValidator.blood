@@ -1,0 +1,533 @@
+// Generated Code Do Not Modify
+
+//@class JcNumberTextFieldItemValidator class
+//@sel Z_jinit__JcNumberTextFieldItemValidator_4
+//@sel Z_jm__isNumberValid_1
+//@sel Z_jm__toNumberVector_1
+//@sel Z_jm__isValid_0
+//@sel Z_jm__toList_0
+//@fld Q_f__textFieldItem
+//@fld Q_f__min
+//@fld Q_f__max
+//@fld Q_f__maxChars
+fn jsd_JcNumberTextFieldItemValidator(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcNumberTextFieldItemValidator] = jsv
+}
+fn jdesc_JcNumberTextFieldItemValidator(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcNumberTextFieldItemValidator] {
+        return K_JcNumberTextFieldItemValidator
+    }
+    jr_desc_new(mut rt, K_JcNumberTextFieldItemValidator, "JcNumberTextFieldItemValidator", "org.allbinary.graphics.form.item.validation", "class", jhas_JcNumberTextFieldItemValidator, jdisp_JcNumberTextFieldItemValidator, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcValidatorBase(mut rt)
+    jr_set_super(mut rt, K_JcNumberTextFieldItemValidator, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcNumberTextFieldItemValidator, Q_f__textFieldItem, JNULL)
+    jr_add_slot(mut rt, K_JcNumberTextFieldItemValidator, Q_f__min, jI(0))
+    jr_add_slot(mut rt, K_JcNumberTextFieldItemValidator, Q_f__max, jI(0))
+    jr_add_slot(mut rt, K_JcNumberTextFieldItemValidator, Q_f__maxChars, jI(0))
+    jr_link(mut rt, K_JcNumberTextFieldItemValidator)
+    K_JcNumberTextFieldItemValidator
+}
+fn jss_JcNumberTextFieldItemValidator(mut rt: Rt) {
+    let _ = s_JcNumberTextFieldItemValidator_m_jclinit_0(mut rt)
+}
+fn jhas_JcNumberTextFieldItemValidator(s: i64) -> bool {
+    match s {
+        Z_jinit__JcNumberTextFieldItemValidator_4 => true
+        Z_jm__isNumberValid_1 => true
+        Z_jm__toNumberVector_1 => true
+        Z_jm__isValid_0 => true
+        Z_jm__toList_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcNumberTextFieldItemValidator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcNumberTextFieldItemValidator_4 => i_JcNumberTextFieldItemValidator_m_jinit__JcNumberTextFieldItemValidator_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__isNumberValid_1 => i_JcNumberTextFieldItemValidator_m_jm__isNumberValid_1(mut rt, jthis, a[0])
+        Z_jm__toNumberVector_1 => i_JcNumberTextFieldItemValidator_m_jm__toNumberVector_1(mut rt, jthis, a[0])
+        Z_jm__isValid_0 => i_JcNumberTextFieldItemValidator_m_jm__isValid_0(mut rt, jthis)
+        Z_jm__toList_0 => i_JcNumberTextFieldItemValidator_m_jm__toList_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcNumberTextFieldItemValidator_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcNumberTextFieldItemValidator] {
+        rt.ci[K_JcNumberTextFieldItemValidator] = true
+        jt1 = s_JcValidatorBase_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcNumberTextFieldItemValidator_m_jnew_4(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__textFieldItem: JV = a1
+    let v_l__maxChars: JV = a2
+    let v_l__min: JV = a3
+    let v_l__max: JV = a4
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNumberTextFieldItemValidator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcNumberTextFieldItemValidator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcNumberTextFieldItemValidator, false)
+    jdz = i_JcNumberTextFieldItemValidator_m_jinit__JcNumberTextFieldItemValidator_4(mut rt, jt1, v_l__textFieldItem, v_l__maxChars, v_l__min, v_l__max)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNumberTextFieldItemValidator_m_jinit__JcNumberTextFieldItemValidator_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__textFieldItem: JV = a1
+    let v_l__maxChars: JV = a2
+    let v_l__min: JV = a3
+    let v_l__max: JV = a4
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcValidatorBase_m_jinit__JcValidatorBase_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__textFieldItem, v_l__textFieldItem)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__min, v_l__min)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__max, v_l__max)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__maxChars, v_l__maxChars)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcNumberTextFieldItemValidator_m_jm__isNumberValid_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBooleanFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__TRUE)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcNumberTextFieldItemValidator_m_jm__toNumberVector_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNumberTextFieldItemValidator_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__result, v_l__string, v_l__textLength, v_l__e, jt1, jt2, jt3, jb1, jb2, jb3, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL, JNULL)
+    jt1 = s_JcBooleanFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__TRUE)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__result = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__textFieldItem)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__string = jt2
+    jt1 = jr_send(mut rt, v_l__string, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__textLength = jt1
+    jb1 = jr_gt(mut rt, v_l__textLength, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if jb3 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__maxChars)
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_lt(mut rt, v_l__textLength, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    if jb3 {
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__textFieldItem)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getString_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = s_JcInteger_m_jm__parseInt_1(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            break
+        }
+        if rt.xp {
+            jex1 = rt.xv
+            if jr_catch_match(mut rt, jex1, ["JcNumberFormatException"]) {
+                jr_clear(mut rt)
+                v_l__e = jex1
+                jt1 = s_JcBooleanFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__FALSE)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__result = jt2
+            }
+        }
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jb1 = jr_lt(mut rt, v_l__textLength, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = s_JcBooleanFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__FALSE)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__result = jt2
+        } else {
+            jt1 = jr_getf(mut rt, jthis, Q_f__maxChars)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_gt(mut rt, v_l__textLength, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = s_JcBooleanFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__FALSE)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__result = jt2
+            }
+        }
+    }
+    return v_l__result
+    JNULL
+}
+fn i_JcNumberTextFieldItemValidator_m_jm__toList_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__list, v_l__string, v_l__textLength, v_l__label, v_l__name, v_l__smallIntegerSingletonFactory, v_l__stringMaker, v_l__number, v_l__e, jt1, jt2, jt3, jt4, jt5, jb1, jb2, jb3, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL, JNULL)
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__list = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__textFieldItem)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__string = jt2
+    jt1 = jr_send(mut rt, v_l__string, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__textLength = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__textFieldItem)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getLabel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__label = jt2
+    jt1 = jr_send(mut rt, v_l__label, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_i(mut rt, jt1, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__label, Z_jm__substring_2, [jI(0), jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__name = jt3
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__smallIntegerSingletonFactory = jt1
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringMaker = jt1
+    jb1 = jr_gt(mut rt, v_l__textLength, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if jb3 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__maxChars)
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_lt(mut rt, v_l__textLength, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    if jb3 {
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__textFieldItem)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getString_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = s_JcInteger_m_jm__parseInt_1(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__createInstance_1, [jt3])
+            if rt.xp {
+                break
+            }
+            v_l__number = jt4
+            jt1 = jr_send(mut rt, v_l__number, Z_jm__intValue_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__min)
+            if rt.xp {
+                break
+            }
+            jb1 = jr_gt(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [v_l__name])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_s(mut rt, " is to small")
+                jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_send(mut rt, v_l__list, Z_jm__add_1, [jt4])
+                if rt.xp {
+                    break
+                }
+            } else {
+                jt1 = jr_send(mut rt, v_l__number, Z_jm__intValue_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__max)
+                if rt.xp {
+                    break
+                }
+                jb1 = jr_gt(mut rt, jt1, jt2)
+                if rt.xp {
+                    break
+                }
+                if jb1 {
+                    jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [v_l__name])
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_s(mut rt, " is to large")
+                    jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+                    if rt.xp {
+                        break
+                    }
+                    jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt5 = jr_send(mut rt, v_l__list, Z_jm__add_1, [jt4])
+                    if rt.xp {
+                        break
+                    }
+                }
+            }
+            break
+        }
+        if rt.xp {
+            jex1 = rt.xv
+            if jr_catch_match(mut rt, jex1, ["JcNumberFormatException"]) {
+                jr_clear(mut rt)
+                v_l__e = jex1
+                jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [v_l__name])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_s(mut rt, " is not a number")
+                jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_send(mut rt, v_l__list, Z_jm__add_1, [jt4])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jb1 = jr_lt(mut rt, v_l__textLength, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [v_l__name])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, " is to short")
+            jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, v_l__list, Z_jm__add_1, [jt4])
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_getf(mut rt, jthis, Q_f__maxChars)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_gt(mut rt, v_l__textLength, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [v_l__name])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_s(mut rt, " is to long")
+                jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_send(mut rt, v_l__list, Z_jm__add_1, [jt4])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    return v_l__list
+    JNULL
+}
+

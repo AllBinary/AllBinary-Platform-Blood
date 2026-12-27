@@ -1,0 +1,144 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicWeaponPartCircularPool class
+//@sel Z_jinit__JcBasicWeaponPartCircularPool_0
+//@sel Z_jm__init_1
+//@sel Z_jm__getInstance_4
+//@fld Q_f__lockObject
+//@fld Q_f__basicWeaponPart
+const X_JcBasicWeaponPartCircularPool_f_NULL__BASIC__WEAPON__PART__CIRCULAR__POOL: u64 = 0
+fn jsd_JcBasicWeaponPartCircularPool(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBasicWeaponPartCircularPool] = jsv
+}
+fn jdesc_JcBasicWeaponPartCircularPool(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicWeaponPartCircularPool] {
+        return K_JcBasicWeaponPartCircularPool
+    }
+    jr_desc_new(mut rt, K_JcBasicWeaponPartCircularPool, "JcBasicWeaponPartCircularPool", "org.allbinary.game.part.weapon", "class", jhas_JcBasicWeaponPartCircularPool, jdisp_JcBasicWeaponPartCircularPool, jnewi_JcBasicWeaponPartCircularPool)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasicWeaponPartCircularPool, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicWeaponPartCircularPool, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcBasicWeaponPartCircularPool, Q_f__basicWeaponPart, JNULL)
+    jr_link(mut rt, K_JcBasicWeaponPartCircularPool)
+    K_JcBasicWeaponPartCircularPool
+}
+fn jss_JcBasicWeaponPartCircularPool(mut rt: Rt) {
+    let _ = s_JcBasicWeaponPartCircularPool_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBasicWeaponPartCircularPool(mut rt: Rt) -> JV {
+    s_JcBasicWeaponPartCircularPool_m_jnew_0(mut rt)
+}
+fn jhas_JcBasicWeaponPartCircularPool(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicWeaponPartCircularPool_0 => true
+        Z_jm__init_1 => true
+        Z_jm__getInstance_4 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicWeaponPartCircularPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicWeaponPartCircularPool_0 => i_JcBasicWeaponPartCircularPool_m_jinit__JcBasicWeaponPartCircularPool_0(mut rt, jthis)
+        Z_jm__init_1 => i_JcBasicWeaponPartCircularPool_m_jm__init_1(mut rt, jthis, a[0])
+        Z_jm__getInstance_4 => i_JcBasicWeaponPartCircularPool_m_jm__getInstance_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicWeaponPartCircularPool_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicWeaponPartCircularPool] {
+        rt.ci[K_JcBasicWeaponPartCircularPool] = true
+        jt1 = s_JcBasicWeaponPartCircularPool_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasicWeaponPartCircularPool][X_JcBasicWeaponPartCircularPool_f_NULL__BASIC__WEAPON__PART__CIRCULAR__POOL] = jt1
+    }
+    JNULL
+}
+fn s_JcBasicWeaponPartCircularPool_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicWeaponPartCircularPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicWeaponPartCircularPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicWeaponPartCircularPool, false)
+    jdz = i_JcBasicWeaponPartCircularPool_m_jinit__JcBasicWeaponPartCircularPool_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicWeaponPartCircularPool_m_jinit__JcBasicWeaponPartCircularPool_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcBasicWeaponPart(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBasicWeaponPart][X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART]
+    jdz = jr_setf(mut rt, jthis, Q_f__basicWeaponPart, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicWeaponPartCircularPool_m_jm__init_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__basicWeaponPartFactoryInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__basicWeaponPartFactoryInterface, Z_jm__getInstance_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__basicWeaponPart, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicWeaponPartCircularPool_m_jm__getInstance_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__sourceLayerInterface: JV = a1
+    let v_l__weaponProperties: JV = a2
+    let v_l__scoreableInterface: JV = a3
+    let v_l__relativeRelationship: JV = a4
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__basicWeaponPart)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__init_4, [v_l__sourceLayerInterface, v_l__weaponProperties, v_l__scoreableInterface, v_l__relativeRelationship])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__basicWeaponPart)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

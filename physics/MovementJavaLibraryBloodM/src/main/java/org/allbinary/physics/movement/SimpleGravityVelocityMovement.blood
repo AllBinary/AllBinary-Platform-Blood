@@ -1,0 +1,144 @@
+// Generated Code Do Not Modify
+
+//@class JcSimpleGravityVelocityMovement class
+//@sel Z_jinit__JcSimpleGravityVelocityMovement_1
+//@sel Z_jm__process_1
+//@fld Q_f__gravityUtil
+fn jsd_JcSimpleGravityVelocityMovement(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcSimpleGravityVelocityMovement] = jsv
+}
+fn jdesc_JcSimpleGravityVelocityMovement(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcSimpleGravityVelocityMovement] {
+        return K_JcSimpleGravityVelocityMovement
+    }
+    jr_desc_new(mut rt, K_JcSimpleGravityVelocityMovement, "JcSimpleGravityVelocityMovement", "org.allbinary.physics.movement", "class", jhas_JcSimpleGravityVelocityMovement, jdisp_JcSimpleGravityVelocityMovement, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBasicConstantVelocityMovement(mut rt)
+    jr_set_super(mut rt, K_JcSimpleGravityVelocityMovement, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcSimpleGravityVelocityMovement, Q_f__gravityUtil, JNULL)
+    jr_link(mut rt, K_JcSimpleGravityVelocityMovement)
+    K_JcSimpleGravityVelocityMovement
+}
+fn jss_JcSimpleGravityVelocityMovement(mut rt: Rt) {
+    let _ = s_JcSimpleGravityVelocityMovement_m_jclinit_0(mut rt)
+}
+fn jhas_JcSimpleGravityVelocityMovement(s: i64) -> bool {
+    match s {
+        Z_jinit__JcSimpleGravityVelocityMovement_1 => true
+        Z_jm__process_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcSimpleGravityVelocityMovement(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcSimpleGravityVelocityMovement_1 => i_JcSimpleGravityVelocityMovement_m_jinit__JcSimpleGravityVelocityMovement_1(mut rt, jthis, a[0])
+        Z_jm__process_1 => i_JcSimpleGravityVelocityMovement_m_jm__process_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcSimpleGravityVelocityMovement_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcSimpleGravityVelocityMovement] {
+        rt.ci[K_JcSimpleGravityVelocityMovement] = true
+        jt1 = s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcSimpleGravityVelocityMovement_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__speedBasicDecimal: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSimpleGravityVelocityMovement_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcSimpleGravityVelocityMovement_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcSimpleGravityVelocityMovement, false)
+    jdz = i_JcSimpleGravityVelocityMovement_m_jinit__JcSimpleGravityVelocityMovement_1(mut rt, jt1, v_l__speedBasicDecimal)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSimpleGravityVelocityMovement_m_jinit__JcSimpleGravityVelocityMovement_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__speedBasicDecimal: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__speedBasicDecimal, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__speedBasicDecimal, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_conv(mut rt, jt3, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcVelocityProperties_m_jnew_2(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = i_JcBasicConstantVelocityMovement_m_jinit__JcBasicConstantVelocityMovement_2(mut rt, jthis, v_l__speedBasicDecimal, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGravityUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gravityUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcSimpleGravityVelocityMovement_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__layer: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__layer, JNULL) && !(jr_inst(mut rt, v_l__layer, "JcAllBinaryGameLayer"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasicConstantVelocityMovement, Z_jm__process_1, [v_l__layer])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gravityUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getVelocityProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__gravityUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__GAME__GRAVITY__VELOCITY)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt1, Z_jm__process_2, [jt2, jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasicConstantVelocityMovement, Z_jm__process_1, [v_l__layer])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

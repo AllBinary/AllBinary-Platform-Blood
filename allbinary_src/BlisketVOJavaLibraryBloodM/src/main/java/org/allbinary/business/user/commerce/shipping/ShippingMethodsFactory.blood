@@ -1,0 +1,433 @@
+// Generated Code Do Not Modify
+
+//@class JcShippingMethodsFactory class
+//@sel Z_jinit__JcShippingMethodsFactory_2
+//@sel Z_jm__getInstance_0
+//@sel Z_jm__getDefaultInstance_0
+//@fld Q_f__defaultShippingMethodInterface
+//@fld Q_f__document
+//@fld Q_f__shippingVector
+const X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILEPATHSTRING: u64 = 0
+const X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME: u64 = 1
+fn jsd_JcShippingMethodsFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcShippingMethodsFactory] = jsv
+}
+fn jdesc_JcShippingMethodsFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcShippingMethodsFactory] {
+        return K_JcShippingMethodsFactory
+    }
+    jr_desc_new(mut rt, K_JcShippingMethodsFactory, "JcShippingMethodsFactory", "org.allbinary.business.user.commerce.shipping", "class", jhas_JcShippingMethodsFactory, jdisp_JcShippingMethodsFactory, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcShippingMethodsFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcShippingMethodsFactory, Q_f__defaultShippingMethodInterface, JNULL)
+    jr_add_slot(mut rt, K_JcShippingMethodsFactory, Q_f__document, JNULL)
+    jr_add_slot(mut rt, K_JcShippingMethodsFactory, Q_f__shippingVector, JNULL)
+    jr_link(mut rt, K_JcShippingMethodsFactory)
+    K_JcShippingMethodsFactory
+}
+fn jss_JcShippingMethodsFactory(mut rt: Rt) {
+    let _ = s_JcShippingMethodsFactory_m_jclinit_0(mut rt)
+}
+fn jhas_JcShippingMethodsFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcShippingMethodsFactory_2 => true
+        Z_jm__getInstance_0 => true
+        Z_jm__getDefaultInstance_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcShippingMethodsFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcShippingMethodsFactory_2 => i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getInstance_0 => i_JcShippingMethodsFactory_m_jm__getInstance_0(mut rt, jthis)
+        Z_jm__getDefaultInstance_0 => i_JcShippingMethodsFactory_m_jm__getDefaultInstance_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcShippingMethodsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcShippingMethodsFactory] {
+        rt.ci[K_JcShippingMethodsFactory] = true
+        jt1 = s_JcShippingMethodsFactory_m_jclinitBlock1_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "shippingMethods.xml")
+        rt.sv[K_JcShippingMethodsFactory][X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME] = jt1
+    }
+    JNULL
+}
+fn s_JcShippingMethodsFactory_m_jclinitBlock1_0(mut rt: Rt) -> JV {
+    let (v_l__stringBuffer, v_l__sep, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATOR)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__sep = jt2
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__sep])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "generic")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__sep])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "shipping")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__sep])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcShippingMethodsFactory][X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILEPATHSTRING] = jt1
+    JNULL
+}
+fn s_JcShippingMethodsFactory_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__storeFrontInterface: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcShippingMethodsFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcShippingMethodsFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcShippingMethodsFactory, false)
+    jdz = i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2(mut rt, jt1, v_l__abeClientInformation, v_l__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__storeFrontInterface: JV = a2
+    let (v_l__stringBuffer, v_l__sep, v_l__abPath, v_l__data, v_l__nodeList, v_l__index, v_l__node, v_l__shippingMethodNodeChildren, v_l__shippingMethodNameNode, v_l__classNameNode, v_l__shippingMethodClassName, v_l__shippingMethodInterface, v_l__defaultShippingMethodNameNode, v_l__defaultShippingMethodNameNodeValue, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATOR)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__sep = jt2
+    jt1 = s_JcURLGLOBALS_m_jm__getMainPath_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFREEBLISKET__PATH__GLOBALS_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__XSLPATH)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__storeFrontInterface, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__sep])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcShippingMethodsFactory][X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILEPATHSTRING]
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcShippingMethodsFactory][X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME]
+    jt3 = s_JcAbPath_m_jnew_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__abPath = jt3
+    jt1 = s_JcTransformInfoObjectConfigData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__UNCRYPTED__EXTENSION)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcTransformInfoObjectConfigData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__ENCRYPTED__EXTENSION)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcCryptFileReader_m_jnew_2(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__get_1, [v_l__abPath])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__data = jt6
+    jt1 = s_JcDomDocumentHelper_m_jm__create_1(mut rt, v_l__data)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__document, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingVector, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__document)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcShippingMethodsData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcShippingMethodsData][X_JcShippingMethodsData_f_NAME]
+    jt3 = jr_send(mut rt, jt1, Z_jm__getElementsByTagName_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__nodeList = jt3
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jt2 = jr_send(mut rt, v_l__nodeList, Z_jm__getLength_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__nodeList, Z_jm__item_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__node = jt1
+        jt1 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__shippingMethodNodeChildren = jt1
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME]
+        jt2 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, v_l__shippingMethodNodeChildren)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__shippingMethodNameNode = jt2
+        jss_JcDynamicObjectData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcDynamicObjectData][X_JcDynamicObjectData_f_NAME]
+        jt2 = jr_send(mut rt, v_l__shippingMethodNameNode, Z_jm__getChildNodes_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__classNameNode = jt3
+        jt1 = s_JcDomNodeHelper_m_jm__getTextNodeValue_1(mut rt, v_l__classNameNode)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__shippingMethodClassName = jt1
+        jt1 = s_JcAbeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [v_l__abeClientInformation, v_l__shippingMethodClassName])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__shippingMethodInterface = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__shippingVector)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__shippingMethodInterface])
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_DEFAULT]
+        jt2 = jr_send(mut rt, v_l__shippingMethodNameNode, Z_jm__getChildNodes_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__defaultShippingMethodNameNode = jt3
+        jt1 = s_JcDomNodeHelper_m_jm__getTextNodeValue_1(mut rt, v_l__defaultShippingMethodNameNode)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__defaultShippingMethodNameNodeValue = jt1
+        jb1 = !jr_jeq(mut rt, v_l__defaultShippingMethodNameNodeValue, JNULL)
+        if jb1 {
+            jss_JcShippingMethodData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_DEFAULT]
+            jt2 = jr_send(mut rt, v_l__defaultShippingMethodNameNodeValue, Z_jm__compareTo_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_jeq(mut rt, jt2, jI(0))
+        }
+        if jb1 {
+            jdz = jr_setf(mut rt, jthis, Q_f__defaultShippingMethodInterface, v_l__shippingMethodInterface)
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__shippingVector)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt2, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = s_JcBasicWeightShippingModuleView_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__defaultShippingMethodInterface, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__shippingVector)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__defaultShippingMethodInterface)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__shippingVector)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcNoShippingModuleView_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcShippingMethodsFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__shippingVector)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcShippingMethodsFactory_m_jm__getDefaultInstance_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__defaultShippingMethodInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

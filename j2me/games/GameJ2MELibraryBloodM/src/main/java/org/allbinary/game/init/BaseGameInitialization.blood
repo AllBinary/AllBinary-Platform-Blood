@@ -1,0 +1,630 @@
+// Generated Code Do Not Modify
+
+//@class JcBaseGameInitialization class
+//@sel Z_jinit__JcBaseGameInitialization_2
+//@sel Z_jm__initKey_1
+//@sel Z_jm__initKeyMapping_2
+//@sel Z_jm__init_3
+//@sel Z_jm__resourceInitialization_1
+//@sel Z_jm__resourceAnimationChange_0
+//@sel Z_jm__clearResources_0
+//@sel Z_jm__setGameInitialized_1
+//@sel Z_jm__isGameInitialized_0
+//@sel Z_jm__getPortion_0
+//@sel Z_jm__setInitialized_1
+//@sel Z_jm__isInitialized_0
+//@fld Q_f__resourceInitializationArray
+//@fld Q_f__portion
+//@fld Q_f__initialized
+//@fld Q_f__EARLY__RESOURCES
+//@fld Q_f__GAME__RESOURCES
+//@fld Q_f__EARLY__CHANGABLE__RESOURCES
+//@fld Q_f__GAME__CHANGABLE__RESOURCES
+//@fld Q_f__gameInitialized
+//@fld Q_f__allLoaded
+const X_JcBaseGameInitialization_f_NULL__BASE__GAME__INITIALIZATION: u64 = 0
+fn jsd_JcBaseGameInitialization(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBaseGameInitialization] = jsv
+}
+fn jdesc_JcBaseGameInitialization(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBaseGameInitialization] {
+        return K_JcBaseGameInitialization
+    }
+    jr_desc_new(mut rt, K_JcBaseGameInitialization, "JcBaseGameInitialization", "org.allbinary.game.init", "class", jhas_JcBaseGameInitialization, jdisp_JcBaseGameInitialization, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBaseGameInitialization, jsup)
+    jr_add_interface_name(mut rt, K_JcBaseGameInitialization, "JcGameInitializationInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBaseGameInitialization, Q_f__resourceInitializationArray, JNULL)
+    jr_add_slot(mut rt, K_JcBaseGameInitialization, Q_f__portion, jI(0))
+    jr_add_slot(mut rt, K_JcBaseGameInitialization, Q_f__initialized, jB(false))
+    jr_add_slot(mut rt, K_JcBaseGameInitialization, Q_f__EARLY__RESOURCES, jI(0))
+    jr_add_slot(mut rt, K_JcBaseGameInitialization, Q_f__GAME__RESOURCES, jI(0))
+    jr_add_slot(mut rt, K_JcBaseGameInitialization, Q_f__EARLY__CHANGABLE__RESOURCES, jI(0))
+    jr_add_slot(mut rt, K_JcBaseGameInitialization, Q_f__GAME__CHANGABLE__RESOURCES, jI(0))
+    jr_add_slot(mut rt, K_JcBaseGameInitialization, Q_f__gameInitialized, jB(false))
+    jr_add_slot(mut rt, K_JcBaseGameInitialization, Q_f__allLoaded, jB(false))
+    jr_link(mut rt, K_JcBaseGameInitialization)
+    K_JcBaseGameInitialization
+}
+fn jss_JcBaseGameInitialization(mut rt: Rt) {
+    let _ = s_JcBaseGameInitialization_m_jclinit_0(mut rt)
+}
+fn jhas_JcBaseGameInitialization(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBaseGameInitialization_2 => true
+        Z_jm__initKey_1 => true
+        Z_jm__initKeyMapping_2 => true
+        Z_jm__init_3 => true
+        Z_jm__resourceInitialization_1 => true
+        Z_jm__resourceAnimationChange_0 => true
+        Z_jm__clearResources_0 => true
+        Z_jm__setGameInitialized_1 => true
+        Z_jm__isGameInitialized_0 => true
+        Z_jm__getPortion_0 => true
+        Z_jm__setInitialized_1 => true
+        Z_jm__isInitialized_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBaseGameInitialization(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBaseGameInitialization_2 => i_JcBaseGameInitialization_m_jinit__JcBaseGameInitialization_2(mut rt, jthis, a[0], a[1])
+        Z_jm__initKey_1 => i_JcBaseGameInitialization_m_jm__initKey_1(mut rt, jthis, a[0])
+        Z_jm__initKeyMapping_2 => i_JcBaseGameInitialization_m_jm__initKeyMapping_2(mut rt, jthis, a[0], a[1])
+        Z_jm__init_3 => i_JcBaseGameInitialization_m_jm__init_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__resourceInitialization_1 => i_JcBaseGameInitialization_m_jm__resourceInitialization_1(mut rt, jthis, a[0])
+        Z_jm__resourceAnimationChange_0 => i_JcBaseGameInitialization_m_jm__resourceAnimationChange_0(mut rt, jthis)
+        Z_jm__clearResources_0 => i_JcBaseGameInitialization_m_jm__clearResources_0(mut rt, jthis)
+        Z_jm__setGameInitialized_1 => i_JcBaseGameInitialization_m_jm__setGameInitialized_1(mut rt, jthis, a[0])
+        Z_jm__isGameInitialized_0 => i_JcBaseGameInitialization_m_jm__isGameInitialized_0(mut rt, jthis)
+        Z_jm__getPortion_0 => i_JcBaseGameInitialization_m_jm__getPortion_0(mut rt, jthis)
+        Z_jm__setInitialized_1 => i_JcBaseGameInitialization_m_jm__setInitialized_1(mut rt, jthis, a[0])
+        Z_jm__isInitialized_0 => i_JcBaseGameInitialization_m_jm__isInitialized_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBaseGameInitialization_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcBaseGameInitialization] {
+        rt.ci[K_JcBaseGameInitialization] = true
+        jt1 = jr_newarr(mut rt, [jI(0)], JNULL)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcBaseGameInitialization_m_jnew_2(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBaseGameInitialization][X_JcBaseGameInitialization_f_NULL__BASE__GAME__INITIALIZATION] = jt2
+    }
+    JNULL
+}
+fn s_JcBaseGameInitialization_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__resourceInitializationArray: JV = a1
+    let v_l__portion: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBaseGameInitialization_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBaseGameInitialization_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBaseGameInitialization, false)
+    jdz = i_JcBaseGameInitialization_m_jinit__JcBaseGameInitialization_2(mut rt, jt1, v_l__resourceInitializationArray, v_l__portion)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jinit__JcBaseGameInitialization_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__resourceInitializationArray: JV = a1
+    let v_l__portion: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__EARLY__RESOURCES, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__GAME__RESOURCES, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__EARLY__CHANGABLE__RESOURCES, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__GAME__CHANGABLE__RESOURCES, jI(3))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__resourceInitializationArray, v_l__resourceInitializationArray)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__portion, v_l__portion)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__initKey_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__portion: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__initKeyMapping_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__portion: JV = a2
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcChangedGameFeatureListener_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcInputFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__INPUT__MAPPING)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__isChangedFeature_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = s_JcPlatformInputMappingFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getPersistentInputMappingInstance_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__init_1, [v_l__abeClientInformation])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcProgressCanvasFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Game Keys")
+        jt3 = jr_send(mut rt, jt1, Z_jm__addNormalPortion_2, [jI(50), jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcChangedGameFeatureListener_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcInputFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__INPUT__MAPPING)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__remove_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__init_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__commandListener: JV = a2
+    let v_l__level: JV = a3
+    let (v_l__resourceLoadingLevelFactory, v_l__localPortion, v_l__progressCanvas, jt1, jt2, jt3, jt4, jt5, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
+    jt1 = s_JcResourceLoadingLevelFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__resourceLoadingLevelFactory = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__isInitialized_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb2 = !(jr_tb(mut rt, jt1))
+    if jb2 {
+        jt2 = jr_getf(mut rt, v_l__resourceLoadingLevelFactory, Q_f__LOAD__ALL)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getLevel_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_jeq(mut rt, v_l__level, jt3)
+        if !jb1 {
+            jt4 = jr_getf(mut rt, v_l__resourceLoadingLevelFactory, Q_f__LOAD__EARLY)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt4, Z_jm__getLevel_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_jeq(mut rt, v_l__level, jt5)
+        }
+        jb2 = jb1
+    }
+    if jb2 {
+        v_l__localPortion = jI(40)
+        jt1 = jr_getf(mut rt, v_l__resourceLoadingLevelFactory, Q_f__LOAD__EARLY)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getLevel_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__level, jt2) {
+            v_l__localPortion = jI(8)
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__setInitialized_1, [jB(true)])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getPortion_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__initKey_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getPortion_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__initKeyMapping_2, [v_l__abeClientInformation, jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcGameKeyEventFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__init_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcProgressCanvasFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__progressCanvas = jt1
+        jt1 = jr_s(mut rt, "Game Key Events")
+        jt2 = jr_send(mut rt, v_l__progressCanvas, Z_jm__addNormalPortion_2, [v_l__localPortion, jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcBasicTouchInputFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcPlatformInputMappingFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getPersistentInputMappingInstance_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__getInputMapping_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__init_1, [jt4])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcCancelTouchButtonInputFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "Touch Input")
+        jt2 = jr_send(mut rt, v_l__progressCanvas, Z_jm__addNormalPortion_2, [v_l__localPortion, jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcCompleteMotionGestureInputToGameMotionGestureInput_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__init_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "Motion Input")
+        jt2 = jr_send(mut rt, v_l__progressCanvas, Z_jm__addNormalPortion_2, [v_l__localPortion, jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcGameFeatureImageCacheFactory_m_jm__init_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "Image Cache")
+        jt2 = jr_send(mut rt, v_l__progressCanvas, Z_jm__addNormalPortion_2, [v_l__localPortion, jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__resourceInitializationArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__EARLY__RESOURCES)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__init_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__resourceInitialization_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__level: JV = a1
+    let (v_l__resourceLoadingLevelFactory, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcResourceLoadingLevelFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__resourceLoadingLevelFactory = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__resourceAnimationChange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_tb(mut rt, jt1)
+    if jb1 {
+        jt2 = jr_getf(mut rt, v_l__resourceLoadingLevelFactory, Q_f__LOAD__EARLY)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getLevel_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_jeq(mut rt, v_l__level, jt3)
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, jthis, Z_jm__clearResources_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__resourceInitializationArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__EARLY__CHANGABLE__RESOURCES)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__init_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__resourceAnimationChange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_tb(mut rt, jt1)
+    if jb1 {
+        jt2 = jr_getf(mut rt, v_l__resourceLoadingLevelFactory, Q_f__LOAD__ALL)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getLevel_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_jeq(mut rt, v_l__level, jt3)
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__allLoaded)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt1) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__clearResources_0, [])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getList_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt3, jI(0)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__resourceInitializationArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__EARLY__CHANGABLE__RESOURCES)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt3, Z_jm__init_0, [])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__resourceInitializationArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__GAME__CHANGABLE__RESOURCES)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__init_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__allLoaded, jB(true))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__resourceAnimationChange_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__changedGameFeatureListener, v_l__gameConfigurationCentral, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcChangedGameFeatureListener_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__changedGameFeatureListener = jt1
+    jt1 = s_JcGameConfigurationCentral_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__gameConfigurationCentral = jt1
+    jt1 = jr_getf(mut rt, v_l__gameConfigurationCentral, Q_f__SCALE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__changedGameFeatureListener, Z_jm__isChangedGameConfiguration_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        return jB(true)
+    }
+    jt1 = s_JcChangedGameFeatureListener_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcMainFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__STATIC)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__isChangedFeature_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        return jB(true)
+    }
+    return jB(false)
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__clearResources_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__featuredAnimationInterfaceFactoryInterfaceFactory, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__allLoaded, jB(false))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameFeatureImageCacheFactory_m_jm__releaseAll_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__featuredAnimationInterfaceFactoryInterfaceFactory = jt1
+    jt1 = jr_send(mut rt, v_l__featuredAnimationInterfaceFactoryInterfaceFactory, Z_jm__clear_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFeaturedResourceRelativeRelationshipFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__clear_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__setGameInitialized_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameInitialized: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__gameInitialized, v_l__gameInitialized)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__isGameInitialized_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInitialized)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__getPortion_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__portion)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__setInitialized_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__initialized: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__initialized, v_l__initialized)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseGameInitialization_m_jm__isInitialized_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__initialized)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

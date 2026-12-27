@@ -1,0 +1,664 @@
+// Generated Code Do Not Modify
+
+//@class JcMoney class
+//@sel Z_jinit__JcMoney_1
+//@sel Z_jinit__JcMoney____1_1
+//@sel Z_jinit__JcMoney_0
+//@sel Z_jinit__JcMoney____2_1
+//@sel Z_jinit__JcMoney____3_1
+//@sel Z_jm__isValid_0
+//@sel Z_jm__add_1
+//@sel Z_jm__add____1_1
+//@sel Z_jm__add____2_1
+//@sel Z_jm__subtract_1
+//@sel Z_jm__multiply_1
+//@sel Z_jm__multiply____1_1
+//@sel Z_jm__multiply____2_1
+//@sel Z_jm__convertUnitsTo_1
+//@sel Z_jm__convertUsdToUnits_1
+//@sel Z_jm__getUnits_0
+//@sel Z_jm__getUnitsLong_0
+//@sel Z_jm__toString_0
+//@fld Q_f__units
+//@fld Q_f__DEFAULT__CURRENCY
+fn jsd_JcMoney(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcMoney] = jsv
+}
+fn jdesc_JcMoney(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcMoney] {
+        return K_JcMoney
+    }
+    jr_desc_new(mut rt, K_JcMoney, "JcMoney", "org.allbinary.business.user.commerce.money", "class", jhas_JcMoney, jdisp_JcMoney, jnewi_JcMoney)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcMoney, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcMoney, Q_f__units, JNULL)
+    jr_add_slot(mut rt, K_JcMoney, Q_f__DEFAULT__CURRENCY, JNULL)
+    jr_link(mut rt, K_JcMoney)
+    K_JcMoney
+}
+fn jss_JcMoney(mut rt: Rt) {
+    let _ = s_JcMoney_m_jclinit_0(mut rt)
+}
+fn jnewi_JcMoney(mut rt: Rt) -> JV {
+    s_JcMoney_m_jnew_0(mut rt)
+}
+fn jhas_JcMoney(s: i64) -> bool {
+    match s {
+        Z_jinit__JcMoney_1 => true
+        Z_jinit__JcMoney____1_1 => true
+        Z_jinit__JcMoney_0 => true
+        Z_jinit__JcMoney____2_1 => true
+        Z_jinit__JcMoney____3_1 => true
+        Z_jm__isValid_0 => true
+        Z_jm__add_1 => true
+        Z_jm__add____1_1 => true
+        Z_jm__add____2_1 => true
+        Z_jm__subtract_1 => true
+        Z_jm__multiply_1 => true
+        Z_jm__multiply____1_1 => true
+        Z_jm__multiply____2_1 => true
+        Z_jm__convertUnitsTo_1 => true
+        Z_jm__convertUsdToUnits_1 => true
+        Z_jm__getUnits_0 => true
+        Z_jm__getUnitsLong_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcMoney(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcMoney_1 => i_JcMoney_m_jinit__JcMoney_1(mut rt, jthis, a[0])
+        Z_jinit__JcMoney____1_1 => i_JcMoney_m_jinit__JcMoney____1_1(mut rt, jthis, a[0])
+        Z_jinit__JcMoney_0 => i_JcMoney_m_jinit__JcMoney_0(mut rt, jthis)
+        Z_jinit__JcMoney____2_1 => i_JcMoney_m_jinit__JcMoney____2_1(mut rt, jthis, a[0])
+        Z_jinit__JcMoney____3_1 => i_JcMoney_m_jinit__JcMoney____3_1(mut rt, jthis, a[0])
+        Z_jm__isValid_0 => i_JcMoney_m_jm__isValid_0(mut rt, jthis)
+        Z_jm__add_1 => i_JcMoney_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__add____1_1 => i_JcMoney_m_jm__add____1_1(mut rt, jthis, a[0])
+        Z_jm__add____2_1 => i_JcMoney_m_jm__add____2_1(mut rt, jthis, a[0])
+        Z_jm__subtract_1 => i_JcMoney_m_jm__subtract_1(mut rt, jthis, a[0])
+        Z_jm__multiply_1 => i_JcMoney_m_jm__multiply_1(mut rt, jthis, a[0])
+        Z_jm__multiply____1_1 => i_JcMoney_m_jm__multiply____1_1(mut rt, jthis, a[0])
+        Z_jm__multiply____2_1 => i_JcMoney_m_jm__multiply____2_1(mut rt, jthis, a[0])
+        Z_jm__convertUnitsTo_1 => i_JcMoney_m_jm__convertUnitsTo_1(mut rt, jthis, a[0])
+        Z_jm__convertUsdToUnits_1 => i_JcMoney_m_jm__convertUsdToUnits_1(mut rt, jthis, a[0])
+        Z_jm__getUnits_0 => i_JcMoney_m_jm__getUnits_0(mut rt, jthis)
+        Z_jm__getUnitsLong_0 => i_JcMoney_m_jm__getUnitsLong_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcMoney_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcMoney_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcMoney] {
+        rt.ci[K_JcMoney] = true
+    }
+    JNULL
+}
+fn s_JcMoney_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__money: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcMoney_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcMoney_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcMoney, false)
+    jdz = i_JcMoney_m_jinit__JcMoney_1(mut rt, jt1, v_l__money)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMoney_m_jinit__JcMoney_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__money: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jinit__JcMoney____1_1, Z_jinit__JcMoney____2_1, Z_jinit__JcMoney____3_1], ["jinit_JcMoney__1", "jinit_JcMoney__2", "jinit_JcMoney__3"], ["L:JcMoney", "T", "J"], [v_l__money])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMoney_m_jinit__JcMoney____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__money: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "USD")
+    jdz = jr_setf(mut rt, jthis, Q_f__DEFAULT__CURRENCY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__money, Z_jm__getUnits_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcMoney_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcMoney_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcMoney_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcMoney, false)
+    jdz = i_JcMoney_m_jinit__JcMoney_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMoney_m_jinit__JcMoney_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "USD")
+    jdz = jr_setf(mut rt, jthis, Q_f__DEFAULT__CURRENCY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMoney_m_jinit__JcMoney____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__usDollarStr: JV = a1
+    let (jt1, jt2, jb1, jbk, jdz): (JV, JV, bool, i64, JV) = (JNULL, JNULL, false, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "USD")
+    jdz = jr_setf(mut rt, jthis, Q_f__DEFAULT__CURRENCY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = !jr_jeq(mut rt, v_l__usDollarStr, JNULL)
+    if jb1 {
+        jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__isNumber_1, [v_l__usDollarStr])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_tb(mut rt, jt2)
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, jthis, Z_jm__convertUsdToUnits_1, [v_l__usDollarStr])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__units, jt1)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcMoney_m_jinit__JcMoney____3_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__units: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "USD")
+    jdz = jr_setf(mut rt, jthis, Q_f__DEFAULT__CURRENCY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, v_l__units)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMoney_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jb3, jb4, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jb2 = !jr_jeq(mut rt, jt1, JNULL)
+    if jb2 {
+        jt2 = jr_getf(mut rt, jthis, Q_f__units)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__longValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt3, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jb1
+    }
+    jb4 = jb2
+    if jb4 {
+        jt4 = jr_getf(mut rt, jthis, Q_f__units)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__longValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcLong(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = rt.sv[K_JcLong][X_JcLong_f_MAX__VALUE]
+        jb3 = jr_lt(mut rt, jt5, jt6)
+        if rt.xp {
+            return JNULL
+        }
+        jb4 = jb3
+    }
+    if jb4 {
+        return jB(true)
+    } else {
+        return jB(false)
+    }
+    JNULL
+}
+fn i_JcMoney_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__moreMoney: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__add____1_1, Z_jm__add____2_1], ["jm_add__1", "jm_add__2"], ["L:JcMoney", "T"], [v_l__moreMoney])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMoney_m_jm__add____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__moreMoney: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__moreMoney, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__add_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMoney_m_jm__add____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__usDollarStr: JV = a1
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__convertUsdToUnits_1, [v_l__usDollarStr])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_l(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMoney_m_jm__subtract_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__usDollarStr: JV = a1
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__convertUsdToUnits_1, [v_l__usDollarStr])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_sub_l(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMoney_m_jm__multiply_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__multiplier: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__multiply____1_1, Z_jm__multiply____2_1], ["jm_multiply__1", "jm_multiply__2"], ["L:JcFloat", "I"], [v_l__multiplier])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMoney_m_jm__multiply____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__multiplier: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, jt2, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__multiplier, Z_jm__floatValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_mul_d(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMoney_m_jm__multiply____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__multiplier: JV = a1
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, v_l__multiplier, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_mul_l(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMoney_m_jm__convertUnitsTo_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__currency: JV = a1
+    let (v_l__stringBuffer, v_l__dollar, v_l__cents, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__DEFAULT__CURRENCY)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__currency, Z_jm__compareTo_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt2, jI(0)) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__units)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__longValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_div_l(mut rt, jt2, jI(100))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__dollar = jt3
+        jt1 = jr_getf(mut rt, jthis, Q_f__units)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__longValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_mul_l(mut rt, v_l__dollar, jI(100))
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_sub_l(mut rt, jt2, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__cents = jt4
+        jt1 = jr_send(mut rt, v_l__dollar, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__EXTENSION__SEP)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__cents, jI(10))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__ZERO)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__cents, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMoney_m_jm__convertUsdToUnits_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__usDollarStr: JV = a1
+    let (v_l__localUnit, v_l__index, v_l__stringUtil, v_l__dollarStr, v_l__centsStr, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__localUnit = jI(0)
+    jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EXTENSION__SEP)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__usDollarStr, Z_jm__indexOf_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt3
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringUtil = jt1
+    jt1 = jr_getf(mut rt, v_l__stringUtil, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__dollarStr = jt1
+    jt1 = jr_getf(mut rt, v_l__stringUtil, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__centsStr = jt1
+    jb1 = jr_lt(mut rt, v_l__index, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_rt_newString_1(mut rt, v_l__usDollarStr)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__dollarStr = jt1
+        v_l__centsStr = jr_s(mut rt, "00")
+    } else {
+        jt1 = jr_send(mut rt, v_l__usDollarStr, Z_jm__substring_2, [jI(0), v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_rt_newString_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__dollarStr = jt2
+        jt1 = jr_op_add_i(mut rt, v_l__index, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__usDollarStr, Z_jm__substring_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_rt_newString_1(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__centsStr = jt3
+    }
+    jt1 = jr_send(mut rt, v_l__dollarStr, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_mul_l(mut rt, jt1, jI(100))
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__localUnit = jt3
+    jt1 = jr_send(mut rt, v_l__centsStr, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_l(mut rt, v_l__localUnit, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__localUnit = jt2
+    return v_l__localUnit
+    JNULL
+}
+fn i_JcMoney_m_jm__getUnits_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcMoney_m_jm__getUnitsLong_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMoney_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__DEFAULT__CURRENCY)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__convertUnitsTo_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_rt_newString_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+

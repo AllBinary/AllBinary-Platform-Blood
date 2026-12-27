@@ -1,0 +1,724 @@
+// Generated Code Do Not Modify
+
+//@class JcGenericProfiles class
+//@sel Z_jinit__JcGenericProfiles_1
+//@sel Z_jm__initProfiles_1
+//@sel Z_jm__getDefaultListModelHelper_0
+//@sel Z_jm__get_1
+//@sel Z_jm__add_1
+//@sel Z_jm__remove_1
+//@sel Z_jm__toXmlNode_1
+//@sel Z_jm__toXmlDoc_0
+//@sel Z_jm__save_0
+//@fld Q_f__logUtil
+//@fld Q_f__hashMap
+//@fld Q_f__profilesDefaultListModelHelper
+//@fld Q_f__fileName
+const X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH: u64 = 0
+const X_JcGenericProfiles_f_DEFAULT__PROFILE__ACTIONS__PATH: u64 = 1
+const X_JcGenericProfiles_f_DEFAULT__FILE: u64 = 2
+fn jsd_JcGenericProfiles(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcGenericProfiles] = jsv
+}
+fn jdesc_JcGenericProfiles(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcGenericProfiles] {
+        return K_JcGenericProfiles
+    }
+    jr_desc_new(mut rt, K_JcGenericProfiles, "JcGenericProfiles", "org.allbinary.input.automation.module.generic.configuration.profile", "class", jhas_JcGenericProfiles, jdisp_JcGenericProfiles, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcGenericProfiles, jsup)
+    jr_add_interface_name(mut rt, K_JcGenericProfiles, "JcDomNodeInterface")
+    jr_add_interface_name(mut rt, K_JcGenericProfiles, "JcDomDocumentMappingInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcGenericProfiles, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcGenericProfiles, Q_f__hashMap, JNULL)
+    jr_add_slot(mut rt, K_JcGenericProfiles, Q_f__profilesDefaultListModelHelper, JNULL)
+    jr_add_slot(mut rt, K_JcGenericProfiles, Q_f__fileName, JNULL)
+    jr_link(mut rt, K_JcGenericProfiles)
+    K_JcGenericProfiles
+}
+fn jss_JcGenericProfiles(mut rt: Rt) {
+    let _ = s_JcGenericProfiles_m_jclinit_0(mut rt)
+}
+fn jhas_JcGenericProfiles(s: i64) -> bool {
+    match s {
+        Z_jinit__JcGenericProfiles_1 => true
+        Z_jm__initProfiles_1 => true
+        Z_jm__getDefaultListModelHelper_0 => true
+        Z_jm__get_1 => true
+        Z_jm__add_1 => true
+        Z_jm__remove_1 => true
+        Z_jm__toXmlNode_1 => true
+        Z_jm__toXmlDoc_0 => true
+        Z_jm__save_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcGenericProfiles(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcGenericProfiles_1 => i_JcGenericProfiles_m_jinit__JcGenericProfiles_1(mut rt, jthis, a[0])
+        Z_jm__initProfiles_1 => i_JcGenericProfiles_m_jm__initProfiles_1(mut rt, jthis, a[0])
+        Z_jm__getDefaultListModelHelper_0 => i_JcGenericProfiles_m_jm__getDefaultListModelHelper_0(mut rt, jthis)
+        Z_jm__get_1 => i_JcGenericProfiles_m_jm__get_1(mut rt, jthis, a[0])
+        Z_jm__add_1 => i_JcGenericProfiles_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__remove_1 => i_JcGenericProfiles_m_jm__remove_1(mut rt, jthis, a[0])
+        Z_jm__toXmlNode_1 => i_JcGenericProfiles_m_jm__toXmlNode_1(mut rt, jthis, a[0])
+        Z_jm__toXmlDoc_0 => i_JcGenericProfiles_m_jm__toXmlDoc_0(mut rt, jthis)
+        Z_jm__save_0 => i_JcGenericProfiles_m_jm__save_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcGenericProfiles_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcGenericProfiles] {
+        rt.ci[K_JcGenericProfiles] = true
+        jt1 = jr_s(mut rt, "./modules/configs/profiles/")
+        rt.sv[K_JcGenericProfiles][X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH] = jt1
+        jt1 = rt.sv[K_JcGenericProfiles][X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH]
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_s(mut rt, "actions/")
+        jt4 = jr_str(mut rt, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt2, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGenericProfiles][X_JcGenericProfiles_f_DEFAULT__PROFILE__ACTIONS__PATH] = jt5
+        jt1 = rt.sv[K_JcGenericProfiles][X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH]
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_s(mut rt, "profiles.xml")
+        jt4 = jr_str(mut rt, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt2, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGenericProfiles][X_JcGenericProfiles_f_DEFAULT__FILE] = jt5
+    }
+    JNULL
+}
+fn s_JcGenericProfiles_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__fileName: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGenericProfiles_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcGenericProfiles_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcGenericProfiles, false)
+    jdz = i_JcGenericProfiles_m_jinit__JcGenericProfiles_1(mut rt, jt1, v_l__fileName)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGenericProfiles_m_jinit__JcGenericProfiles_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__fileName: JV = a1
+    let (v_l__bytes, v_l__idFile, v_l__length, v_l__data, v_l__endIndex, v_l__document, v_l__nodeList, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__fileName, v_l__fileName)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcDefaultListModelHelper_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__profilesDefaultListModelHelper, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__hashMap, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFile_m_jnew_1(mut rt, v_l__fileName)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isFile_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_newarr(mut rt, [jI(100000)], jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__bytes = jt1
+        jt1 = s_JcFileInputStream_m_jnew_1(mut rt, v_l__fileName)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__idFile = jt1
+        jt1 = jr_send(mut rt, v_l__idFile, Z_jm__read_1, [v_l__bytes])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__length = jt1
+        jt1 = jr_rt_newString_1(mut rt, v_l__bytes)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__data = jt1
+        jt1 = jr_sendh(mut rt, "jm_lastIndexOf", "C", v_l__data, Z_jm__lastIndexOf_1, [jI(62)])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__endIndex = jt1
+        jt1 = jr_op_add_i(mut rt, v_l__endIndex, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__data, Z_jm__substring_2, [jI(0), jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcDomDocumentHelper_m_jm__create_1(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__document = jt3
+        jss_JcGenericProfilesData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcGenericProfilesData][X_JcGenericProfilesData_f_NAME]
+        jt2 = jr_send(mut rt, v_l__document, Z_jm__getElementsByTagName_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__nodeList = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Number Of Profiles Specified: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__nodeList, Z_jm__getLength_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_s(mut rt, "Contructor")
+        jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, v_l__nodeList, JNULL) {
+            jt1 = jr_send(mut rt, v_l__nodeList, Z_jm__item_1, [jI(0)])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jthis, Z_jm__initProfiles_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jss_JcGenericProfileActionData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_NAME]
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_s(mut rt, " Name Node Node Children")
+            jt4 = jr_str(mut rt, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_cat(mut rt, jt2, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = s_JcException_m_jnew_1(mut rt, jt5)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Loaded: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__hashMap)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_str(mut rt, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_cat(mut rt, jt3, jt6)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_str(mut rt, jt7)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_s(mut rt, " Configuration Profile Actions")
+        jt10 = jr_str(mut rt, jt9)
+        if rt.xp {
+            return JNULL
+        }
+        jt11 = jr_cat(mut rt, jt8, jt10)
+        if rt.xp {
+            return JNULL
+        }
+        jt12 = jr_s(mut rt, "Contructor")
+        jt13 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt11, jthis, jt12])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "No Generic Profile: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_str(mut rt, v_l__fileName)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_s(mut rt, "Contructor")
+        jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getDefaultListModelHelper_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__initDefaultModelList_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGenericProfiles_m_jm__initProfiles_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__node: JV = a1
+    let (v_l__nodeList, v_l__index, v_l__profileNameNode, v_l__genericProfile, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__nodeList = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jt2 = jr_send(mut rt, v_l__nodeList, Z_jm__getLength_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__nodeList, Z_jm__item_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__profileNameNode = jt1
+        jt1 = jr_send(mut rt, v_l__profileNameNode, Z_jm__getNodeName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcGenericProfileData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcGenericProfileData][X_JcGenericProfileData_f_NAME]
+        jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt3, jI(0)) {
+            jt1 = s_JcGenericProfile_m_jnew_1(mut rt, v_l__profileNameNode)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__genericProfile = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__hashMap)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__genericProfile, Z_jm__getName_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__genericProfile])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__getDefaultListModelHelper_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__genericProfile, Z_jm__getName_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcGenericProfiles_m_jm__getDefaultListModelHelper_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__profilesDefaultListModelHelper)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGenericProfiles_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__name: JV = a1
+    let (v_l__genericProfile, v_l__commonStrings, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__hashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__name])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__genericProfile = jt2
+    if jr_jeq(mut rt, v_l__genericProfile, JNULL) {
+        jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__commonStrings = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "No Generic Profile Named: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_str(mut rt, v_l__name)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_str(mut rt, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_s(mut rt, " availability was: ")
+        jt8 = jr_str(mut rt, jt7)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_cat(mut rt, jt6, jt8)
+        if rt.xp {
+            return JNULL
+        }
+        jt10 = jr_str(mut rt, jt9)
+        if rt.xp {
+            return JNULL
+        }
+        jt11 = jr_getf(mut rt, jthis, Q_f__hashMap)
+        if rt.xp {
+            return JNULL
+        }
+        jt12 = jr_str(mut rt, jt11)
+        if rt.xp {
+            return JNULL
+        }
+        jt13 = jr_cat(mut rt, jt10, jt12)
+        if rt.xp {
+            return JNULL
+        }
+        jt14 = jr_getf(mut rt, v_l__commonStrings, Q_f__GET)
+        if rt.xp {
+            return JNULL
+        }
+        jt15 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt13, jthis, jt14])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__genericProfile
+    JNULL
+}
+fn i_JcGenericProfiles_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__name: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__hashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcGenericProfile_m_jnew_1(mut rt, v_l__name)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [v_l__name, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getDefaultListModelHelper_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__name])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getDefaultListModelHelper_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__initDefaultModelList_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__save_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGenericProfiles_m_jm__remove_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__name: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__hashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__remove_1, [v_l__name])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getDefaultListModelHelper_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__remove_1, [v_l__name])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getDefaultListModelHelper_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__initDefaultModelList_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__save_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGenericProfiles_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__document: JV = a1
+    let (v_l__node, v_l__set, v_l__nameArray, v_l__size, v_l__index, v_l__genericProfile, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jss_JcGenericProfilesData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcGenericProfilesData][X_JcGenericProfilesData_f_NAME]
+    jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__node = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__hashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__keySet_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__set = jt2
+    jt1 = jr_send(mut rt, v_l__set, Z_jm__toArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__nameArray = jt1
+    jt1 = jr_alen(mut rt, v_l__nameArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__hashMap)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, v_l__nameArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__genericProfile = jt3
+        jt1 = jr_send(mut rt, v_l__genericProfile, Z_jm__toXmlNode_1, [v_l__document])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__node, Z_jm__appendChild_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__node
+    JNULL
+}
+fn i_JcGenericProfiles_m_jm__toXmlDoc_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__document, v_l__node, jt1, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcDomDocumentHelper_m_jm__create_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__document = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__toXmlNode_1, [v_l__document])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__node = jt1
+    jt1 = jr_send(mut rt, v_l__document, Z_jm__appendChild_1, [v_l__node])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__document
+    JNULL
+}
+fn i_JcGenericProfiles_m_jm__save_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__idFile, v_l__idOutData, v_l__documentString, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__fileName)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcFileOutputStream_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__idFile = jt2
+    jt1 = s_JcDataOutputStream_m_jnew_1(mut rt, v_l__idFile)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__idOutData = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__toXmlDoc_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcXmlDocumentHelper_m_jm__toString_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__documentString = jt2
+    jt1 = jr_send(mut rt, v_l__idOutData, Z_jm__writeBytes_1, [v_l__documentString])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

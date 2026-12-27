@@ -1,0 +1,254 @@
+// Generated Code Do Not Modify
+
+//@class JcHttpContextView class
+//@sel Z_jinit__JcHttpContextView_1
+//@sel Z_jm__view_0
+//@fld Q_f__logUtil__HttpContextView
+//@fld Q_f__commonStrings__HttpContextView
+fn jsd_JcHttpContextView(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcHttpContextView] = jsv
+}
+fn jdesc_JcHttpContextView(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcHttpContextView] {
+        return K_JcHttpContextView
+    }
+    jr_desc_new(mut rt, K_JcHttpContextView, "JcHttpContextView", "views.business.context", "class", jhas_JcHttpContextView, jdisp_JcHttpContextView, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcHttpComponentView(mut rt)
+    jr_set_super(mut rt, K_JcHttpContextView, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcHttpContextView, Q_f__logUtil__HttpContextView, JNULL)
+    jr_add_slot(mut rt, K_JcHttpContextView, Q_f__commonStrings__HttpContextView, JNULL)
+    jr_link(mut rt, K_JcHttpContextView)
+    K_JcHttpContextView
+}
+fn jss_JcHttpContextView(mut rt: Rt) {
+    let _ = s_JcHttpContextView_m_jclinit_0(mut rt)
+}
+fn jhas_JcHttpContextView(s: i64) -> bool {
+    match s {
+        Z_jinit__JcHttpContextView_1 => true
+        Z_jm__view_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcHttpContextView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcHttpContextView_1 => i_JcHttpContextView_m_jinit__JcHttpContextView_1(mut rt, jthis, a[0])
+        Z_jm__view_0 => i_JcHttpContextView_m_jm__view_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcHttpContextView_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcHttpContextView] {
+        rt.ci[K_JcHttpContextView] = true
+        jt1 = s_JcHttpComponentView_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcHttpContextView_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__transformInfoInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHttpContextView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcHttpContextView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcHttpContextView, false)
+    jdz = i_JcHttpContextView_m_jinit__JcHttpContextView_1(mut rt, jt1, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHttpContextView_m_jinit__JcHttpContextView_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__transformInfoInterface: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcHttpComponentView_m_jinit__JcHttpComponentView_1(mut rt, jthis, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__HttpContextView, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings__HttpContextView, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__HttpContextView)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "View Name: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__transformInfoInterface, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_getf(mut rt, jthis, Q_f__commonStrings__HttpContextView)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_getf(mut rt, jt7, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt8])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getPageContext_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getWeblisketSession_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcTransformHttpRequestDocumentFactory_m_jm__getInstance_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__setTransformDocumentInterface_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHttpContextView_m_jm__view_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__success, v_l__result, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__toXmlDoc_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getDoc_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcXmlDocumentHelper_m_jm__toString_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__success = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__abeClientInformation)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__getTransformInfoInterface_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcContextTransformer_m_jnew_2(mut rt, jt1, jt2)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__translate_1, [v_l__success])
+        if rt.xp {
+            break
+        }
+        v_l__result = jt4
+        return v_l__result
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__VIEWERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__HttpContextView)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings__HttpContextView)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "view")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

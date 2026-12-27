@@ -1,0 +1,303 @@
+// Generated Code Do Not Modify
+
+//@class JcAbFileUploadFactory class
+//@sel Z_jinit__JcAbFileUploadFactory_0
+//@sel Z_jm__getFileItemStreamList_1
+//@sel Z_jm__getFileItemList_1
+//@fld Q_f__logUtil
+const X_JcAbFileUploadFactory_f_instance: u64 = 0
+fn jsd_JcAbFileUploadFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcAbFileUploadFactory] = jsv
+}
+fn jdesc_JcAbFileUploadFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAbFileUploadFactory] {
+        return K_JcAbFileUploadFactory
+    }
+    jr_desc_new(mut rt, K_JcAbFileUploadFactory, "JcAbFileUploadFactory", "org.allbinary.logic.communication.http.file.upload", "class", jhas_JcAbFileUploadFactory, jdisp_JcAbFileUploadFactory, jnewi_JcAbFileUploadFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcAbFileUploadFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAbFileUploadFactory, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcAbFileUploadFactory)
+    K_JcAbFileUploadFactory
+}
+fn jss_JcAbFileUploadFactory(mut rt: Rt) {
+    let _ = s_JcAbFileUploadFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAbFileUploadFactory(mut rt: Rt) -> JV {
+    s_JcAbFileUploadFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcAbFileUploadFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAbFileUploadFactory_0 => true
+        Z_jm__getFileItemStreamList_1 => true
+        Z_jm__getFileItemList_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcAbFileUploadFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAbFileUploadFactory_0 => i_JcAbFileUploadFactory_m_jinit__JcAbFileUploadFactory_0(mut rt, jthis)
+        Z_jm__getFileItemStreamList_1 => i_JcAbFileUploadFactory_m_jm__getFileItemStreamList_1(mut rt, jthis, a[0])
+        Z_jm__getFileItemList_1 => i_JcAbFileUploadFactory_m_jm__getFileItemList_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAbFileUploadFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAbFileUploadFactory] {
+        rt.ci[K_JcAbFileUploadFactory] = true
+        jt1 = s_JcAbFileUploadFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcAbFileUploadFactory][X_JcAbFileUploadFactory_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcAbFileUploadFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbFileUploadFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAbFileUploadFactory][X_JcAbFileUploadFactory_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcAbFileUploadFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbFileUploadFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAbFileUploadFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAbFileUploadFactory, false)
+    jdz = i_JcAbFileUploadFactory_m_jinit__JcAbFileUploadFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAbFileUploadFactory_m_jinit__JcAbFileUploadFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAbFileUploadFactory_m_jm__getFileItemStreamList_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__httpServletRequest: JV = a1
+    let (v_l__fileUpload, v_l__iterator, v_l__items, v_l__fileItemStream, v_l__fileItem, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcAbFileItemFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcAbFileUpload_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__fileUpload = jt2
+        jt1 = jr_send(mut rt, v_l__fileUpload, Z_jm__getItemIterator_1, [v_l__httpServletRequest])
+        if rt.xp {
+            break
+        }
+        v_l__iterator = jt1
+        jt1 = s_JcArrayList_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__items = jt1
+        while true {
+            jt1 = jr_send(mut rt, v_l__iterator, Z_jm__hasNext_0, [])
+            if rt.xp {
+                break
+            }
+            if !(jr_tb(mut rt, jt1)) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__iterator, Z_jm__next_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__fileItemStream = jt1
+            jt1 = s_JcHttpFileUploadUtil_m_jm__log_1(mut rt, v_l__fileItemStream)
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__fileItemStream, Z_jm__getName_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__fileItemStream, Z_jm__getFieldName_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = s_JcFileItemUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt3, Z_jm__getBytes_1, [v_l__fileItemStream])
+            if rt.xp {
+                break
+            }
+            jt5 = s_JcAbFileItem_m_jnew_3(mut rt, jt1, jt2, jt4)
+            if rt.xp {
+                break
+            }
+            v_l__fileItem = jt5
+            jt1 = jr_send(mut rt, v_l__items, Z_jm__add_1, [v_l__fileItem])
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        return v_l__items
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__HTTPERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__commonStrings = jt1
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_s(mut rt, "get()")
+                jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAbFileUploadFactory_m_jm__getFileItemList_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__httpServletRequest: JV = a1
+    let (v_l__abFileUpload, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcAbFileItemFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcAbFileUpload_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__abFileUpload = jt2
+        jt1 = jr_send(mut rt, v_l__abFileUpload, Z_jm__parseRequest_1, [v_l__httpServletRequest])
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__HTTPERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_s(mut rt, "get()")
+                jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,180 @@
+// Generated Code Do Not Modify
+
+//@class JcOpenGLOptions class
+//@sel Z_jinit__JcOpenGLOptions_0
+//@sel Z_jm__init_0
+fn jsd_JcOpenGLOptions(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcOpenGLOptions] = jsv
+}
+fn jdesc_JcOpenGLOptions(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcOpenGLOptions] {
+        return K_JcOpenGLOptions
+    }
+    jr_desc_new(mut rt, K_JcOpenGLOptions, "JcOpenGLOptions", "org.allbinary.graphics.opengles", "class", jhas_JcOpenGLOptions, jdisp_JcOpenGLOptions, jnewi_JcOpenGLOptions)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcOpenGLOptions, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcOpenGLOptions)
+    K_JcOpenGLOptions
+}
+fn jss_JcOpenGLOptions(mut rt: Rt) {
+    let _ = s_JcOpenGLOptions_m_jclinit_0(mut rt)
+}
+fn jnewi_JcOpenGLOptions(mut rt: Rt) -> JV {
+    s_JcOpenGLOptions_m_jnew_0(mut rt)
+}
+fn jhas_JcOpenGLOptions(s: i64) -> bool {
+    match s {
+        Z_jinit__JcOpenGLOptions_0 => true
+        Z_jm__init_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcOpenGLOptions(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcOpenGLOptions_0 => i_JcOpenGLOptions_m_jinit__JcOpenGLOptions_0(mut rt, jthis)
+        Z_jm__init_0 => i_JcOpenGLOptions_m_jm__init_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcOpenGLOptions_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcOpenGLOptions] {
+        rt.ci[K_JcOpenGLOptions] = true
+    }
+    JNULL
+}
+fn s_JcOpenGLOptions_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcOpenGLOptions_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcOpenGLOptions_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcOpenGLOptions, false)
+    jdz = i_JcOpenGLOptions_m_jinit__JcOpenGLOptions_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcOpenGLOptions_m_jinit__JcOpenGLOptions_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOpenGLOptions_m_jm__init_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__openGLFeatureFactory, v_l__openGLMultipleList, v_l__openGLVersionSelectorMultipleList, v_l__openGLImageColorMultipleList, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcOpenGLFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__openGLFeatureFactory = jt1
+    jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__openGLFeatureFactory, Q_f__OPENGL__OPTIONS)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__isFeature_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt3) {
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__openGLMultipleList = jt1
+        jt1 = jr_getf(mut rt, v_l__openGLFeatureFactory, Q_f__OPENGL)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__openGLMultipleList, Z_jm__add_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcGameFeatureChoiceGroups_m_jm__getMultipleInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "OpenGL (Complete Restart)")
+        jt3 = jr_send(mut rt, jt1, Z_jm__add_2, [jt2, v_l__openGLMultipleList])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__openGLVersionSelectorMultipleList = jt1
+        jt1 = jr_getf(mut rt, v_l__openGLFeatureFactory, Q_f__OPENGL__AUTO__SELECT)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__openGLVersionSelectorMultipleList, Z_jm__add_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__openGLFeatureFactory, Q_f__OPENGL__MINIMUM)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__openGLVersionSelectorMultipleList, Z_jm__add_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcGameFeatureChoiceGroups_m_jm__getExclusiveInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "OpenGL Version Selector")
+        jt3 = jr_send(mut rt, jt1, Z_jm__add_2, [jt2, v_l__openGLVersionSelectorMultipleList])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__openGLImageColorMultipleList = jt1
+        jt1 = jr_getf(mut rt, v_l__openGLFeatureFactory, Q_f__IMAGE__COLOR__DEPTH__4444)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__openGLImageColorMultipleList, Z_jm__add_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__openGLFeatureFactory, Q_f__IMAGE__COLOR__DEPTH__8888)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__openGLImageColorMultipleList, Z_jm__add_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcGameFeatureChoiceGroups_m_jm__getExclusiveInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "OpenGL Image Color RGBA")
+        jt3 = jr_send(mut rt, jt1, Z_jm__add_2, [jt2, v_l__openGLImageColorMultipleList])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

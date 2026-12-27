@@ -1,0 +1,166 @@
+// Generated Code Do Not Modify
+
+//@class JcFakeLayerManager class
+//@sel Z_jinit__JcFakeLayerManager_1
+//@sel Z_jm__getGeographicMapInterface_0
+//@sel Z_jm__setGeographicMapInterface_1
+//@sel Z_jm__geographicMapCellTypeArray_0
+//@fld Q_f__geographicMapInterfaceArray
+//@fld Q_f__cachedGeographicMapCellTypes
+fn jsd_JcFakeLayerManager(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcFakeLayerManager] = jsv
+}
+fn jdesc_JcFakeLayerManager(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcFakeLayerManager] {
+        return K_JcFakeLayerManager
+    }
+    jr_desc_new(mut rt, K_JcFakeLayerManager, "JcFakeLayerManager", "org.allbinary.game.layer", "class", jhas_JcFakeLayerManager, jdisp_JcFakeLayerManager, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcAllBinaryGameLayerManager(mut rt)
+    jr_set_super(mut rt, K_JcFakeLayerManager, jsup)
+    jr_add_interface_name(mut rt, K_JcFakeLayerManager, "JcGeographicMapCompositeInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcFakeLayerManager, Q_f__geographicMapInterfaceArray, JNULL)
+    jr_add_slot(mut rt, K_JcFakeLayerManager, Q_f__cachedGeographicMapCellTypes, JNULL)
+    jr_link(mut rt, K_JcFakeLayerManager)
+    K_JcFakeLayerManager
+}
+fn jss_JcFakeLayerManager(mut rt: Rt) {
+    let _ = s_JcFakeLayerManager_m_jclinit_0(mut rt)
+}
+fn jhas_JcFakeLayerManager(s: i64) -> bool {
+    match s {
+        Z_jinit__JcFakeLayerManager_1 => true
+        Z_jm__getGeographicMapInterface_0 => true
+        Z_jm__setGeographicMapInterface_1 => true
+        Z_jm__geographicMapCellTypeArray_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcFakeLayerManager(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcFakeLayerManager_1 => i_JcFakeLayerManager_m_jinit__JcFakeLayerManager_1(mut rt, jthis, a[0])
+        Z_jm__getGeographicMapInterface_0 => i_JcFakeLayerManager_m_jm__getGeographicMapInterface_0(mut rt, jthis)
+        Z_jm__setGeographicMapInterface_1 => i_JcFakeLayerManager_m_jm__setGeographicMapInterface_1(mut rt, jthis, a[0])
+        Z_jm__geographicMapCellTypeArray_0 => i_JcFakeLayerManager_m_jm__geographicMapCellTypeArray_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcFakeLayerManager_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcFakeLayerManager] {
+        rt.ci[K_JcFakeLayerManager] = true
+        jt1 = s_JcAllBinaryGameLayerManager_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcFakeLayerManager_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__gameInfo: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFakeLayerManager_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcFakeLayerManager_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcFakeLayerManager, false)
+    jdz = i_JcFakeLayerManager_m_jinit__JcFakeLayerManager_1(mut rt, jt1, v_l__gameInfo)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFakeLayerManager_m_jinit__JcFakeLayerManager_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameInfo: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__BLACK)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__WHITE)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = i_JcAllBinaryGameLayerManager_m_jinit__JcAllBinaryGameLayerManager_3(mut rt, jthis, jt2, jt4, v_l__gameInfo)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcBasicGeographicMap(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBasicGeographicMap][X_JcBasicGeographicMap_f_NULL__BASIC__GEOGRAPHIC__MAP__ARRAY]
+    jdz = jr_setf(mut rt, jthis, Q_f__geographicMapInterfaceArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcGeographicMapCellType(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcGeographicMapCellType][X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY]
+    jdz = jr_setf(mut rt, jthis, Q_f__cachedGeographicMapCellTypes, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcFakeLayerManager_m_jm__getGeographicMapInterface_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__geographicMapInterfaceArray)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFakeLayerManager_m_jm__setGeographicMapInterface_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__geographicMapInterfaceArray: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__geographicMapInterfaceArray, v_l__geographicMapInterfaceArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__geographicMapInterfaceArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_newarr(mut rt, [jt2], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__cachedGeographicMapCellTypes, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcFakeLayerManager_m_jm__geographicMapCellTypeArray_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__cachedGeographicMapCellTypes)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

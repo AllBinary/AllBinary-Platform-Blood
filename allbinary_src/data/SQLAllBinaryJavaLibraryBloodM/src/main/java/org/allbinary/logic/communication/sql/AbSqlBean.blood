@@ -1,0 +1,1098 @@
+// Generated Code Do Not Modify
+
+//@class JcAbSqlBean class
+//@sel Z_jinit__JcAbSqlBean_1
+//@sel Z_jm__getField_3
+//@sel Z_jm__getField_2
+//@sel Z_jm__isSubsetOfEntry_3
+//@fld Q_f__logUtil__AbSqlBean
+//@fld Q_f__METHOD__GET__FIELD
+//@fld Q_f__METHOD__IS__SUBSET__OF__ENTRY
+fn jsd_JcAbSqlBean(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAbSqlBean] = jsv
+}
+fn jdesc_JcAbSqlBean(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAbSqlBean] {
+        return K_JcAbSqlBean
+    }
+    jr_desc_new(mut rt, K_JcAbSqlBean, "JcAbSqlBean", "org.allbinary.logic.communication.sql", "class", jhas_JcAbSqlBean, jdisp_JcAbSqlBean, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcAbSqlRow(mut rt)
+    jr_set_super(mut rt, K_JcAbSqlBean, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAbSqlBean, Q_f__logUtil__AbSqlBean, JNULL)
+    jr_add_slot(mut rt, K_JcAbSqlBean, Q_f__METHOD__GET__FIELD, JNULL)
+    jr_add_slot(mut rt, K_JcAbSqlBean, Q_f__METHOD__IS__SUBSET__OF__ENTRY, JNULL)
+    jr_link(mut rt, K_JcAbSqlBean)
+    K_JcAbSqlBean
+}
+fn jss_JcAbSqlBean(mut rt: Rt) {
+    let _ = s_JcAbSqlBean_m_jclinit_0(mut rt)
+}
+fn jhas_JcAbSqlBean(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAbSqlBean_1 => true
+        Z_jm__getField_3 => true
+        Z_jm__getField_2 => true
+        Z_jm__isSubsetOfEntry_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcAbSqlBean(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAbSqlBean_1 => i_JcAbSqlBean_m_jinit__JcAbSqlBean_1(mut rt, jthis, a[0])
+        Z_jm__getField_3 => i_JcAbSqlBean_m_jm__getField_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getField_2 => i_JcAbSqlBean_m_jm__getField_2(mut rt, jthis, a[0], a[1])
+        Z_jm__isSubsetOfEntry_3 => i_JcAbSqlBean_m_jm__isSubsetOfEntry_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAbSqlBean_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAbSqlBean] {
+        rt.ci[K_JcAbSqlBean] = true
+        jt1 = s_JcAbSqlRow_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcAbSqlBean_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__databaseConnectionInfoInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbSqlBean_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAbSqlBean_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAbSqlBean, false)
+    jdz = i_JcAbSqlBean_m_jinit__JcAbSqlBean_1(mut rt, jt1, v_l__databaseConnectionInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAbSqlBean_m_jinit__JcAbSqlBean_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__databaseConnectionInfoInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcAbSqlRow_m_jinit__JcAbSqlRow_1(mut rt, jthis, v_l__databaseConnectionInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__AbSqlBean, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "getField")
+    jdz = jr_setf(mut rt, jthis, Q_f__METHOD__GET__FIELD, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "isSubsetOfEntry")
+    jdz = jr_setf(mut rt, jthis, Q_f__METHOD__IS__SUBSET__OF__ENTRY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAbSqlBean_m_jm__getField_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__key: JV = a1
+    let v_l__value: JV = a2
+    let v_l__requestedField: JV = a3
+    let (v_l__stringBuffer, v_l__sqlStatement, v_l__field, v_l__rset, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SELECT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__requestedField])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__FROM)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getTableName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__WHERE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__key])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EQUAL__QUOTE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__value])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__CLOSE__QUOTE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__sqlStatement = jt1
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+        if rt.xp {
+            break
+        }
+        v_l__field = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__executeSQLStatement_1, [v_l__sqlStatement])
+        if rt.xp {
+            break
+        }
+        v_l__rset = jt1
+        while true {
+            jt1 = jr_send(mut rt, v_l__rset, Z_jm__next_0, [])
+            if rt.xp {
+                break
+            }
+            if !(jr_tb(mut rt, jt1)) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__rset, Z_jm__getString_1, [v_l__requestedField])
+            if rt.xp {
+                break
+            }
+            v_l__field = jt1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGING)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__SQL__STATEMENT__LABEL)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__sqlStatement])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__FIELD__VALUE)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__field])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AbSqlBean)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jthis, Q_f__METHOD__GET__FIELD)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                if rt.xp {
+                    break
+                }
+            }
+            return v_l__field
+        }
+        if rt.xp {
+            break
+        }
+        return JNULL
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AbSqlBean)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__FAILED__SQL__STATEMENT)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_str(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_str(mut rt, v_l__sqlStatement)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_cat(mut rt, jt3, jt4)
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__GET__FIELD)
+                if rt.xp {
+                    return JNULL
+                }
+                jt7 = jr_send(mut rt, jt1, Z_jm__put_4, [jt5, jthis, jt6, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__FAILED__SQL__STATEMENT)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__sqlStatement)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            return jt4
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAbSqlBean_m_jm__getField_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__keysAndValues: JV = a1
+    let v_l__requestedField: JV = a2
+    let (v_l__stringBuffer, v_l__field, v_l__set, v_l__keyArray, v_l__size, v_l__key, v_l__value, v_l__i, v_l__sqlStatement, v_l__rset, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SELECT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__requestedField])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__FROM)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getTableName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__WHERE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+        if rt.xp {
+            break
+        }
+        v_l__field = jt2
+        jt1 = jr_send(mut rt, v_l__keysAndValues, Z_jm__keySet_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__set = jt1
+        jt1 = jr_send(mut rt, v_l__set, Z_jm__toArray_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__keyArray = jt1
+        jt1 = jr_alen(mut rt, v_l__keyArray)
+        if rt.xp {
+            break
+        }
+        v_l__size = jt1
+        v_l__key = JNULL
+        v_l__value = JNULL
+        v_l__i = jI(0)
+        while true {
+            jt1 = v_l__i
+            jb1 = jr_lt(mut rt, jt1, v_l__size)
+            if rt.xp {
+                break
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__keyArray, v_l__i)
+            if rt.xp {
+                break
+            }
+            v_l__key = jt1
+            jt1 = jr_send(mut rt, v_l__keysAndValues, Z_jm__get_1, [v_l__key])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_rt_newString_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            v_l__value = jt2
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__key])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__EQUAL__QUOTE)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__value])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__CLOSE__QUOTE)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_op_sub_i(mut rt, v_l__size, jI(1))
+            if rt.xp {
+                break
+            }
+            jb1 = jr_lt(mut rt, v_l__i, jt1)
+            if rt.xp {
+                break
+            }
+            if jb1 {
+                jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__AND)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    break
+                }
+            }
+            v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__sqlStatement = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__executeSQLStatement_1, [v_l__sqlStatement])
+        if rt.xp {
+            break
+        }
+        v_l__rset = jt1
+        while true {
+            jt1 = jr_send(mut rt, v_l__rset, Z_jm__next_0, [])
+            if rt.xp {
+                break
+            }
+            if !(jr_tb(mut rt, jt1)) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__rset, Z_jm__getString_1, [v_l__requestedField])
+            if rt.xp {
+                break
+            }
+            v_l__field = jt1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGING)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__SQL__STATEMENT__LABEL)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__sqlStatement])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__FIELD__VALUE)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__field])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AbSqlBean)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jthis, Q_f__METHOD__GET__FIELD)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                if rt.xp {
+                    break
+                }
+            }
+            return v_l__field
+        }
+        if rt.xp {
+            break
+        }
+        return JNULL
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__sqlStatement = jt1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AbSqlBean)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__FAILED__SQL__STATEMENT)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_str(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_str(mut rt, v_l__sqlStatement)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_cat(mut rt, jt3, jt4)
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__GET__FIELD)
+                if rt.xp {
+                    return JNULL
+                }
+                jt7 = jr_send(mut rt, jt1, Z_jm__put_4, [jt5, jthis, jt6, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__FAILED__SQL__STATEMENT)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__sqlStatement)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            return jt4
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAbSqlBean_m_jm__isSubsetOfEntry_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__key: JV = a1
+    let v_l__value: JV = a2
+    let v_l__columnsAndValues: JV = a3
+    let (v_l__stringBuffer, v_l__keyArray, v_l__size, v_l__i, v_l__sqlStatement, v_l__rset, v_l__columnName, v_l__field, v_l__keyArray2, v_l__size2, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SELECT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    while true {
+        jt1 = jr_send(mut rt, v_l__columnsAndValues, Z_jm__keySet_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__toArray_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__keyArray = jt2
+        jt1 = jr_alen(mut rt, v_l__keyArray)
+        if rt.xp {
+            break
+        }
+        v_l__size = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__key])
+        if rt.xp {
+            break
+        }
+        v_l__i = jI(0)
+        while true {
+            jt1 = v_l__i
+            jb1 = jr_lt(mut rt, jt1, v_l__size)
+            if rt.xp {
+                break
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__keyArray, v_l__i)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                break
+            }
+            v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__FROM)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getTableName_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__WHERE)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__key])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__EQUAL__QUOTE)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__value])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__sqlStrings)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__CLOSE__QUOTE)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__sqlStatement = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__executeSQLStatement_1, [v_l__sqlStatement])
+        if rt.xp {
+            break
+        }
+        v_l__rset = jt1
+        v_l__columnName = JNULL
+        v_l__field = JNULL
+        while true {
+            jt1 = jr_send(mut rt, v_l__rset, Z_jm__next_0, [])
+            if rt.xp {
+                break
+            }
+            if !(jr_tb(mut rt, jt1)) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__columnsAndValues, Z_jm__keySet_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__toArray_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__keyArray2 = jt2
+            jt1 = jr_alen(mut rt, v_l__keyArray2)
+            if rt.xp {
+                break
+            }
+            v_l__size2 = jt1
+            v_l__i = jI(0)
+            while true {
+                jt1 = v_l__i
+                jb1 = jr_lt(mut rt, jt1, v_l__size2)
+                if rt.xp {
+                    break
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_aget(mut rt, v_l__keyArray2, v_l__i)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+                if rt.xp {
+                    break
+                }
+                v_l__columnName = jt2
+                jt1 = jr_send(mut rt, v_l__rset, Z_jm__getObject_1, [v_l__columnName])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+                if rt.xp {
+                    break
+                }
+                v_l__field = jt2
+                jt1 = jr_send(mut rt, v_l__columnsAndValues, Z_jm__get_1, [v_l__columnName])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__field, Z_jm__compareTo_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                if !jr_jeq(mut rt, jt2, jI(0)) {
+                    jss_JcGLOBALS2(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_NOTASUBSET]
+                    return jt1
+                }
+                v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+                if rt.xp {
+                    break
+                }
+            }
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__rset, Z_jm__getRow_0, [])
+        if rt.xp {
+            break
+        }
+        if !jr_jeq(mut rt, jt1, jI(1)) {
+            jss_JcGLOBALS2(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_NOTASUBSET]
+            return jt1
+        } else {
+            jss_JcGLOBALS2(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_ISASUBSET]
+            return jt1
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__sqlStatement = jt1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AbSqlBean)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__FAILED__SQL__STATEMENT)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_str(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_str(mut rt, v_l__sqlStatement)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_cat(mut rt, jt3, jt4)
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__IS__SUBSET__OF__ENTRY)
+                if rt.xp {
+                    return JNULL
+                }
+                jt7 = jr_send(mut rt, jt1, Z_jm__put_4, [jt5, jthis, jt6, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__FAILED__SQL__STATEMENT)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__sqlStatement)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            return jt4
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

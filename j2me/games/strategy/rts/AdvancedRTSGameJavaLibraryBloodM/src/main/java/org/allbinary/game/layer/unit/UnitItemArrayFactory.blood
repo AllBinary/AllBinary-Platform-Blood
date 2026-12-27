@@ -1,0 +1,284 @@
+// Generated Code Do Not Modify
+
+//@class JcUnitItemArrayFactory class
+//@sel Z_jinit__JcUnitItemArrayFactory_1
+//@sel Z_jm__createFlagItem_2
+//@sel Z_jm__createNamedFlagItem_3
+//@sel Z_jm__getItems_0
+//@sel Z_jm__getResources_0
+//@sel Z_jm__indexOf_1
+//@fld Q_f__commonSeps
+//@fld Q_f__basicColor
+//@fld Q_f__resources
+const X_JcUnitItemArrayFactory_f_ITEMS: u64 = 0
+fn jsd_JcUnitItemArrayFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcUnitItemArrayFactory] = jsv
+}
+fn jdesc_JcUnitItemArrayFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcUnitItemArrayFactory] {
+        return K_JcUnitItemArrayFactory
+    }
+    jr_desc_new(mut rt, K_JcUnitItemArrayFactory, "JcUnitItemArrayFactory", "org.allbinary.game.layer.unit", "class", jhas_JcUnitItemArrayFactory, jdisp_JcUnitItemArrayFactory, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcUnitItemArrayFactory, jsup)
+    jr_add_interface_name(mut rt, K_JcUnitItemArrayFactory, "JcItemArraySingletonFactoryInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcUnitItemArrayFactory, Q_f__commonSeps, JNULL)
+    jr_add_slot(mut rt, K_JcUnitItemArrayFactory, Q_f__basicColor, JNULL)
+    jr_add_slot(mut rt, K_JcUnitItemArrayFactory, Q_f__resources, JNULL)
+    jr_link(mut rt, K_JcUnitItemArrayFactory)
+    K_JcUnitItemArrayFactory
+}
+fn jss_JcUnitItemArrayFactory(mut rt: Rt) {
+    let _ = s_JcUnitItemArrayFactory_m_jclinit_0(mut rt)
+}
+fn jhas_JcUnitItemArrayFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcUnitItemArrayFactory_1 => true
+        Z_jm__createFlagItem_2 => true
+        Z_jm__createNamedFlagItem_3 => true
+        Z_jm__getItems_0 => true
+        Z_jm__getResources_0 => true
+        Z_jm__indexOf_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcUnitItemArrayFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcUnitItemArrayFactory_1 => i_JcUnitItemArrayFactory_m_jinit__JcUnitItemArrayFactory_1(mut rt, jthis, a[0])
+        Z_jm__createFlagItem_2 => i_JcUnitItemArrayFactory_m_jm__createFlagItem_2(mut rt, jthis, a[0], a[1])
+        Z_jm__createNamedFlagItem_3 => i_JcUnitItemArrayFactory_m_jm__createNamedFlagItem_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getItems_0 => i_JcUnitItemArrayFactory_m_jm__getItems_0(mut rt, jthis)
+        Z_jm__getResources_0 => i_JcUnitItemArrayFactory_m_jm__getResources_0(mut rt, jthis)
+        Z_jm__indexOf_1 => i_JcUnitItemArrayFactory_m_jm__indexOf_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcUnitItemArrayFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcUnitItemArrayFactory] {
+        rt.ci[K_JcUnitItemArrayFactory] = true
+        jt1 = s_JcCustomItemUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__CUSTOM__ITEM__ARRAY)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcUnitItemArrayFactory][X_JcUnitItemArrayFactory_f_ITEMS] = jt2
+    }
+    JNULL
+}
+fn s_JcUnitItemArrayFactory_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__resources: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcUnitItemArrayFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcUnitItemArrayFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcUnitItemArrayFactory, false)
+    jdz = i_JcUnitItemArrayFactory_m_jinit__JcUnitItemArrayFactory_1(mut rt, jt1, v_l__resources)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcUnitItemArrayFactory_m_jinit__JcUnitItemArrayFactory_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__resources: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonSeps, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__WHITE)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__basicColor, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__resources, v_l__resources)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUnitItemArrayFactory_m_jm__createFlagItem_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__flagResources: JV = a1
+    let v_l__layerInterfaceFactoryInterface: JV = a2
+    let (v_l__name, v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, v_l__flagResources, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__name = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__name, Z_jm__indexOf_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt3
+    jb1 = jr_ge(mut rt, v_l__index, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__name, Z_jm__substring_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__name = jt1
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__createNamedFlagItem_3, [v_l__flagResources, v_l__name, v_l__layerInterfaceFactoryInterface])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcUnitItemArrayFactory_m_jm__createNamedFlagItem_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__flagResources: JV = a1
+    let v_l__name: JV = a2
+    let v_l__layerInterfaceFactoryInterface: JV = a3
+    let (v_l__IMAGE__CACHE, v_l__image, v_l__item, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcGameFeatureImageCacheFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__IMAGE__CACHE = jt1
+    jt1 = jr_getf(mut rt, v_l__flagResources, Q_f__RESOURCE__ICON)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__IMAGE__CACHE, Z_jm__getWithKey_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__image = jt2
+    jss_JcLcduiImageItem(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLcduiImageItem][X_JcLcduiImageItem_f_LAYOUT__DEFAULT]
+    jt2 = jr_getf(mut rt, v_l__flagResources, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__basicColor)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcRTSGameStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__DRAGGABLE)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = s_JcRTSLayerTextAnimation_m_jnew_2(mut rt, jt5, v_l__image)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_arr(mut rt, [jt6])
+    jt8 = s_JcLayerInterfaceFactoryImageItem_m_jnew_7(mut rt, v_l__name, v_l__image, jt1, jt2, jt3, jt7, v_l__layerInterfaceFactoryInterface)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__item = jt8
+    return v_l__item
+    JNULL
+}
+fn i_JcUnitItemArrayFactory_m_jm__getItems_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcUnitItemArrayFactory][X_JcUnitItemArrayFactory_f_ITEMS]
+    return jt1
+    JNULL
+}
+fn i_JcUnitItemArrayFactory_m_jm__getResources_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__resources)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcUnitItemArrayFactory_m_jm__indexOf_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__basicGameResources: JV = a1
+    let (v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__resources)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt3
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_ge(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__resources)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt2, v_l__basicGameResources) {
+            return v_l__index
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(-1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

@@ -1,0 +1,110 @@
+// Generated Code Do Not Modify
+
+//@class JcChangedGameFeatureListener class
+//@sel Z_jinit__JcChangedGameFeatureListener_0
+//@sel Z_jm__isChangedGameConfiguration_1
+const X_JcChangedGameFeatureListener_f_gameFeatureListener: u64 = 0
+fn jsd_JcChangedGameFeatureListener(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcChangedGameFeatureListener] = jsv
+}
+fn jdesc_JcChangedGameFeatureListener(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcChangedGameFeatureListener] {
+        return K_JcChangedGameFeatureListener
+    }
+    jr_desc_new(mut rt, K_JcChangedGameFeatureListener, "JcChangedGameFeatureListener", "org.allbinary.game.configuration.event", "class", jhas_JcChangedGameFeatureListener, jdisp_JcChangedGameFeatureListener, jnewi_JcChangedGameFeatureListener)
+    let jsup: u64 = jdesc_JcBaseChangedGameFeatureListener(mut rt)
+    jr_set_super(mut rt, K_JcChangedGameFeatureListener, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcChangedGameFeatureListener)
+    K_JcChangedGameFeatureListener
+}
+fn jss_JcChangedGameFeatureListener(mut rt: Rt) {
+    let _ = s_JcChangedGameFeatureListener_m_jclinit_0(mut rt)
+}
+fn jnewi_JcChangedGameFeatureListener(mut rt: Rt) -> JV {
+    s_JcChangedGameFeatureListener_m_jnew_0(mut rt)
+}
+fn jhas_JcChangedGameFeatureListener(s: i64) -> bool {
+    match s {
+        Z_jinit__JcChangedGameFeatureListener_0 => true
+        Z_jm__isChangedGameConfiguration_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcChangedGameFeatureListener(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcChangedGameFeatureListener_0 => i_JcChangedGameFeatureListener_m_jinit__JcChangedGameFeatureListener_0(mut rt, jthis)
+        Z_jm__isChangedGameConfiguration_1 => i_JcChangedGameFeatureListener_m_jm__isChangedGameConfiguration_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcChangedGameFeatureListener_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcChangedGameFeatureListener] {
+        rt.ci[K_JcChangedGameFeatureListener] = true
+        jt1 = s_JcBaseChangedGameFeatureListener_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcChangedGameFeatureListener_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcChangedGameFeatureListener][X_JcChangedGameFeatureListener_f_gameFeatureListener] = jt1
+    }
+    JNULL
+}
+fn s_JcChangedGameFeatureListener_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcChangedGameFeatureListener_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcChangedGameFeatureListener_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcChangedGameFeatureListener, false)
+    jdz = i_JcChangedGameFeatureListener_m_jinit__JcChangedGameFeatureListener_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcChangedGameFeatureListener_m_jinit__JcChangedGameFeatureListener_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcBaseChangedGameFeatureListener_m_jinit__JcBaseChangedGameFeatureListener_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcChangedGameFeatureListener_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcChangedGameFeatureListener_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcChangedGameFeatureListener][X_JcChangedGameFeatureListener_f_gameFeatureListener]
+    return jt1
+    JNULL
+}
+fn i_JcChangedGameFeatureListener_m_jm__isChangedGameConfiguration_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameConfiguration: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__list)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__contains_1, [v_l__gameConfiguration])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+

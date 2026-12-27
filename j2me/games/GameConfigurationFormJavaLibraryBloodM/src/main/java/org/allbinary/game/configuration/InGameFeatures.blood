@@ -1,0 +1,363 @@
+// Generated Code Do Not Modify
+
+//@class JcInGameFeatures class
+//@sel Z_jinit__JcInGameFeatures_0
+//@sel Z_jm__init_0
+//@sel Z_jm__addToInGameMenu_0
+//@sel Z_jm__isAny_0
+fn jsd_JcInGameFeatures(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcInGameFeatures] = jsv
+}
+fn jdesc_JcInGameFeatures(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcInGameFeatures] {
+        return K_JcInGameFeatures
+    }
+    jr_desc_new(mut rt, K_JcInGameFeatures, "JcInGameFeatures", "org.allbinary.game.configuration", "class", jhas_JcInGameFeatures, jdisp_JcInGameFeatures, jnewi_JcInGameFeatures)
+    let jsup: u64 = jdesc_JcInit(mut rt)
+    jr_set_super(mut rt, K_JcInGameFeatures, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcInGameFeatures)
+    K_JcInGameFeatures
+}
+fn jss_JcInGameFeatures(mut rt: Rt) {
+    let _ = s_JcInGameFeatures_m_jclinit_0(mut rt)
+}
+fn jnewi_JcInGameFeatures(mut rt: Rt) -> JV {
+    s_JcInGameFeatures_m_jnew_0(mut rt)
+}
+fn jhas_JcInGameFeatures(s: i64) -> bool {
+    match s {
+        Z_jinit__JcInGameFeatures_0 => true
+        Z_jm__init_0 => true
+        Z_jm__addToInGameMenu_0 => true
+        Z_jm__isAny_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcInGameFeatures(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcInGameFeatures_0 => i_JcInGameFeatures_m_jinit__JcInGameFeatures_0(mut rt, jthis)
+        Z_jm__init_0 => i_JcInGameFeatures_m_jm__init_0(mut rt, jthis)
+        Z_jm__addToInGameMenu_0 => i_JcInGameFeatures_m_jm__addToInGameMenu_0(mut rt, jthis)
+        Z_jm__isAny_0 => i_JcInGameFeatures_m_jm__isAny_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcInGameFeatures_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcInGameFeatures] {
+        rt.ci[K_JcInGameFeatures] = true
+        jt1 = s_JcInit_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcInGameFeatures_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcInGameFeatures_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcInGameFeatures_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcInGameFeatures, false)
+    jdz = i_JcInGameFeatures_m_jinit__JcInGameFeatures_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcInGameFeatures_m_jinit__JcInGameFeatures_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcInit_m_jinit__JcInit_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcInGameFeatures_m_jm__init_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__LABEL, v_l__orientationData, v_l__exclusiveOrientationSensorVector, v_l__inGameFeatureChoiceGroups, v_l__inGameExclusiveOrientationSensorVectorCanBeNull, v_l__inGameExclusiveOrientationSensorVector, v_l__features, v_l__exclusiveScreenButtonsVector, v_l__touchFeatureFactory, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
+    v_l__LABEL = jr_s(mut rt, "Screen Buttons")
+    jt1 = s_JcOrientationData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__orientationData = jt1
+    jt1 = s_JcGameFeatureChoiceGroups_m_jm__getExclusiveInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__get_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, v_l__orientationData, Q_f__ORIENTATION__SENSOR__INPUT)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__get_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__exclusiveOrientationSensorVector = jt4
+    jt1 = s_JcInGameFeatureChoiceGroups_m_jm__getExclusiveInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inGameFeatureChoiceGroups = jt1
+    if !jr_jeq(mut rt, v_l__exclusiveOrientationSensorVector, JNULL) {
+        jt1 = jr_send(mut rt, v_l__inGameFeatureChoiceGroups, Z_jm__get_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, v_l__orientationData, Q_f__ORIENTATION__SENSOR__INPUT)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__inGameExclusiveOrientationSensorVectorCanBeNull = jt3
+        if jr_jeq(mut rt, v_l__inGameExclusiveOrientationSensorVectorCanBeNull, JNULL) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__addToInGameMenu_0, [])
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            v_l__inGameExclusiveOrientationSensorVector = v_l__inGameExclusiveOrientationSensorVectorCanBeNull
+            jt1 = jr_send(mut rt, v_l__inGameExclusiveOrientationSensorVector, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt1, jI(0)) {
+                jt1 = jr_send(mut rt, jthis, Z_jm__addToInGameMenu_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__features = jt1
+    jt1 = s_JcTouchFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SHOW__SCREEN__BUTTONS)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__features, Z_jm__isFeature_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_tb(mut rt, jt3)
+    if !jb1 {
+        jt4 = s_JcTouchFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__AUTO__HIDE__SHOW__SCREEN__BUTTONS)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, v_l__features, Z_jm__isFeature_1, [jt5])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_tb(mut rt, jt6)
+    }
+    jb2 = jb1
+    if !jb2 {
+        jt7 = s_JcTouchFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_getf(mut rt, jt7, Q_f__HIDE__SCREEN__BUTTONS)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_send(mut rt, v_l__features, Z_jm__isFeature_1, [jt8])
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_tb(mut rt, jt9)
+    }
+    if jb2 {
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__exclusiveScreenButtonsVector = jt1
+        jt1 = s_JcTouchFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__touchFeatureFactory = jt1
+        jt1 = jr_getf(mut rt, v_l__touchFeatureFactory, Q_f__AUTO__HIDE__SHOW__SCREEN__BUTTONS)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__exclusiveScreenButtonsVector, Z_jm__add_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__touchFeatureFactory, Q_f__SHOW__SCREEN__BUTTONS)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__exclusiveScreenButtonsVector, Z_jm__add_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__touchFeatureFactory, Q_f__HIDE__SCREEN__BUTTONS)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__exclusiveScreenButtonsVector, Z_jm__add_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__inGameFeatureChoiceGroups, Z_jm__add_2, [v_l__LABEL, v_l__exclusiveScreenButtonsVector])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcInGameFeatures_m_jm__addToInGameMenu_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__orientationData, v_l__inGameExclusiveOrientationSensorVector, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcOrientationData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__orientationData = jt1
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inGameExclusiveOrientationSensorVector = jt1
+    jt1 = s_JcSensorFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__ORIENTATION__SENSORS)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inGameExclusiveOrientationSensorVector, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSensorFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NO__ORIENTATION)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inGameExclusiveOrientationSensorVector, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcInGameFeatureChoiceGroups_m_jm__getExclusiveInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__orientationData, Q_f__ORIENTATION__SENSOR__INPUT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_2, [jt2, v_l__inGameExclusiveOrientationSensorVector])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcInGameFeatures_m_jm__isAny_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__features, v_l__touchFeatureFactory, v_l__exclusiveOrientationSensorVector, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
+    jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__features = jt1
+    jt1 = s_JcTouchFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__touchFeatureFactory = jt1
+    jt1 = jr_getf(mut rt, v_l__touchFeatureFactory, Q_f__SHOW__SCREEN__BUTTONS)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__features, Z_jm__isFeature_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_tb(mut rt, jt2)
+    if !jb1 {
+        jt3 = jr_getf(mut rt, v_l__touchFeatureFactory, Q_f__AUTO__HIDE__SHOW__SCREEN__BUTTONS)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__features, Z_jm__isFeature_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_tb(mut rt, jt4)
+    }
+    jb2 = jb1
+    if !jb2 {
+        jt5 = jr_getf(mut rt, v_l__touchFeatureFactory, Q_f__HIDE__SCREEN__BUTTONS)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, v_l__features, Z_jm__isFeature_1, [jt5])
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_tb(mut rt, jt6)
+    }
+    if jb2 {
+        return jB(true)
+    }
+    jt1 = s_JcGameFeatureChoiceGroups_m_jm__getExclusiveInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__get_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcOrientationData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__ORIENTATION__SENSOR__INPUT)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt2, Z_jm__get_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__exclusiveOrientationSensorVector = jt5
+    if !jr_jeq(mut rt, v_l__exclusiveOrientationSensorVector, JNULL) {
+        return jB(true)
+    }
+    return jB(false)
+    JNULL
+}
+

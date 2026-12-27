@@ -1,0 +1,108 @@
+// Generated Code Do Not Modify
+
+//@class JcNullLayer class
+//@sel Z_jinit__JcNullLayer_0
+//@sel Z_jm__paint_1
+const X_JcNullLayer_f_instance: u64 = 0
+fn jsd_JcNullLayer(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcNullLayer] = jsv
+}
+fn jdesc_JcNullLayer(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcNullLayer] {
+        return K_JcNullLayer
+    }
+    jr_desc_new(mut rt, K_JcNullLayer, "JcNullLayer", "org.allbinary.layer", "class", jhas_JcNullLayer, jdisp_JcNullLayer, jnewi_JcNullLayer)
+    let jsup: u64 = jdesc_JcLayer(mut rt)
+    jr_set_super(mut rt, K_JcNullLayer, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcNullLayer)
+    K_JcNullLayer
+}
+fn jss_JcNullLayer(mut rt: Rt) {
+    let _ = s_JcNullLayer_m_jclinit_0(mut rt)
+}
+fn jnewi_JcNullLayer(mut rt: Rt) -> JV {
+    s_JcNullLayer_m_jnew_0(mut rt)
+}
+fn jhas_JcNullLayer(s: i64) -> bool {
+    match s {
+        Z_jinit__JcNullLayer_0 => true
+        Z_jm__paint_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcNullLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcNullLayer_0 => i_JcNullLayer_m_jinit__JcNullLayer_0(mut rt, jthis)
+        Z_jm__paint_1 => i_JcNullLayer_m_jm__paint_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcNullLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcNullLayer] {
+        rt.ci[K_JcNullLayer] = true
+        jt1 = s_JcLayer_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcNullLayer_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcNullLayer][X_JcNullLayer_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcNullLayer_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNullLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNullLayer][X_JcNullLayer_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcNullLayer_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNullLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcNullLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcNullLayer, false)
+    jdz = i_JcNullLayer_m_jinit__JcNullLayer_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNullLayer_m_jinit__JcNullLayer_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcLayer_m_jinit__JcLayer_2(mut rt, jthis, jI(0), jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcNullLayer_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcLayer, Z_jm__paint_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    JNULL
+}
+

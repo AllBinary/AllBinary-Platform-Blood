@@ -1,0 +1,242 @@
+// Generated Code Do Not Modify
+
+//@class JcHighScoreRunnable class
+//@sel Z_jinit__JcHighScoreRunnable_1
+//@sel Z_jm__run_0
+//@fld Q_f__highScoresCanvas
+fn jsd_JcHighScoreRunnable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcHighScoreRunnable] = jsv
+}
+fn jdesc_JcHighScoreRunnable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcHighScoreRunnable] {
+        return K_JcHighScoreRunnable
+    }
+    jr_desc_new(mut rt, K_JcHighScoreRunnable, "JcHighScoreRunnable", "org.allbinary.game.score.displayable", "class", jhas_JcHighScoreRunnable, jdisp_JcHighScoreRunnable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcARunnable(mut rt)
+    jr_set_super(mut rt, K_JcHighScoreRunnable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcHighScoreRunnable, Q_f__highScoresCanvas, JNULL)
+    jr_link(mut rt, K_JcHighScoreRunnable)
+    K_JcHighScoreRunnable
+}
+fn jss_JcHighScoreRunnable(mut rt: Rt) {
+    let _ = s_JcHighScoreRunnable_m_jclinit_0(mut rt)
+}
+fn jhas_JcHighScoreRunnable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcHighScoreRunnable_1 => true
+        Z_jm__run_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcHighScoreRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcHighScoreRunnable_1 => i_JcHighScoreRunnable_m_jinit__JcHighScoreRunnable_1(mut rt, jthis, a[0])
+        Z_jm__run_0 => i_JcHighScoreRunnable_m_jm__run_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcHighScoreRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcHighScoreRunnable] {
+        rt.ci[K_JcHighScoreRunnable] = true
+        jt1 = s_JcARunnable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcHighScoreRunnable_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__highScoresCanvas: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHighScoreRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcHighScoreRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcHighScoreRunnable, false)
+    jdz = i_JcHighScoreRunnable_m_jinit__JcHighScoreRunnable_1(mut rt, jt1, v_l__highScoresCanvas)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHighScoreRunnable_m_jinit__JcHighScoreRunnable_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__highScoresCanvas: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcARunnable_m_jinit__JcARunnable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__highScoresCanvas, v_l__highScoresCanvas)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__commonStrings, v_l__logUtil, v_l__highScoresCanvas, v_l__isHTML, v_l__stringMaker, v_l__systemWrapper, v_l__currentTimeMillis, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonStrings = jt1
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__logUtil = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__highScoresCanvas)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__highScoresCanvas = jt1
+    while true {
+        jt1 = s_JcJ2MEUtil_m_jm__isHTML_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__isHTML = jt1
+        if !(jr_tb(mut rt, v_l__isHTML)) {
+            while true {
+                jt1 = jr_getf(mut rt, v_l__highScoresCanvas, Q_f__hasPainted)
+                if rt.xp {
+                    break
+                }
+                if !(!(jr_tb(mut rt, jt1))) {
+                    break
+                }
+            }
+            if rt.xp {
+                break
+            }
+            jdz = jr_setf(mut rt, v_l__highScoresCanvas, Q_f__hasPainted, jB(false))
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__stringMaker = jt1
+        jt1 = s_JcABSystemWrapper_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__systemWrapper = jt1
+        jt1 = jr_send(mut rt, v_l__systemWrapper, Z_jm__currentTimeMillis_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__currentTimeMillis = jt1
+        jt1 = jr_s(mut rt, "HighScoresCanvas - Request repaint to be sure: ")
+        jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__appendlong_1, [v_l__currentTimeMillis])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        jt5 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+        if rt.xp {
+            break
+        }
+        jt6 = jr_send(mut rt, v_l__logUtil, Z_jm__putF_3, [jt4, jthis, jt5])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__highScoresCanvas, Q_f__repaintBehavior)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__onChangeRepaint_1, [v_l__highScoresCanvas])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, v_l__isHTML)) {
+            while true {
+                jt1 = jr_getf(mut rt, v_l__highScoresCanvas, Q_f__hasPainted)
+                if rt.xp {
+                    break
+                }
+                if !(!(jr_tb(mut rt, jt1))) {
+                    break
+                }
+            }
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_s(mut rt, "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")
+        jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__appendlong_1, [v_l__currentTimeMillis])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        jt5 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+        if rt.xp {
+            break
+        }
+        jt6 = jr_send(mut rt, v_l__logUtil, Z_jm__putF_3, [jt4, jthis, jt5])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__highScoresCanvas, Z_jm__executeUpdate_0, [])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__logUtil, Z_jm__put_4, [jt1, jthis, jt2, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

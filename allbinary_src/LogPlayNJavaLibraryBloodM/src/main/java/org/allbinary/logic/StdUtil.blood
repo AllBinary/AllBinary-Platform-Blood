@@ -1,0 +1,167 @@
+// Generated Code Do Not Modify
+
+//@class JcStdUtil class
+//@sel Z_jinit__JcStdUtil_0
+//@sel Z_jm__createStack_0
+//@sel Z_jm__createVector_0
+//@sel Z_jm__createHashtable_0
+//@sel Z_jm__createHashMap_0
+//@fld Q_f__EMPTY__VECTOR
+//@fld Q_f__NULL__TABLE
+//@fld Q_f__NULL__MAP
+const X_JcStdUtil_f_instance: u64 = 0
+fn jsd_JcStdUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcStdUtil] = jsv
+}
+fn jdesc_JcStdUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcStdUtil] {
+        return K_JcStdUtil
+    }
+    jr_desc_new(mut rt, K_JcStdUtil, "JcStdUtil", "org.allbinary.logic", "class", jhas_JcStdUtil, jdisp_JcStdUtil, jnewi_JcStdUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcStdUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcStdUtil, Q_f__EMPTY__VECTOR, JNULL)
+    jr_add_slot(mut rt, K_JcStdUtil, Q_f__NULL__TABLE, JNULL)
+    jr_add_slot(mut rt, K_JcStdUtil, Q_f__NULL__MAP, JNULL)
+    jr_link(mut rt, K_JcStdUtil)
+    K_JcStdUtil
+}
+fn jss_JcStdUtil(mut rt: Rt) {
+    let _ = s_JcStdUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcStdUtil(mut rt: Rt) -> JV {
+    s_JcStdUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcStdUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcStdUtil_0 => true
+        Z_jm__createStack_0 => true
+        Z_jm__createVector_0 => true
+        Z_jm__createHashtable_0 => true
+        Z_jm__createHashMap_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcStdUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcStdUtil_0 => i_JcStdUtil_m_jinit__JcStdUtil_0(mut rt, jthis)
+        Z_jm__createStack_0 => i_JcStdUtil_m_jm__createStack_0(mut rt, jthis)
+        Z_jm__createVector_0 => i_JcStdUtil_m_jm__createVector_0(mut rt, jthis)
+        Z_jm__createHashtable_0 => i_JcStdUtil_m_jm__createHashtable_0(mut rt, jthis)
+        Z_jm__createHashMap_0 => i_JcStdUtil_m_jm__createHashMap_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcStdUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcStdUtil] {
+        rt.ci[K_JcStdUtil] = true
+        jt1 = s_JcStdUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcStdUtil][X_JcStdUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcStdUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStdUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcStdUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcStdUtil, false)
+    jdz = i_JcStdUtil_m_jinit__JcStdUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStdUtil_m_jinit__JcStdUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__createVector_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__EMPTY__VECTOR, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__createHashtable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__NULL__TABLE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__createHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__NULL__MAP, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcStdUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStdUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcStdUtil][X_JcStdUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcStdUtil_m_jm__createStack_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcABStack_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStdUtil_m_jm__createVector_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcABVector_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStdUtil_m_jm__createHashtable_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcABHashtable_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStdUtil_m_jm__createHashMap_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcABHashMap_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

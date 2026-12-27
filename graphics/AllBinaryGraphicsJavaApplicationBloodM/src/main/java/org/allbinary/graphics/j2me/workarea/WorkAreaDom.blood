@@ -1,0 +1,215 @@
+// Generated Code Do Not Modify
+
+//@class JcWorkAreaDom class
+//@sel Z_jinit__JcWorkAreaDom_1
+//@sel Z_jm__getName_0
+//@sel Z_jm__getCanvasNodes_0
+//@fld Q_f__name
+//@fld Q_f__canvasNodeList
+const X_JcWorkAreaDom_f_WORKAREA: u64 = 0
+const X_JcWorkAreaDom_f_NAME: u64 = 1
+const X_JcWorkAreaDom_f_FRAMES: u64 = 2
+fn jsd_JcWorkAreaDom(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcWorkAreaDom] = jsv
+}
+fn jdesc_JcWorkAreaDom(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcWorkAreaDom] {
+        return K_JcWorkAreaDom
+    }
+    jr_desc_new(mut rt, K_JcWorkAreaDom, "JcWorkAreaDom", "org.allbinary.graphics.j2me.workarea", "class", jhas_JcWorkAreaDom, jdisp_JcWorkAreaDom, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcWorkAreaDom, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcWorkAreaDom, Q_f__name, JNULL)
+    jr_add_slot(mut rt, K_JcWorkAreaDom, Q_f__canvasNodeList, JNULL)
+    jr_link(mut rt, K_JcWorkAreaDom)
+    K_JcWorkAreaDom
+}
+fn jss_JcWorkAreaDom(mut rt: Rt) {
+    let _ = s_JcWorkAreaDom_m_jclinit_0(mut rt)
+}
+fn jhas_JcWorkAreaDom(s: i64) -> bool {
+    match s {
+        Z_jinit__JcWorkAreaDom_1 => true
+        Z_jm__getName_0 => true
+        Z_jm__getCanvasNodes_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcWorkAreaDom(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcWorkAreaDom_1 => i_JcWorkAreaDom_m_jinit__JcWorkAreaDom_1(mut rt, jthis, a[0])
+        Z_jm__getName_0 => i_JcWorkAreaDom_m_jm__getName_0(mut rt, jthis)
+        Z_jm__getCanvasNodes_0 => i_JcWorkAreaDom_m_jm__getCanvasNodes_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcWorkAreaDom_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcWorkAreaDom] {
+        rt.ci[K_JcWorkAreaDom] = true
+        jt1 = jr_s(mut rt, "workArea")
+        rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_WORKAREA] = jt1
+        jt1 = jr_s(mut rt, "name")
+        rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_NAME] = jt1
+        jt1 = jr_s(mut rt, "frames")
+        rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_FRAMES] = jt1
+    }
+    JNULL
+}
+fn s_JcWorkAreaDom_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__document: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcWorkAreaDom_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcWorkAreaDom_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcWorkAreaDom, false)
+    jdz = i_JcWorkAreaDom_m_jinit__JcWorkAreaDom_1(mut rt, jt1, v_l__document)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcWorkAreaDom_m_jinit__JcWorkAreaDom_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__document: JV = a1
+    let (v_l__workAreaNodeList, v_l__numberOfworkAreas, v_l__numberOfNodes, v_l__nameNode, v_l__nameTextNode, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_WORKAREA]
+    jt2 = jr_send(mut rt, v_l__document, Z_jm__getElementsByTagName_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__workAreaNodeList = jt2
+    if !jr_jeq(mut rt, v_l__workAreaNodeList, JNULL) {
+        jt1 = jr_send(mut rt, v_l__workAreaNodeList, Z_jm__getLength_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__numberOfworkAreas = jt1
+        if jr_jeq(mut rt, v_l__numberOfworkAreas, jI(1)) {
+            jt1 = jr_send(mut rt, v_l__workAreaNodeList, Z_jm__getLength_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__numberOfNodes = jt1
+            jt1 = s_JcDomHelper_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_NAME]
+            jt3 = jr_send(mut rt, v_l__workAreaNodeList, Z_jm__item_1, [jI(0)])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt3, Z_jm__getChildNodes_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt1, Z_jm__searchNodeList_2, [jt2, jt4])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__nameNode = jt5
+            jt1 = jr_send(mut rt, v_l__nameNode, Z_jm__getFirstChild_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__nameTextNode = jt1
+            jt1 = jr_send(mut rt, v_l__nameTextNode, Z_jm__getNodeValue_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__name, jt1)
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_s(mut rt, "Wrong Number of WorkAreas: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__numberOfworkAreas)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = s_JcException_m_jnew_1(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt5)
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = s_JcDomHelper_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_FRAMES]
+        jt3 = jr_send(mut rt, v_l__workAreaNodeList, Z_jm__item_1, [jI(0)])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__getChildNodes_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__getChildrenWithoutTextNodes_2, [jt2, jt4])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__canvasNodeList, jt5)
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_s(mut rt, "workArea Node Not Found")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcWorkAreaDom_m_jm__getName_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__name)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcWorkAreaDom_m_jm__getCanvasNodes_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__canvasNodeList)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

@@ -1,0 +1,742 @@
+// Generated Code Do Not Modify
+
+//@class JcImageCacheBase class
+//@sel Z_jinit__JcImageCacheBase_0
+//@sel Z_jm__getImage_1
+//@sel Z_jm__releaseAll_0
+//@sel Z_jm__getIndexWH_2
+//@sel Z_jm__getFromAvailable_3
+//@sel Z_jm__get_3
+//@sel Z_jm__getWithKey_1
+//@sel Z_jm__createImage_3
+//@sel Z_jm__createImageFromInputStream_2
+//@sel Z_jm__toString_0
+//@sel Z_jm__getHashtableP_0
+//@sel Z_jm__init_1
+//@sel Z_jm__initProgress_0
+//@fld Q_f__logUtil
+//@fld Q_f__imageFactory
+//@fld Q_f__hashtable
+//@fld Q_f__SIZE
+//@fld Q_f__widths
+//@fld Q_f__heights
+//@fld Q_f__listOfList
+//@fld Q_f__availableListOfList
+//@fld Q_f__volume
+//@fld Q_f__nextIndex
+fn jsd_JcImageCacheBase(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcImageCacheBase] = jsv
+}
+fn jdesc_JcImageCacheBase(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImageCacheBase] {
+        return K_JcImageCacheBase
+    }
+    jr_desc_new(mut rt, K_JcImageCacheBase, "JcImageCacheBase", "org.allbinary.image", "class", jhas_JcImageCacheBase, jdisp_JcImageCacheBase, jnewi_JcImageCacheBase)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcImageCacheBase, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__imageFactory, JNULL)
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__hashtable, JNULL)
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__SIZE, jI(0))
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__widths, JNULL)
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__heights, JNULL)
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__listOfList, JNULL)
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__availableListOfList, JNULL)
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__volume, jI(0))
+    jr_add_slot(mut rt, K_JcImageCacheBase, Q_f__nextIndex, jI(0))
+    jr_link(mut rt, K_JcImageCacheBase)
+    K_JcImageCacheBase
+}
+fn jss_JcImageCacheBase(mut rt: Rt) {
+    let _ = s_JcImageCacheBase_m_jclinit_0(mut rt)
+}
+fn jnewi_JcImageCacheBase(mut rt: Rt) -> JV {
+    s_JcImageCacheBase_m_jnew_0(mut rt)
+}
+fn jhas_JcImageCacheBase(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImageCacheBase_0 => true
+        Z_jm__getImage_1 => true
+        Z_jm__releaseAll_0 => true
+        Z_jm__getIndexWH_2 => true
+        Z_jm__getFromAvailable_3 => true
+        Z_jm__get_3 => true
+        Z_jm__getWithKey_1 => true
+        Z_jm__createImage_3 => true
+        Z_jm__createImageFromInputStream_2 => true
+        Z_jm__toString_0 => true
+        Z_jm__getHashtableP_0 => true
+        Z_jm__init_1 => true
+        Z_jm__initProgress_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcImageCacheBase(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImageCacheBase_0 => i_JcImageCacheBase_m_jinit__JcImageCacheBase_0(mut rt, jthis)
+        Z_jm__getImage_1 => i_JcImageCacheBase_m_jm__getImage_1(mut rt, jthis, a[0])
+        Z_jm__releaseAll_0 => i_JcImageCacheBase_m_jm__releaseAll_0(mut rt, jthis)
+        Z_jm__getIndexWH_2 => i_JcImageCacheBase_m_jm__getIndexWH_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getFromAvailable_3 => i_JcImageCacheBase_m_jm__getFromAvailable_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__get_3 => i_JcImageCacheBase_m_jm__get_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getWithKey_1 => i_JcImageCacheBase_m_jm__getWithKey_1(mut rt, jthis, a[0])
+        Z_jm__createImage_3 => i_JcImageCacheBase_m_jm__createImage_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__createImageFromInputStream_2 => i_JcImageCacheBase_m_jm__createImageFromInputStream_2(mut rt, jthis, a[0], a[1])
+        Z_jm__toString_0 => i_JcImageCacheBase_m_jm__toString_0(mut rt, jthis)
+        Z_jm__getHashtableP_0 => i_JcImageCacheBase_m_jm__getHashtableP_0(mut rt, jthis)
+        Z_jm__init_1 => i_JcImageCacheBase_m_jm__init_1(mut rt, jthis, a[0])
+        Z_jm__initProgress_0 => i_JcImageCacheBase_m_jm__initProgress_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImageCacheBase_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcImageCacheBase] {
+        rt.ci[K_JcImageCacheBase] = true
+    }
+    JNULL
+}
+fn s_JcImageCacheBase_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageCacheBase_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImageCacheBase_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImageCacheBase, false)
+    jdz = i_JcImageCacheBase_m_jinit__JcImageCacheBase_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageCacheBase_m_jinit__JcImageCacheBase_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcImageFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageFactory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashtable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__hashtable, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__SIZE, jI(128))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__SIZE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__widths, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__SIZE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__heights, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__SIZE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__listOfList, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__SIZE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__availableListOfList, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__volume, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__nextIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__listOfList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt3
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_ge(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__listOfList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(-1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__availableListOfList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt3
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_ge(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__availableListOfList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(-1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__getImage_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__resourceId: JV = a1
+    let (v_l__imageCanBeNull, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__hashtable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__resourceId])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__imageCanBeNull = jt2
+    if jr_jeq(mut rt, v_l__imageCanBeNull, JNULL) {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
+        return jt1
+    }
+    return v_l__imageCanBeNull
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__releaseAll_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__index, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__listOfList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt3
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_ge(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__availableListOfList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__clear_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__availableListOfList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__listOfList)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_aget(mut rt, jt3, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt2, Z_jm__addAllList_1, [jt4])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(-1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "ImageCache: ")
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jthis, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt4, Z_jm__append_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_s(mut rt, "releaseAll")
+    jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__getIndexWH_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__width: JV = a1
+    let v_l__height: JV = a2
+    let (v_l__foundIndex, v_l__size, v_l__index, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    v_l__foundIndex = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__widths)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt2
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__widths)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_jeq(mut rt, jt2, v_l__width)
+        if jb1 {
+            jt3 = jr_getf(mut rt, jthis, Q_f__heights)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_aget(mut rt, jt3, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_jeq(mut rt, jt4, v_l__height)
+        }
+        if jb1 {
+            v_l__foundIndex = v_l__index
+            return v_l__foundIndex
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__foundIndex
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__getFromAvailable_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__foundIndex: JV = a1
+    let v_l__width: JV = a2
+    let v_l__height: JV = a3
+    let (v_l__list, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, v_l__foundIndex, jt1) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__availableListOfList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__foundIndex)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt3, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_getf(mut rt, jthis, Q_f__availableListOfList)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__foundIndex)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__list = jt2
+            jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_sub_i(mut rt, jt1, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__list, Z_jm__removeAt_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            return jt3
+        }
+    }
+    jss_JcNullImage(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
+    return jt1
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__get_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__caller: JV = a1
+    let v_l__width: JV = a2
+    let v_l__height: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRuntimeException_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__getWithKey_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__key: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRuntimeException_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__createImage_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__caller: JV = a1
+    let v_l__width: JV = a2
+    let v_l__height: JV = a3
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__imageFactory)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createImage_3, [v_l__caller, v_l__width, v_l__height])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__createImageFromInputStream_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__key: JV = a1
+    let v_l__inputStream: JV = a2
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__imageFactory)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createImageFromInputStream_2, [v_l__key, v_l__inputStream])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, v_l__index, v_l__width, v_l__height, v_l__total, v_l__totalAvailable, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__nextIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_i(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt2
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_ge(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__widths)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__width = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__heights)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__height = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__listOfList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__total = jt3
+        jt1 = jr_getf(mut rt, jthis, Q_f__availableListOfList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__totalAvailable = jt3
+        jt1 = jr_s(mut rt, " w: ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__width])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, " h: ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__height])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__TOTAL__LABEL)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__total])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, " available: ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__totalAvailable])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(-1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__getHashtableP_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__hashtable)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__init_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__image: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcImageCacheBase_m_jm__initProgress_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+

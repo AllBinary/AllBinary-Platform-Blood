@@ -1,0 +1,82 @@
+// Generated Code Do Not Modify
+
+//@class JcCheckType class
+//@sel Z_jinit__JcCheckType_0
+//@fld Q_f__types
+fn jsd_JcCheckType(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCheckType] = jsv
+}
+fn jdesc_JcCheckType(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCheckType] {
+        return K_JcCheckType
+    }
+    jr_desc_new(mut rt, K_JcCheckType, "JcCheckType", "org.allbinary.business.user.commerce.money.payment.types", "class", jhas_JcCheckType, jdisp_JcCheckType, jnewi_JcCheckType)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcCheckType, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCheckType, Q_f__types, JNULL)
+    jr_link(mut rt, K_JcCheckType)
+    K_JcCheckType
+}
+fn jss_JcCheckType(mut rt: Rt) {
+    let _ = s_JcCheckType_m_jclinit_0(mut rt)
+}
+fn jnewi_JcCheckType(mut rt: Rt) -> JV {
+    s_JcCheckType_m_jnew_0(mut rt)
+}
+fn jhas_JcCheckType(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCheckType_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcCheckType(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCheckType_0 => i_JcCheckType_m_jinit__JcCheckType_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCheckType_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcCheckType] {
+        rt.ci[K_JcCheckType] = true
+    }
+    JNULL
+}
+fn s_JcCheckType_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCheckType_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCheckType_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCheckType, false)
+    jdz = i_JcCheckType_m_jinit__JcCheckType_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCheckType_m_jinit__JcCheckType_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Check")
+    jt2 = jr_s(mut rt, "Money Order")
+    jt3 = jr_s(mut rt, "Cashiers Check")
+    jt4 = jr_arr(mut rt, [jt1, jt2, jt3])
+    jdz = jr_setf(mut rt, jthis, Q_f__types, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,665 @@
+// Generated Code Do Not Modify
+
+//@class JcHorizontaRotationManeuverAI class
+//@sel Z_jinit__JcHorizontaRotationManeuverAI_2
+//@sel Z_jm__transition_0
+//@sel Z_jm__processAI_1
+//@sel Z_jm__reverse_0
+//@sel Z_jm__accelerate_0
+//@sel Z_jm__drop_0
+//@sel Z_jm__getId_0
+//@fld Q_f__circularIndexUtil
+//@fld Q_f__currentSpeedDivisor
+//@fld Q_f__rotationAnimationInterface
+//@fld Q_f__baseVelocityInterface
+//@fld Q_f__velocityInterface
+fn jsd_JcHorizontaRotationManeuverAI(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcHorizontaRotationManeuverAI] = jsv
+}
+fn jdesc_JcHorizontaRotationManeuverAI(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcHorizontaRotationManeuverAI] {
+        return K_JcHorizontaRotationManeuverAI
+    }
+    jr_desc_new(mut rt, K_JcHorizontaRotationManeuverAI, "JcHorizontaRotationManeuverAI", "org.allbinary.game.ag.ai", "class", jhas_JcHorizontaRotationManeuverAI, jdisp_JcHorizontaRotationManeuverAI, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBasicAI(mut rt)
+    jr_set_super(mut rt, K_JcHorizontaRotationManeuverAI, jsup)
+    jr_add_interface_name(mut rt, K_JcHorizontaRotationManeuverAI, "JcArtificialIntelligenceTransitionInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcHorizontaRotationManeuverAI, Q_f__circularIndexUtil, JNULL)
+    jr_add_slot(mut rt, K_JcHorizontaRotationManeuverAI, Q_f__currentSpeedDivisor, jI(0))
+    jr_add_slot(mut rt, K_JcHorizontaRotationManeuverAI, Q_f__rotationAnimationInterface, JNULL)
+    jr_add_slot(mut rt, K_JcHorizontaRotationManeuverAI, Q_f__baseVelocityInterface, JNULL)
+    jr_add_slot(mut rt, K_JcHorizontaRotationManeuverAI, Q_f__velocityInterface, JNULL)
+    jr_link(mut rt, K_JcHorizontaRotationManeuverAI)
+    K_JcHorizontaRotationManeuverAI
+}
+fn jss_JcHorizontaRotationManeuverAI(mut rt: Rt) {
+    let _ = s_JcHorizontaRotationManeuverAI_m_jclinit_0(mut rt)
+}
+fn jhas_JcHorizontaRotationManeuverAI(s: i64) -> bool {
+    match s {
+        Z_jinit__JcHorizontaRotationManeuverAI_2 => true
+        Z_jm__transition_0 => true
+        Z_jm__processAI_1 => true
+        Z_jm__reverse_0 => true
+        Z_jm__accelerate_0 => true
+        Z_jm__drop_0 => true
+        Z_jm__getId_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcHorizontaRotationManeuverAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcHorizontaRotationManeuverAI_2 => i_JcHorizontaRotationManeuverAI_m_jinit__JcHorizontaRotationManeuverAI_2(mut rt, jthis, a[0], a[1])
+        Z_jm__transition_0 => i_JcHorizontaRotationManeuverAI_m_jm__transition_0(mut rt, jthis)
+        Z_jm__processAI_1 => i_JcHorizontaRotationManeuverAI_m_jm__processAI_1(mut rt, jthis, a[0])
+        Z_jm__reverse_0 => i_JcHorizontaRotationManeuverAI_m_jm__reverse_0(mut rt, jthis)
+        Z_jm__accelerate_0 => i_JcHorizontaRotationManeuverAI_m_jm__accelerate_0(mut rt, jthis)
+        Z_jm__drop_0 => i_JcHorizontaRotationManeuverAI_m_jm__drop_0(mut rt, jthis)
+        Z_jm__getId_0 => i_JcHorizontaRotationManeuverAI_m_jm__getId_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcHorizontaRotationManeuverAI_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcHorizontaRotationManeuverAI] {
+        rt.ci[K_JcHorizontaRotationManeuverAI] = true
+        jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcHorizontaRotationManeuverAI_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayerInterface: JV = a1
+    let v_l__gameInput: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHorizontaRotationManeuverAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcHorizontaRotationManeuverAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcHorizontaRotationManeuverAI, false)
+    jdz = i_JcHorizontaRotationManeuverAI_m_jinit__JcHorizontaRotationManeuverAI_2(mut rt, jt1, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHorizontaRotationManeuverAI_m_jinit__JcHorizontaRotationManeuverAI_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayerInterface: JV = a1
+    let v_l__gameInput: JV = a2
+    let (v_l__rotationAnimationInterfaceCompositeInterface, v_l__velocityInterfaceCompositeInterface, v_l__rotationAnimationInterface, v_l__angleIncrementInfo, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBasicAI_m_jinit__JcBasicAI_2(mut rt, jthis, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcInteger(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
+    jt2 = s_JcCircularIndexUtil_m_jm__createInstanceAt_2(mut rt, jI(10), jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__circularIndexUtil, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentSpeedDivisor, jI(5))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__rotationAnimationInterfaceCompositeInterface = jt1
+    jt1 = jr_send(mut rt, v_l__rotationAnimationInterfaceCompositeInterface, Z_jm__getRotationAnimationInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__rotationAnimationInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__velocityInterfaceCompositeInterface = jt1
+    jt1 = jr_send(mut rt, v_l__velocityInterfaceCompositeInterface, Z_jm__getVelocityProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__baseVelocityInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__baseVelocityInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__velocityInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__rotationAnimationInterface)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__rotationAnimationInterface = jt1
+    jt1 = jr_send(mut rt, v_l__rotationAnimationInterface, Z_jm__getAngleInfoP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAngleIncrementInfo_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__angleIncrementInfo = jt2
+    jt1 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__RIGHT__FRAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__rotationAnimationInterfaceCompositeInterface, Z_jm__setFrame_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHorizontaRotationManeuverAI_m_jm__transition_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__rotationAnimationInterface, v_l__angleIncrementInfo, v_l__rotationAnimationInterfaceCompositeInterface, v_l__allbinaryLayer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__rotationAnimationInterface)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__rotationAnimationInterface = jt1
+    jt1 = jr_send(mut rt, v_l__rotationAnimationInterface, Z_jm__getAngleInfoP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAngleIncrementInfo_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__angleIncrementInfo = jt2
+    jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__rotationAnimationInterfaceCompositeInterface = jt1
+    jt1 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__RIGHT__FRAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__rotationAnimationInterfaceCompositeInterface, Z_jm__setFrame_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__allbinaryLayer = jt1
+    jt1 = jr_send(mut rt, v_l__allbinaryLayer, Z_jm__getXP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__allbinaryLayer, Z_jm__getZP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__allbinaryLayer, Z_jm__setPosition_3, [jt1, jI(1), jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHorizontaRotationManeuverAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryLayerManager: JV = a1
+    let (v_l__rotationAnimationInterface, v_l__angleIncrementInfo, v_l__frame, v_l__ownerLayerInterface, v_l__displayInfo, v_l__index, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__allBinaryLayerManager, JNULL) && !(jr_inst(mut rt, v_l__allBinaryLayerManager, "JcAllBinaryLayerManager"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processAI_1, [v_l__allBinaryLayerManager])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__rotationAnimationInterface)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__rotationAnimationInterface = jt1
+    jt1 = jr_send(mut rt, v_l__rotationAnimationInterface, Z_jm__getAngleInfoP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAngleIncrementInfo_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__angleIncrementInfo = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__rotationAnimationInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getFrame_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__frame = jt2
+    jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__ownerLayerInterface = jt1
+    jt1 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getXP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_le(mut rt, jt3, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jb2 = jb1
+    if jb2 {
+        jt4 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__LEFT__FRAME)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__intValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_jeq(mut rt, v_l__frame, jt5)
+    }
+    if jb2 {
+        jt1 = jr_send(mut rt, jthis, Z_jm__reverse_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__drop_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = s_JcDisplayInfoSingleton_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__displayInfo = jt1
+    jt1 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getX2_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__displayInfo, Z_jm__getLastWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jb2 = jb1
+    if jb2 {
+        jt5 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__RIGHT__FRAME)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt5, Z_jm__intValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_jeq(mut rt, v_l__frame, jt6)
+    }
+    if jb2 {
+        jt1 = jr_send(mut rt, jthis, Z_jm__reverse_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__accelerate_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__drop_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__circularIndexUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getIndex_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentSpeedDivisor)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_rem_i(mut rt, v_l__index, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_jeq(mut rt, jt2, jI(0))
+    if jb1 {
+        jt3 = jr_op_rem_i(mut rt, v_l__index, jI(2))
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_jeq(mut rt, jt3, jI(0))
+    }
+    if jb1 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
+        jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processKeyAI_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__velocityInterface)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__velocityInterface)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getMaxForwardVelocity_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__currentSpeedDivisor)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_op_div_i(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt1, Z_jm__limitMaxXYVelocity_1, [jt5])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__circularIndexUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__next_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__LEFT__FRAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, v_l__frame, jt2) {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM0]
+        jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processKeyAI_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__RIGHT__FRAME)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__frame, jt2) {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__POUND]
+            jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processKeyAI_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcHorizontaRotationManeuverAI_m_jm__reverse_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__rotationAnimationInterface, v_l__angleIncrementInfo, v_l__frame, v_l__rotationAnimationInterfaceCompositeInterface, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__rotationAnimationInterface)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__rotationAnimationInterface = jt1
+    jt1 = jr_send(mut rt, v_l__rotationAnimationInterface, Z_jm__getAngleInfoP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAngleIncrementInfo_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__angleIncrementInfo = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__rotationAnimationInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getFrame_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__frame = jt2
+    jt1 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__LEFT__FRAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, v_l__frame, jt2) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__rotationAnimationInterfaceCompositeInterface = jt1
+        jt1 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__RIGHT__FRAME)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__rotationAnimationInterfaceCompositeInterface, Z_jm__setFrame_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__baseVelocityInterface)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__zero_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__RIGHT__FRAME)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__frame, jt2) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__rotationAnimationInterfaceCompositeInterface = jt1
+            jt1 = jr_getf(mut rt, v_l__angleIncrementInfo, Q_f__LEFT__FRAME)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__rotationAnimationInterfaceCompositeInterface, Z_jm__setFrame_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__baseVelocityInterface)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__zero_0, [])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcHorizontaRotationManeuverAI_m_jm__accelerate_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jb1, jbk, jdz): (JV, bool, i64, JV) = (JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentSpeedDivisor)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_incf(mut rt, jthis, Q_f__currentSpeedDivisor, 'i', jI(-1), false)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcHorizontaRotationManeuverAI_m_jm__drop_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__displayInfo, v_l__ownerLayerInterface, v_l__y, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcDisplayInfoSingleton_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__displayInfo = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__ownerLayerInterface = jt1
+    jt1 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getYP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__y = jt1
+    jt1 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getY2_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__displayInfo, Z_jm__getLastHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        v_l__y = jI(0)
+    } else {
+        jt1 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, jt1, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_add_i(mut rt, v_l__y, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__y = jt3
+    }
+    jt1 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getXP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getZP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__setPosition_3, [jt1, v_l__y, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHorizontaRotationManeuverAI_m_jm__getId_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jss_JcArtificialIntelligence(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcArtificialIntelligence][X_JcArtificialIntelligence_f_AI__ID]
+    return jt1
+    JNULL
+}
+

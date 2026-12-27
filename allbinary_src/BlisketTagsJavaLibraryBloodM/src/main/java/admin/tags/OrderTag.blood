@@ -1,0 +1,474 @@
+// Generated Code Do Not Modify
+
+//@class JcOrderTag class
+//@sel Z_jinit__JcOrderTag_0
+//@sel Z_jm__setCommand_1
+//@sel Z_jm__setStoreName_1
+//@sel Z_jm__process_0
+//@sel Z_jm__setPaymentGateway_0
+//@sel Z_jm__doStartTag_0
+//@fld Q_f__logUtil
+//@fld Q_f__command
+//@fld Q_f__storeName
+//@fld Q_f__propertiesHashMap
+fn jsd_JcOrderTag(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcOrderTag] = jsv
+}
+fn jdesc_JcOrderTag(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcOrderTag] {
+        return K_JcOrderTag
+    }
+    jr_desc_new(mut rt, K_JcOrderTag, "JcOrderTag", "admin.tags", "class", jhas_JcOrderTag, jdisp_JcOrderTag, jnewi_JcOrderTag)
+    let jsup: u64 = jdesc_JcCustomTagSupport(mut rt)
+    jr_set_super(mut rt, K_JcOrderTag, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcOrderTag, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcOrderTag, Q_f__command, JNULL)
+    jr_add_slot(mut rt, K_JcOrderTag, Q_f__storeName, JNULL)
+    jr_add_slot(mut rt, K_JcOrderTag, Q_f__propertiesHashMap, JNULL)
+    jr_link(mut rt, K_JcOrderTag)
+    K_JcOrderTag
+}
+fn jss_JcOrderTag(mut rt: Rt) {
+    let _ = s_JcOrderTag_m_jclinit_0(mut rt)
+}
+fn jnewi_JcOrderTag(mut rt: Rt) -> JV {
+    s_JcOrderTag_m_jnew_0(mut rt)
+}
+fn jhas_JcOrderTag(s: i64) -> bool {
+    match s {
+        Z_jinit__JcOrderTag_0 => true
+        Z_jm__setCommand_1 => true
+        Z_jm__setStoreName_1 => true
+        Z_jm__process_0 => true
+        Z_jm__setPaymentGateway_0 => true
+        Z_jm__doStartTag_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcOrderTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcOrderTag_0 => i_JcOrderTag_m_jinit__JcOrderTag_0(mut rt, jthis)
+        Z_jm__setCommand_1 => i_JcOrderTag_m_jm__setCommand_1(mut rt, jthis, a[0])
+        Z_jm__setStoreName_1 => i_JcOrderTag_m_jm__setStoreName_1(mut rt, jthis, a[0])
+        Z_jm__process_0 => i_JcOrderTag_m_jm__process_0(mut rt, jthis)
+        Z_jm__setPaymentGateway_0 => i_JcOrderTag_m_jm__setPaymentGateway_0(mut rt, jthis)
+        Z_jm__doStartTag_0 => i_JcOrderTag_m_jm__doStartTag_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcOrderTag_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcOrderTag] {
+        rt.ci[K_JcOrderTag] = true
+        jt1 = s_JcCustomTagSupport_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcOrderTag_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcOrderTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcOrderTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcOrderTag, false)
+    jdz = i_JcOrderTag_m_jinit__JcOrderTag_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcOrderTag_m_jinit__JcOrderTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcCustomTagSupport_m_jinit__JcCustomTagSupport_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOrderTag_m_jm__setCommand_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__command: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__command, v_l__command)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOrderTag_m_jm__setStoreName_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__storeName, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOrderTag_m_jm__process_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__anyType, v_l__helperClass, v_l__method, v_l__result, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcOrderHelperFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__propertiesHashMap)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__pageContext)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        v_l__anyType = jt4
+        jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__helperClass = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__PROCESS)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__helperClass, Z_jm__getMethod_2, [jt2, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__method = jt3
+        jt1 = jr_send(mut rt, v_l__method, Z_jm__invoke_2, [v_l__anyType, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__result = jt1
+        return v_l__result
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to Process Order: ")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_getf(mut rt, jt4, Q_f__PROCESS)
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt5, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOrderTag_m_jm__setPaymentGateway_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__anyType, v_l__addressHelperClass, v_l__method, v_l__result, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcOrderHelperFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__propertiesHashMap)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__pageContext)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        v_l__anyType = jt4
+        jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__addressHelperClass = jt1
+        jt1 = jr_s(mut rt, "setPaymentGateway")
+        jt2 = jr_send(mut rt, v_l__addressHelperClass, Z_jm__getMethod_2, [jt1, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__method = jt2
+        jt1 = jr_send(mut rt, v_l__method, Z_jm__invoke_2, [v_l__anyType, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__result = jt1
+        return v_l__result
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to setPaymentGateway for Order")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "setPaymentGateway()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOrderTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__command)
+        if rt.xp {
+            break
+        }
+        if !jr_jeq(mut rt, jt1, JNULL) {
+            jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+            if rt.xp {
+                break
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__propertiesHashMap, jt2)
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__propertiesHashMap)
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcStoreFrontData_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__NAME)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__storeName)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_send(mut rt, jt1, Z_jm__put_2, [jt3, jt4])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__command)
+            if rt.xp {
+                break
+            }
+            jss_JcGLOBALS2(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_PROCESS]
+            jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, jt3, jI(0)) {
+                jt1 = jr_send(mut rt, jthis, Z_jm__process_0, [])
+                if rt.xp {
+                    break
+                }
+            } else {
+                jt1 = jr_getf(mut rt, jthis, Q_f__command)
+                if rt.xp {
+                    break
+                }
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
+                jt3 = jr_send(mut rt, jt2, Z_jm__toString_0, [])
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt3])
+                if rt.xp {
+                    break
+                }
+                if jr_jeq(mut rt, jt4, jI(0)) {
+                    jt1 = jr_send(mut rt, jthis, Z_jm__setPaymentGateway_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    if jr_jeq(mut rt, jt1, jB(true)) {
+                        jss_JcTagSupport(mut rt)
+                        if rt.xp {
+                            break
+                        }
+                        jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_EVAL__BODY__INCLUDE]
+                        return jt1
+                    }
+                }
+            }
+        }
+        jss_JcTagSupport(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_SKIP__BODY]
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcCustomTagSupport(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
+            return jt1
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcCustomTagSupport(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
+            return jt1
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

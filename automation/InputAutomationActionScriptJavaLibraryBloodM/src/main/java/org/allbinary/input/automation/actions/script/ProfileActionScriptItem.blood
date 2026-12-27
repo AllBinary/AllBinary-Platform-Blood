@@ -1,0 +1,391 @@
+// Generated Code Do Not Modify
+
+//@class JcProfileActionScriptItem class
+//@sel Z_jinit__JcProfileActionScriptItem_2
+//@sel Z_jinit__JcProfileActionScriptItem_1
+//@sel Z_jm__init_0
+//@sel Z_jm__process_1
+//@sel Z_jm__getJPopupMenu_0
+//@sel Z_jm__showDialog_0
+//@sel Z_jm__actionPerformed_1
+//@sel Z_jm__setJPopupMenu_1
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__jPopupMenu
+const X_JcProfileActionScriptItem_f_EDIT: u64 = 0
+const X_JcProfileActionScriptItem_f_DELETE: u64 = 1
+const X_JcProfileActionScriptItem_f_NEW__CONDITION: u64 = 2
+const X_JcProfileActionScriptItem_f_NEW__INPUT: u64 = 3
+const X_JcProfileActionScriptItem_f_NEW__OUTPUT: u64 = 4
+const X_JcProfileActionScriptItem_f_NEW__COLOR__AT: u64 = 5
+const X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL: u64 = 6
+const X_JcProfileActionScriptItem_f_NEW__ALWAYS: u64 = 7
+const X_JcProfileActionScriptItem_f_NEW__KEY__INPUT: u64 = 8
+const X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT: u64 = 9
+const X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT: u64 = 10
+const X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT: u64 = 11
+fn jsd_JcProfileActionScriptItem(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcProfileActionScriptItem] = jsv
+}
+fn jdesc_JcProfileActionScriptItem(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcProfileActionScriptItem] {
+        return K_JcProfileActionScriptItem
+    }
+    jr_desc_new(mut rt, K_JcProfileActionScriptItem, "JcProfileActionScriptItem", "org.allbinary.input.automation.actions.script", "class", jhas_JcProfileActionScriptItem, jdisp_JcProfileActionScriptItem, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcDefaultMutableTreeNode(mut rt)
+    jr_set_super(mut rt, K_JcProfileActionScriptItem, jsup)
+    jr_add_interface_name(mut rt, K_JcProfileActionScriptItem, "JcProfileActionScriptItemInterface")
+    jr_add_interface_name(mut rt, K_JcProfileActionScriptItem, "JcActionListener")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcProfileActionScriptItem, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcProfileActionScriptItem, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcProfileActionScriptItem, Q_f__jPopupMenu, JNULL)
+    jr_link(mut rt, K_JcProfileActionScriptItem)
+    K_JcProfileActionScriptItem
+}
+fn jss_JcProfileActionScriptItem(mut rt: Rt) {
+    let _ = s_JcProfileActionScriptItem_m_jclinit_0(mut rt)
+}
+fn jhas_JcProfileActionScriptItem(s: i64) -> bool {
+    match s {
+        Z_jinit__JcProfileActionScriptItem_2 => true
+        Z_jinit__JcProfileActionScriptItem_1 => true
+        Z_jm__init_0 => true
+        Z_jm__process_1 => true
+        Z_jm__getJPopupMenu_0 => true
+        Z_jm__showDialog_0 => true
+        Z_jm__actionPerformed_1 => true
+        Z_jm__setJPopupMenu_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcProfileActionScriptItem(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcProfileActionScriptItem_2 => i_JcProfileActionScriptItem_m_jinit__JcProfileActionScriptItem_2(mut rt, jthis, a[0], a[1])
+        Z_jinit__JcProfileActionScriptItem_1 => i_JcProfileActionScriptItem_m_jinit__JcProfileActionScriptItem_1(mut rt, jthis, a[0])
+        Z_jm__init_0 => i_JcProfileActionScriptItem_m_jm__init_0(mut rt, jthis)
+        Z_jm__process_1 => i_JcProfileActionScriptItem_m_jm__process_1(mut rt, jthis, a[0])
+        Z_jm__getJPopupMenu_0 => i_JcProfileActionScriptItem_m_jm__getJPopupMenu_0(mut rt, jthis)
+        Z_jm__showDialog_0 => i_JcProfileActionScriptItem_m_jm__showDialog_0(mut rt, jthis)
+        Z_jm__actionPerformed_1 => i_JcProfileActionScriptItem_m_jm__actionPerformed_1(mut rt, jthis, a[0])
+        Z_jm__setJPopupMenu_1 => i_JcProfileActionScriptItem_m_jm__setJPopupMenu_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcProfileActionScriptItem_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcProfileActionScriptItem] {
+        rt.ci[K_JcProfileActionScriptItem] = true
+        jt1 = s_JcDefaultMutableTreeNode_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "Edit")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_EDIT] = jt1
+        jt1 = jr_s(mut rt, "Delete")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_DELETE] = jt1
+        jt1 = jr_s(mut rt, "New Condition")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__CONDITION] = jt1
+        jt1 = jr_s(mut rt, "New Input")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__INPUT] = jt1
+        jt1 = jr_s(mut rt, "New Output")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__OUTPUT] = jt1
+        jt1 = jr_s(mut rt, "Color At")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__COLOR__AT] = jt1
+        jt1 = jr_s(mut rt, "Time Interval")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL] = jt1
+        jt1 = jr_s(mut rt, "Always On/Off")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__ALWAYS] = jt1
+        jt1 = jr_s(mut rt, "Key")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__KEY__INPUT] = jt1
+        jt1 = jr_s(mut rt, "Mouse")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT] = jt1
+        jt1 = jr_s(mut rt, "Joystick")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT] = jt1
+        jt1 = jr_s(mut rt, "Image")
+        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT] = jt1
+    }
+    JNULL
+}
+fn s_JcProfileActionScriptItem_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__label: JV = a1
+    let v_l__node: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcProfileActionScriptItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcProfileActionScriptItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcProfileActionScriptItem, false)
+    jdz = i_JcProfileActionScriptItem_m_jinit__JcProfileActionScriptItem_2(mut rt, jt1, v_l__label, v_l__node)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcProfileActionScriptItem_m_jinit__JcProfileActionScriptItem_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__label: JV = a1
+    let v_l__node: JV = a2
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcDefaultMutableTreeNode_m_jinit__JcDefaultMutableTreeNode_1(mut rt, jthis, v_l__label)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__init_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "Label: ")
+    jt3 = jr_str(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_str(mut rt, v_l__label)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_getf(mut rt, jt6, Q_f__CONSTRUCTOR)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt7])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcProfileActionScriptItem_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__label: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcProfileActionScriptItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcProfileActionScriptItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcProfileActionScriptItem, false)
+    jdz = i_JcProfileActionScriptItem_m_jinit__JcProfileActionScriptItem_1(mut rt, jt1, v_l__label)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcProfileActionScriptItem_m_jinit__JcProfileActionScriptItem_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__label: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcDefaultMutableTreeNode_m_jinit__JcDefaultMutableTreeNode_1(mut rt, jthis, v_l__label)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__init_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "Label: ")
+    jt3 = jr_str(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_str(mut rt, v_l__label)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_getf(mut rt, jt6, Q_f__CONSTRUCTOR)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt7])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcProfileActionScriptItem_m_jm__init_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__jMenuItemEdit, v_l__jMenuItemDelete, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcJPopupMenu_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setJPopupMenu_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_EDIT]
+    jt2 = s_JcJMenuItem_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__jMenuItemEdit = jt2
+    jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_DELETE]
+    jt2 = s_JcJMenuItem_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__jMenuItemDelete = jt2
+    jt1 = jr_send(mut rt, v_l__jMenuItemEdit, Z_jm__addActionListener_1, [jthis])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__jMenuItemDelete, Z_jm__addActionListener_1, [jthis])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getJPopupMenu_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__jMenuItemEdit])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getJPopupMenu_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__jMenuItemDelete])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcProfileActionScriptItem_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__frame: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRuntimeException_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcProfileActionScriptItem_m_jm__getJPopupMenu_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__jPopupMenu)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcProfileActionScriptItem_m_jm__showDialog_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRuntimeException_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcProfileActionScriptItem_m_jm__actionPerformed_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__actionEvent: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__actionEvent, Z_jm__getActionCommand_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_EDIT]
+    jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt3, jI(0)) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__showDialog_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcProfileActionScriptItem_m_jm__setJPopupMenu_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__jPopupMenu: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__jPopupMenu, v_l__jPopupMenu)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

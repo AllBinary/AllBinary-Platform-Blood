@@ -1,0 +1,147 @@
+// Generated Code Do Not Modify
+
+//@class JcTestModuleFactory class
+//@sel Z_jinit__JcTestModuleFactory_0
+//@sel Z_jm__getName_0
+//@sel Z_jm__getConfigurationJPanel_0
+//@sel Z_jm__getInstance_0
+//@fld Q_f__lockObject
+//@fld Q_f__blankModuleConfigurationJPanel
+const X_JcTestModuleFactory_f_NAME: u64 = 0
+fn jsd_JcTestModuleFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcTestModuleFactory] = jsv
+}
+fn jdesc_JcTestModuleFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTestModuleFactory] {
+        return K_JcTestModuleFactory
+    }
+    jr_desc_new(mut rt, K_JcTestModuleFactory, "JcTestModuleFactory", "org.allbinary.input.automation.module.game.test", "class", jhas_JcTestModuleFactory, jdisp_JcTestModuleFactory, jnewi_JcTestModuleFactory)
+    let jsup: u64 = jdesc_JcAbstractInputAutomationFactory(mut rt)
+    jr_set_super(mut rt, K_JcTestModuleFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcTestModuleFactory, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcTestModuleFactory, Q_f__blankModuleConfigurationJPanel, JNULL)
+    jr_link(mut rt, K_JcTestModuleFactory)
+    K_JcTestModuleFactory
+}
+fn jss_JcTestModuleFactory(mut rt: Rt) {
+    let _ = s_JcTestModuleFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcTestModuleFactory(mut rt: Rt) -> JV {
+    s_JcTestModuleFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcTestModuleFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTestModuleFactory_0 => true
+        Z_jm__getName_0 => true
+        Z_jm__getConfigurationJPanel_0 => true
+        Z_jm__getInstance_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcTestModuleFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTestModuleFactory_0 => i_JcTestModuleFactory_m_jinit__JcTestModuleFactory_0(mut rt, jthis)
+        Z_jm__getName_0 => i_JcTestModuleFactory_m_jm__getName_0(mut rt, jthis)
+        Z_jm__getConfigurationJPanel_0 => i_JcTestModuleFactory_m_jm__getConfigurationJPanel_0(mut rt, jthis)
+        Z_jm__getInstance_0 => i_JcTestModuleFactory_m_jm__getInstance_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTestModuleFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcTestModuleFactory] {
+        rt.ci[K_JcTestModuleFactory] = true
+        jt1 = s_JcAbstractInputAutomationFactory_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "Test New Game")
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcInputAutomationModuleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = rt.sv[K_JcInputAutomationModuleData][X_JcInputAutomationModuleData_f_MODULE__NAME__END]
+        jt4 = jr_str(mut rt, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt2, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcTestModuleFactory][X_JcTestModuleFactory_f_NAME] = jt5
+    }
+    JNULL
+}
+fn s_JcTestModuleFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTestModuleFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTestModuleFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTestModuleFactory, false)
+    jdz = i_JcTestModuleFactory_m_jinit__JcTestModuleFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTestModuleFactory_m_jinit__JcTestModuleFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcTestModuleFactory][X_JcTestModuleFactory_f_NAME]
+    jt2 = s_JcBlankModuleConfigurationJPanel_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = i_JcAbstractInputAutomationFactory_m_jinit__JcAbstractInputAutomationFactory_2(mut rt, jthis, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTestModuleFactory_m_jm__getName_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcTestModuleFactory][X_JcTestModuleFactory_f_NAME]
+    return jt1
+    JNULL
+}
+fn i_JcTestModuleFactory_m_jm__getConfigurationJPanel_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__blankModuleConfigurationJPanel)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTestModuleFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    return JNULL
+    JNULL
+}
+

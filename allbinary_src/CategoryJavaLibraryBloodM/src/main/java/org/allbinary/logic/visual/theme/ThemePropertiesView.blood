@@ -1,0 +1,108 @@
+// Generated Code Do Not Modify
+
+//@class JcThemePropertiesView class
+//@sel Z_jinit__JcThemePropertiesView_1
+//@sel Z_jm__toXmlNode_1
+//@fld Q_f__themeInterface
+fn jsd_JcThemePropertiesView(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcThemePropertiesView] = jsv
+}
+fn jdesc_JcThemePropertiesView(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcThemePropertiesView] {
+        return K_JcThemePropertiesView
+    }
+    jr_desc_new(mut rt, K_JcThemePropertiesView, "JcThemePropertiesView", "org.allbinary.logic.visual.theme", "class", jhas_JcThemePropertiesView, jdisp_JcThemePropertiesView, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcThemePropertiesView, jsup)
+    jr_add_interface_name(mut rt, K_JcThemePropertiesView, "JcDomNodeInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcThemePropertiesView, Q_f__themeInterface, JNULL)
+    jr_link(mut rt, K_JcThemePropertiesView)
+    K_JcThemePropertiesView
+}
+fn jss_JcThemePropertiesView(mut rt: Rt) {
+    let _ = s_JcThemePropertiesView_m_jclinit_0(mut rt)
+}
+fn jhas_JcThemePropertiesView(s: i64) -> bool {
+    match s {
+        Z_jinit__JcThemePropertiesView_1 => true
+        Z_jm__toXmlNode_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcThemePropertiesView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcThemePropertiesView_1 => i_JcThemePropertiesView_m_jinit__JcThemePropertiesView_1(mut rt, jthis, a[0])
+        Z_jm__toXmlNode_1 => i_JcThemePropertiesView_m_jm__toXmlNode_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcThemePropertiesView_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcThemePropertiesView] {
+        rt.ci[K_JcThemePropertiesView] = true
+    }
+    JNULL
+}
+fn s_JcThemePropertiesView_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__themeInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcThemePropertiesView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcThemePropertiesView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcThemePropertiesView, false)
+    jdz = i_JcThemePropertiesView_m_jinit__JcThemePropertiesView_1(mut rt, jt1, v_l__themeInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcThemePropertiesView_m_jinit__JcThemePropertiesView_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__themeInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__themeInterface, v_l__themeInterface)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcThemePropertiesView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__document: JV = a1
+    let (v_l__node, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcThemeData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__themeInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__toHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__node = jt5
+    return v_l__node
+    JNULL
+}
+

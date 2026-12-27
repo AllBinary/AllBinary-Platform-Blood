@@ -1,0 +1,94 @@
+// Generated Code Do Not Modify
+
+//@class JcDowngradeSound class
+//@sel Z_jinit__JcDowngradeSound_0
+const X_JcDowngradeSound_f_soundInterface: u64 = 0
+fn jsd_JcDowngradeSound(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcDowngradeSound] = jsv
+}
+fn jdesc_JcDowngradeSound(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDowngradeSound] {
+        return K_JcDowngradeSound
+    }
+    jr_desc_new(mut rt, K_JcDowngradeSound, "JcDowngradeSound", "org.allbinary.media.audio", "class", jhas_JcDowngradeSound, jdisp_JcDowngradeSound, jnewi_JcDowngradeSound)
+    let jsup: u64 = jdesc_JcCompositeSound(mut rt)
+    jr_set_super(mut rt, K_JcDowngradeSound, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcDowngradeSound)
+    K_JcDowngradeSound
+}
+fn jss_JcDowngradeSound(mut rt: Rt) {
+    let _ = s_JcDowngradeSound_m_jclinit_0(mut rt)
+}
+fn jnewi_JcDowngradeSound(mut rt: Rt) -> JV {
+    s_JcDowngradeSound_m_jnew_0(mut rt)
+}
+fn jhas_JcDowngradeSound(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDowngradeSound_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcDowngradeSound(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDowngradeSound_0 => i_JcDowngradeSound_m_jinit__JcDowngradeSound_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDowngradeSound_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcDowngradeSound] {
+        rt.ci[K_JcDowngradeSound] = true
+        jt1 = s_JcCompositeSound_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcDowngradeSound_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcDowngradeSound][X_JcDowngradeSound_f_soundInterface] = jt1
+    }
+    JNULL
+}
+fn s_JcDowngradeSound_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDowngradeSound_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDowngradeSound_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDowngradeSound, false)
+    jdz = i_JcDowngradeSound_m_jinit__JcDowngradeSound_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDowngradeSound_m_jinit__JcDowngradeSound_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "resource:/wav/downgrade.wav")
+    jt2 = i_JcCompositeSound_m_jinit__JcCompositeSound_1(mut rt, jthis, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcDowngradeSound_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDowngradeSound_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcDowngradeSound][X_JcDowngradeSound_f_soundInterface]
+    return jt1
+    JNULL
+}
+

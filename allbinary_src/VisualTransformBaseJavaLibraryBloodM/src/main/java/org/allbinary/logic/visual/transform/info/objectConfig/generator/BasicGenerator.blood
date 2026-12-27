@@ -1,0 +1,131 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicGenerator class
+//@sel Z_jinit__JcBasicGenerator_0
+//@sel Z_jm__process_1
+//@fld Q_f__logUtil
+fn jsd_JcBasicGenerator(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBasicGenerator] = jsv
+}
+fn jdesc_JcBasicGenerator(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicGenerator] {
+        return K_JcBasicGenerator
+    }
+    jr_desc_new(mut rt, K_JcBasicGenerator, "JcBasicGenerator", "org.allbinary.logic.visual.transform.info.objectConfig.generator", "class", jhas_JcBasicGenerator, jdisp_JcBasicGenerator, jnewi_JcBasicGenerator)
+    let jsup: u64 = jdesc_JcTransformInfoObjectConfigGenerator(mut rt)
+    jr_set_super(mut rt, K_JcBasicGenerator, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicGenerator, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcBasicGenerator)
+    K_JcBasicGenerator
+}
+fn jss_JcBasicGenerator(mut rt: Rt) {
+    let _ = s_JcBasicGenerator_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBasicGenerator(mut rt: Rt) -> JV {
+    s_JcBasicGenerator_m_jnew_0(mut rt)
+}
+fn jhas_JcBasicGenerator(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicGenerator_0 => true
+        Z_jm__process_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicGenerator_0 => i_JcBasicGenerator_m_jinit__JcBasicGenerator_0(mut rt, jthis)
+        Z_jm__process_1 => i_JcBasicGenerator_m_jm__process_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicGenerator] {
+        rt.ci[K_JcBasicGenerator] = true
+        jt1 = s_JcTransformInfoObjectConfigGenerator_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBasicGenerator_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicGenerator, false)
+    jdz = i_JcBasicGenerator_m_jinit__JcBasicGenerator_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicGenerator_m_jinit__JcBasicGenerator_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcTransformInfoObjectConfigGenerator_m_jinit__JcTransformInfoObjectConfigGenerator_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicGenerator_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__input: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Processing")
+        jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__PROCESS)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__input
+    JNULL
+}
+

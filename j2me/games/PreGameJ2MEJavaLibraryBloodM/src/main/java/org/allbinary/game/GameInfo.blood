@@ -1,0 +1,767 @@
+// Generated Code Do Not Modify
+
+//@class JcGameInfo class
+//@sel Z_jinit__JcGameInfo_5
+//@sel Z_jm__getGameType_0
+//@sel Z_jm__getGameMode_0
+//@sel Z_jm__getPlayerType_0
+//@sel Z_jm__getHighestLevel_0
+//@sel Z_jm__setHighestLevel_1
+//@sel Z_jm__getCurrentLevel_0
+//@sel Z_jm__setCurrentLevel_1
+//@sel Z_jm__nextGameLevel_0
+//@sel Z_jm__previousGameLevel_0
+//@sel Z_jm__isLastLevel_0
+//@sel Z_jm__toHashtable_0
+//@sel Z_jm__toString_0
+//@fld Q_f__logUtil
+//@fld Q_f__gameInfoData
+//@fld Q_f__gameType
+//@fld Q_f__gameMode
+//@fld Q_f__playerType
+//@fld Q_f__highestLevel
+//@fld Q_f__currentLevel
+//@fld Q_f__NEW__LEVEL
+//@fld Q_f__SET__CURRENT__LEVEL
+//@fld Q_f__NEXT__GAME__LEVEL
+const X_JcGameInfo_f_NONE: u64 = 0
+const X_JcGameInfo_f_LEVEL__NAME: u64 = 1
+fn jsd_JcGameInfo(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcGameInfo] = jsv
+}
+fn jdesc_JcGameInfo(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcGameInfo] {
+        return K_JcGameInfo
+    }
+    jr_desc_new(mut rt, K_JcGameInfo, "JcGameInfo", "org.allbinary.game", "class", jhas_JcGameInfo, jdisp_JcGameInfo, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcGameInfo, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__gameInfoData, JNULL)
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__gameType, JNULL)
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__gameMode, JNULL)
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__playerType, JNULL)
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__highestLevel, jI(0))
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__currentLevel, jI(0))
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__NEW__LEVEL, JNULL)
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__SET__CURRENT__LEVEL, JNULL)
+    jr_add_slot(mut rt, K_JcGameInfo, Q_f__NEXT__GAME__LEVEL, JNULL)
+    jr_link(mut rt, K_JcGameInfo)
+    K_JcGameInfo
+}
+fn jss_JcGameInfo(mut rt: Rt) {
+    let _ = s_JcGameInfo_m_jclinit_0(mut rt)
+}
+fn jhas_JcGameInfo(s: i64) -> bool {
+    match s {
+        Z_jinit__JcGameInfo_5 => true
+        Z_jm__getGameType_0 => true
+        Z_jm__getGameMode_0 => true
+        Z_jm__getPlayerType_0 => true
+        Z_jm__getHighestLevel_0 => true
+        Z_jm__setHighestLevel_1 => true
+        Z_jm__getCurrentLevel_0 => true
+        Z_jm__setCurrentLevel_1 => true
+        Z_jm__nextGameLevel_0 => true
+        Z_jm__previousGameLevel_0 => true
+        Z_jm__isLastLevel_0 => true
+        Z_jm__toHashtable_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcGameInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcGameInfo_5 => i_JcGameInfo_m_jinit__JcGameInfo_5(mut rt, jthis, a[0], a[1], a[2], a[3], a[4])
+        Z_jm__getGameType_0 => i_JcGameInfo_m_jm__getGameType_0(mut rt, jthis)
+        Z_jm__getGameMode_0 => i_JcGameInfo_m_jm__getGameMode_0(mut rt, jthis)
+        Z_jm__getPlayerType_0 => i_JcGameInfo_m_jm__getPlayerType_0(mut rt, jthis)
+        Z_jm__getHighestLevel_0 => i_JcGameInfo_m_jm__getHighestLevel_0(mut rt, jthis)
+        Z_jm__setHighestLevel_1 => i_JcGameInfo_m_jm__setHighestLevel_1(mut rt, jthis, a[0])
+        Z_jm__getCurrentLevel_0 => i_JcGameInfo_m_jm__getCurrentLevel_0(mut rt, jthis)
+        Z_jm__setCurrentLevel_1 => i_JcGameInfo_m_jm__setCurrentLevel_1(mut rt, jthis, a[0])
+        Z_jm__nextGameLevel_0 => i_JcGameInfo_m_jm__nextGameLevel_0(mut rt, jthis)
+        Z_jm__previousGameLevel_0 => i_JcGameInfo_m_jm__previousGameLevel_0(mut rt, jthis)
+        Z_jm__isLastLevel_0 => i_JcGameInfo_m_jm__isLastLevel_0(mut rt, jthis)
+        Z_jm__toHashtable_0 => i_JcGameInfo_m_jm__toHashtable_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcGameInfo_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcGameInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcGameInfo] {
+        rt.ci[K_JcGameInfo] = true
+        jt1 = s_JcGameTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__NONE)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcGameMode(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = rt.sv[K_JcGameMode][X_JcGameMode_f_NONE]
+        jt4 = s_JcPlayerTypesFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__PLAYER__TYPE__ONE)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = s_JcGameInfo_m_jnew_5(mut rt, jt2, jt3, jt5, jt6, jt7)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGameInfo][X_JcGameInfo_f_NONE] = jt8
+        jt1 = jr_s(mut rt, "LEVEL")
+        rt.sv[K_JcGameInfo][X_JcGameInfo_f_LEVEL__NAME] = jt1
+    }
+    JNULL
+}
+fn s_JcGameInfo_m_jnew_5(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__gameType: JV = a1
+    let v_l__gameMode: JV = a2
+    let v_l__playerType: JV = a3
+    let v_l__highestLevel: JV = a4
+    let v_l__currentLevel: JV = a5
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGameInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcGameInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcGameInfo, false)
+    jdz = i_JcGameInfo_m_jinit__JcGameInfo_5(mut rt, jt1, v_l__gameType, v_l__gameMode, v_l__playerType, v_l__highestLevel, v_l__currentLevel)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameInfo_m_jinit__JcGameInfo_5(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__gameType: JV = a1
+    let v_l__gameMode: JV = a2
+    let v_l__playerType: JV = a3
+    let v_l__highestLevel: JV = a4
+    let v_l__currentLevel: JV = a5
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameInfoData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameInfoData, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "New Level: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__NEW__LEVEL, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "setCurrentLevel")
+    jdz = jr_setf(mut rt, jthis, Q_f__SET__CURRENT__LEVEL, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "nextGameLevel")
+    jdz = jr_setf(mut rt, jthis, Q_f__NEXT__GAME__LEVEL, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameType, v_l__gameType)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameMode, v_l__gameMode)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setHighestLevel_1, [v_l__highestLevel])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentLevel, v_l__currentLevel)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__playerType, v_l__playerType)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGameInfo_m_jm__getGameType_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameType)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameInfo_m_jm__getGameMode_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameMode)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameInfo_m_jm__getPlayerType_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__playerType)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameInfo_m_jm__getHighestLevel_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__highestLevel)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameInfo_m_jm__setHighestLevel_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__highestLevel: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__highestLevel, v_l__highestLevel)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGameInfo_m_jm__getCurrentLevel_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentLevel)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameInfo_m_jm__setCurrentLevel_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__currentLevel: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__currentLevel, v_l__currentLevel)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__NEW__LEVEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jthis, Z_jm__getCurrentLevel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt4, Z_jm__appendint_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_getf(mut rt, jthis, Q_f__SET__CURRENT__LEVEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGameInfo_m_jm__nextGameLevel_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getCurrentLevel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getHighestLevel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_incf(mut rt, jthis, Q_f__currentLevel, 'i', jI(1), false)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__NEXT)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt2, Z_jm__append_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_getf(mut rt, jt6, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt5, Z_jm__append_1, [jt7])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_getf(mut rt, jthis, Q_f__NEW__LEVEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_send(mut rt, jt8, Z_jm__append_1, [jt9])
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_send(mut rt, jthis, Z_jm__getCurrentLevel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_send(mut rt, jt10, Z_jm__appendint_1, [jt11])
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = jr_send(mut rt, jt12, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt14 = jr_getf(mut rt, jthis, Q_f__NEXT__GAME__LEVEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt15 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt13, jthis, jt14])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGameInfo_m_jm__previousGameLevel_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jb1, jbk, jdz): (JV, bool, i64, JV) = (JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getCurrentLevel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_incf(mut rt, jthis, Q_f__currentLevel, 'i', jI(-1), false)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcGameInfo_m_jm__isLastLevel_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jb1, jbk, jdz): (JV, JV, bool, i64, JV) = (JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getCurrentLevel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getHighestLevel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        return jB(true)
+    } else {
+        return jB(false)
+    }
+    JNULL
+}
+fn i_JcGameInfo_m_jm__toHashtable_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__hashtable, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashtable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hashtable = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__GAME__TYPE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__getGameType_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__hashtable, Z_jm__put_2, [jt2, jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__GAME__MODE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__gameMode)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__hashtable, Z_jm__put_2, [jt2, jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__PLAYER__TYPE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__playerType)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__hashtable, Z_jm__put_2, [jt2, jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__HIGHEST__LEVEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__getHighestLevel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__hashtable, Z_jm__put_2, [jt2, jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__CURRENT__LEVEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__currentLevel)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__hashtable, Z_jm__put_2, [jt2, jt4])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__hashtable
+    JNULL
+}
+fn i_JcGameInfo_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, v_l__commonSeps, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonSeps = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__GAME__TYPE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__EQUALS)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getGameType_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__COMMA__SEP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__GAME__MODE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__EQUALS)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameMode)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__COMMA__SEP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__PLAYER__TYPE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__EQUALS)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__playerType)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__toString_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__COMMA__SEP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__HIGHEST__LEVEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__EQUALS)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getHighestLevel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__COMMA__SEP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInfoData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__CURRENT__LEVEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__EQUALS)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentLevel)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

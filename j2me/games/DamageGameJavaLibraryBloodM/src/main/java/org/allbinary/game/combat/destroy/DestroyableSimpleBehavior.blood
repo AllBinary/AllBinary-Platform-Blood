@@ -1,0 +1,129 @@
+// Generated Code Do Not Modify
+
+//@class JcDestroyableSimpleBehavior class
+//@sel Z_jinit__JcDestroyableSimpleBehavior_1
+//@sel Z_jm__isDestroyed_0
+//@sel Z_jm__setDestroyed_1
+//@fld Q_f__ownerLayer
+//@fld Q_f__destroyed
+fn jsd_JcDestroyableSimpleBehavior(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcDestroyableSimpleBehavior] = jsv
+}
+fn jdesc_JcDestroyableSimpleBehavior(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDestroyableSimpleBehavior] {
+        return K_JcDestroyableSimpleBehavior
+    }
+    jr_desc_new(mut rt, K_JcDestroyableSimpleBehavior, "JcDestroyableSimpleBehavior", "org.allbinary.game.combat.destroy", "class", jhas_JcDestroyableSimpleBehavior, jdisp_JcDestroyableSimpleBehavior, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcDestroyableBaseBehavior(mut rt)
+    jr_set_super(mut rt, K_JcDestroyableSimpleBehavior, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcDestroyableSimpleBehavior, Q_f__ownerLayer, JNULL)
+    jr_add_slot(mut rt, K_JcDestroyableSimpleBehavior, Q_f__destroyed, jB(false))
+    jr_link(mut rt, K_JcDestroyableSimpleBehavior)
+    K_JcDestroyableSimpleBehavior
+}
+fn jss_JcDestroyableSimpleBehavior(mut rt: Rt) {
+    let _ = s_JcDestroyableSimpleBehavior_m_jclinit_0(mut rt)
+}
+fn jhas_JcDestroyableSimpleBehavior(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDestroyableSimpleBehavior_1 => true
+        Z_jm__isDestroyed_0 => true
+        Z_jm__setDestroyed_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcDestroyableSimpleBehavior(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDestroyableSimpleBehavior_1 => i_JcDestroyableSimpleBehavior_m_jinit__JcDestroyableSimpleBehavior_1(mut rt, jthis, a[0])
+        Z_jm__isDestroyed_0 => i_JcDestroyableSimpleBehavior_m_jm__isDestroyed_0(mut rt, jthis)
+        Z_jm__setDestroyed_1 => i_JcDestroyableSimpleBehavior_m_jm__setDestroyed_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDestroyableSimpleBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcDestroyableSimpleBehavior] {
+        rt.ci[K_JcDestroyableSimpleBehavior] = true
+        jt1 = s_JcDestroyableBaseBehavior_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcDestroyableSimpleBehavior_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDestroyableSimpleBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDestroyableSimpleBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDestroyableSimpleBehavior, false)
+    jdz = i_JcDestroyableSimpleBehavior_m_jinit__JcDestroyableSimpleBehavior_1(mut rt, jt1, v_l__ownerLayer)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDestroyableSimpleBehavior_m_jinit__JcDestroyableSimpleBehavior_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcDestroyableBaseBehavior_m_jinit__JcDestroyableBaseBehavior_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__destroyed, jB(false))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__ownerLayer, v_l__ownerLayer)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcDestroyableSimpleBehavior_m_jm__isDestroyed_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__destroyed)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDestroyableSimpleBehavior_m_jm__setDestroyed_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__destroyed: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__destroyed, v_l__destroyed)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__isDestroyed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = s_JcDestroyedLayerProcessor_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__ownerLayer)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

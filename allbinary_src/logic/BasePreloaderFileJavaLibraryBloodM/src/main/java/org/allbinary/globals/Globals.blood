@@ -1,0 +1,302 @@
+// Generated Code Do Not Modify
+
+//@class JcGlobals class
+//@sel Z_jinit__JcGlobals_0
+//@sel Z_jm__init_2
+//@fld Q_f__logUtil
+const X_JcGlobals_f_instance: u64 = 0
+fn jsd_JcGlobals(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcGlobals] = jsv
+}
+fn jdesc_JcGlobals(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcGlobals] {
+        return K_JcGlobals
+    }
+    jr_desc_new(mut rt, K_JcGlobals, "JcGlobals", "org.allbinary.globals", "class", jhas_JcGlobals, jdisp_JcGlobals, jnewi_JcGlobals)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcGlobals, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcGlobals, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcGlobals)
+    K_JcGlobals
+}
+fn jss_JcGlobals(mut rt: Rt) {
+    let _ = s_JcGlobals_m_jclinit_0(mut rt)
+}
+fn jnewi_JcGlobals(mut rt: Rt) -> JV {
+    s_JcGlobals_m_jnew_0(mut rt)
+}
+fn jhas_JcGlobals(s: i64) -> bool {
+    match s {
+        Z_jinit__JcGlobals_0 => true
+        Z_jm__init_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcGlobals(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcGlobals_0 => i_JcGlobals_m_jinit__JcGlobals_0(mut rt, jthis)
+        Z_jm__init_2 => i_JcGlobals_m_jm__init_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcGlobals_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcGlobals] {
+        rt.ci[K_JcGlobals] = true
+        jt1 = s_JcGlobals_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGlobals][X_JcGlobals_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcGlobals_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGlobals_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcGlobals][X_JcGlobals_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcGlobals_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGlobals_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcGlobals_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcGlobals, false)
+    jdz = i_JcGlobals_m_jinit__JcGlobals_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGlobals_m_jinit__JcGlobals_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGlobals_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__classLoader: JV = a1
+    let v_l__pathString: JV = a2
+    let (v_l__commonStrings, v_l__appUrlGlobals, v_l__stringBuffer, v_l__stringValidationUtil, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonStrings = jt1
+    jt1 = s_JcAppUrlGlobals_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__appUrlGlobals = jt1
+    jt1 = jr_send(mut rt, v_l__appUrlGlobals, Z_jm__setWebappPath_1, [v_l__pathString])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcURLGLOBALS_m_jm__init_1(mut rt, v_l__appUrlGlobals)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcWebappClassLoaderInfo_m_jm__setLoader_1(mut rt, v_l__classLoader)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_s(mut rt, "Setting Up AllBinary System Configuration Args: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__pathString])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " ClassLoader: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__classLoader, Z_jm__getClass_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__INIT)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringValidationUtil = jt1
+    jt1 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isEmpty_1, [v_l__pathString])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "No Path Provided. Using Process Path: ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__pathString])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__EQUALS)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcURLGLOBALS_m_jm__getWebappPath_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__INIT)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Webapp Path Set To: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcURLGLOBALS_m_jm__getWebappPath_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__INIT)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,113 @@
+// Generated Code Do Not Modify
+
+//@class JcLogDbInitInfo class
+//@sel Z_jinit__JcLogDbInitInfo_0
+//@sel Z_jinit__JcLogDbInitInfo_1
+const X_JcLogDbInitInfo_f_INITFILE: u64 = 0
+fn jsd_JcLogDbInitInfo(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcLogDbInitInfo] = jsv
+}
+fn jdesc_JcLogDbInitInfo(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcLogDbInitInfo] {
+        return K_JcLogDbInitInfo
+    }
+    jr_desc_new(mut rt, K_JcLogDbInitInfo, "JcLogDbInitInfo", "org.allbinary.business.init.db", "class", jhas_JcLogDbInitInfo, jdisp_JcLogDbInitInfo, jnewi_JcLogDbInitInfo)
+    let jsup: u64 = jdesc_JcDbInitInfo(mut rt)
+    jr_set_super(mut rt, K_JcLogDbInitInfo, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcLogDbInitInfo)
+    K_JcLogDbInitInfo
+}
+fn jss_JcLogDbInitInfo(mut rt: Rt) {
+    let _ = s_JcLogDbInitInfo_m_jclinit_0(mut rt)
+}
+fn jnewi_JcLogDbInitInfo(mut rt: Rt) -> JV {
+    s_JcLogDbInitInfo_m_jnew_0(mut rt)
+}
+fn jhas_JcLogDbInitInfo(s: i64) -> bool {
+    match s {
+        Z_jinit__JcLogDbInitInfo_0 => true
+        Z_jinit__JcLogDbInitInfo_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcLogDbInitInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcLogDbInitInfo_0 => i_JcLogDbInitInfo_m_jinit__JcLogDbInitInfo_0(mut rt, jthis)
+        Z_jinit__JcLogDbInitInfo_1 => i_JcLogDbInitInfo_m_jinit__JcLogDbInitInfo_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcLogDbInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcLogDbInitInfo] {
+        rt.ci[K_JcLogDbInitInfo] = true
+        jt1 = s_JcDbInitInfo_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "logdbinitdata.dat")
+        rt.sv[K_JcLogDbInitInfo][X_JcLogDbInitInfo_f_INITFILE] = jt1
+    }
+    JNULL
+}
+fn s_JcLogDbInitInfo_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLogDbInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcLogDbInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcLogDbInitInfo, false)
+    jdz = i_JcLogDbInitInfo_m_jinit__JcLogDbInitInfo_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcLogDbInitInfo_m_jinit__JcLogDbInitInfo_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcLogDbInitInfo][X_JcLogDbInitInfo_f_INITFILE]
+    jt2 = i_JcDbInitInfo_m_jinit__JcDbInitInfo_2(mut rt, jthis, jt1, jB(true))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLogDbInitInfo_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__read: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLogDbInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcLogDbInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcLogDbInitInfo, false)
+    jdz = i_JcLogDbInitInfo_m_jinit__JcLogDbInitInfo_1(mut rt, jt1, v_l__read)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcLogDbInitInfo_m_jinit__JcLogDbInitInfo_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__read: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcLogDbInitInfo][X_JcLogDbInitInfo_f_INITFILE]
+    jt2 = i_JcDbInitInfo_m_jinit__JcDbInitInfo_2(mut rt, jthis, jt1, v_l__read)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

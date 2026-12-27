@@ -1,0 +1,1070 @@
+// Generated Code Do Not Modify
+
+//@class JcMultipassWaypointPathRunnable class
+//@sel Z_jinit__JcMultipassWaypointPathRunnable_0
+//@sel Z_jm__setRunning_1
+//@sel Z_jm__run_0
+//@sel Z_jm__reset2_0
+//@sel Z_jm__finish_0
+//@sel Z_jm__isDone_0
+//@sel Z_jm__reset_0
+//@sel Z_jm__processFirstRunnable_0
+//@sel Z_jm__processSecondRunnable_0
+//@sel Z_jm__processEndRunnable_0
+//@fld Q_f__logUtil
+//@fld Q_f__basicArrayListUtil
+//@fld Q_f__multipassState
+//@fld Q_f__done
+//@fld Q_f__list
+//@fld Q_f__pathFindingInfo
+//@fld Q_f__FIRST__RUNNABLE
+//@fld Q_f__SECOND__RUNNABLE
+//@fld Q_f__END__RUNNABLE
+//@fld Q_f__ALREADY__ENDED__RUNNABLE
+//@fld Q_f__currentPassRunnable
+fn jsd_JcMultipassWaypointPathRunnable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcMultipassWaypointPathRunnable] = jsv
+}
+fn jdesc_JcMultipassWaypointPathRunnable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcMultipassWaypointPathRunnable] {
+        return K_JcMultipassWaypointPathRunnable
+    }
+    jr_desc_new(mut rt, K_JcMultipassWaypointPathRunnable, "JcMultipassWaypointPathRunnable", "org.allbinary.game.layer", "class", jhas_JcMultipassWaypointPathRunnable, jdisp_JcMultipassWaypointPathRunnable, jnewi_JcMultipassWaypointPathRunnable)
+    let jsup: u64 = jdesc_JcWaypointPathRunnableBase(mut rt)
+    jr_set_super(mut rt, K_JcMultipassWaypointPathRunnable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__basicArrayListUtil, JNULL)
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__multipassState, JNULL)
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__done, jB(false))
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__list, JNULL)
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__pathFindingInfo, JNULL)
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__FIRST__RUNNABLE, JNULL)
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__SECOND__RUNNABLE, JNULL)
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__END__RUNNABLE, JNULL)
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__ALREADY__ENDED__RUNNABLE, JNULL)
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable, Q_f__currentPassRunnable, JNULL)
+    jr_link(mut rt, K_JcMultipassWaypointPathRunnable)
+    K_JcMultipassWaypointPathRunnable
+}
+fn jss_JcMultipassWaypointPathRunnable(mut rt: Rt) {
+    let _ = s_JcMultipassWaypointPathRunnable_m_jclinit_0(mut rt)
+}
+fn jnewi_JcMultipassWaypointPathRunnable(mut rt: Rt) -> JV {
+    s_JcMultipassWaypointPathRunnable_m_jnew_0(mut rt)
+}
+fn jhas_JcMultipassWaypointPathRunnable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcMultipassWaypointPathRunnable_0 => true
+        Z_jm__setRunning_1 => true
+        Z_jm__run_0 => true
+        Z_jm__reset2_0 => true
+        Z_jm__finish_0 => true
+        Z_jm__isDone_0 => true
+        Z_jm__reset_0 => true
+        Z_jm__processFirstRunnable_0 => true
+        Z_jm__processSecondRunnable_0 => true
+        Z_jm__processEndRunnable_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcMultipassWaypointPathRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcMultipassWaypointPathRunnable_0 => i_JcMultipassWaypointPathRunnable_m_jinit__JcMultipassWaypointPathRunnable_0(mut rt, jthis)
+        Z_jm__setRunning_1 => i_JcMultipassWaypointPathRunnable_m_jm__setRunning_1(mut rt, jthis, a[0])
+        Z_jm__run_0 => i_JcMultipassWaypointPathRunnable_m_jm__run_0(mut rt, jthis)
+        Z_jm__reset2_0 => i_JcMultipassWaypointPathRunnable_m_jm__reset2_0(mut rt, jthis)
+        Z_jm__finish_0 => i_JcMultipassWaypointPathRunnable_m_jm__finish_0(mut rt, jthis)
+        Z_jm__isDone_0 => i_JcMultipassWaypointPathRunnable_m_jm__isDone_0(mut rt, jthis)
+        Z_jm__reset_0 => i_JcMultipassWaypointPathRunnable_m_jm__reset_0(mut rt, jthis)
+        Z_jm__processFirstRunnable_0 => i_JcMultipassWaypointPathRunnable_m_jm__processFirstRunnable_0(mut rt, jthis)
+        Z_jm__processSecondRunnable_0 => i_JcMultipassWaypointPathRunnable_m_jm__processSecondRunnable_0(mut rt, jthis)
+        Z_jm__processEndRunnable_0 => i_JcMultipassWaypointPathRunnable_m_jm__processEndRunnable_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcMultipassWaypointPathRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcMultipassWaypointPathRunnable] {
+        rt.ci[K_JcMultipassWaypointPathRunnable] = true
+        jt1 = s_JcWaypointPathRunnableBase_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcMultipassWaypointPathRunnable_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcMultipassWaypointPathRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcMultipassWaypointPathRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcMultipassWaypointPathRunnable, false)
+    jdz = i_JcMultipassWaypointPathRunnable_m_jinit__JcMultipassWaypointPathRunnable_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jinit__JcMultipassWaypointPathRunnable_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcWaypointPathRunnableBase_m_jinit__JcWaypointPathRunnableBase_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__basicArrayListUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcMultipassState_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__multipassState, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__done, jB(false))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__basicArrayListUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getImmutableInstance_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__list, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pathFindingInfo, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jr_set_outer(mut rt, jthis)
+    jt1 = s_JcMultipassWaypointPathRunnable__FirstRunnable_m_jnew_1(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__FIRST__RUNNABLE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jr_set_outer(mut rt, jthis)
+    jt1 = s_JcMultipassWaypointPathRunnable__SecondRunnable_m_jnew_1(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__SECOND__RUNNABLE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jr_set_outer(mut rt, jthis)
+    jt1 = s_JcMultipassWaypointPathRunnable__EndRunnable_m_jnew_1(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__END__RUNNABLE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcARunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1, false)
+    jt2 = jr_caps(mut rt, [])
+    jdz = jr_setf(mut rt, jt1, Q_jcap, jt2)
+    jdz = i_JcARunnable_m_jinit__JcARunnable_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__ALREADY__ENDED__RUNNABLE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__FIRST__RUNNABLE)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentPassRunnable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jm__setRunning_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__isRunning: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__runningP, v_l__isRunning)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__runningP)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__reset_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__done, jB(false))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__logUtil, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__logUtil = jt1
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__currentPassRunnable)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__run_0, [])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__logUtil, Z_jm__put_4, [jt1, jthis, jt2, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(false)])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jm__reset2_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__multipassState)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jt1, Q_f__step, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__multipassState)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jt1, Q_f__iteration, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__multipassState)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jt1, Q_f__iteration2, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pathFindingInfo, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jm__finish_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__reset2_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__ALREADY__ENDED__RUNNABLE)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentPassRunnable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__done, jB(true))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jm__isDone_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__done)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jm__reset_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__reset2_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__FIRST__RUNNABLE)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentPassRunnable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__done, jB(false))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jm__processFirstRunnable_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__geographicMapCellPosition, v_l__localPathFindingInfo, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getWaypointRunnableLogHelper_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__pathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt2, Z_jm__start_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__reset2_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getCurrentGeographicMapCellPosition_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__geographicMapCellPosition = jt2
+        if jr_jeq(mut rt, v_l__geographicMapCellPosition, JNULL) {
+            jt1 = jr_s(mut rt, "Should never be running here")
+            jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            jr_throw(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__targetPathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getWaypointBehavior_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getWaypoint_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__getPathFindingInfo_1, [v_l__geographicMapCellPosition])
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__pathFindingInfo, jt4)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingInfo)
+        if rt.xp {
+            break
+        }
+        v_l__localPathFindingInfo = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__targetPathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getWaypointBehavior_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getWaypoint_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__multipassState)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt3, Z_jm__getPathsList_3, [v_l__geographicMapCellPosition, v_l__localPathFindingInfo, jt4])
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__list, jt5)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__list)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__basicArrayListUtil)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getImmutableInstance_0, [])
+        if rt.xp {
+            break
+        }
+        if !jr_jeq(mut rt, jt1, jt3) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__END__RUNNABLE)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__run_0, [])
+            if rt.xp {
+                break
+            }
+        } else {
+            jt1 = jr_getf(mut rt, jthis, Q_f__SECOND__RUNNABLE)
+            if rt.xp {
+                break
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__currentPassRunnable, jt1)
+            if rt.xp {
+                break
+            }
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(false)])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__finish_0, [])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jm__processSecondRunnable_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__geographicMapCellPosition, v_l__localPathFindingInfo, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getCurrentGeographicMapCellPosition_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__geographicMapCellPosition = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingInfo)
+        if rt.xp {
+            break
+        }
+        v_l__localPathFindingInfo = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__targetPathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getWaypointBehavior_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getWaypoint_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__multipassState)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt3, Z_jm__getPathsList_3, [v_l__geographicMapCellPosition, v_l__localPathFindingInfo, jt4])
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__list, jt5)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__list)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__basicArrayListUtil)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getImmutableInstance_0, [])
+        if rt.xp {
+            break
+        }
+        if !jr_jeq(mut rt, jt1, jt3) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__END__RUNNABLE)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__run_0, [])
+            if rt.xp {
+                break
+            }
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(false)])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__finish_0, [])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable_m_jm__processEndRunnable_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__waypointBehavior, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getWaypointBehavior_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__waypointBehavior = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__list)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__waypointBehavior, Z_jm__setWaypointPathsList_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getWaypointRunnableLogHelper_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__pathFindingLayer)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt2, Z_jm__end_1, [jt3])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(false)])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__finish_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcMultipassWaypointPathRunnable_FirstRunnable class
+//@sel Z_jinit__JcMultipassWaypointPathRunnable__FirstRunnable_1
+//@sel Z_jm__run_0
+//@fld Q_f__multipassWaypointPathRunnable
+fn jsd_JcMultipassWaypointPathRunnable__FirstRunnable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcMultipassWaypointPathRunnable__FirstRunnable] = jsv
+}
+fn jdesc_JcMultipassWaypointPathRunnable__FirstRunnable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcMultipassWaypointPathRunnable__FirstRunnable] {
+        return K_JcMultipassWaypointPathRunnable__FirstRunnable
+    }
+    jr_desc_new(mut rt, K_JcMultipassWaypointPathRunnable__FirstRunnable, "JcMultipassWaypointPathRunnable_FirstRunnable", "org.allbinary.game.layer", "class", jhas_JcMultipassWaypointPathRunnable__FirstRunnable, jdisp_JcMultipassWaypointPathRunnable__FirstRunnable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcARunnable(mut rt)
+    jr_set_super(mut rt, K_JcMultipassWaypointPathRunnable__FirstRunnable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable__FirstRunnable, Q_f__multipassWaypointPathRunnable, JNULL)
+    jr_link(mut rt, K_JcMultipassWaypointPathRunnable__FirstRunnable)
+    K_JcMultipassWaypointPathRunnable__FirstRunnable
+}
+fn jss_JcMultipassWaypointPathRunnable__FirstRunnable(mut rt: Rt) {
+    let _ = s_JcMultipassWaypointPathRunnable__FirstRunnable_m_jclinit_0(mut rt)
+}
+fn jhas_JcMultipassWaypointPathRunnable__FirstRunnable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcMultipassWaypointPathRunnable__FirstRunnable_1 => true
+        Z_jm__run_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcMultipassWaypointPathRunnable__FirstRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcMultipassWaypointPathRunnable__FirstRunnable_1 => i_JcMultipassWaypointPathRunnable__FirstRunnable_m_jinit__JcMultipassWaypointPathRunnable__FirstRunnable_1(mut rt, jthis, a[0])
+        Z_jm__run_0 => i_JcMultipassWaypointPathRunnable__FirstRunnable_m_jm__run_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcMultipassWaypointPathRunnable__FirstRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcMultipassWaypointPathRunnable__FirstRunnable] {
+        rt.ci[K_JcMultipassWaypointPathRunnable__FirstRunnable] = true
+        jt1 = s_JcARunnable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcMultipassWaypointPathRunnable__FirstRunnable_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__multipassWaypointPathRunnable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcMultipassWaypointPathRunnable__FirstRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcMultipassWaypointPathRunnable__FirstRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcMultipassWaypointPathRunnable__FirstRunnable, true)
+    jdz = i_JcMultipassWaypointPathRunnable__FirstRunnable_m_jinit__JcMultipassWaypointPathRunnable__FirstRunnable_1(mut rt, jt1, v_l__multipassWaypointPathRunnable)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable__FirstRunnable_m_jinit__JcMultipassWaypointPathRunnable__FirstRunnable_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__multipassWaypointPathRunnable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcARunnable_m_jinit__JcARunnable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__multipassWaypointPathRunnable, v_l__multipassWaypointPathRunnable)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable__FirstRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__multipassWaypointPathRunnable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__processFirstRunnable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcMultipassWaypointPathRunnable_SecondRunnable class
+//@sel Z_jinit__JcMultipassWaypointPathRunnable__SecondRunnable_1
+//@sel Z_jm__run_0
+//@fld Q_f__multipassWaypointPathRunnable
+fn jsd_JcMultipassWaypointPathRunnable__SecondRunnable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcMultipassWaypointPathRunnable__SecondRunnable] = jsv
+}
+fn jdesc_JcMultipassWaypointPathRunnable__SecondRunnable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcMultipassWaypointPathRunnable__SecondRunnable] {
+        return K_JcMultipassWaypointPathRunnable__SecondRunnable
+    }
+    jr_desc_new(mut rt, K_JcMultipassWaypointPathRunnable__SecondRunnable, "JcMultipassWaypointPathRunnable_SecondRunnable", "org.allbinary.game.layer", "class", jhas_JcMultipassWaypointPathRunnable__SecondRunnable, jdisp_JcMultipassWaypointPathRunnable__SecondRunnable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcARunnable(mut rt)
+    jr_set_super(mut rt, K_JcMultipassWaypointPathRunnable__SecondRunnable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable__SecondRunnable, Q_f__multipassWaypointPathRunnable, JNULL)
+    jr_link(mut rt, K_JcMultipassWaypointPathRunnable__SecondRunnable)
+    K_JcMultipassWaypointPathRunnable__SecondRunnable
+}
+fn jss_JcMultipassWaypointPathRunnable__SecondRunnable(mut rt: Rt) {
+    let _ = s_JcMultipassWaypointPathRunnable__SecondRunnable_m_jclinit_0(mut rt)
+}
+fn jhas_JcMultipassWaypointPathRunnable__SecondRunnable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcMultipassWaypointPathRunnable__SecondRunnable_1 => true
+        Z_jm__run_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcMultipassWaypointPathRunnable__SecondRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcMultipassWaypointPathRunnable__SecondRunnable_1 => i_JcMultipassWaypointPathRunnable__SecondRunnable_m_jinit__JcMultipassWaypointPathRunnable__SecondRunnable_1(mut rt, jthis, a[0])
+        Z_jm__run_0 => i_JcMultipassWaypointPathRunnable__SecondRunnable_m_jm__run_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcMultipassWaypointPathRunnable__SecondRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcMultipassWaypointPathRunnable__SecondRunnable] {
+        rt.ci[K_JcMultipassWaypointPathRunnable__SecondRunnable] = true
+        jt1 = s_JcARunnable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcMultipassWaypointPathRunnable__SecondRunnable_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__multipassWaypointPathRunnable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcMultipassWaypointPathRunnable__SecondRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcMultipassWaypointPathRunnable__SecondRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcMultipassWaypointPathRunnable__SecondRunnable, true)
+    jdz = i_JcMultipassWaypointPathRunnable__SecondRunnable_m_jinit__JcMultipassWaypointPathRunnable__SecondRunnable_1(mut rt, jt1, v_l__multipassWaypointPathRunnable)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable__SecondRunnable_m_jinit__JcMultipassWaypointPathRunnable__SecondRunnable_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__multipassWaypointPathRunnable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcARunnable_m_jinit__JcARunnable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__multipassWaypointPathRunnable, v_l__multipassWaypointPathRunnable)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable__SecondRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__multipassWaypointPathRunnable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__processSecondRunnable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcMultipassWaypointPathRunnable_EndRunnable class
+//@sel Z_jinit__JcMultipassWaypointPathRunnable__EndRunnable_1
+//@sel Z_jm__run_0
+//@fld Q_f__multipassWaypointPathRunnable
+fn jsd_JcMultipassWaypointPathRunnable__EndRunnable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcMultipassWaypointPathRunnable__EndRunnable] = jsv
+}
+fn jdesc_JcMultipassWaypointPathRunnable__EndRunnable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcMultipassWaypointPathRunnable__EndRunnable] {
+        return K_JcMultipassWaypointPathRunnable__EndRunnable
+    }
+    jr_desc_new(mut rt, K_JcMultipassWaypointPathRunnable__EndRunnable, "JcMultipassWaypointPathRunnable_EndRunnable", "org.allbinary.game.layer", "class", jhas_JcMultipassWaypointPathRunnable__EndRunnable, jdisp_JcMultipassWaypointPathRunnable__EndRunnable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcARunnable(mut rt)
+    jr_set_super(mut rt, K_JcMultipassWaypointPathRunnable__EndRunnable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcMultipassWaypointPathRunnable__EndRunnable, Q_f__multipassWaypointPathRunnable, JNULL)
+    jr_link(mut rt, K_JcMultipassWaypointPathRunnable__EndRunnable)
+    K_JcMultipassWaypointPathRunnable__EndRunnable
+}
+fn jss_JcMultipassWaypointPathRunnable__EndRunnable(mut rt: Rt) {
+    let _ = s_JcMultipassWaypointPathRunnable__EndRunnable_m_jclinit_0(mut rt)
+}
+fn jhas_JcMultipassWaypointPathRunnable__EndRunnable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcMultipassWaypointPathRunnable__EndRunnable_1 => true
+        Z_jm__run_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcMultipassWaypointPathRunnable__EndRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcMultipassWaypointPathRunnable__EndRunnable_1 => i_JcMultipassWaypointPathRunnable__EndRunnable_m_jinit__JcMultipassWaypointPathRunnable__EndRunnable_1(mut rt, jthis, a[0])
+        Z_jm__run_0 => i_JcMultipassWaypointPathRunnable__EndRunnable_m_jm__run_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcMultipassWaypointPathRunnable__EndRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcMultipassWaypointPathRunnable__EndRunnable] {
+        rt.ci[K_JcMultipassWaypointPathRunnable__EndRunnable] = true
+        jt1 = s_JcARunnable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcMultipassWaypointPathRunnable__EndRunnable_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__multipassWaypointPathRunnable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcMultipassWaypointPathRunnable__EndRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcMultipassWaypointPathRunnable__EndRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcMultipassWaypointPathRunnable__EndRunnable, true)
+    jdz = i_JcMultipassWaypointPathRunnable__EndRunnable_m_jinit__JcMultipassWaypointPathRunnable__EndRunnable_1(mut rt, jt1, v_l__multipassWaypointPathRunnable)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable__EndRunnable_m_jinit__JcMultipassWaypointPathRunnable__EndRunnable_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__multipassWaypointPathRunnable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcARunnable_m_jinit__JcARunnable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__multipassWaypointPathRunnable, v_l__multipassWaypointPathRunnable)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMultipassWaypointPathRunnable__EndRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__multipassWaypointPathRunnable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__processEndRunnable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcAnon_org_allbinary_game_layer_MultipassWaypointPathRunnable_1 anonymous
+//@sel Z_jm__run_0
+//@fld Q_jcap
+fn jsd_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1] = jsv
+}
+fn jdesc_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1] {
+        return K_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1
+    }
+    jr_desc_new(mut rt, K_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1, "JcAnon_org_allbinary_game_layer_MultipassWaypointPathRunnable_1", "org.allbinary.game.layer", "anonymous", jhas_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1, jdisp_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcARunnable(mut rt)
+    jr_set_super(mut rt, K_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1, Q_jcap, JNULL)
+    jr_link(mut rt, K_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1)
+    K_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1
+}
+fn jss_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1(mut rt: Rt) {
+}
+fn jhas_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1(s: i64) -> bool {
+    match s {
+        Z_jm__run_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jm__run_0 => i_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1_m_jm__run_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn i_JcAnon__org__allbinary__game__layer__MultipassWaypointPathRunnable__1_m_jm__run_0(mut rt: Rt, jself: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRuntimeException_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

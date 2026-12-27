@@ -1,0 +1,815 @@
+// Generated Code Do Not Modify
+
+//@class JcColorsView class
+//@sel Z_jinit__JcColorsView_0
+//@sel Z_jm__getColorNode_4
+//@sel Z_jm__toXmlNode_1
+//@fld Q_f__commonPhoneStrings
+//@fld Q_f__HEXRADIX
+//@fld Q_f__MAX
+//@fld Q_f__delta
+fn jsd_JcColorsView(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcColorsView] = jsv
+}
+fn jdesc_JcColorsView(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcColorsView] {
+        return K_JcColorsView
+    }
+    jr_desc_new(mut rt, K_JcColorsView, "JcColorsView", "org.allbinary.logic.visual.dhtml.style.color", "class", jhas_JcColorsView, jdisp_JcColorsView, jnewi_JcColorsView)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcColorsView, jsup)
+    jr_add_interface_name(mut rt, K_JcColorsView, "JcDomNodeInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcColorsView, Q_f__commonPhoneStrings, JNULL)
+    jr_add_slot(mut rt, K_JcColorsView, Q_f__HEXRADIX, jI(0))
+    jr_add_slot(mut rt, K_JcColorsView, Q_f__MAX, jI(0))
+    jr_add_slot(mut rt, K_JcColorsView, Q_f__delta, jI(0))
+    jr_link(mut rt, K_JcColorsView)
+    K_JcColorsView
+}
+fn jss_JcColorsView(mut rt: Rt) {
+    let _ = s_JcColorsView_m_jclinit_0(mut rt)
+}
+fn jnewi_JcColorsView(mut rt: Rt) -> JV {
+    s_JcColorsView_m_jnew_0(mut rt)
+}
+fn jhas_JcColorsView(s: i64) -> bool {
+    match s {
+        Z_jinit__JcColorsView_0 => true
+        Z_jm__getColorNode_4 => true
+        Z_jm__toXmlNode_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcColorsView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcColorsView_0 => i_JcColorsView_m_jinit__JcColorsView_0(mut rt, jthis)
+        Z_jm__getColorNode_4 => i_JcColorsView_m_jm__getColorNode_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__toXmlNode_1 => i_JcColorsView_m_jm__toXmlNode_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcColorsView_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcColorsView] {
+        rt.ci[K_JcColorsView] = true
+    }
+    JNULL
+}
+fn s_JcColorsView_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcColorsView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcColorsView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcColorsView, false)
+    jdz = i_JcColorsView_m_jinit__JcColorsView_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcColorsView_m_jinit__JcColorsView_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonPhoneStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__HEXRADIX, jI(16))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__MAX, jI(255))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__delta, jI(20))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcColorsView_m_jm__getColorNode_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__document: JV = a1
+    let v_l__redIndex: JV = a2
+    let v_l__greenIndex: JV = a3
+    let v_l__blueIndex: JV = a4
+    let (v_l__hexColorStringBuffer, v_l__colorNode, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hexColorStringBuffer = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, v_l__redIndex, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__commonPhoneStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__ZERO)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcInteger_m_jm__toString_2(mut rt, v_l__redIndex, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, v_l__greenIndex, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__commonPhoneStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__ZERO)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcInteger_m_jm__toString_2(mut rt, v_l__greenIndex, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, v_l__blueIndex, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__commonPhoneStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__ZERO)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcInteger_m_jm__toString_2(mut rt, v_l__blueIndex, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcColorData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__colorNode = jt4
+    return v_l__colorNode
+    JNULL
+}
+fn i_JcColorsView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__document: JV = a1
+    let (v_l__node, v_l__blackNode, v_l__index, v_l__hexColorStringBuffer, v_l__colorNode, v_l__whiteNode, v_l__blueIndex, v_l__greenIndex, v_l__redIndex, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcColorsData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "RGB Colors In Hex")
+    jt4 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__node = jt4
+    jt1 = s_JcColorData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "000000")
+    jt4 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__blackNode = jt4
+    jt1 = jr_send(mut rt, v_l__node, Z_jm__appendChild_1, [v_l__blackNode])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jI(0)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__hexColorStringBuffer = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_getf(mut rt, jthis, Q_f__commonPhoneStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__ZERO)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcInteger_m_jm__toString_2(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_getf(mut rt, jthis, Q_f__commonPhoneStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__ZERO)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcInteger_m_jm__toString_2(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_getf(mut rt, jthis, Q_f__commonPhoneStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__ZERO)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__HEXRADIX)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcInteger_m_jm__toString_2(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcColorData_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__NAME)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__hexColorStringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt2, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__colorNode = jt4
+        jt1 = jr_send(mut rt, v_l__node, Z_jm__appendChild_1, [v_l__colorNode])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jt2
+    }
+    jt1 = s_JcColorData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "FFFFFF")
+    jt4 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__whiteNode = jt4
+    jt1 = jr_send(mut rt, v_l__node, Z_jm__appendChild_1, [v_l__whiteNode])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_div_i(mut rt, jt1, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__blueIndex = jt2
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__blueIndex, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        v_l__greenIndex = jI(0)
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_div_i(mut rt, jt1, jI(2))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, v_l__greenIndex, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            v_l__redIndex = jI(0)
+            while true {
+                jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_div_i(mut rt, jt1, jI(2))
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_lt(mut rt, v_l__redIndex, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_send(mut rt, jthis, Z_jm__getColorNode_4, [v_l__document, v_l__redIndex, v_l__greenIndex, v_l__blueIndex])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__node, Z_jm__appendChild_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_add_i(mut rt, v_l__redIndex, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__redIndex = jt2
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_add_i(mut rt, v_l__greenIndex, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__greenIndex = jt2
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, v_l__blueIndex, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__blueIndex = jt2
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_div_i(mut rt, jt1, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__redIndex = jt2
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__redIndex, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        v_l__greenIndex = jI(0)
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_div_i(mut rt, jt1, jI(2))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, v_l__greenIndex, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            v_l__blueIndex = jI(0)
+            while true {
+                jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_div_i(mut rt, jt1, jI(2))
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_lt(mut rt, v_l__blueIndex, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_send(mut rt, jthis, Z_jm__getColorNode_4, [v_l__document, v_l__redIndex, v_l__greenIndex, v_l__blueIndex])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__node, Z_jm__appendChild_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_add_i(mut rt, v_l__blueIndex, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__blueIndex = jt2
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_add_i(mut rt, v_l__greenIndex, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__greenIndex = jt2
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, v_l__redIndex, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__redIndex = jt2
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_div_i(mut rt, jt1, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__greenIndex = jt2
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__greenIndex, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        v_l__redIndex = jI(0)
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_div_i(mut rt, jt1, jI(2))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, v_l__redIndex, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            v_l__blueIndex = jI(0)
+            while true {
+                jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_div_i(mut rt, jt1, jI(2))
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_lt(mut rt, v_l__blueIndex, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_send(mut rt, jthis, Z_jm__getColorNode_4, [v_l__document, v_l__redIndex, v_l__greenIndex, v_l__blueIndex])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__node, Z_jm__appendChild_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_add_i(mut rt, v_l__blueIndex, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__blueIndex = jt2
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_add_i(mut rt, v_l__redIndex, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__redIndex = jt2
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, v_l__greenIndex, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__greenIndex = jt2
+    }
+    v_l__greenIndex = jI(0)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__greenIndex, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        v_l__redIndex = jI(0)
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, v_l__redIndex, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            v_l__blueIndex = jI(0)
+            while true {
+                jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_lt(mut rt, v_l__blueIndex, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_send(mut rt, jthis, Z_jm__getColorNode_4, [v_l__document, v_l__redIndex, v_l__greenIndex, v_l__blueIndex])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__node, Z_jm__appendChild_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_mul_i(mut rt, jI(2), jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_op_add_i(mut rt, v_l__blueIndex, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__blueIndex = jt3
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_mul_i(mut rt, jI(2), jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_op_add_i(mut rt, v_l__redIndex, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__redIndex = jt3
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__delta)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_mul_i(mut rt, jI(2), jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_add_i(mut rt, v_l__greenIndex, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__greenIndex = jt3
+    }
+    return v_l__node
+    JNULL
+}
+

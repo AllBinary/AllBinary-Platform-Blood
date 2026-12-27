@@ -1,0 +1,372 @@
+// Generated Code Do Not Modify
+
+//@class JcInitializeCloud class
+//@sel Z_jinit__JcInitializeCloud_0
+//@sel Z_jm__initialize_5
+//@fld Q_f__logUtil
+const X_JcInitializeCloud_f_CLOUD: u64 = 0
+const X_JcInitializeCloud_f_CLOUD__UPDATE: u64 = 1
+fn jsd_JcInitializeCloud(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcInitializeCloud] = jsv
+}
+fn jdesc_JcInitializeCloud(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcInitializeCloud] {
+        return K_JcInitializeCloud
+    }
+    jr_desc_new(mut rt, K_JcInitializeCloud, "JcInitializeCloud", "org.allbinary.business.installer", "class", jhas_JcInitializeCloud, jdisp_JcInitializeCloud, jnewi_JcInitializeCloud)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcInitializeCloud, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcInitializeCloud, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcInitializeCloud)
+    K_JcInitializeCloud
+}
+fn jss_JcInitializeCloud(mut rt: Rt) {
+    let _ = s_JcInitializeCloud_m_jclinit_0(mut rt)
+}
+fn jnewi_JcInitializeCloud(mut rt: Rt) -> JV {
+    s_JcInitializeCloud_m_jnew_0(mut rt)
+}
+fn jhas_JcInitializeCloud(s: i64) -> bool {
+    match s {
+        Z_jinit__JcInitializeCloud_0 => true
+        Z_jm__initialize_5 => true
+        _ => false
+    }
+}
+fn jdisp_JcInitializeCloud(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcInitializeCloud_0 => i_JcInitializeCloud_m_jinit__JcInitializeCloud_0(mut rt, jthis)
+        Z_jm__initialize_5 => i_JcInitializeCloud_m_jm__initialize_5(mut rt, jthis, a[0], a[1], a[2], a[3], a[4])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcInitializeCloud_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcInitializeCloud] {
+        rt.ci[K_JcInitializeCloud] = true
+        jt1 = jr_s(mut rt, "cloud/")
+        rt.sv[K_JcInitializeCloud][X_JcInitializeCloud_f_CLOUD] = jt1
+        jt1 = jr_s(mut rt, "cloudupdate/")
+        rt.sv[K_JcInitializeCloud][X_JcInitializeCloud_f_CLOUD__UPDATE] = jt1
+    }
+    JNULL
+}
+fn s_JcInitializeCloud_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcInitializeCloud_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcInitializeCloud_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcInitializeCloud, false)
+    jdz = i_JcInitializeCloud_m_jinit__JcInitializeCloud_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcInitializeCloud_m_jinit__JcInitializeCloud_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcInitializeCloud_m_jm__initialize_5(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__cloud: JV = a1
+    let v_l__overwriteNewer: JV = a2
+    let v_l__overwriteAll: JV = a3
+    let v_l__current: JV = a4
+    let v_l__total: JV = a5
+    let (v_l__stringBuffer, v_l__path, v_l__realPath, v_l__file, v_l__fileBasicArrayList, v_l__size, v_l__portion, v_l__start, v_l__end, v_l__nextFile, v_l__index, v_l__e, jt1, jt2, jt3, jt4, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcAbIOSystem_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_s(mut rt, "com.vobject.appengine.java.io")
+        jt3 = jr_send(mut rt, jt1, Z_jm__isType_1, [jt2])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt3) {
+            jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+            if rt.xp {
+                break
+            }
+            v_l__stringBuffer = jt1
+            jt1 = s_JcURLGLOBALS_m_jm__getWebappPath_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__cloud])
+            if rt.xp {
+                break
+            }
+            jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__DATA__PATH)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+            if rt.xp {
+                break
+            }
+            jt4 = s_JcAbPath_m_jnew_2(mut rt, jt1, jt3)
+            if rt.xp {
+                break
+            }
+            v_l__path = jt4
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = s_JcURLGLOBALS_m_jm__getWebappPath_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+            if rt.xp {
+                break
+            }
+            jt4 = s_JcAbPath_m_jnew_2(mut rt, jt1, jt3)
+            if rt.xp {
+                break
+            }
+            v_l__realPath = jt4
+            jt1 = s_JcAbFile_m_jm__createAbFileFromAbPath_1(mut rt, v_l__path)
+            if rt.xp {
+                break
+            }
+            v_l__file = jt1
+            jt1 = s_JcDirectory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__search_2, [v_l__file, jB(true)])
+            if rt.xp {
+                break
+            }
+            v_l__fileBasicArrayList = jt2
+            jt1 = jr_send(mut rt, v_l__fileBasicArrayList, Z_jm__size_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__size = jt1
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_s(mut rt, "Searched: ")
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__path, Z_jm__toFileSystemString_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_s(mut rt, " BasicArrayList: ")
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__size])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_op_div_i(mut rt, v_l__size, v_l__total)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_op_add_i(mut rt, jt1, jI(1))
+            if rt.xp {
+                break
+            }
+            v_l__portion = jt2
+            jt1 = jr_op_mul_i(mut rt, v_l__portion, v_l__current)
+            if rt.xp {
+                break
+            }
+            v_l__start = jt1
+            jt1 = jr_op_add_i(mut rt, v_l__start, v_l__portion)
+            if rt.xp {
+                break
+            }
+            v_l__end = jt1
+            jb1 = jr_gt(mut rt, v_l__end, v_l__size)
+            if rt.xp {
+                break
+            }
+            if jb1 {
+                v_l__end = v_l__size
+            }
+            jt1 = jr_s(mut rt, " Section: ")
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__start])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_s(mut rt, " - ")
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__end])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = jr_s(mut rt, "initialize()")
+            jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+            if rt.xp {
+                break
+            }
+            v_l__nextFile = JNULL
+            v_l__index = v_l__start
+            while true {
+                jt1 = v_l__index
+                jb1 = jr_lt(mut rt, jt1, v_l__end)
+                if rt.xp {
+                    break
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__fileBasicArrayList, Z_jm__get_1, [v_l__index])
+                if rt.xp {
+                    break
+                }
+                v_l__nextFile = jt1
+                jt1 = jr_send(mut rt, v_l__nextFile, Z_jm__isDirectory_0, [])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt1) {
+                } else {
+                    jt1 = s_JcFileUtil_m_jm__getInstance_0(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, jt1, Z_jm__copyToCloud_6, [v_l__nextFile, v_l__path, v_l__realPath, v_l__cloud, v_l__overwriteNewer, v_l__overwriteAll])
+                    if rt.xp {
+                        break
+                    }
+                }
+                v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+                if rt.xp {
+                    break
+                }
+            }
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "Copied Files To Cloud")
+            jt3 = jr_s(mut rt, "initialize()")
+            jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+            if rt.xp {
+                break
+            }
+        }
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "Unable to copy installer files into cloud")
+            jt3 = jr_s(mut rt, "initialize()")
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

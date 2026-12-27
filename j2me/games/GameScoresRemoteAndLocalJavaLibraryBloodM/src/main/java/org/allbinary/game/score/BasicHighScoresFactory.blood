@@ -1,0 +1,490 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicHighScoresFactory class
+//@sel Z_jinit__JcBasicHighScoresFactory_2
+//@sel Z_jm__fetchHighScores_2
+//@sel Z_jm__fetchHighScoresPreload_3
+//@sel Z_jm__createHighScoresHelper_0
+//@fld Q_f__logUtil
+//@fld Q_f__abeClientInformation
+//@fld Q_f__softwareInformation
+//@fld Q_f__highScoresArray
+//@fld Q_f__TOP
+//@fld Q_f__SCORES
+//@fld Q_f__PERSONAL__HIGH__SCORES
+//@fld Q_f__WORLD__TOP__SCORES
+//@fld Q_f__FETCH
+fn jsd_JcBasicHighScoresFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBasicHighScoresFactory] = jsv
+}
+fn jdesc_JcBasicHighScoresFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicHighScoresFactory] {
+        return K_JcBasicHighScoresFactory
+    }
+    jr_desc_new(mut rt, K_JcBasicHighScoresFactory, "JcBasicHighScoresFactory", "org.allbinary.game.score", "class", jhas_JcBasicHighScoresFactory, jdisp_JcBasicHighScoresFactory, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcHighScoresBase(mut rt)
+    jr_set_super(mut rt, K_JcBasicHighScoresFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicHighScoresFactory, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcBasicHighScoresFactory, Q_f__abeClientInformation, JNULL)
+    jr_add_slot(mut rt, K_JcBasicHighScoresFactory, Q_f__softwareInformation, JNULL)
+    jr_add_slot(mut rt, K_JcBasicHighScoresFactory, Q_f__highScoresArray, JNULL)
+    jr_add_slot(mut rt, K_JcBasicHighScoresFactory, Q_f__TOP, JNULL)
+    jr_add_slot(mut rt, K_JcBasicHighScoresFactory, Q_f__SCORES, JNULL)
+    jr_add_slot(mut rt, K_JcBasicHighScoresFactory, Q_f__PERSONAL__HIGH__SCORES, JNULL)
+    jr_add_slot(mut rt, K_JcBasicHighScoresFactory, Q_f__WORLD__TOP__SCORES, JNULL)
+    jr_add_slot(mut rt, K_JcBasicHighScoresFactory, Q_f__FETCH, JNULL)
+    jr_link(mut rt, K_JcBasicHighScoresFactory)
+    K_JcBasicHighScoresFactory
+}
+fn jss_JcBasicHighScoresFactory(mut rt: Rt) {
+    let _ = s_JcBasicHighScoresFactory_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasicHighScoresFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicHighScoresFactory_2 => true
+        Z_jm__fetchHighScores_2 => true
+        Z_jm__fetchHighScoresPreload_3 => true
+        Z_jm__createHighScoresHelper_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicHighScoresFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicHighScoresFactory_2 => i_JcBasicHighScoresFactory_m_jinit__JcBasicHighScoresFactory_2(mut rt, jthis, a[0], a[1])
+        Z_jm__fetchHighScores_2 => i_JcBasicHighScoresFactory_m_jm__fetchHighScores_2(mut rt, jthis, a[0], a[1])
+        Z_jm__fetchHighScoresPreload_3 => i_JcBasicHighScoresFactory_m_jm__fetchHighScoresPreload_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__createHighScoresHelper_0 => i_JcBasicHighScoresFactory_m_jm__createHighScoresHelper_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicHighScoresFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicHighScoresFactory] {
+        rt.ci[K_JcBasicHighScoresFactory] = true
+        jt1 = s_JcHighScoresBase_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBasicHighScoresFactory_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__softwareInformation: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicHighScoresFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicHighScoresFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicHighScoresFactory, false)
+    jdz = i_JcBasicHighScoresFactory_m_jinit__JcBasicHighScoresFactory_2(mut rt, jt1, v_l__abeClientInformation, v_l__softwareInformation)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicHighScoresFactory_m_jinit__JcBasicHighScoresFactory_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__softwareInformation: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcHighScoresBase_m_jinit__JcHighScoresBase_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(2)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__highScoresArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Top")
+    jdz = jr_setf(mut rt, jthis, Q_f__TOP, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Scores")
+    jdz = jr_setf(mut rt, jthis, Q_f__SCORES, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Personal Top Scores")
+    jdz = jr_setf(mut rt, jthis, Q_f__PERSONAL__HIGH__SCORES, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "World Top Scores")
+    jdz = jr_setf(mut rt, jthis, Q_f__WORLD__TOP__SCORES, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "fetchHighScores")
+    jdz = jr_setf(mut rt, jthis, Q_f__FETCH, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__abeClientInformation, v_l__abeClientInformation)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__softwareInformation, v_l__softwareInformation)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicHighScoresFactory_m_jm__fetchHighScores_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__gameInfo: JV = a1
+    let v_l__highScoresResultsListener: JV = a2
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__gameInfo, JNULL) && !(jr_inst(mut rt, v_l__gameInfo, "JcGameInfo"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcHighScoresBase, Z_jm__fetchHighScores_2, [v_l__gameInfo, v_l__highScoresResultsListener])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "Getting Remote/Local HighScores")
+    jt3 = jr_getf(mut rt, jthis, Q_f__FETCH)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__fetchHighScoresPreload_3, [v_l__gameInfo, v_l__highScoresResultsListener, jB(true)])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicHighScoresFactory_m_jm__fetchHighScoresPreload_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__gameInfo: JV = a1
+    let v_l__highScoresResultsListener: JV = a2
+    let v_l__preload: JV = a3
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__gameInfo, JNULL) && !(jr_inst(mut rt, v_l__gameInfo, "JcGameInfo"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcHighScoresBase, Z_jm__fetchHighScoresPreload_3, [v_l__gameInfo, v_l__highScoresResultsListener, v_l__preload])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcSecondaryThreadPool_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcARunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alloc(mut rt, jdesc_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1, false)
+    jt3 = jr_caps(mut rt, [v_l__gameInfo, v_l__highScoresResultsListener, v_l__preload, jthis])
+    jdz = jr_setf(mut rt, jt2, Q_jcap, jt3)
+    jdz = i_JcARunnable_m_jinit__JcARunnable_0(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__runTask_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicHighScoresFactory_m_jm__createHighScoresHelper_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHighScoresHelper2_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcBasicHighScoresFactory_m_jm__loaded_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__index2: JV = a1
+    let (jb1, jbk, jdz): (bool, i64, JV) = (false, 0, JNULL)
+    jdz = s_JcBasicHighScoresFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, v_l__index2, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        return jB(true)
+    }
+    return jB(false)
+    JNULL
+}
+
+//@class JcAnon_org_allbinary_game_score_BasicHighScoresFactory_1 anonymous
+//@sel Z_jm__run_0
+//@fld Q_jcap
+fn jsd_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1] = jsv
+}
+fn jdesc_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1] {
+        return K_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1
+    }
+    jr_desc_new(mut rt, K_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1, "JcAnon_org_allbinary_game_score_BasicHighScoresFactory_1", "org.allbinary.game.score", "anonymous", jhas_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1, jdisp_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcARunnable(mut rt)
+    jr_set_super(mut rt, K_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1, Q_jcap, JNULL)
+    jr_link(mut rt, K_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1)
+    K_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1
+}
+fn jss_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1(mut rt: Rt) {
+}
+fn jhas_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1(s: i64) -> bool {
+    match s {
+        Z_jm__run_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jm__run_0 => i_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1_m_jm__run_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn i_JcAnon__org__allbinary__game__score__BasicHighScoresFactory__1_m_jm__run_0(mut rt: Rt, jself: JV) -> JV {
+    let jcp: JV = jr_getf(mut rt, jself, Q_jcap)
+    let v_l__gameInfo: JV = jr_cap(mut rt, jcp, 0)
+    let v_l__highScoresResultsListener: JV = jr_cap(mut rt, jcp, 1)
+    let v_l__preload: JV = jr_cap(mut rt, jcp, 2)
+    let v_this: JV = jr_cap(mut rt, jcp, 3)
+    let (v_l__logUtil, v_l__gameType, v_l__gameTypeFactory, v_l__gameInfo2, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__logUtil = jt1
+    while true {
+        jt1 = jr_getf(mut rt, v_this, Q_f__commonStrings)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__START)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, v_this, Q_f__FETCH)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__logUtil, Z_jm__putF_3, [jt2, jself, jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_this, Q_f__highScoresArray)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, v_this, Q_f__abeClientInformation)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, v_this, Q_f__TOP)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, v_this, Q_f__PERSONAL__HIGH__SCORES)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_getf(mut rt, v_this, Q_f__SCORES)
+        if rt.xp {
+            break
+        }
+        jt6 = s_JcScoreComparator_m_jnew_1(mut rt, jB(true))
+        if rt.xp {
+            break
+        }
+        jt7 = s_JcRecordStoreHighScores_m_jm__getInstance_6(mut rt, jt2, v_l__gameInfo, jt3, jt4, jt5, jt6)
+        if rt.xp {
+            break
+        }
+        jdz = jr_aset(mut rt, jt1, jI(0), jt7)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__gameInfo, Z_jm__getGameType_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__gameType = jt1
+        jt1 = s_JcGameTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__gameTypeFactory = jt1
+        v_l__gameInfo2 = v_l__gameInfo
+        jt1 = jr_getf(mut rt, v_l__gameTypeFactory, Q_f__SINGLE__PLAYER)
+        if rt.xp {
+            break
+        }
+        jb1 = jr_jeq(mut rt, v_l__gameType, jt1)
+        if !jb1 {
+            jt2 = jr_getf(mut rt, v_l__gameTypeFactory, Q_f__BOT)
+            if rt.xp {
+                break
+            }
+            jb1 = jr_jeq(mut rt, v_l__gameType, jt2)
+        }
+        if jb1 {
+            jt1 = s_JcBasicHighScoresGameInfoFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__SINGLE__PLAYER__SERVER)
+            if rt.xp {
+                break
+            }
+            v_l__gameInfo2 = jt2
+        } else {
+            jt1 = jr_getf(mut rt, v_l__gameTypeFactory, Q_f__MULTI__PLAYER)
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, v_l__gameType, jt1) {
+                jt1 = s_JcBasicHighScoresGameInfoFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__MULTI__PLAYER__SERVER)
+                if rt.xp {
+                    break
+                }
+                v_l__gameInfo2 = jt2
+            }
+        }
+        jt1 = jr_getf(mut rt, v_this, Q_f__highScoresArray)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, v_this, Q_f__abeClientInformation)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, v_this, Q_f__softwareInformation)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, v_this, Q_f__WORLD__TOP__SCORES)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_getf(mut rt, v_this, Q_f__SCORES)
+        if rt.xp {
+            break
+        }
+        jt6 = s_JcBooleanFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt7 = jr_getf(mut rt, jt6, Q_f__FALSE)
+        if rt.xp {
+            break
+        }
+        jt8 = s_JcRemoteHighScores_m_jm__getInstancePreload_7(mut rt, jt2, jt3, v_l__gameInfo2, jt4, jt5, jt7, v_l__preload)
+        if rt.xp {
+            break
+        }
+        jdz = jr_aset(mut rt, jt1, jI(1), jt8)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_this, Q_f__commonStrings)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__END)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, v_this, Q_f__FETCH)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__logUtil, Z_jm__putF_3, [jt2, jself, jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcLastFetchHighScoresFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, v_this, Q_f__highScoresArray)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jt1, Q_f__highScoresArray, jt2)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_this, Q_f__highScoresArray)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__highScoresResultsListener, Z_jm__setHighScoresArray_1, [jt1])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, v_this, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_this, Q_f__FETCH)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__logUtil, Z_jm__put_4, [jt2, jself, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

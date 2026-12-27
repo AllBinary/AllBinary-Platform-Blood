@@ -1,0 +1,133 @@
+// Generated Code Do Not Modify
+
+//@class JcInitInfo2 class
+//@sel Z_jinit__JcInitInfo2_0
+//@sel Z_jm__isTestHtmlPathValid_1
+//@sel Z_jm__isMainPathValid_1
+//@fld Q_f__directory
+const X_JcInitInfo2_f_instance: u64 = 0
+fn jsd_JcInitInfo2(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcInitInfo2] = jsv
+}
+fn jdesc_JcInitInfo2(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcInitInfo2] {
+        return K_JcInitInfo2
+    }
+    jr_desc_new(mut rt, K_JcInitInfo2, "JcInitInfo2", "org.allbinary.business.init", "class", jhas_JcInitInfo2, jdisp_JcInitInfo2, jnewi_JcInitInfo2)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcInitInfo2, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcInitInfo2, Q_f__directory, JNULL)
+    jr_link(mut rt, K_JcInitInfo2)
+    K_JcInitInfo2
+}
+fn jss_JcInitInfo2(mut rt: Rt) {
+    let _ = s_JcInitInfo2_m_jclinit_0(mut rt)
+}
+fn jnewi_JcInitInfo2(mut rt: Rt) -> JV {
+    s_JcInitInfo2_m_jnew_0(mut rt)
+}
+fn jhas_JcInitInfo2(s: i64) -> bool {
+    match s {
+        Z_jinit__JcInitInfo2_0 => true
+        Z_jm__isTestHtmlPathValid_1 => true
+        Z_jm__isMainPathValid_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcInitInfo2(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcInitInfo2_0 => i_JcInitInfo2_m_jinit__JcInitInfo2_0(mut rt, jthis)
+        Z_jm__isTestHtmlPathValid_1 => i_JcInitInfo2_m_jm__isTestHtmlPathValid_1(mut rt, jthis, a[0])
+        Z_jm__isMainPathValid_1 => i_JcInitInfo2_m_jm__isMainPathValid_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcInitInfo2_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcInitInfo2] {
+        rt.ci[K_JcInitInfo2] = true
+        jt1 = s_JcInitInfo2_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcInitInfo2][X_JcInitInfo2_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcInitInfo2_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcInitInfo2_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcInitInfo2_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcInitInfo2, false)
+    jdz = i_JcInitInfo2_m_jinit__JcInitInfo2_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcInitInfo2_m_jinit__JcInitInfo2_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcDirectory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__directory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcInitInfo2_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcInitInfo2_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcInitInfo2][X_JcInitInfo2_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcInitInfo2_m_jm__isTestHtmlPathValid_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__directory)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__create_1, [v_l__value])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcInitInfo2_m_jm__isMainPathValid_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__directory)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__create_1, [v_l__value])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+

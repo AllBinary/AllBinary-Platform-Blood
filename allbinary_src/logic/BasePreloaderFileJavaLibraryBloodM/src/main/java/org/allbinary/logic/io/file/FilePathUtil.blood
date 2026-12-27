@@ -1,0 +1,121 @@
+// Generated Code Do Not Modify
+
+//@class JcFilePathUtil class
+//@sel Z_jinit__JcFilePathUtil_0
+fn jsd_JcFilePathUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcFilePathUtil] = jsv
+}
+fn jdesc_JcFilePathUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcFilePathUtil] {
+        return K_JcFilePathUtil
+    }
+    jr_desc_new(mut rt, K_JcFilePathUtil, "JcFilePathUtil", "org.allbinary.logic.io.file", "class", jhas_JcFilePathUtil, jdisp_JcFilePathUtil, jnewi_JcFilePathUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcFilePathUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcFilePathUtil)
+    K_JcFilePathUtil
+}
+fn jss_JcFilePathUtil(mut rt: Rt) {
+    let _ = s_JcFilePathUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcFilePathUtil(mut rt: Rt) -> JV {
+    s_JcFilePathUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcFilePathUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcFilePathUtil_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcFilePathUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcFilePathUtil_0 => i_JcFilePathUtil_m_jinit__JcFilePathUtil_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcFilePathUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcFilePathUtil] {
+        rt.ci[K_JcFilePathUtil] = true
+    }
+    JNULL
+}
+fn s_JcFilePathUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFilePathUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcFilePathUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcFilePathUtil, false)
+    jdz = i_JcFilePathUtil_m_jinit__JcFilePathUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFilePathUtil_m_jinit__JcFilePathUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFilePathUtil_m_jm__adjust_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__path: JV = a1
+    let (v_l__abPathData, v_l__stringValidationUtil, v_l__filePathData, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcFilePathUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__abPathData = jt1
+    jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringValidationUtil = jt1
+    jt1 = s_JcFilePathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__filePathData = jt1
+    jt1 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isEmpty_1, [v_l__path])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_getf(mut rt, v_l__filePathData, Q_f__PATH__START)
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, v_l__abPathData, Q_f__SEPARATORCHAR)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__filePathData, Q_f__SEPARATORCHAR)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_sendh(mut rt, "jm_replace", "CC", v_l__path, Z_jm__replace_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__path = jt3
+    return v_l__path
+    JNULL
+}
+

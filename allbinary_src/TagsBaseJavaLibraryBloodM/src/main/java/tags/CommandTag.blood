@@ -1,0 +1,112 @@
+// Generated Code Do Not Modify
+
+//@class JcCommandTag class
+//@sel Z_jinit__JcCommandTag_0
+//@sel Z_jm__setCommand_1
+//@sel Z_jm__getCommand_0
+//@fld Q_f__tagStrings__CommandTag
+//@fld Q_f__command
+fn jsd_JcCommandTag(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCommandTag] = jsv
+}
+fn jdesc_JcCommandTag(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCommandTag] {
+        return K_JcCommandTag
+    }
+    jr_desc_new(mut rt, K_JcCommandTag, "JcCommandTag", "tags", "class", jhas_JcCommandTag, jdisp_JcCommandTag, jnewi_JcCommandTag)
+    let jsup: u64 = jdesc_JcCustomTagSupport(mut rt)
+    jr_set_super(mut rt, K_JcCommandTag, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCommandTag, Q_f__tagStrings__CommandTag, JNULL)
+    jr_add_slot(mut rt, K_JcCommandTag, Q_f__command, JNULL)
+    jr_link(mut rt, K_JcCommandTag)
+    K_JcCommandTag
+}
+fn jss_JcCommandTag(mut rt: Rt) {
+    let _ = s_JcCommandTag_m_jclinit_0(mut rt)
+}
+fn jnewi_JcCommandTag(mut rt: Rt) -> JV {
+    s_JcCommandTag_m_jnew_0(mut rt)
+}
+fn jhas_JcCommandTag(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCommandTag_0 => true
+        Z_jm__setCommand_1 => true
+        Z_jm__getCommand_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcCommandTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCommandTag_0 => i_JcCommandTag_m_jinit__JcCommandTag_0(mut rt, jthis)
+        Z_jm__setCommand_1 => i_JcCommandTag_m_jm__setCommand_1(mut rt, jthis, a[0])
+        Z_jm__getCommand_0 => i_JcCommandTag_m_jm__getCommand_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCommandTag_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCommandTag] {
+        rt.ci[K_JcCommandTag] = true
+        jt1 = s_JcCustomTagSupport_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcCommandTag_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCommandTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCommandTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCommandTag, false)
+    jdz = i_JcCommandTag_m_jinit__JcCommandTag_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCommandTag_m_jinit__JcCommandTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcCustomTagSupport_m_jinit__JcCustomTagSupport_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTagStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__tagStrings__CommandTag, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCommandTag_m_jm__setCommand_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__command: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__command, v_l__command)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCommandTag_m_jm__getCommand_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__command)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

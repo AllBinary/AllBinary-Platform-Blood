@@ -1,0 +1,220 @@
+// Generated Code Do Not Modify
+
+//@class JcGraphicsPipeline class
+//@sel Z_jinit__JcGraphicsPipeline_1
+//@sel Z_jm__rotateTheta_1
+fn jsd_JcGraphicsPipeline(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcGraphicsPipeline] = jsv
+}
+fn jdesc_JcGraphicsPipeline(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcGraphicsPipeline] {
+        return K_JcGraphicsPipeline
+    }
+    jr_desc_new(mut rt, K_JcGraphicsPipeline, "JcGraphicsPipeline", "org.allbinary.graphics.pipeline", "class", jhas_JcGraphicsPipeline, jdisp_JcGraphicsPipeline, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBasicGraphicsPipeline(mut rt)
+    jr_set_super(mut rt, K_JcGraphicsPipeline, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcGraphicsPipeline)
+    K_JcGraphicsPipeline
+}
+fn jss_JcGraphicsPipeline(mut rt: Rt) {
+    let _ = s_JcGraphicsPipeline_m_jclinit_0(mut rt)
+}
+fn jhas_JcGraphicsPipeline(s: i64) -> bool {
+    match s {
+        Z_jinit__JcGraphicsPipeline_1 => true
+        Z_jm__rotateTheta_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcGraphicsPipeline(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcGraphicsPipeline_1 => i_JcGraphicsPipeline_m_jinit__JcGraphicsPipeline_1(mut rt, jthis, a[0])
+        Z_jm__rotateTheta_1 => i_JcGraphicsPipeline_m_jm__rotateTheta_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcGraphicsPipeline_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcGraphicsPipeline] {
+        rt.ci[K_JcGraphicsPipeline] = true
+        jt1 = s_JcBasicGraphicsPipeline_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcGraphicsPipeline_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__points: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGraphicsPipeline_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcGraphicsPipeline_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcGraphicsPipeline, false)
+    jdz = i_JcGraphicsPipeline_m_jinit__JcGraphicsPipeline_1(mut rt, jt1, v_l__points)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGraphicsPipeline_m_jinit__JcGraphicsPipeline_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__points: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcBasicGraphicsPipeline_m_jinit__JcBasicGraphicsPipeline_1(mut rt, jthis, v_l__points)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGraphicsPipeline_m_jm__rotateTheta_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__aTheta: JV = a1
+    let (v_l__newVector, v_l__size, v_l__index, v_l__secondPoint, v_l__secondX, v_l__secondY, v_l__point, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__newVector = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__pointBasicArrayList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt2
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__pointBasicArrayList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__secondPoint = jt2
+        jt1 = jr_send(mut rt, v_l__secondPoint, Z_jm__getX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_rt_math__cos_1(mut rt, v_l__aTheta)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_mul_d(mut rt, jt2, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, v_l__secondPoint, Z_jm__getY_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_conv(mut rt, jt5, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_rt_math__sin_1(mut rt, v_l__aTheta)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_op_mul_d(mut rt, jt6, jt7)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_op_sub_d(mut rt, jt4, jt8)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__secondX = jt9
+        jt1 = jr_send(mut rt, v_l__secondPoint, Z_jm__getX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_rt_math__sin_1(mut rt, v_l__aTheta)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_mul_d(mut rt, jt2, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, v_l__secondPoint, Z_jm__getY_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_conv(mut rt, jt5, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_rt_math__cos_1(mut rt, v_l__aTheta)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_op_mul_d(mut rt, jt6, jt7)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_op_add_d(mut rt, jt4, jt8)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__secondY = jt9
+        jt1 = s_JcPointFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, v_l__secondX, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_conv(mut rt, v_l__secondY, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__createXY_2, [jt2, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__point = jt4
+        jt1 = jr_send(mut rt, v_l__newVector, Z_jm__add_1, [v_l__point])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pointBasicArrayList, v_l__newVector)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

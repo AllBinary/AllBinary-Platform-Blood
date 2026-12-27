@@ -1,0 +1,116 @@
+// Generated Code Do Not Modify
+
+//@class JcBaseBasicArrayListCache class
+//@sel Z_jinit__JcBaseBasicArrayListCache_0
+//@sel Z_jm__log_0
+//@fld Q_f__list
+fn jsd_JcBaseBasicArrayListCache(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBaseBasicArrayListCache] = jsv
+}
+fn jdesc_JcBaseBasicArrayListCache(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBaseBasicArrayListCache] {
+        return K_JcBaseBasicArrayListCache
+    }
+    jr_desc_new(mut rt, K_JcBaseBasicArrayListCache, "JcBaseBasicArrayListCache", "org.allbinary.logic.util.cache", "class", jhas_JcBaseBasicArrayListCache, jdisp_JcBaseBasicArrayListCache, jnewi_JcBaseBasicArrayListCache)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBaseBasicArrayListCache, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBaseBasicArrayListCache, Q_f__list, JNULL)
+    jr_link(mut rt, K_JcBaseBasicArrayListCache)
+    K_JcBaseBasicArrayListCache
+}
+fn jss_JcBaseBasicArrayListCache(mut rt: Rt) {
+    let _ = s_JcBaseBasicArrayListCache_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBaseBasicArrayListCache(mut rt: Rt) -> JV {
+    s_JcBaseBasicArrayListCache_m_jnew_0(mut rt)
+}
+fn jhas_JcBaseBasicArrayListCache(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBaseBasicArrayListCache_0 => true
+        Z_jm__log_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBaseBasicArrayListCache(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBaseBasicArrayListCache_0 => i_JcBaseBasicArrayListCache_m_jinit__JcBaseBasicArrayListCache_0(mut rt, jthis)
+        Z_jm__log_0 => i_JcBaseBasicArrayListCache_m_jm__log_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBaseBasicArrayListCache_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcBaseBasicArrayListCache] {
+        rt.ci[K_JcBaseBasicArrayListCache] = true
+    }
+    JNULL
+}
+fn s_JcBaseBasicArrayListCache_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBaseBasicArrayListCache_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBaseBasicArrayListCache_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBaseBasicArrayListCache, false)
+    jdz = i_JcBaseBasicArrayListCache_m_jinit__JcBaseBasicArrayListCache_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBaseBasicArrayListCache_m_jinit__JcBaseBasicArrayListCache_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__list, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseBasicArrayListCache_m_jm__log_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_s(mut rt, "S: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__list)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

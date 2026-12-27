@@ -1,0 +1,149 @@
+// Generated Code Do Not Modify
+
+//@class JcNullRotationAnimation class
+//@sel Z_jinit__JcNullRotationAnimation_3
+//@sel Z_jm__getAnimationSize_0
+fn jsd_JcNullRotationAnimation(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcNullRotationAnimation] = jsv
+}
+fn jdesc_JcNullRotationAnimation(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcNullRotationAnimation] {
+        return K_JcNullRotationAnimation
+    }
+    jr_desc_new(mut rt, K_JcNullRotationAnimation, "JcNullRotationAnimation", "org.allbinary.animation", "class", jhas_JcNullRotationAnimation, jdisp_JcNullRotationAnimation, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcRotationAnimation(mut rt)
+    jr_set_super(mut rt, K_JcNullRotationAnimation, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcNullRotationAnimation)
+    K_JcNullRotationAnimation
+}
+fn jss_JcNullRotationAnimation(mut rt: Rt) {
+    let _ = s_JcNullRotationAnimation_m_jclinit_0(mut rt)
+}
+fn jhas_JcNullRotationAnimation(s: i64) -> bool {
+    match s {
+        Z_jinit__JcNullRotationAnimation_3 => true
+        Z_jm__getAnimationSize_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcNullRotationAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcNullRotationAnimation_3 => i_JcNullRotationAnimation_m_jinit__JcNullRotationAnimation_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getAnimationSize_0 => i_JcNullRotationAnimation_m_jm__getAnimationSize_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcNullRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcNullRotationAnimation] {
+        rt.ci[K_JcNullRotationAnimation] = true
+        jt1 = s_JcRotationAnimation_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcNullRotationAnimation_m_jm__createTotalAngle_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__angleInfo: JV = a1
+    let v_l__totalAngle: JV = a2
+    let v_l__animationBehavior: JV = a3
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcNullRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__angleInfo, Z_jm__getAngleIncrementInfo_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAngleIncrement_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_i(mut rt, v_l__totalAngle, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcCircularIndexUtil_m_jm__createInstance_1(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcNullRotationAnimation_m_jnew_3(mut rt, v_l__angleInfo, jt4, v_l__animationBehavior)
+    if rt.xp {
+        return JNULL
+    }
+    return jt5
+    JNULL
+}
+fn s_JcNullRotationAnimation_m_jm__createQuarter_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__animationBehavior: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcNullRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAngleFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__QUARTER__TOTAL__ANGLE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcAngleInfo_m_jm__getInstance_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcCircularIndexUtil_m_jm__createInstance_1(mut rt, jI(4))
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcNullRotationAnimation_m_jnew_3(mut rt, jt3, jt4, v_l__animationBehavior)
+    if rt.xp {
+        return JNULL
+    }
+    return jt5
+    JNULL
+}
+fn s_JcNullRotationAnimation_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__angleInfo: JV = a1
+    let v_l__circularIndexUtil: JV = a2
+    let v_l__animationBehavior: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNullRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcNullRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcNullRotationAnimation, false)
+    jdz = i_JcNullRotationAnimation_m_jinit__JcNullRotationAnimation_3(mut rt, jt1, v_l__angleInfo, v_l__circularIndexUtil, v_l__animationBehavior)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNullRotationAnimation_m_jinit__JcNullRotationAnimation_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__angleInfo: JV = a1
+    let v_l__circularIndexUtil: JV = a2
+    let v_l__animationBehavior: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcRotationAnimation_m_jinit__JcRotationAnimation_3(mut rt, jthis, v_l__angleInfo, v_l__circularIndexUtil, v_l__animationBehavior)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcNullRotationAnimation_m_jm__getAnimationSize_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return jI(0)
+    JNULL
+}
+

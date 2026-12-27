@@ -1,0 +1,231 @@
+// Generated Code Do Not Modify
+
+//@class JcAbKeys class
+//@sel Z_jinit__JcAbKeys_0
+//@sel Z_jm__getKey_2
+//@fld Q_f__lockObject
+//@fld Q_f__logUtil
+const X_JcAbKeys_f_instance: u64 = 0
+fn jsd_JcAbKeys(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcAbKeys] = jsv
+}
+fn jdesc_JcAbKeys(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAbKeys] {
+        return K_JcAbKeys
+    }
+    jr_desc_new(mut rt, K_JcAbKeys, "JcAbKeys", "org.allbinary.logic.system.security", "class", jhas_JcAbKeys, jdisp_JcAbKeys, jnewi_JcAbKeys)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcAbKeys, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAbKeys, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcAbKeys, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcAbKeys)
+    K_JcAbKeys
+}
+fn jss_JcAbKeys(mut rt: Rt) {
+    let _ = s_JcAbKeys_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAbKeys(mut rt: Rt) -> JV {
+    s_JcAbKeys_m_jnew_0(mut rt)
+}
+fn jhas_JcAbKeys(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAbKeys_0 => true
+        Z_jm__getKey_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAbKeys(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAbKeys_0 => i_JcAbKeys_m_jinit__JcAbKeys_0(mut rt, jthis)
+        Z_jm__getKey_2 => i_JcAbKeys_m_jm__getKey_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAbKeys_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAbKeys] {
+        rt.ci[K_JcAbKeys] = true
+        jt1 = s_JcAbKeys_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcAbKeys][X_JcAbKeys_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcAbKeys_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbKeys_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAbKeys][X_JcAbKeys_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcAbKeys_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbKeys_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAbKeys_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAbKeys, false)
+    jdz = i_JcAbKeys_m_jinit__JcAbKeys_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAbKeys_m_jinit__JcAbKeys_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAbKeys_m_jm__getKey_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__keyName: JV = a2
+    let (v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jb1, jb2, jb3, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_s(mut rt, "Getting Key: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_str(mut rt, v_l__keyName)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_cat(mut rt, jt3, jt4)
+        if rt.xp {
+            break
+        }
+        jt6 = jr_s(mut rt, "getKey")
+        jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_s(mut rt, "DirectX 8")
+        jt2 = jr_send(mut rt, v_l__keyName, Z_jm__compareTo_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jb1 = jr_jeq(mut rt, jt2, jI(0))
+        if !jb1 {
+            jt3 = jr_s(mut rt, "DirectX")
+            jt4 = jr_send(mut rt, v_l__keyName, Z_jm__compareTo_1, [jt3])
+            if rt.xp {
+                break
+            }
+            jb1 = jr_jeq(mut rt, jt4, jI(0))
+        }
+        jb2 = jb1
+        if !jb2 {
+            jt5 = jr_s(mut rt, "Low Level")
+            jt6 = jr_send(mut rt, v_l__keyName, Z_jm__compareTo_1, [jt5])
+            if rt.xp {
+                break
+            }
+            jb2 = jr_jeq(mut rt, jt6, jI(0))
+        }
+        jb3 = jb2
+        if !jb3 {
+            jt7 = jr_s(mut rt, "System Drivers")
+            jt8 = jr_send(mut rt, v_l__keyName, Z_jm__compareTo_1, [jt7])
+            if rt.xp {
+                break
+            }
+            jb3 = jr_jeq(mut rt, jt8, jI(0))
+        }
+        if jb3 {
+            return jr_s(mut rt, "Temp For Input Library")
+        }
+        jt1 = s_JcAbeLicenseInterfaceFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getLicenseInstance_1, [v_l__abeClientInformation])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getKey_1, [v_l__keyName])
+        if rt.xp {
+            break
+        }
+        return jt3
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "Licensing Failure")
+            jt3 = jr_s(mut rt, "getKey()")
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_s(mut rt, "Unknown License Failure")
+            jt2 = s_JcLicensingException_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

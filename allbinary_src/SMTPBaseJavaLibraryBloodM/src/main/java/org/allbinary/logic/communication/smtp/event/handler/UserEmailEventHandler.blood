@@ -1,0 +1,276 @@
+// Generated Code Do Not Modify
+
+//@class JcUserEmailEventHandler class
+//@sel Z_jinit__JcUserEmailEventHandler_0
+//@sel Z_jm__receiveEmailInfo_2
+//@sel Z_jm__addListener_1
+//@sel Z_jm__addListener____1_1
+//@sel Z_jm__addListener____2_1
+//@sel Z_jm__removeListener_1
+//@sel Z_jm__fireEmailEvent_0
+//@fld Q_f__lockObject
+//@fld Q_f__emailVector
+//@fld Q_f__emailInfo
+//@fld Q_f__userEmailEventNameData
+fn jsd_JcUserEmailEventHandler(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcUserEmailEventHandler] = jsv
+}
+fn jdesc_JcUserEmailEventHandler(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcUserEmailEventHandler] {
+        return K_JcUserEmailEventHandler
+    }
+    jr_desc_new(mut rt, K_JcUserEmailEventHandler, "JcUserEmailEventHandler", "org.allbinary.logic.communication.smtp.event.handler", "class", jhas_JcUserEmailEventHandler, jdisp_JcUserEmailEventHandler, jnewi_JcUserEmailEventHandler)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcUserEmailEventHandler, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcUserEmailEventHandler, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcUserEmailEventHandler, Q_f__emailVector, JNULL)
+    jr_add_slot(mut rt, K_JcUserEmailEventHandler, Q_f__emailInfo, JNULL)
+    jr_add_slot(mut rt, K_JcUserEmailEventHandler, Q_f__userEmailEventNameData, JNULL)
+    jr_link(mut rt, K_JcUserEmailEventHandler)
+    K_JcUserEmailEventHandler
+}
+fn jss_JcUserEmailEventHandler(mut rt: Rt) {
+    let _ = s_JcUserEmailEventHandler_m_jclinit_0(mut rt)
+}
+fn jnewi_JcUserEmailEventHandler(mut rt: Rt) -> JV {
+    s_JcUserEmailEventHandler_m_jnew_0(mut rt)
+}
+fn jhas_JcUserEmailEventHandler(s: i64) -> bool {
+    match s {
+        Z_jinit__JcUserEmailEventHandler_0 => true
+        Z_jm__receiveEmailInfo_2 => true
+        Z_jm__addListener_1 => true
+        Z_jm__addListener____1_1 => true
+        Z_jm__addListener____2_1 => true
+        Z_jm__removeListener_1 => true
+        Z_jm__fireEmailEvent_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcUserEmailEventHandler(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcUserEmailEventHandler_0 => i_JcUserEmailEventHandler_m_jinit__JcUserEmailEventHandler_0(mut rt, jthis)
+        Z_jm__receiveEmailInfo_2 => i_JcUserEmailEventHandler_m_jm__receiveEmailInfo_2(mut rt, jthis, a[0], a[1])
+        Z_jm__addListener_1 => i_JcUserEmailEventHandler_m_jm__addListener_1(mut rt, jthis, a[0])
+        Z_jm__addListener____1_1 => i_JcUserEmailEventHandler_m_jm__addListener____1_1(mut rt, jthis, a[0])
+        Z_jm__addListener____2_1 => i_JcUserEmailEventHandler_m_jm__addListener____2_1(mut rt, jthis, a[0])
+        Z_jm__removeListener_1 => i_JcUserEmailEventHandler_m_jm__removeListener_1(mut rt, jthis, a[0])
+        Z_jm__fireEmailEvent_0 => i_JcUserEmailEventHandler_m_jm__fireEmailEvent_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcUserEmailEventHandler_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcUserEmailEventHandler] {
+        rt.ci[K_JcUserEmailEventHandler] = true
+    }
+    JNULL
+}
+fn s_JcUserEmailEventHandler_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcUserEmailEventHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcUserEmailEventHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcUserEmailEventHandler, false)
+    jdz = i_JcUserEmailEventHandler_m_jinit__JcUserEmailEventHandler_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcUserEmailEventHandler_m_jinit__JcUserEmailEventHandler_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__emailVector, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUserEmailEventHandler_m_jm__receiveEmailInfo_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__userEmailEventNameData: JV = a1
+    let v_l__emailInfo: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__userEmailEventNameData, v_l__userEmailEventNameData)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__emailInfo, v_l__emailInfo)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__fireEmailEvent_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUserEmailEventHandler_m_jm__addListener_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__vector: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__addListener____1_1, Z_jm__addListener____2_1], ["jm_addListener__1", "jm_addListener__2"], ["L:JcBasicArrayList", "L:JcUserEmailEventListenerInterface"], [v_l__vector])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcUserEmailEventHandler_m_jm__addListener____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__vector: JV = a1
+    let (v_l__size, v_l__index, v_l__userEmailEventListenerInterface, jt1, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__vector, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__vector, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__userEmailEventListenerInterface = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__addListener_1, [v_l__userEmailEventListenerInterface])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcUserEmailEventHandler_m_jm__addListener____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__emailEventListenerInterface: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__emailVector)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__emailEventListenerInterface])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUserEmailEventHandler_m_jm__removeListener_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__emailEventListenerInterface: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__emailVector)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__remove_1, [v_l__emailEventListenerInterface])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUserEmailEventHandler_m_jm__fireEmailEvent_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__emailEvent, v_l__size, v_l__index, v_l__emailEventListenerInterface, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__userEmailEventNameData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__emailInfo)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcEmailEvent_m_jnew_4(mut rt, jthis, jt1, jt2, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__emailEvent = jt3
+    jt1 = jr_getf(mut rt, jthis, Q_f__emailVector)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt2
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__emailVector)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__emailEventListenerInterface = jt2
+        jt1 = jr_send(mut rt, v_l__emailEventListenerInterface, Z_jm__onEmailSendRequest_1, [v_l__emailEvent])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

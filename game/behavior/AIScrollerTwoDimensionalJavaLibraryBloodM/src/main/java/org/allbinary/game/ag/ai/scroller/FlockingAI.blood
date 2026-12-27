@@ -1,0 +1,407 @@
+// Generated Code Do Not Modify
+
+//@class JcFlockingAI class
+//@sel Z_jinit__JcFlockingAI_3
+//@sel Z_jm__processAI_1
+//@sel Z_jm__getXYDistance_1
+//@fld Q_f__allowedDistance
+fn jsd_JcFlockingAI(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcFlockingAI] = jsv
+}
+fn jdesc_JcFlockingAI(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcFlockingAI] {
+        return K_JcFlockingAI
+    }
+    jr_desc_new(mut rt, K_JcFlockingAI, "JcFlockingAI", "org.allbinary.game.ag.ai.scroller", "class", jhas_JcFlockingAI, jdisp_JcFlockingAI, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBasicAI(mut rt)
+    jr_set_super(mut rt, K_JcFlockingAI, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcFlockingAI, Q_f__allowedDistance, jI(0))
+    jr_link(mut rt, K_JcFlockingAI)
+    K_JcFlockingAI
+}
+fn jss_JcFlockingAI(mut rt: Rt) {
+    let _ = s_JcFlockingAI_m_jclinit_0(mut rt)
+}
+fn jhas_JcFlockingAI(s: i64) -> bool {
+    match s {
+        Z_jinit__JcFlockingAI_3 => true
+        Z_jm__processAI_1 => true
+        Z_jm__getXYDistance_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcFlockingAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcFlockingAI_3 => i_JcFlockingAI_m_jinit__JcFlockingAI_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__processAI_1 => i_JcFlockingAI_m_jm__processAI_1(mut rt, jthis, a[0])
+        Z_jm__getXYDistance_1 => i_JcFlockingAI_m_jm__getXYDistance_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcFlockingAI_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcFlockingAI] {
+        rt.ci[K_JcFlockingAI] = true
+        jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcFlockingAI_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__hashtable: JV = a1
+    let v_l__ownerLayerInterface: JV = a2
+    let v_l__gameInput: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFlockingAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcFlockingAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcFlockingAI, false)
+    jdz = i_JcFlockingAI_m_jinit__JcFlockingAI_3(mut rt, jt1, v_l__hashtable, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFlockingAI_m_jinit__JcFlockingAI_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__hashtable: JV = a1
+    let v_l__ownerLayerInterface: JV = a2
+    let v_l__gameInput: JV = a3
+    let (v_l__allowedDistance, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBasicAI_m_jinit__JcBasicAI_2(mut rt, jthis, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcBasePatrolAI(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBasePatrolAI][X_JcBasePatrolAI_f_MAX__DISTANCE]
+    jt2 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__allowedDistance = jt2
+    jt1 = jr_send(mut rt, v_l__allowedDistance, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__allowedDistance, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcFlockingAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryLayerManager: JV = a1
+    let (v_l__maxDistance, v_l__farAllbinaryLayer, v_l__groupLayerManagerListener, v_l__list, v_l__size, v_l__allBinaryLayer, v_l__ownerLayerInterface, v_l__index, v_l__distance, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__allBinaryLayerManager, JNULL) && !(jr_inst(mut rt, v_l__allBinaryLayerManager, "JcAllBinaryLayerManager"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processAI_1, [v_l__allBinaryLayerManager])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    v_l__maxDistance = jI(0)
+    jss_JcAllBinaryLayer(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
+    v_l__farAllbinaryLayer = jt1
+    jt1 = s_JcGroupLayerManagerListener_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__groupLayerManagerListener = jt1
+    jt1 = s_JcBasicGroupFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__ENEMY)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__groupLayerManagerListener, Z_jm__getList_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__list = jt3
+    jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__allBinaryLayer = JNULL
+    v_l__ownerLayerInterface = JNULL
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__list, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__allBinaryLayer = jt1
+        jt1 = jr_send(mut rt, v_l__allBinaryLayer, Z_jm__getType_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcWeaponLayer_m_jm__getStaticType_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, jt1, jt2) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__getXYDistance_1, [v_l__allBinaryLayer])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__distance = jt1
+            jb1 = jr_gt(mut rt, v_l__distance, v_l__maxDistance)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                v_l__maxDistance = v_l__distance
+                v_l__farAllbinaryLayer = v_l__allBinaryLayer
+                jt1 = jr_getf(mut rt, jthis, Q_f__allowedDistance)
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_gt(mut rt, v_l__distance, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    break
+                }
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__allowedDistance)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, v_l__maxDistance, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jss_JcAllBinaryLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
+        if !jr_jeq(mut rt, v_l__farAllbinaryLayer, jt1) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__ownerLayerInterface = jt1
+            jt1 = jr_send(mut rt, v_l__farAllbinaryLayer, Z_jm__getXP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getXP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
+                jt2 = jr_send(mut rt, jthis, Z_jm__processKeyAI_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+            } else {
+                jt1 = jr_send(mut rt, v_l__farAllbinaryLayer, Z_jm__getXP_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getXP_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_gt(mut rt, jt1, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    jss_JcCanvas(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+                    jt2 = jr_send(mut rt, jthis, Z_jm__processKeyAI_1, [jt1])
+                    if rt.xp {
+                        return JNULL
+                    }
+                } else {
+                    jt1 = jr_send(mut rt, v_l__farAllbinaryLayer, Z_jm__getYP_0, [])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getYP_0, [])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jb1 = jr_gt(mut rt, jt1, jt2)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    if jb1 {
+                        jss_JcCanvas(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
+                        jt2 = jr_send(mut rt, jthis, Z_jm__processKeyAI_1, [jt1])
+                        if rt.xp {
+                            return JNULL
+                        }
+                    } else {
+                        jt1 = jr_send(mut rt, v_l__farAllbinaryLayer, Z_jm__getYP_0, [])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt2 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getYP_0, [])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jb1 = jr_lt(mut rt, jt1, jt2)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        if jb1 {
+                            jss_JcCanvas(mut rt)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
+                            jt2 = jr_send(mut rt, jthis, Z_jm__processKeyAI_1, [jt1])
+                            if rt.xp {
+                                return JNULL
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcFlockingAI_m_jm__getXYDistance_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryLayer: JV = a1
+    let (v_l__ownerLayerInterface, v_l__xTotalDistance, v_l__yTotalDistance, v_l__mathUtil, v_l__totalDistance, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__ownerLayerInterface = jt1
+    jt1 = jr_send(mut rt, v_l__allBinaryLayer, Z_jm__getXP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__allBinaryLayer, Z_jm__getHalfWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getXP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getHalfWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_add_i(mut rt, jt4, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_op_sub_i(mut rt, jt3, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__xTotalDistance = jt7
+    jt1 = jr_send(mut rt, v_l__allBinaryLayer, Z_jm__getYP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__allBinaryLayer, Z_jm__getHalfHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getYP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__ownerLayerInterface, Z_jm__getHalfHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_add_i(mut rt, jt4, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_op_sub_i(mut rt, jt3, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__yTotalDistance = jt7
+    jt1 = s_JcMathUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__mathUtil = jt1
+    jt1 = jr_send(mut rt, v_l__mathUtil, Z_jm__abs_1, [v_l__xTotalDistance])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__mathUtil, Z_jm__abs_1, [v_l__yTotalDistance])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__totalDistance = jt3
+    return v_l__totalDistance
+    JNULL
+}
+

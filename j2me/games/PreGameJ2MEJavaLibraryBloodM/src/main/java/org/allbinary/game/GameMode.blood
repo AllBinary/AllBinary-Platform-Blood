@@ -1,0 +1,156 @@
+// Generated Code Do Not Modify
+
+//@class JcGameMode class
+//@sel Z_jinit__JcGameMode_1
+//@sel Z_jm__setName_1
+//@sel Z_jm__getName_0
+//@sel Z_jm__toString_0
+//@fld Q_f__name
+const X_JcGameMode_f_NONE: u64 = 0
+const X_JcGameMode_f_SERVER: u64 = 1
+const X_JcGameMode_f_CLIENT: u64 = 2
+fn jsd_JcGameMode(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcGameMode] = jsv
+}
+fn jdesc_JcGameMode(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcGameMode] {
+        return K_JcGameMode
+    }
+    jr_desc_new(mut rt, K_JcGameMode, "JcGameMode", "org.allbinary.game", "class", jhas_JcGameMode, jdisp_JcGameMode, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcGameMode, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcGameMode, Q_f__name, JNULL)
+    jr_link(mut rt, K_JcGameMode)
+    K_JcGameMode
+}
+fn jss_JcGameMode(mut rt: Rt) {
+    let _ = s_JcGameMode_m_jclinit_0(mut rt)
+}
+fn jhas_JcGameMode(s: i64) -> bool {
+    match s {
+        Z_jinit__JcGameMode_1 => true
+        Z_jm__setName_1 => true
+        Z_jm__getName_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcGameMode(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcGameMode_1 => i_JcGameMode_m_jinit__JcGameMode_1(mut rt, jthis, a[0])
+        Z_jm__setName_1 => i_JcGameMode_m_jm__setName_1(mut rt, jthis, a[0])
+        Z_jm__getName_0 => i_JcGameMode_m_jm__getName_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcGameMode_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcGameMode_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcGameMode] {
+        rt.ci[K_JcGameMode] = true
+        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__STRING)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcGameMode_m_jnew_1(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGameMode][X_JcGameMode_f_NONE] = jt3
+        jt1 = jr_s(mut rt, "Server")
+        jt2 = s_JcGameMode_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGameMode][X_JcGameMode_f_SERVER] = jt2
+        jt1 = jr_s(mut rt, "Client")
+        jt2 = s_JcGameMode_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGameMode][X_JcGameMode_f_CLIENT] = jt2
+    }
+    JNULL
+}
+fn s_JcGameMode_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__name: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGameMode_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcGameMode_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcGameMode, false)
+    jdz = i_JcGameMode_m_jinit__JcGameMode_1(mut rt, jt1, v_l__name)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameMode_m_jinit__JcGameMode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__name: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__name, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setName_1, [v_l__name])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGameMode_m_jm__setName_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__name: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__name, v_l__name)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGameMode_m_jm__getName_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__name)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameMode_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

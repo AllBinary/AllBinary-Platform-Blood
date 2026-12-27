@@ -1,0 +1,175 @@
+// Generated Code Do Not Modify
+
+//@class JcWebCommandProcessor class
+//@sel Z_jinit__JcWebCommandProcessor_0
+//@sel Z_jm__process_3
+//@fld Q_f__logUtil
+//@fld Q_f__aboutCommandProcessor
+//@fld Q_f__list
+const X_JcWebCommandProcessor_f_instance: u64 = 0
+fn jsd_JcWebCommandProcessor(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcWebCommandProcessor] = jsv
+}
+fn jdesc_JcWebCommandProcessor(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcWebCommandProcessor] {
+        return K_JcWebCommandProcessor
+    }
+    jr_desc_new(mut rt, K_JcWebCommandProcessor, "JcWebCommandProcessor", "org.allbinary.graphics.displayable.screen", "class", jhas_JcWebCommandProcessor, jdisp_JcWebCommandProcessor, jnewi_JcWebCommandProcessor)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcWebCommandProcessor, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcWebCommandProcessor, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcWebCommandProcessor, Q_f__aboutCommandProcessor, JNULL)
+    jr_add_slot(mut rt, K_JcWebCommandProcessor, Q_f__list, JNULL)
+    jr_link(mut rt, K_JcWebCommandProcessor)
+    K_JcWebCommandProcessor
+}
+fn jss_JcWebCommandProcessor(mut rt: Rt) {
+    let _ = s_JcWebCommandProcessor_m_jclinit_0(mut rt)
+}
+fn jnewi_JcWebCommandProcessor(mut rt: Rt) -> JV {
+    s_JcWebCommandProcessor_m_jnew_0(mut rt)
+}
+fn jhas_JcWebCommandProcessor(s: i64) -> bool {
+    match s {
+        Z_jinit__JcWebCommandProcessor_0 => true
+        Z_jm__process_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcWebCommandProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcWebCommandProcessor_0 => i_JcWebCommandProcessor_m_jinit__JcWebCommandProcessor_0(mut rt, jthis)
+        Z_jm__process_3 => i_JcWebCommandProcessor_m_jm__process_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcWebCommandProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcWebCommandProcessor] {
+        rt.ci[K_JcWebCommandProcessor] = true
+        jt1 = s_JcWebCommandProcessor_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcWebCommandProcessor][X_JcWebCommandProcessor_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcWebCommandProcessor_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcWebCommandProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcWebCommandProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcWebCommandProcessor, false)
+    jdz = i_JcWebCommandProcessor_m_jinit__JcWebCommandProcessor_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcWebCommandProcessor_m_jinit__JcWebCommandProcessor_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAboutCommandProcessor_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__aboutCommandProcessor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__list, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcWebCommandProcessor_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcWebCommandProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcWebCommandProcessor][X_JcWebCommandProcessor_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcWebCommandProcessor_m_jm__process_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__midletCommandListener: JV = a1
+    let v_l__command: JV = a2
+    let v_l__canvas: JV = a3
+    let (v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__list)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__removeAt_1, [jI(0)])
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcPlayN_m_jm__openURL_1(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__PROCESS)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

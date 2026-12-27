@@ -1,0 +1,297 @@
+// Generated Code Do Not Modify
+
+//@class JcConcurrentImageLoadingProcessor class
+//@sel Z_jinit__JcConcurrentImageLoadingProcessor_1
+//@sel Z_jm__runTask_0
+//@fld Q_f__logUtil
+//@fld Q_f__runnable
+fn jsd_JcConcurrentImageLoadingProcessor(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcConcurrentImageLoadingProcessor] = jsv
+}
+fn jdesc_JcConcurrentImageLoadingProcessor(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcConcurrentImageLoadingProcessor] {
+        return K_JcConcurrentImageLoadingProcessor
+    }
+    jr_desc_new(mut rt, K_JcConcurrentImageLoadingProcessor, "JcConcurrentImageLoadingProcessor", "org.allbinary.thread", "class", jhas_JcConcurrentImageLoadingProcessor, jdisp_JcConcurrentImageLoadingProcessor, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBaseImageLoadingProcessor(mut rt)
+    jr_set_super(mut rt, K_JcConcurrentImageLoadingProcessor, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcConcurrentImageLoadingProcessor, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcConcurrentImageLoadingProcessor, Q_f__runnable, JNULL)
+    jr_link(mut rt, K_JcConcurrentImageLoadingProcessor)
+    K_JcConcurrentImageLoadingProcessor
+}
+fn jss_JcConcurrentImageLoadingProcessor(mut rt: Rt) {
+    let _ = s_JcConcurrentImageLoadingProcessor_m_jclinit_0(mut rt)
+}
+fn jhas_JcConcurrentImageLoadingProcessor(s: i64) -> bool {
+    match s {
+        Z_jinit__JcConcurrentImageLoadingProcessor_1 => true
+        Z_jm__runTask_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcConcurrentImageLoadingProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcConcurrentImageLoadingProcessor_1 => i_JcConcurrentImageLoadingProcessor_m_jinit__JcConcurrentImageLoadingProcessor_1(mut rt, jthis, a[0])
+        Z_jm__runTask_0 => i_JcConcurrentImageLoadingProcessor_m_jm__runTask_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcConcurrentImageLoadingProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcConcurrentImageLoadingProcessor] {
+        rt.ci[K_JcConcurrentImageLoadingProcessor] = true
+        jt1 = s_JcBaseImageLoadingProcessor_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcConcurrentImageLoadingProcessor_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__imageCache: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcConcurrentImageLoadingProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcConcurrentImageLoadingProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcConcurrentImageLoadingProcessor, false)
+    jdz = i_JcConcurrentImageLoadingProcessor_m_jinit__JcConcurrentImageLoadingProcessor_1(mut rt, jt1, v_l__imageCache)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcConcurrentImageLoadingProcessor_m_jinit__JcConcurrentImageLoadingProcessor_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__imageCache: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcBaseImageLoadingProcessor_m_jinit__JcBaseImageLoadingProcessor_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jr_set_outer(mut rt, jthis)
+    jt1 = s_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jnew_1(mut rt, v_l__imageCache)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__runnable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcConcurrentImageLoadingProcessor_m_jm__runTask_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__runnable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isRunning_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt2)) {
+        jt1 = s_JcImageThreadPool_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__runnable)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__runTask_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+
+//@class JcConcurrentImageLoadingProcessor_ImageCacheRunnable class
+//@sel Z_jinit__JcConcurrentImageLoadingProcessor__ImageCacheRunnable_1
+//@sel Z_jm__run_0
+//@fld Q_f__imageCache
+fn jsd_JcConcurrentImageLoadingProcessor__ImageCacheRunnable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable] = jsv
+}
+fn jdesc_JcConcurrentImageLoadingProcessor__ImageCacheRunnable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable] {
+        return K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable
+    }
+    jr_desc_new(mut rt, K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable, "JcConcurrentImageLoadingProcessor_ImageCacheRunnable", "org.allbinary.thread", "class", jhas_JcConcurrentImageLoadingProcessor__ImageCacheRunnable, jdisp_JcConcurrentImageLoadingProcessor__ImageCacheRunnable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcABRunnable(mut rt)
+    jr_set_super(mut rt, K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable, Q_f__imageCache, JNULL)
+    jr_link(mut rt, K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable)
+    K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable
+}
+fn jss_JcConcurrentImageLoadingProcessor__ImageCacheRunnable(mut rt: Rt) {
+    let _ = s_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jclinit_0(mut rt)
+}
+fn jhas_JcConcurrentImageLoadingProcessor__ImageCacheRunnable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcConcurrentImageLoadingProcessor__ImageCacheRunnable_1 => true
+        Z_jm__run_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcConcurrentImageLoadingProcessor__ImageCacheRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcConcurrentImageLoadingProcessor__ImageCacheRunnable_1 => i_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jinit__JcConcurrentImageLoadingProcessor__ImageCacheRunnable_1(mut rt, jthis, a[0])
+        Z_jm__run_0 => i_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jm__run_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable] {
+        rt.ci[K_JcConcurrentImageLoadingProcessor__ImageCacheRunnable] = true
+        jt1 = s_JcABRunnable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__imageCache: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcConcurrentImageLoadingProcessor__ImageCacheRunnable, true)
+    jdz = i_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jinit__JcConcurrentImageLoadingProcessor__ImageCacheRunnable_1(mut rt, jt1, v_l__imageCache)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jinit__JcConcurrentImageLoadingProcessor__ImageCacheRunnable_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__imageCache: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcABRunnable_m_jinit__JcABRunnable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageCache, v_l__imageCache)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcConcurrentImageLoadingProcessor__ImageCacheRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__logUtil, v_l__progressCanvas, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__logUtil = jt1
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(true)])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__imageCache)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__waitForLoadNow_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__imageCache)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__loadImages_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__imageCache)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__loadRemainingAnimations_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(false)])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcProgressCanvasFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__progressCanvas = jt1
+        jt1 = jr_getf(mut rt, v_l__progressCanvas, Q_f__inProgress)
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_send(mut rt, v_l__progressCanvas, Z_jm__endFromInitialLazyLoadingComplete_0, [])
+            if rt.xp {
+                break
+            }
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(false)])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__logUtil, Z_jm__put_4, [jt1, jthis, jt2, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

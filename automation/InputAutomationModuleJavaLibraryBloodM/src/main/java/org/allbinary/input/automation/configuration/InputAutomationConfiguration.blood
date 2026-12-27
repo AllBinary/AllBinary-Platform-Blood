@@ -1,0 +1,265 @@
+// Generated Code Do Not Modify
+
+//@class JcInputAutomationConfiguration class
+//@sel Z_jinit__JcInputAutomationConfiguration_0
+//@sel Z_jm__isInstalled_0
+//@sel Z_jm__setInstalled_1
+//@sel Z_jm__getInputAutomationModuleConfigurationList_0
+//@sel Z_jm__save_0
+//@fld Q_f__logUtil
+//@fld Q_f__installed
+//@fld Q_f__inputAutomationModuleConfigurationList
+const X_JcInputAutomationConfiguration_f_FILENAME: u64 = 0
+fn jsd_JcInputAutomationConfiguration(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcInputAutomationConfiguration] = jsv
+}
+fn jdesc_JcInputAutomationConfiguration(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcInputAutomationConfiguration] {
+        return K_JcInputAutomationConfiguration
+    }
+    jr_desc_new(mut rt, K_JcInputAutomationConfiguration, "JcInputAutomationConfiguration", "org.allbinary.input.automation.configuration", "class", jhas_JcInputAutomationConfiguration, jdisp_JcInputAutomationConfiguration, jnewi_JcInputAutomationConfiguration)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcInputAutomationConfiguration, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcInputAutomationConfiguration, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcInputAutomationConfiguration, Q_f__installed, jB(false))
+    jr_add_slot(mut rt, K_JcInputAutomationConfiguration, Q_f__inputAutomationModuleConfigurationList, JNULL)
+    jr_link(mut rt, K_JcInputAutomationConfiguration)
+    K_JcInputAutomationConfiguration
+}
+fn jss_JcInputAutomationConfiguration(mut rt: Rt) {
+    let _ = s_JcInputAutomationConfiguration_m_jclinit_0(mut rt)
+}
+fn jnewi_JcInputAutomationConfiguration(mut rt: Rt) -> JV {
+    s_JcInputAutomationConfiguration_m_jnew_0(mut rt)
+}
+fn jhas_JcInputAutomationConfiguration(s: i64) -> bool {
+    match s {
+        Z_jinit__JcInputAutomationConfiguration_0 => true
+        Z_jm__isInstalled_0 => true
+        Z_jm__setInstalled_1 => true
+        Z_jm__getInputAutomationModuleConfigurationList_0 => true
+        Z_jm__save_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcInputAutomationConfiguration(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcInputAutomationConfiguration_0 => i_JcInputAutomationConfiguration_m_jinit__JcInputAutomationConfiguration_0(mut rt, jthis)
+        Z_jm__isInstalled_0 => i_JcInputAutomationConfiguration_m_jm__isInstalled_0(mut rt, jthis)
+        Z_jm__setInstalled_1 => i_JcInputAutomationConfiguration_m_jm__setInstalled_1(mut rt, jthis, a[0])
+        Z_jm__getInputAutomationModuleConfigurationList_0 => i_JcInputAutomationConfiguration_m_jm__getInputAutomationModuleConfigurationList_0(mut rt, jthis)
+        Z_jm__save_0 => i_JcInputAutomationConfiguration_m_jm__save_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcInputAutomationConfiguration_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcInputAutomationConfiguration] {
+        rt.ci[K_JcInputAutomationConfiguration] = true
+        jt1 = jr_s(mut rt, "InputAutomationConfig.xml")
+        rt.sv[K_JcInputAutomationConfiguration][X_JcInputAutomationConfiguration_f_FILENAME] = jt1
+    }
+    JNULL
+}
+fn s_JcInputAutomationConfiguration_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcInputAutomationConfiguration_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcInputAutomationConfiguration_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcInputAutomationConfiguration, false)
+    jdz = i_JcInputAutomationConfiguration_m_jinit__JcInputAutomationConfiguration_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcInputAutomationConfiguration_m_jinit__JcInputAutomationConfiguration_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcInputAutomationConfiguration_m_jm__getFile_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jdz = s_JcInputAutomationConfiguration_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcInputAutomationConfiguration][X_JcInputAutomationConfiguration_f_FILENAME]
+    jt2 = s_JcFile_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcInputAutomationConfiguration_m_jm__isInstalled_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__installed)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcInputAutomationConfiguration_m_jm__setInstalled_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__installed: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__installed, v_l__installed)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "Installed: ")
+    jt3 = jr_str(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_str(mut rt, v_l__installed)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_s(mut rt, "setIntalled")
+    jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcInputAutomationConfiguration_m_jm__getInputAutomationModuleConfigurationList_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputAutomationModuleConfigurationList)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcInputAutomationConfiguration_m_jm__save_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__document, v_l__file, v_l__jaxbContext, v_l__marshaller, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcDomDocumentHelper_m_jm__create_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__document = jt1
+    jt1 = rt.sv[K_JcInputAutomationConfiguration][X_JcInputAutomationConfiguration_f_FILENAME]
+    jt2 = s_JcFile_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__file = jt2
+    jt1 = s_JcFileUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__file, Z_jm__getAbsolutePath_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcAbPath_m_jnew_2(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, v_l__file, Z_jm__getAbsolutePath_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_str(mut rt, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_s(mut rt, ".bak.xml")
+    jt9 = jr_str(mut rt, jt8)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_cat(mut rt, jt7, jt9)
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_getf(mut rt, jt11, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = s_JcAbPath_m_jnew_2(mut rt, jt10, jt12)
+    if rt.xp {
+        return JNULL
+    }
+    jt14 = jr_send(mut rt, jt1, Z_jm__copy_2, [jt5, jt13])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_class_named(mut rt, "JcInputAutomationConfiguration")
+    jt2 = s_JcJAXBContext_m_jm__newInstance_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__jaxbContext = jt2
+    jt1 = jr_send(mut rt, v_l__jaxbContext, Z_jm__createMarshaller_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__marshaller = jt1
+    jss_JcMarshaller(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcMarshaller][X_JcMarshaller_f_JAXB__FORMATTED__OUTPUT]
+    jt2 = jr_send(mut rt, v_l__marshaller, Z_jm__setProperty_2, [jt1, jB(true)])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__marshaller, Z_jm__marshal_2, [jthis, v_l__document])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFileWrapperUtil_m_jm__wrapFile_1(mut rt, v_l__file)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcDomDocumentFileHelper_m_jm__save_2(mut rt, jt1, v_l__document)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

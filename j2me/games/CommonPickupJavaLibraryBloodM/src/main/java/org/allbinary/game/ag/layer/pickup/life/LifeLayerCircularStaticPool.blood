@@ -1,0 +1,104 @@
+// Generated Code Do Not Modify
+
+//@class JcLifeLayerCircularStaticPool class
+//@sel Z_jinit__JcLifeLayerCircularStaticPool_2
+//@sel Z_jm__visit_1
+fn jsd_JcLifeLayerCircularStaticPool(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcLifeLayerCircularStaticPool] = jsv
+}
+fn jdesc_JcLifeLayerCircularStaticPool(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcLifeLayerCircularStaticPool] {
+        return K_JcLifeLayerCircularStaticPool
+    }
+    jr_desc_new(mut rt, K_JcLifeLayerCircularStaticPool, "JcLifeLayerCircularStaticPool", "org.allbinary.game.ag.layer.pickup.life", "class", jhas_JcLifeLayerCircularStaticPool, jdisp_JcLifeLayerCircularStaticPool, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcAllBinaryLayerCircularPool(mut rt)
+    jr_set_super(mut rt, K_JcLifeLayerCircularStaticPool, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcLifeLayerCircularStaticPool)
+    K_JcLifeLayerCircularStaticPool
+}
+fn jss_JcLifeLayerCircularStaticPool(mut rt: Rt) {
+    let _ = s_JcLifeLayerCircularStaticPool_m_jclinit_0(mut rt)
+}
+fn jhas_JcLifeLayerCircularStaticPool(s: i64) -> bool {
+    match s {
+        Z_jinit__JcLifeLayerCircularStaticPool_2 => true
+        Z_jm__visit_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcLifeLayerCircularStaticPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcLifeLayerCircularStaticPool_2 => i_JcLifeLayerCircularStaticPool_m_jinit__JcLifeLayerCircularStaticPool_2(mut rt, jthis, a[0], a[1])
+        Z_jm__visit_1 => i_JcLifeLayerCircularStaticPool_m_jm__visit_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcLifeLayerCircularStaticPool_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcLifeLayerCircularStaticPool] {
+        rt.ci[K_JcLifeLayerCircularStaticPool] = true
+        jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcLifeLayerCircularStaticPool_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__allbinaryLayerFactoryInterface: JV = a1
+    let v_l__total: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLifeLayerCircularStaticPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcLifeLayerCircularStaticPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcLifeLayerCircularStaticPool, false)
+    jdz = i_JcLifeLayerCircularStaticPool_m_jinit__JcLifeLayerCircularStaticPool_2(mut rt, jt1, v_l__allbinaryLayerFactoryInterface, v_l__total)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcLifeLayerCircularStaticPool_m_jinit__JcLifeLayerCircularStaticPool_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__allbinaryLayerFactoryInterface: JV = a1
+    let v_l__total: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcAllBinaryLayerCircularPool_m_jinit__JcAllBinaryLayerCircularPool_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcAllBinaryLayerCircularPool, Z_jm__initAllBinaryLayerCircularPool_2, [v_l__allbinaryLayerFactoryInterface, v_l__total])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcLifeLayerCircularStaticPool_m_jm__visit_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__sourceLayerInterface: JV = a1
+    let (v_l__lifeLayer, v_l__lifeInterfaceCompositeInterface, v_l__lifeInterface, jt1, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getNextInstance_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__lifeLayer = jt1
+    v_l__lifeInterfaceCompositeInterface = v_l__sourceLayerInterface
+    jt1 = jr_send(mut rt, v_l__lifeInterfaceCompositeInterface, Z_jm__getLifeInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__lifeInterface = jt1
+    jt1 = jr_send(mut rt, v_l__lifeLayer, Z_jm__visit_1, [v_l__lifeInterface])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

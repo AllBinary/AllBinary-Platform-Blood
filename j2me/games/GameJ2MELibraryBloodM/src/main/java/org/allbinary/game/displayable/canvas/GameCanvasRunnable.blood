@@ -1,0 +1,203 @@
+// Generated Code Do Not Modify
+
+//@class JcGameCanvasRunnable class
+//@sel Z_jinit__JcGameCanvasRunnable_1
+//@sel Z_jm__run_0
+//@sel Z_jm__processLoopSleep_0
+//@fld Q_f__logUtil
+//@fld Q_f__gameTickDisplayInfoSingleton
+//@fld Q_f__allBinaryGameCanvas
+//@fld Q_f__gameTickTimeDelayHelper
+fn jsd_JcGameCanvasRunnable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcGameCanvasRunnable] = jsv
+}
+fn jdesc_JcGameCanvasRunnable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcGameCanvasRunnable] {
+        return K_JcGameCanvasRunnable
+    }
+    jr_desc_new(mut rt, K_JcGameCanvasRunnable, "JcGameCanvasRunnable", "org.allbinary.game.displayable.canvas", "class", jhas_JcGameCanvasRunnable, jdisp_JcGameCanvasRunnable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcGameRunnable(mut rt)
+    jr_set_super(mut rt, K_JcGameCanvasRunnable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcGameCanvasRunnable, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcGameCanvasRunnable, Q_f__gameTickDisplayInfoSingleton, JNULL)
+    jr_add_slot(mut rt, K_JcGameCanvasRunnable, Q_f__allBinaryGameCanvas, JNULL)
+    jr_add_slot(mut rt, K_JcGameCanvasRunnable, Q_f__gameTickTimeDelayHelper, JNULL)
+    jr_link(mut rt, K_JcGameCanvasRunnable)
+    K_JcGameCanvasRunnable
+}
+fn jss_JcGameCanvasRunnable(mut rt: Rt) {
+    let _ = s_JcGameCanvasRunnable_m_jclinit_0(mut rt)
+}
+fn jhas_JcGameCanvasRunnable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcGameCanvasRunnable_1 => true
+        Z_jm__run_0 => true
+        Z_jm__processLoopSleep_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcGameCanvasRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcGameCanvasRunnable_1 => i_JcGameCanvasRunnable_m_jinit__JcGameCanvasRunnable_1(mut rt, jthis, a[0])
+        Z_jm__run_0 => i_JcGameCanvasRunnable_m_jm__run_0(mut rt, jthis)
+        Z_jm__processLoopSleep_0 => i_JcGameCanvasRunnable_m_jm__processLoopSleep_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcGameCanvasRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcGameCanvasRunnable] {
+        rt.ci[K_JcGameCanvasRunnable] = true
+        jt1 = s_JcGameRunnable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcGameCanvasRunnable_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__allBinaryGameCanvas: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGameCanvasRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcGameCanvasRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcGameCanvasRunnable, false)
+    jdz = i_JcGameCanvasRunnable_m_jinit__JcGameCanvasRunnable_1(mut rt, jt1, v_l__allBinaryGameCanvas)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameCanvasRunnable_m_jinit__JcGameCanvasRunnable_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryGameCanvas: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcGameRunnable_m_jinit__JcGameRunnable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameTickDisplayInfoSingleton_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameTickDisplayInfoSingleton, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameTickTimeDelayHelperFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameTickTimeDelayHelper, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__allBinaryGameCanvas, v_l__allBinaryGameCanvas)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGameCanvasRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__allBinaryGameCanvas)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getLoopTimeHelperP_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__gameTickTimeDelayHelper)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__setStartTime_0, [])
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt2, Z_jm__setStartTime_1, [jt4])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__gameTickDisplayInfoSingleton)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__update_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__allBinaryGameCanvas)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__processGame_0, [])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGameCanvasRunnable_m_jm__processLoopSleep_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__allBinaryGameCanvas)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__processLoopSleep_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

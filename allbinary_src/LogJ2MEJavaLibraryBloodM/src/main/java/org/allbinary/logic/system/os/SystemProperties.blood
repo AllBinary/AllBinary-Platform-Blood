@@ -1,0 +1,181 @@
+// Generated Code Do Not Modify
+
+//@class JcSystemProperties class
+//@sel Z_jinit__JcSystemProperties_0
+//@sel Z_jm__getName_0
+//@sel Z_jm__getArch_0
+//@sel Z_jm__getVersion_0
+//@sel Z_jm__getUserHomePath_0
+//@fld Q_f__OS__NAME
+//@fld Q_f__OS__ARCH
+//@fld Q_f__OS__VERSION
+//@fld Q_f__USER__HOME
+const X_JcSystemProperties_f_instance: u64 = 0
+fn jsd_JcSystemProperties(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcSystemProperties] = jsv
+}
+fn jdesc_JcSystemProperties(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcSystemProperties] {
+        return K_JcSystemProperties
+    }
+    jr_desc_new(mut rt, K_JcSystemProperties, "JcSystemProperties", "org.allbinary.logic.system.os", "class", jhas_JcSystemProperties, jdisp_JcSystemProperties, jnewi_JcSystemProperties)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcSystemProperties, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcSystemProperties, Q_f__OS__NAME, JNULL)
+    jr_add_slot(mut rt, K_JcSystemProperties, Q_f__OS__ARCH, JNULL)
+    jr_add_slot(mut rt, K_JcSystemProperties, Q_f__OS__VERSION, JNULL)
+    jr_add_slot(mut rt, K_JcSystemProperties, Q_f__USER__HOME, JNULL)
+    jr_link(mut rt, K_JcSystemProperties)
+    K_JcSystemProperties
+}
+fn jss_JcSystemProperties(mut rt: Rt) {
+    let _ = s_JcSystemProperties_m_jclinit_0(mut rt)
+}
+fn jnewi_JcSystemProperties(mut rt: Rt) -> JV {
+    s_JcSystemProperties_m_jnew_0(mut rt)
+}
+fn jhas_JcSystemProperties(s: i64) -> bool {
+    match s {
+        Z_jinit__JcSystemProperties_0 => true
+        Z_jm__getName_0 => true
+        Z_jm__getArch_0 => true
+        Z_jm__getVersion_0 => true
+        Z_jm__getUserHomePath_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcSystemProperties(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcSystemProperties_0 => i_JcSystemProperties_m_jinit__JcSystemProperties_0(mut rt, jthis)
+        Z_jm__getName_0 => i_JcSystemProperties_m_jm__getName_0(mut rt, jthis)
+        Z_jm__getArch_0 => i_JcSystemProperties_m_jm__getArch_0(mut rt, jthis)
+        Z_jm__getVersion_0 => i_JcSystemProperties_m_jm__getVersion_0(mut rt, jthis)
+        Z_jm__getUserHomePath_0 => i_JcSystemProperties_m_jm__getUserHomePath_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcSystemProperties_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcSystemProperties] {
+        rt.ci[K_JcSystemProperties] = true
+        jt1 = s_JcSystemProperties_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcSystemProperties][X_JcSystemProperties_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcSystemProperties_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSystemProperties_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcSystemProperties][X_JcSystemProperties_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcSystemProperties_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSystemProperties_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcSystemProperties_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcSystemProperties, false)
+    jdz = i_JcSystemProperties_m_jinit__JcSystemProperties_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSystemProperties_m_jinit__JcSystemProperties_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "os.name")
+    jdz = jr_setf(mut rt, jthis, Q_f__OS__NAME, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "os.arch")
+    jdz = jr_setf(mut rt, jthis, Q_f__OS__ARCH, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "os.version")
+    jdz = jr_setf(mut rt, jthis, Q_f__OS__VERSION, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "user.home")
+    jdz = jr_setf(mut rt, jthis, Q_f__USER__HOME, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcSystemProperties_m_jm__getName_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__OS__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcSystem_m_jm__getProperty_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcSystemProperties_m_jm__getArch_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__OS__ARCH)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcSystem_m_jm__getProperty_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcSystemProperties_m_jm__getVersion_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__OS__VERSION)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcSystem_m_jm__getProperty_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcSystemProperties_m_jm__getUserHomePath_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__USER__HOME)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcSystem_m_jm__getProperty_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+

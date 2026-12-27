@@ -1,0 +1,319 @@
+// Generated Code Do Not Modify
+
+//@class JcAnalogControllerHelper class
+//@sel Z_jinit__JcAnalogControllerHelper_1
+//@sel Z_jm__right_2
+//@sel Z_jm__left_2
+//@sel Z_jm__up_2
+//@sel Z_jm__down_2
+//@fld Q_f__reduceTimeFactor
+//@fld Q_f__SCALE__VALUE
+//@fld Q_f__rightTimeElapsedHelper
+//@fld Q_f__leftTimeElapsedHelper
+//@fld Q_f__downTimeElapsedHelper
+//@fld Q_f__upTimeElapsedHelper
+fn jsd_JcAnalogControllerHelper(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnalogControllerHelper] = jsv
+}
+fn jdesc_JcAnalogControllerHelper(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnalogControllerHelper] {
+        return K_JcAnalogControllerHelper
+    }
+    jr_desc_new(mut rt, K_JcAnalogControllerHelper, "JcAnalogControllerHelper", "org.allbinary.android.input.motion", "class", jhas_JcAnalogControllerHelper, jdisp_JcAnalogControllerHelper, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcAnalogControllerHelper, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnalogControllerHelper, Q_f__reduceTimeFactor, jI(0))
+    jr_add_slot(mut rt, K_JcAnalogControllerHelper, Q_f__SCALE__VALUE, jI(0))
+    jr_add_slot(mut rt, K_JcAnalogControllerHelper, Q_f__rightTimeElapsedHelper, JNULL)
+    jr_add_slot(mut rt, K_JcAnalogControllerHelper, Q_f__leftTimeElapsedHelper, JNULL)
+    jr_add_slot(mut rt, K_JcAnalogControllerHelper, Q_f__downTimeElapsedHelper, JNULL)
+    jr_add_slot(mut rt, K_JcAnalogControllerHelper, Q_f__upTimeElapsedHelper, JNULL)
+    jr_link(mut rt, K_JcAnalogControllerHelper)
+    K_JcAnalogControllerHelper
+}
+fn jss_JcAnalogControllerHelper(mut rt: Rt) {
+    let _ = s_JcAnalogControllerHelper_m_jclinit_0(mut rt)
+}
+fn jhas_JcAnalogControllerHelper(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAnalogControllerHelper_1 => true
+        Z_jm__right_2 => true
+        Z_jm__left_2 => true
+        Z_jm__up_2 => true
+        Z_jm__down_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnalogControllerHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAnalogControllerHelper_1 => i_JcAnalogControllerHelper_m_jinit__JcAnalogControllerHelper_1(mut rt, jthis, a[0])
+        Z_jm__right_2 => i_JcAnalogControllerHelper_m_jm__right_2(mut rt, jthis, a[0], a[1])
+        Z_jm__left_2 => i_JcAnalogControllerHelper_m_jm__left_2(mut rt, jthis, a[0], a[1])
+        Z_jm__up_2 => i_JcAnalogControllerHelper_m_jm__up_2(mut rt, jthis, a[0], a[1])
+        Z_jm__down_2 => i_JcAnalogControllerHelper_m_jm__down_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAnalogControllerHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcAnalogControllerHelper] {
+        rt.ci[K_JcAnalogControllerHelper] = true
+    }
+    JNULL
+}
+fn s_JcAnalogControllerHelper_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__reduceTimeFactor: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAnalogControllerHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAnalogControllerHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAnalogControllerHelper, false)
+    jdz = i_JcAnalogControllerHelper_m_jinit__JcAnalogControllerHelper_1(mut rt, jt1, v_l__reduceTimeFactor)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAnalogControllerHelper_m_jinit__JcAnalogControllerHelper_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__reduceTimeFactor: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAnalogControllerConfigurationFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SCALE__VALUE)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__SCALE__VALUE, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTimeDelayHelper_m_jnew_1(mut rt, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__rightTimeElapsedHelper, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTimeDelayHelper_m_jnew_1(mut rt, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__leftTimeElapsedHelper, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTimeDelayHelper_m_jnew_1(mut rt, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__downTimeElapsedHelper, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTimeDelayHelper_m_jnew_1(mut rt, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__upTimeElapsedHelper, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__reduceTimeFactor, v_l__reduceTimeFactor)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAnalogControllerHelper_m_jm__right_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__collidableDestroyableDamageableLayer: JV = a1
+    let v_l__xAnalogValue: JV = a2
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__rightTimeElapsedHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__SCALE__VALUE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, v_l__xAnalogValue)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__reduceTimeFactor)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_shr_i(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jt1, Q_f__delay, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__rightTimeElapsedHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isTimeTNT_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__right_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAnalogControllerHelper_m_jm__left_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__collidableDestroyableDamageableLayer: JV = a1
+    let v_l__xAnalogValue: JV = a2
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__leftTimeElapsedHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__SCALE__VALUE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt2, v_l__xAnalogValue)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__reduceTimeFactor)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_shr_i(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jt1, Q_f__delay, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__leftTimeElapsedHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isTimeTNT_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__left_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAnalogControllerHelper_m_jm__up_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__collidableDestroyableDamageableLayer: JV = a1
+    let v_l__xAnalogValue: JV = a2
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__upTimeElapsedHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__SCALE__VALUE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, v_l__xAnalogValue)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__reduceTimeFactor)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_shr_i(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jt1, Q_f__delay, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__upTimeElapsedHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isTimeTNT_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__up_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAnalogControllerHelper_m_jm__down_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__collidableDestroyableDamageableLayer: JV = a1
+    let v_l__xAnalogValue: JV = a2
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__downTimeElapsedHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__SCALE__VALUE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt2, v_l__xAnalogValue)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__reduceTimeFactor)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_shr_i(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jt1, Q_f__delay, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__downTimeElapsedHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isTimeTNT_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__down_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

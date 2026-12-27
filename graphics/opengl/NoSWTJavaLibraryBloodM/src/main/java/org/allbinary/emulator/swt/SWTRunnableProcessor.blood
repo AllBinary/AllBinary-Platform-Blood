@@ -1,0 +1,108 @@
+// Generated Code Do Not Modify
+
+//@class JcSWTRunnableProcessor class
+//@sel Z_jinit__JcSWTRunnableProcessor_0
+//@sel Z_jm__process_1
+const X_JcSWTRunnableProcessor_f_instanceR: u64 = 0
+fn jsd_JcSWTRunnableProcessor(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcSWTRunnableProcessor] = jsv
+}
+fn jdesc_JcSWTRunnableProcessor(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcSWTRunnableProcessor] {
+        return K_JcSWTRunnableProcessor
+    }
+    jr_desc_new(mut rt, K_JcSWTRunnableProcessor, "JcSWTRunnableProcessor", "org.allbinary.emulator.swt", "class", jhas_JcSWTRunnableProcessor, jdisp_JcSWTRunnableProcessor, jnewi_JcSWTRunnableProcessor)
+    let jsup: u64 = jdesc_JcSWTProcessor(mut rt)
+    jr_set_super(mut rt, K_JcSWTRunnableProcessor, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcSWTRunnableProcessor)
+    K_JcSWTRunnableProcessor
+}
+fn jss_JcSWTRunnableProcessor(mut rt: Rt) {
+    let _ = s_JcSWTRunnableProcessor_m_jclinit_0(mut rt)
+}
+fn jnewi_JcSWTRunnableProcessor(mut rt: Rt) -> JV {
+    s_JcSWTRunnableProcessor_m_jnew_0(mut rt)
+}
+fn jhas_JcSWTRunnableProcessor(s: i64) -> bool {
+    match s {
+        Z_jinit__JcSWTRunnableProcessor_0 => true
+        Z_jm__process_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcSWTRunnableProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcSWTRunnableProcessor_0 => i_JcSWTRunnableProcessor_m_jinit__JcSWTRunnableProcessor_0(mut rt, jthis)
+        Z_jm__process_1 => i_JcSWTRunnableProcessor_m_jm__process_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcSWTRunnableProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcSWTRunnableProcessor] {
+        rt.ci[K_JcSWTRunnableProcessor] = true
+        jt1 = s_JcSWTProcessor_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcSWTRunnableProcessor_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcSWTRunnableProcessor][X_JcSWTRunnableProcessor_f_instanceR] = jt1
+    }
+    JNULL
+}
+fn s_JcSWTRunnableProcessor_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSWTRunnableProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcSWTRunnableProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcSWTRunnableProcessor, false)
+    jdz = i_JcSWTRunnableProcessor_m_jinit__JcSWTRunnableProcessor_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSWTRunnableProcessor_m_jinit__JcSWTRunnableProcessor_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcSWTProcessor_m_jinit__JcSWTProcessor_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSWTRunnableProcessor_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSWTRunnableProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcSWTRunnableProcessor][X_JcSWTRunnableProcessor_f_instanceR]
+    return jt1
+    JNULL
+}
+fn i_JcSWTRunnableProcessor_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__display: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__display, JNULL) && !(jr_inst(mut rt, v_l__display, "JcEclipseDisplay"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcSWTProcessor, Z_jm__process_1, [v_l__display])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    JNULL
+}
+

@@ -1,0 +1,406 @@
+// Generated Code Do Not Modify
+
+//@class JcLicenseRegistrationTextBox class
+//@sel Z_jinit__JcLicenseRegistrationTextBox_3
+//@sel Z_jm__initCommands_1
+//@sel Z_jm__open_0
+//@sel Z_jm__close_0
+//@sel Z_jm__paint_1
+//@sel Z_jm__submit_0
+//@fld Q_f__logUtil__LicenseRegistrationTextBox
+//@fld Q_f__pleaseWaitPaintable
+//@fld Q_f__paintable
+const X_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND: u64 = 0
+const X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND: u64 = 1
+fn jsd_JcLicenseRegistrationTextBox(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcLicenseRegistrationTextBox] = jsv
+}
+fn jdesc_JcLicenseRegistrationTextBox(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcLicenseRegistrationTextBox] {
+        return K_JcLicenseRegistrationTextBox
+    }
+    jr_desc_new(mut rt, K_JcLicenseRegistrationTextBox, "JcLicenseRegistrationTextBox", "org.allbinary.game.displayable.screen", "class", jhas_JcLicenseRegistrationTextBox, jdisp_JcLicenseRegistrationTextBox, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcCustomTextBox(mut rt)
+    jr_set_super(mut rt, K_JcLicenseRegistrationTextBox, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcLicenseRegistrationTextBox, Q_f__logUtil__LicenseRegistrationTextBox, JNULL)
+    jr_add_slot(mut rt, K_JcLicenseRegistrationTextBox, Q_f__pleaseWaitPaintable, JNULL)
+    jr_add_slot(mut rt, K_JcLicenseRegistrationTextBox, Q_f__paintable, JNULL)
+    jr_link(mut rt, K_JcLicenseRegistrationTextBox)
+    K_JcLicenseRegistrationTextBox
+}
+fn jss_JcLicenseRegistrationTextBox(mut rt: Rt) {
+    let _ = s_JcLicenseRegistrationTextBox_m_jclinit_0(mut rt)
+}
+fn jhas_JcLicenseRegistrationTextBox(s: i64) -> bool {
+    match s {
+        Z_jinit__JcLicenseRegistrationTextBox_3 => true
+        Z_jm__initCommands_1 => true
+        Z_jm__open_0 => true
+        Z_jm__close_0 => true
+        Z_jm__paint_1 => true
+        Z_jm__submit_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcLicenseRegistrationTextBox(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcLicenseRegistrationTextBox_3 => i_JcLicenseRegistrationTextBox_m_jinit__JcLicenseRegistrationTextBox_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__initCommands_1 => i_JcLicenseRegistrationTextBox_m_jm__initCommands_1(mut rt, jthis, a[0])
+        Z_jm__open_0 => i_JcLicenseRegistrationTextBox_m_jm__open_0(mut rt, jthis)
+        Z_jm__close_0 => i_JcLicenseRegistrationTextBox_m_jm__close_0(mut rt, jthis)
+        Z_jm__paint_1 => i_JcLicenseRegistrationTextBox_m_jm__paint_1(mut rt, jthis, a[0])
+        Z_jm__submit_0 => i_JcLicenseRegistrationTextBox_m_jm__submit_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcLicenseRegistrationTextBox_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcLicenseRegistrationTextBox] {
+        rt.ci[K_JcLicenseRegistrationTextBox] = true
+        jt1 = s_JcCustomTextBox_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "Register")
+        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcLicenseRegistrationTextBox][X_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND] = jt5
+        jt1 = jr_s(mut rt, "Submit")
+        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcLicenseRegistrationTextBox][X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND] = jt5
+    }
+    JNULL
+}
+fn s_JcLicenseRegistrationTextBox_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__cmdListener: JV = a1
+    let v_l__backgrounBasicColor: JV = a2
+    let v_l__foregroundBasicColor: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLicenseRegistrationTextBox_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcLicenseRegistrationTextBox_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcLicenseRegistrationTextBox, false)
+    jdz = i_JcLicenseRegistrationTextBox_m_jinit__JcLicenseRegistrationTextBox_3(mut rt, jt1, v_l__cmdListener, v_l__backgrounBasicColor, v_l__foregroundBasicColor)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcLicenseRegistrationTextBox_m_jinit__JcLicenseRegistrationTextBox_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__cmdListener: JV = a1
+    let v_l__backgrounBasicColor: JV = a2
+    let v_l__foregroundBasicColor: JV = a3
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "Enter Registration Code:")
+    jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcTextField(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = rt.sv[K_JcTextField][X_JcTextField_f_ANY]
+    jt5 = s_JcFont_m_jm__getDefaultFont_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = i_JcCustomTextBox_m_jinit__JcCustomTextBox_8(mut rt, jthis, v_l__cmdListener, jt1, jt3, jI(60), jt4, jt5, v_l__backgrounBasicColor, v_l__foregroundBasicColor)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__LicenseRegistrationTextBox, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__PLEASE__WAIT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__WHITE)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcSimpleTextPaintable_m_jnew_2(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pleaseWaitPaintable, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullPaintable_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__paintable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcLicenseRegistrationTextBox_m_jm__initCommands_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__cmdListener: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__removeAllCommands_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameCommandsFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__CLOSE__AND__SHOW__GAME__CANVAS)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__addCommand_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameCommandsFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__TOGGLE__KEYBOARD)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__addCommand_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLicenseRegistrationTextBox][X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND]
+    jt2 = jr_send(mut rt, jthis, Z_jm__addCommand_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setCommandListener_1, [v_l__cmdListener])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcLicenseRegistrationTextBox_m_jm__open_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__virtualKeyboardEventHandler, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcVirtualKeyboardEventHandler_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__virtualKeyboardEventHandler = jt1
+        jt1 = jr_getf(mut rt, v_l__virtualKeyboardEventHandler, Q_f__SHOW__EVENT)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__virtualKeyboardEventHandler, Z_jm__fireEvent_1, [jt1])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__LicenseRegistrationTextBox)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_s(mut rt, "open")
+            jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcCustomTextBox, Z_jm__open_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullPaintable_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__paintable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__repaint_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcLicenseRegistrationTextBox_m_jm__close_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__virtualKeyboardEventHandler, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcVirtualKeyboardEventHandler_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__virtualKeyboardEventHandler = jt1
+        jt1 = jr_getf(mut rt, v_l__virtualKeyboardEventHandler, Q_f__HIDE__EVENT)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__virtualKeyboardEventHandler, Z_jm__fireEvent_1, [jt1])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__LicenseRegistrationTextBox)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_s(mut rt, "open")
+            jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__pleaseWaitPaintable)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__paintable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__repaint_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcCustomTextBox, Z_jm__close_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcLicenseRegistrationTextBox_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCustomTextBox, Z_jm__paint_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcCustomTextBox, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__paintable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcLicenseRegistrationTextBox_m_jm__submit_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__commandListener, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getCustomCommandListener_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commandListener = jt1
+    jt1 = rt.sv[K_JcLicenseRegistrationTextBox][X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND]
+    jt2 = jr_send(mut rt, v_l__commandListener, Z_jm__commandAction_2, [jt1, jthis])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

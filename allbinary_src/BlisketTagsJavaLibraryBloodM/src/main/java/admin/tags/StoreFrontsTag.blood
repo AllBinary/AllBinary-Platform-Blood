@@ -1,0 +1,594 @@
+// Generated Code Do Not Modify
+
+//@class JcStoreFrontsTag class
+//@sel Z_jinit__JcStoreFrontsTag_0
+//@sel Z_jm__generateSelect_0
+//@sel Z_jm__install_0
+//@sel Z_jm__sendStoreCreatedEmails_0
+//@sel Z_jm__doStartTag_0
+//@fld Q_f__logUtil__StoreFrontsTag
+fn jsd_JcStoreFrontsTag(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcStoreFrontsTag] = jsv
+}
+fn jdesc_JcStoreFrontsTag(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcStoreFrontsTag] {
+        return K_JcStoreFrontsTag
+    }
+    jr_desc_new(mut rt, K_JcStoreFrontsTag, "JcStoreFrontsTag", "admin.tags", "class", jhas_JcStoreFrontsTag, jdisp_JcStoreFrontsTag, jnewi_JcStoreFrontsTag)
+    let jsup: u64 = jdesc_JcTableTag(mut rt)
+    jr_set_super(mut rt, K_JcStoreFrontsTag, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcStoreFrontsTag, Q_f__logUtil__StoreFrontsTag, JNULL)
+    jr_link(mut rt, K_JcStoreFrontsTag)
+    K_JcStoreFrontsTag
+}
+fn jss_JcStoreFrontsTag(mut rt: Rt) {
+    let _ = s_JcStoreFrontsTag_m_jclinit_0(mut rt)
+}
+fn jnewi_JcStoreFrontsTag(mut rt: Rt) -> JV {
+    s_JcStoreFrontsTag_m_jnew_0(mut rt)
+}
+fn jhas_JcStoreFrontsTag(s: i64) -> bool {
+    match s {
+        Z_jinit__JcStoreFrontsTag_0 => true
+        Z_jm__generateSelect_0 => true
+        Z_jm__install_0 => true
+        Z_jm__sendStoreCreatedEmails_0 => true
+        Z_jm__doStartTag_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcStoreFrontsTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcStoreFrontsTag_0 => i_JcStoreFrontsTag_m_jinit__JcStoreFrontsTag_0(mut rt, jthis)
+        Z_jm__generateSelect_0 => i_JcStoreFrontsTag_m_jm__generateSelect_0(mut rt, jthis)
+        Z_jm__install_0 => i_JcStoreFrontsTag_m_jm__install_0(mut rt, jthis)
+        Z_jm__sendStoreCreatedEmails_0 => i_JcStoreFrontsTag_m_jm__sendStoreCreatedEmails_0(mut rt, jthis)
+        Z_jm__doStartTag_0 => i_JcStoreFrontsTag_m_jm__doStartTag_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcStoreFrontsTag_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcStoreFrontsTag] {
+        rt.ci[K_JcStoreFrontsTag] = true
+        jt1 = s_JcTableTag_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcStoreFrontsTag_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStoreFrontsTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcStoreFrontsTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcStoreFrontsTag, false)
+    jdz = i_JcStoreFrontsTag_m_jinit__JcStoreFrontsTag_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStoreFrontsTag_m_jinit__JcStoreFrontsTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcTableTag_m_jinit__JcTableTag_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__StoreFrontsTag, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStoreFrontsHelperFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setTagHelperFactory_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStoreFrontsRequestHelperFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setTagRequestHelperFactory_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStoreFrontsTag_m_jm__generateSelect_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__anyType, v_l__method, v_l__result, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getTagHelperFactoryInterface_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__getPropertiesHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__pageContext)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        v_l__anyType = jt4
+        jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_s(mut rt, "generateSelect")
+        jt3 = jr_send(mut rt, jt1, Z_jm__getMethod_2, [jt2, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__method = jt3
+        jt1 = jr_send(mut rt, v_l__method, Z_jm__invoke_2, [v_l__anyType, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__result = jt1
+        return v_l__result
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to generate storefronts select")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__StoreFrontsTag)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "generateSelect()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStoreFrontsTag_m_jm__install_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__anyType, v_l__method, v_l__result, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getTagRequestHelperFactoryInterface_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__getPropertiesHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__pageContext)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        v_l__anyType = jt4
+        jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_s(mut rt, "install")
+        jt3 = jr_send(mut rt, jt1, Z_jm__getMethod_2, [jt2, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__method = jt3
+        jt1 = jr_send(mut rt, v_l__method, Z_jm__invoke_2, [v_l__anyType, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__result = jt1
+        return v_l__result
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to generate storefronts select")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__StoreFrontsTag)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "generateSelect()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStoreFrontsTag_m_jm__sendStoreCreatedEmails_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__anyType, v_l__method, v_l__result, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getTagRequestHelperFactoryInterface_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__getPropertiesHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__pageContext)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        v_l__anyType = jt4
+        jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_s(mut rt, "sendStoreCreatedEmails")
+        jt3 = jr_send(mut rt, jt1, Z_jm__getMethod_2, [jt2, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__method = jt3
+        jt1 = jr_send(mut rt, v_l__method, Z_jm__invoke_2, [v_l__anyType, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__result = jt1
+        return v_l__result
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to send email")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__StoreFrontsTag)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "sendStoreCreatedEmails()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStoreFrontsTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__storeFrontData, v_l__e, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__isEnabled_0, [])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt1) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+            if rt.xp {
+                break
+            }
+            if !jr_jeq(mut rt, jt1, JNULL) {
+                jt1 = s_JcStoreFrontData_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                v_l__storeFrontData = jt1
+                jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, v_l__storeFrontData, Q_f__SELECT)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                if rt.xp {
+                    break
+                }
+                if jr_jeq(mut rt, jt3, jI(0)) {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, jt1, Z_jm__getOut_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_send(mut rt, jthis, Z_jm__generateSelect_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt4 = jr_send(mut rt, jt2, Z_jm__print_1, [jt3])
+                    if rt.xp {
+                        break
+                    }
+                } else {
+                    jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_getf(mut rt, v_l__storeFrontData, Q_f__INSTALL)
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                    if rt.xp {
+                        break
+                    }
+                    if jr_jeq(mut rt, jt3, jI(0)) {
+                        jt1 = jr_send(mut rt, jthis, Z_jm__getPropertiesHashMap_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt2 = jr_s(mut rt, "current")
+                        jt3 = jr_send(mut rt, jthis, Z_jm__getCurrent_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt4 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, jt3])
+                        if rt.xp {
+                            break
+                        }
+                        jt1 = jr_send(mut rt, jthis, Z_jm__getPropertiesHashMap_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt2 = jr_s(mut rt, "total")
+                        jt3 = jr_send(mut rt, jthis, Z_jm__getTotal_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt4 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, jt3])
+                        if rt.xp {
+                            break
+                        }
+                        jt1 = jr_send(mut rt, jthis, Z_jm__getCurrent_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt3 = jr_send(mut rt, jthis, Z_jm__getTotal_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt4 = jr_send(mut rt, jt3, Z_jm__intValue_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        if jr_jeq(mut rt, jt2, jt4) {
+                            jss_JcTagSupport(mut rt)
+                            if rt.xp {
+                                break
+                            }
+                            jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_EVAL__BODY__INCLUDE]
+                            return jt1
+                        }
+                        jt1 = jr_send(mut rt, jthis, Z_jm__install_0, [])
+                        if rt.xp {
+                            break
+                        }
+                    } else {
+                        jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt2 = jr_getf(mut rt, v_l__storeFrontData, Q_f__INSTALL__COMPLETE)
+                        if rt.xp {
+                            break
+                        }
+                        jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                        if rt.xp {
+                            break
+                        }
+                        if jr_jeq(mut rt, jt3, jI(0)) {
+                            jt1 = jr_send(mut rt, jthis, Z_jm__sendStoreCreatedEmails_0, [])
+                            if rt.xp {
+                                break
+                            }
+                        } else {
+                            jt1 = jr_supsend(mut rt, jthis, jdesc_JcTableTag, Z_jm__doStartTag_0, [])
+                            if rt.xp {
+                                break
+                            }
+                            return jt1
+                        }
+                    }
+                }
+            }
+        }
+        jss_JcTableTag(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcTableTag(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
+            return jt1
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcTableTag(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
+            return jt1
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

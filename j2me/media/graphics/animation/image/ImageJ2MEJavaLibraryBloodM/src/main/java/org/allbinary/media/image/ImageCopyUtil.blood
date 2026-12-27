@@ -1,0 +1,435 @@
+// Generated Code Do Not Modify
+
+//@class JcImageCopyUtil class
+//@sel Z_jinit__JcImageCopyUtil_0
+//@sel Z_jm__createImageForRotation_1
+//@sel Z_jm__createImage_1
+//@sel Z_jm__createImageScale_3
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__imageCreationUtil
+//@fld Q_f__anchor
+//@fld Q_f__gameFeatureFactory
+//@fld Q_f__features
+//@fld Q_f__NO__COPY
+const X_JcImageCopyUtil_f_instance: u64 = 0
+fn jsd_JcImageCopyUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcImageCopyUtil] = jsv
+}
+fn jdesc_JcImageCopyUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImageCopyUtil] {
+        return K_JcImageCopyUtil
+    }
+    jr_desc_new(mut rt, K_JcImageCopyUtil, "JcImageCopyUtil", "org.allbinary.media.image", "class", jhas_JcImageCopyUtil, jdisp_JcImageCopyUtil, jnewi_JcImageCopyUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcImageCopyUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcImageCopyUtil, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcImageCopyUtil, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcImageCopyUtil, Q_f__imageCreationUtil, JNULL)
+    jr_add_slot(mut rt, K_JcImageCopyUtil, Q_f__anchor, jI(0))
+    jr_add_slot(mut rt, K_JcImageCopyUtil, Q_f__gameFeatureFactory, JNULL)
+    jr_add_slot(mut rt, K_JcImageCopyUtil, Q_f__features, JNULL)
+    jr_add_slot(mut rt, K_JcImageCopyUtil, Q_f__NO__COPY, JNULL)
+    jr_link(mut rt, K_JcImageCopyUtil)
+    K_JcImageCopyUtil
+}
+fn jss_JcImageCopyUtil(mut rt: Rt) {
+    let _ = s_JcImageCopyUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcImageCopyUtil(mut rt: Rt) -> JV {
+    s_JcImageCopyUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcImageCopyUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImageCopyUtil_0 => true
+        Z_jm__createImageForRotation_1 => true
+        Z_jm__createImage_1 => true
+        Z_jm__createImageScale_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcImageCopyUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImageCopyUtil_0 => i_JcImageCopyUtil_m_jinit__JcImageCopyUtil_0(mut rt, jthis)
+        Z_jm__createImageForRotation_1 => i_JcImageCopyUtil_m_jm__createImageForRotation_1(mut rt, jthis, a[0])
+        Z_jm__createImage_1 => i_JcImageCopyUtil_m_jm__createImage_1(mut rt, jthis, a[0])
+        Z_jm__createImageScale_3 => i_JcImageCopyUtil_m_jm__createImageScale_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImageCopyUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcImageCopyUtil] {
+        rt.ci[K_JcImageCopyUtil] = true
+        jt1 = s_JcImageCopyUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcImageCopyUtil][X_JcImageCopyUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcImageCopyUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageCopyUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcImageCopyUtil][X_JcImageCopyUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcImageCopyUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageCopyUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImageCopyUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImageCopyUtil, false)
+    jdz = i_JcImageCopyUtil_m_jinit__JcImageCopyUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageCopyUtil_m_jinit__JcImageCopyUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcImageCreationUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageCreationUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcAnchor(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
+    jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameFeatureFactory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__features, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "J2ME does not need to copy images after initial loading")
+    jdz = jr_setf(mut rt, jthis, Q_f__NO__COPY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageCopyUtil_m_jm__createImageForRotation_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__originalImage: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__createImage_1, [v_l__originalImage])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageCopyUtil_m_jm__createImage_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__originalImage: JV = a1
+    let (v_l__image, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__features)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__gameFeatureFactory)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__POST__IMAGE__LOADING__MODIFICATION)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__isFeature_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt4)) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__NO__COPY)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = s_JcException_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt4, jt5])
+        if rt.xp {
+            return JNULL
+        }
+        return v_l__originalImage
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__imageCreationUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__originalImage, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__originalImage, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__createImageWH_2, [jt2, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__image = jt4
+    jt1 = jr_send(mut rt, v_l__image, Z_jm__isMutable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, v_l__image, Z_jm__getGraphics_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__anchor)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__drawImage_4, [v_l__originalImage, jI(0), jI(0), jt2])
+        if rt.xp {
+            return JNULL
+        }
+        return v_l__image
+    } else {
+        jt1 = jr_s(mut rt, "Not Mutable")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcImageCopyUtil_m_jm__createImageScale_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__originalImage: JV = a1
+    let v_l__canvasScale: JV = a2
+    let v_l__resize: JV = a3
+    let (v_l__newWidth, v_l__newHeight, v_l__image, v_l__halfWidthDelta, v_l__halfHeightDelta, v_l__graphics, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__features)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__gameFeatureFactory)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__POST__IMAGE__LOADING__MODIFICATION)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__isFeature_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt4)) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__NO__COPY)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = s_JcException_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt4, jt5])
+        if rt.xp {
+            return JNULL
+        }
+        return v_l__originalImage
+    }
+    jt1 = jr_send(mut rt, v_l__originalImage, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_mul_d(mut rt, jt2, v_l__canvasScale)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_conv(mut rt, jt3, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    v_l__newWidth = jt4
+    jt1 = jr_send(mut rt, v_l__originalImage, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_mul_d(mut rt, jt2, v_l__canvasScale)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_conv(mut rt, jt3, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    v_l__newHeight = jt4
+    if jr_tb(mut rt, v_l__resize) {
+        jb1 = jr_lt(mut rt, v_l__newWidth, v_l__newHeight)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            v_l__newWidth = v_l__newHeight
+        }
+        jb1 = jr_lt(mut rt, v_l__newHeight, v_l__newWidth)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            v_l__newHeight = v_l__newWidth
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__imageCreationUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createImageWH_2, [v_l__newWidth, v_l__newHeight])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__image = jt2
+    jt1 = jr_send(mut rt, v_l__image, Z_jm__isMutable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, v_l__originalImage, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_sub_i(mut rt, v_l__newWidth, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_div_i(mut rt, jt2, jI(2))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__halfWidthDelta = jt3
+        jt1 = jr_send(mut rt, v_l__originalImage, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_sub_i(mut rt, v_l__newHeight, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_div_i(mut rt, jt2, jI(2))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__halfHeightDelta = jt3
+        jt1 = jr_send(mut rt, v_l__image, Z_jm__getGraphics_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__graphics = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__anchor)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__graphics, Z_jm__drawImage_4, [v_l__originalImage, v_l__halfWidthDelta, v_l__halfHeightDelta, jt1])
+        if rt.xp {
+            return JNULL
+        }
+        return v_l__image
+    } else {
+        jt1 = jr_s(mut rt, "Not Mutable")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

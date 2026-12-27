@@ -1,0 +1,118 @@
+// Generated Code Do Not Modify
+
+//@class JcGravityUtil class
+//@sel Z_jinit__JcGravityUtil_0
+//@sel Z_jm__process_2
+//@fld Q_f__GAME__GRAVITY__VELOCITY
+//@fld Q_f__MAX__GAME__VELOCITY
+const X_JcGravityUtil_f_instance: u64 = 0
+fn jsd_JcGravityUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcGravityUtil] = jsv
+}
+fn jdesc_JcGravityUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcGravityUtil] {
+        return K_JcGravityUtil
+    }
+    jr_desc_new(mut rt, K_JcGravityUtil, "JcGravityUtil", "org.allbinary.game.physics.acceleration", "class", jhas_JcGravityUtil, jdisp_JcGravityUtil, jnewi_JcGravityUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcGravityUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcGravityUtil, Q_f__GAME__GRAVITY__VELOCITY, jI(0))
+    jr_add_slot(mut rt, K_JcGravityUtil, Q_f__MAX__GAME__VELOCITY, jI(0))
+    jr_link(mut rt, K_JcGravityUtil)
+    K_JcGravityUtil
+}
+fn jss_JcGravityUtil(mut rt: Rt) {
+    let _ = s_JcGravityUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcGravityUtil(mut rt: Rt) -> JV {
+    s_JcGravityUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcGravityUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcGravityUtil_0 => true
+        Z_jm__process_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcGravityUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcGravityUtil_0 => i_JcGravityUtil_m_jinit__JcGravityUtil_0(mut rt, jthis)
+        Z_jm__process_2 => i_JcGravityUtil_m_jm__process_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcGravityUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcGravityUtil] {
+        rt.ci[K_JcGravityUtil] = true
+        jt1 = s_JcGravityUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGravityUtil][X_JcGravityUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcGravityUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGravityUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcGravityUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcGravityUtil, false)
+    jdz = i_JcGravityUtil_m_jinit__JcGravityUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGravityUtil_m_jinit__JcGravityUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__GAME__GRAVITY__VELOCITY, jI(1800))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__MAX__GAME__VELOCITY, jI(18000))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcGravityUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGravityUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcGravityUtil][X_JcGravityUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcGravityUtil_m_jm__process_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__velocityProperties: JV = a1
+    let v_l__customGravity: JV = a2
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__velocityProperties, Z_jm__getVelocityYBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__addint_1, [v_l__customGravity])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

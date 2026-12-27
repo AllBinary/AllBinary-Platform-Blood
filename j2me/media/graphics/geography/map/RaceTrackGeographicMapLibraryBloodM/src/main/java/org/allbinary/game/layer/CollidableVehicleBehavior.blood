@@ -1,0 +1,386 @@
+// Generated Code Do Not Modify
+
+//@class JcCollidableVehicleBehavior class
+//@sel Z_jinit__JcCollidableVehicleBehavior_1
+//@sel Z_jm__collide_2
+//@sel Z_jm__collideInterface_2
+//@sel Z_jm__collideVehicle_2
+//@sel Z_jm__collideFriction_1
+//@fld Q_f__totalImpactVelocity
+//@fld Q_f__halfImpactVelocityX
+//@fld Q_f__halfImpactVelocityY
+fn jsd_JcCollidableVehicleBehavior(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCollidableVehicleBehavior] = jsv
+}
+fn jdesc_JcCollidableVehicleBehavior(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCollidableVehicleBehavior] {
+        return K_JcCollidableVehicleBehavior
+    }
+    jr_desc_new(mut rt, K_JcCollidableVehicleBehavior, "JcCollidableVehicleBehavior", "org.allbinary.game.layer", "class", jhas_JcCollidableVehicleBehavior, jdisp_JcCollidableVehicleBehavior, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcCollidableDestroyableDamageableBehavior(mut rt)
+    jr_set_super(mut rt, K_JcCollidableVehicleBehavior, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCollidableVehicleBehavior, Q_f__totalImpactVelocity, jI(0))
+    jr_add_slot(mut rt, K_JcCollidableVehicleBehavior, Q_f__halfImpactVelocityX, jI(0))
+    jr_add_slot(mut rt, K_JcCollidableVehicleBehavior, Q_f__halfImpactVelocityY, jI(0))
+    jr_link(mut rt, K_JcCollidableVehicleBehavior)
+    K_JcCollidableVehicleBehavior
+}
+fn jss_JcCollidableVehicleBehavior(mut rt: Rt) {
+    let _ = s_JcCollidableVehicleBehavior_m_jclinit_0(mut rt)
+}
+fn jhas_JcCollidableVehicleBehavior(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCollidableVehicleBehavior_1 => true
+        Z_jm__collide_2 => true
+        Z_jm__collideInterface_2 => true
+        Z_jm__collideVehicle_2 => true
+        Z_jm__collideFriction_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcCollidableVehicleBehavior(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCollidableVehicleBehavior_1 => i_JcCollidableVehicleBehavior_m_jinit__JcCollidableVehicleBehavior_1(mut rt, jthis, a[0])
+        Z_jm__collide_2 => i_JcCollidableVehicleBehavior_m_jm__collide_2(mut rt, jthis, a[0], a[1])
+        Z_jm__collideInterface_2 => i_JcCollidableVehicleBehavior_m_jm__collideInterface_2(mut rt, jthis, a[0], a[1])
+        Z_jm__collideVehicle_2 => i_JcCollidableVehicleBehavior_m_jm__collideVehicle_2(mut rt, jthis, a[0], a[1])
+        Z_jm__collideFriction_1 => i_JcCollidableVehicleBehavior_m_jm__collideFriction_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCollidableVehicleBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCollidableVehicleBehavior] {
+        rt.ci[K_JcCollidableVehicleBehavior] = true
+        jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcCollidableVehicleBehavior_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__collidable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCollidableVehicleBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCollidableVehicleBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCollidableVehicleBehavior, false)
+    jdz = i_JcCollidableVehicleBehavior_m_jinit__JcCollidableVehicleBehavior_1(mut rt, jt1, v_l__collidable)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCollidableVehicleBehavior_m_jinit__JcCollidableVehicleBehavior_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__collidable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcCollidableDestroyableDamageableBehavior_m_jinit__JcCollidableDestroyableDamageableBehavior_1(mut rt, jthis, v_l__collidable)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__totalImpactVelocity, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCollidableVehicleBehavior_m_jm__collide_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__collidableInterfaceCompositeInterface: JV = a2
+    let (v_l__collisionTypeFactory, v_l__collisionType, v_l__collidableDestroyableDamageableLayer, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if ((!jr_jeq(mut rt, v_l__ownerLayer, JNULL) && !(jr_inst(mut rt, v_l__ownerLayer, "JcCollidableCompositeLayer"))) || (!jr_jeq(mut rt, v_l__collidableInterfaceCompositeInterface, JNULL) && !(jr_inst(mut rt, v_l__collidableInterfaceCompositeInterface, "JcCollidableCompositeLayer")))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCollidableDestroyableDamageableBehavior, Z_jm__collide_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcCollisionTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__collisionTypeFactory = jt1
+    jt1 = jr_send(mut rt, v_l__collidableInterfaceCompositeInterface, Z_jm__getCollidableInferface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getCollisionTypeWith_1, [v_l__ownerLayer])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__collisionType = jt2
+    jt1 = jr_getf(mut rt, v_l__collisionTypeFactory, Q_f__PICKUP)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, v_l__collisionType, jt1) {
+        v_l__collidableDestroyableDamageableLayer = v_l__ownerLayer
+        jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__getPickupBehavior_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__doPickupLayer_1, [v_l__collidableInterfaceCompositeInterface])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_getf(mut rt, v_l__collisionTypeFactory, Q_f__COLLISION)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__collisionType, jt1) {
+            jt1 = jr_supsend(mut rt, jthis, jdesc_JcCollidableDestroyableDamageableBehavior, Z_jm__collide_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_send(mut rt, jthis, Z_jm__collideVehicle_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcCollidableVehicleBehavior_m_jm__collideInterface_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__collidableInterfaceCompositeInterface: JV = a2
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__ownerLayer, JNULL) && !(jr_inst(mut rt, v_l__ownerLayer, "JcCollidableCompositeLayer"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCollidableDestroyableDamageableBehavior, Z_jm__collideInterface_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_s(mut rt, "Don't Use Interface Version It Is Slower")
+    jt2 = s_JcForcedLogUtil_m_jm__log_2(mut rt, jt1, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCollidableVehicleBehavior_m_jm__collideVehicle_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__vehiclePropertiesCompositeInterface: JV = a2
+    let (v_l__ownerVehicleLayerInterface, v_l__ownerVehicleProperties, v_l__vehicleProperties, v_l__impactVelocityX, v_l__impactVelocityY, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__ownerVehicleLayerInterface = v_l__ownerLayer
+    jt1 = jr_send(mut rt, v_l__ownerVehicleLayerInterface, Z_jm__getVehicleProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__ownerVehicleProperties = jt1
+    jt1 = jr_send(mut rt, v_l__vehiclePropertiesCompositeInterface, Z_jm__getVehicleProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__vehicleProperties = jt1
+    jt1 = jr_send(mut rt, v_l__ownerVehicleProperties, Z_jm__getVelocityProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getVelocityXBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__vehicleProperties, Z_jm__getVelocityProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt4, Z_jm__getVelocityXBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_op_sub_i(mut rt, jt3, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__impactVelocityX = jt7
+    jt1 = jr_send(mut rt, v_l__ownerVehicleProperties, Z_jm__getVelocityProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getVelocityYBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__vehicleProperties, Z_jm__getVelocityProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt4, Z_jm__getVelocityYBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_op_sub_i(mut rt, jt3, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__impactVelocityY = jt7
+    if !jr_jeq(mut rt, v_l__impactVelocityX, jI(0)) {
+        jt1 = jr_op_shr_l(mut rt, v_l__impactVelocityX, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__halfImpactVelocityX, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__ownerVehicleProperties, Z_jm__getVelocityProperties_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getVelocityXBasicDecimalP_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__halfImpactVelocityX)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt2, Z_jm__addlong_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__vehicleProperties, Z_jm__getVelocityProperties_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getVelocityXBasicDecimalP_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__halfImpactVelocityX)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt2, Z_jm__addlong_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    if !jr_jeq(mut rt, v_l__impactVelocityY, jI(0)) {
+        jt1 = jr_op_shr_l(mut rt, v_l__impactVelocityY, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__halfImpactVelocityY, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__ownerVehicleProperties, Z_jm__getVelocityProperties_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getVelocityYBasicDecimalP_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__halfImpactVelocityY)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt2, Z_jm__addlong_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__vehicleProperties, Z_jm__getVelocityProperties_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getVelocityXBasicDecimalP_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__halfImpactVelocityY)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt2, Z_jm__addlong_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__collideFriction_1, [v_l__ownerVehicleLayerInterface])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__collideFriction_1, [v_l__vehiclePropertiesCompositeInterface])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_op_add_l(mut rt, v_l__impactVelocityX, v_l__impactVelocityY)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__totalImpactVelocity, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCollidableVehicleBehavior_m_jm__collideFriction_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__vehiclePropertiesCompositeInterface: JV = a1
+    let (v_l__vehicleFrictionProperties, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__vehiclePropertiesCompositeInterface, Z_jm__getVehicleProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getVehicleFrictionProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__vehicleFrictionProperties = jt2
+    jt1 = jr_send(mut rt, v_l__vehiclePropertiesCompositeInterface, Z_jm__getVehicleProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getVehicleFrictionProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__vehiclePropertiesCompositeInterface, Z_jm__getVehicleProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getVelocityProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__vehicleFrictionProperties, Z_jm__getCrashFrictionNominator_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt2, Z_jm__friction_2, [jt4, jt5])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

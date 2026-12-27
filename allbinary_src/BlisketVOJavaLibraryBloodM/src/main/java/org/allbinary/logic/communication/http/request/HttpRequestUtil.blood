@@ -1,0 +1,153 @@
+// Generated Code Do Not Modify
+
+//@class JcHttpRequestUtil class
+//@sel Z_jinit__JcHttpRequestUtil_0
+//@sel Z_jm__getLastSeparatorIndex_1
+//@sel Z_jm__generateFileName_1
+const X_JcHttpRequestUtil_f_instance: u64 = 0
+fn jsd_JcHttpRequestUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcHttpRequestUtil] = jsv
+}
+fn jdesc_JcHttpRequestUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcHttpRequestUtil] {
+        return K_JcHttpRequestUtil
+    }
+    jr_desc_new(mut rt, K_JcHttpRequestUtil, "JcHttpRequestUtil", "org.allbinary.logic.communication.http.request", "class", jhas_JcHttpRequestUtil, jdisp_JcHttpRequestUtil, jnewi_JcHttpRequestUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcHttpRequestUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcHttpRequestUtil)
+    K_JcHttpRequestUtil
+}
+fn jss_JcHttpRequestUtil(mut rt: Rt) {
+    let _ = s_JcHttpRequestUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcHttpRequestUtil(mut rt: Rt) -> JV {
+    s_JcHttpRequestUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcHttpRequestUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcHttpRequestUtil_0 => true
+        Z_jm__getLastSeparatorIndex_1 => true
+        Z_jm__generateFileName_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcHttpRequestUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcHttpRequestUtil_0 => i_JcHttpRequestUtil_m_jinit__JcHttpRequestUtil_0(mut rt, jthis)
+        Z_jm__getLastSeparatorIndex_1 => i_JcHttpRequestUtil_m_jm__getLastSeparatorIndex_1(mut rt, jthis, a[0])
+        Z_jm__generateFileName_1 => i_JcHttpRequestUtil_m_jm__generateFileName_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcHttpRequestUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcHttpRequestUtil] {
+        rt.ci[K_JcHttpRequestUtil] = true
+        jt1 = s_JcHttpRequestUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcHttpRequestUtil][X_JcHttpRequestUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcHttpRequestUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHttpRequestUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcHttpRequestUtil][X_JcHttpRequestUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcHttpRequestUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHttpRequestUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcHttpRequestUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcHttpRequestUtil, false)
+    jdz = i_JcHttpRequestUtil_m_jinit__JcHttpRequestUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHttpRequestUtil_m_jinit__JcHttpRequestUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHttpRequestUtil_m_jm__getLastSeparatorIndex_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__requestPath: JV = a1
+    let (v_l__beginIndex, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATOR)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__requestPath, Z_jm__lastIndexOf_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__beginIndex = jt3
+    jb1 = jr_lt(mut rt, v_l__beginIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_s(mut rt, "\\")
+        jt2 = jr_send(mut rt, v_l__requestPath, Z_jm__lastIndexOf_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__beginIndex = jt2
+    }
+    return v_l__beginIndex
+    JNULL
+}
+fn i_JcHttpRequestUtil_m_jm__generateFileName_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__requestPath: JV = a1
+    let (v_l__beginIndex, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getLastSeparatorIndex_1, [v_l__requestPath])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__beginIndex = jt1
+    jb1 = jr_lt(mut rt, v_l__beginIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        return v_l__requestPath
+    } else {
+        jt1 = jr_op_add_i(mut rt, v_l__beginIndex, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__requestPath, Z_jm__substring_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        return jt2
+    }
+    JNULL
+}
+

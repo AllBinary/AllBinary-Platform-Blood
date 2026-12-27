@@ -1,0 +1,395 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicPlayer class
+//@sel Z_jinit__JcBasicPlayer_0
+//@sel Z_jm__getContentType_0
+//@sel Z_jm__getControl_1
+//@sel Z_jm__getControls_0
+//@sel Z_jm__close_0
+//@sel Z_jm__addPlayerListener_1
+//@sel Z_jm__removePlayerListener_1
+//@sel Z_jm__getState_0
+//@sel Z_jm__setState_1
+//@sel Z_jm__getDuration_0
+//@sel Z_jm__getMediaTime_0
+//@sel Z_jm__getTimeBase_0
+//@sel Z_jm__setTimeBase_1
+//@sel Z_jm__deallocate_0
+//@sel Z_jm__prefetch_0
+//@sel Z_jm__realize_0
+//@sel Z_jm__setLoopCount_1
+//@sel Z_jm__getLoopCount_0
+//@sel Z_jm__setMediaTime_1
+//@sel Z_jm__start_0
+//@sel Z_jm__stop_0
+//@sel Z_jm__setVolume_2
+//@fld Q_f__lockObject
+//@fld Q_f__listenersList
+//@fld Q_f__timeBase
+//@fld Q_f__stateP
+//@fld Q_f__loopCountP
+const X_JcBasicPlayer_f_CONTROL__TYPE: u64 = 0
+fn jsd_JcBasicPlayer(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBasicPlayer] = jsv
+}
+fn jdesc_JcBasicPlayer(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicPlayer] {
+        return K_JcBasicPlayer
+    }
+    jr_desc_new(mut rt, K_JcBasicPlayer, "JcBasicPlayer", "org.allbinary.media.audio", "class", jhas_JcBasicPlayer, jdisp_JcBasicPlayer, jnewi_JcBasicPlayer)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasicPlayer, jsup)
+    jr_add_interface_name(mut rt, K_JcBasicPlayer, "JcPlayer")
+    jr_add_interface_name(mut rt, K_JcBasicPlayer, "JcTimeBaseInterface")
+    jr_add_interface_name(mut rt, K_JcBasicPlayer, "JcControllable2")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicPlayer, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcBasicPlayer, Q_f__listenersList, JNULL)
+    jr_add_slot(mut rt, K_JcBasicPlayer, Q_f__timeBase, JNULL)
+    jr_add_slot(mut rt, K_JcBasicPlayer, Q_f__stateP, jI(0))
+    jr_add_slot(mut rt, K_JcBasicPlayer, Q_f__loopCountP, jI(0))
+    jr_link(mut rt, K_JcBasicPlayer)
+    K_JcBasicPlayer
+}
+fn jss_JcBasicPlayer(mut rt: Rt) {
+    let _ = s_JcBasicPlayer_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBasicPlayer(mut rt: Rt) -> JV {
+    s_JcBasicPlayer_m_jnew_0(mut rt)
+}
+fn jhas_JcBasicPlayer(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicPlayer_0 => true
+        Z_jm__getContentType_0 => true
+        Z_jm__getControl_1 => true
+        Z_jm__getControls_0 => true
+        Z_jm__close_0 => true
+        Z_jm__addPlayerListener_1 => true
+        Z_jm__removePlayerListener_1 => true
+        Z_jm__getState_0 => true
+        Z_jm__setState_1 => true
+        Z_jm__getDuration_0 => true
+        Z_jm__getMediaTime_0 => true
+        Z_jm__getTimeBase_0 => true
+        Z_jm__setTimeBase_1 => true
+        Z_jm__deallocate_0 => true
+        Z_jm__prefetch_0 => true
+        Z_jm__realize_0 => true
+        Z_jm__setLoopCount_1 => true
+        Z_jm__getLoopCount_0 => true
+        Z_jm__setMediaTime_1 => true
+        Z_jm__start_0 => true
+        Z_jm__stop_0 => true
+        Z_jm__setVolume_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicPlayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicPlayer_0 => i_JcBasicPlayer_m_jinit__JcBasicPlayer_0(mut rt, jthis)
+        Z_jm__getContentType_0 => i_JcBasicPlayer_m_jm__getContentType_0(mut rt, jthis)
+        Z_jm__getControl_1 => i_JcBasicPlayer_m_jm__getControl_1(mut rt, jthis, a[0])
+        Z_jm__getControls_0 => i_JcBasicPlayer_m_jm__getControls_0(mut rt, jthis)
+        Z_jm__close_0 => i_JcBasicPlayer_m_jm__close_0(mut rt, jthis)
+        Z_jm__addPlayerListener_1 => i_JcBasicPlayer_m_jm__addPlayerListener_1(mut rt, jthis, a[0])
+        Z_jm__removePlayerListener_1 => i_JcBasicPlayer_m_jm__removePlayerListener_1(mut rt, jthis, a[0])
+        Z_jm__getState_0 => i_JcBasicPlayer_m_jm__getState_0(mut rt, jthis)
+        Z_jm__setState_1 => i_JcBasicPlayer_m_jm__setState_1(mut rt, jthis, a[0])
+        Z_jm__getDuration_0 => i_JcBasicPlayer_m_jm__getDuration_0(mut rt, jthis)
+        Z_jm__getMediaTime_0 => i_JcBasicPlayer_m_jm__getMediaTime_0(mut rt, jthis)
+        Z_jm__getTimeBase_0 => i_JcBasicPlayer_m_jm__getTimeBase_0(mut rt, jthis)
+        Z_jm__setTimeBase_1 => i_JcBasicPlayer_m_jm__setTimeBase_1(mut rt, jthis, a[0])
+        Z_jm__deallocate_0 => i_JcBasicPlayer_m_jm__deallocate_0(mut rt, jthis)
+        Z_jm__prefetch_0 => i_JcBasicPlayer_m_jm__prefetch_0(mut rt, jthis)
+        Z_jm__realize_0 => i_JcBasicPlayer_m_jm__realize_0(mut rt, jthis)
+        Z_jm__setLoopCount_1 => i_JcBasicPlayer_m_jm__setLoopCount_1(mut rt, jthis, a[0])
+        Z_jm__getLoopCount_0 => i_JcBasicPlayer_m_jm__getLoopCount_0(mut rt, jthis)
+        Z_jm__setMediaTime_1 => i_JcBasicPlayer_m_jm__setMediaTime_1(mut rt, jthis, a[0])
+        Z_jm__start_0 => i_JcBasicPlayer_m_jm__start_0(mut rt, jthis)
+        Z_jm__stop_0 => i_JcBasicPlayer_m_jm__stop_0(mut rt, jthis)
+        Z_jm__setVolume_2 => i_JcBasicPlayer_m_jm__setVolume_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicPlayer_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicPlayer] {
+        rt.ci[K_JcBasicPlayer] = true
+        jt1 = jr_s(mut rt, "ToneControl")
+        rt.sv[K_JcBasicPlayer][X_JcBasicPlayer_f_CONTROL__TYPE] = jt1
+    }
+    JNULL
+}
+fn s_JcBasicPlayer_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicPlayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicPlayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicPlayer, false)
+    jdz = i_JcBasicPlayer_m_jinit__JcBasicPlayer_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicPlayer_m_jinit__JcBasicPlayer_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__listenersList, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setLoopCount_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcPlayer(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_UNREALIZED]
+    jt2 = jr_send(mut rt, jthis, Z_jm__setState_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__getContentType_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__getControl_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__controlType: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullControl_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__getControls_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_newarr(mut rt, [jI(0)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__close_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__addPlayerListener_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__playerListener: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__listenersList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__contains_1, [v_l__playerListener])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt2)) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__listenersList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__playerListener])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__removePlayerListener_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__playerListener: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__listenersList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__remove_1, [v_l__playerListener])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__getState_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__stateP)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__setState_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__state: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__stateP, v_l__state)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__getDuration_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return jI(0)
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__getMediaTime_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return jI(0)
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__getTimeBase_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__timeBase)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__setTimeBase_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__timeBase: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__timeBase, v_l__timeBase)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__deallocate_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__prefetch_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__realize_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__setLoopCount_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__count: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__loopCountP, v_l__count)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__getLoopCount_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__loopCountP)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__setMediaTime_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__now: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    return jI(0)
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__start_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcPlayer(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_STARTED]
+    jt2 = jr_send(mut rt, jthis, Z_jm__setState_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__stop_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcPlayer(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_PREFETCHED]
+    jt2 = jr_send(mut rt, jthis, Z_jm__setState_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicPlayer_m_jm__setVolume_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__leftVolume: JV = a1
+    let v_l__rightVolume: JV = a2
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+

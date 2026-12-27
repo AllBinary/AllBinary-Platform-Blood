@@ -1,0 +1,120 @@
+// Generated Code Do Not Modify
+
+//@class JcVirtualKeyboardAPI1 class
+//@sel Z_jinit__JcVirtualKeyboardAPI1_1
+//@sel Z_jm__onVirtualKeyboardEvent_1
+//@sel Z_jm__onEvent_1
+const X_JcVirtualKeyboardAPI1_f_MIN__API: u64 = 0
+const X_JcVirtualKeyboardAPI1_f_MAX__API: u64 = 1
+fn jsd_JcVirtualKeyboardAPI1(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(jI(0))
+    jsv.push(jI(0))
+    rt.sv[K_JcVirtualKeyboardAPI1] = jsv
+}
+fn jdesc_JcVirtualKeyboardAPI1(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcVirtualKeyboardAPI1] {
+        return K_JcVirtualKeyboardAPI1
+    }
+    jr_desc_new(mut rt, K_JcVirtualKeyboardAPI1, "JcVirtualKeyboardAPI1", "org.allbinary.android.input.api1", "class", jhas_JcVirtualKeyboardAPI1, jdisp_JcVirtualKeyboardAPI1, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcVirtualKeyboard(mut rt)
+    jr_set_super(mut rt, K_JcVirtualKeyboardAPI1, jsup)
+    jr_add_interface_name(mut rt, K_JcVirtualKeyboardAPI1, "JcVirtualKeyboardEventListenerInterface")
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcVirtualKeyboardAPI1)
+    K_JcVirtualKeyboardAPI1
+}
+fn jss_JcVirtualKeyboardAPI1(mut rt: Rt) {
+    let _ = s_JcVirtualKeyboardAPI1_m_jclinit_0(mut rt)
+}
+fn jhas_JcVirtualKeyboardAPI1(s: i64) -> bool {
+    match s {
+        Z_jinit__JcVirtualKeyboardAPI1_1 => true
+        Z_jm__onVirtualKeyboardEvent_1 => true
+        Z_jm__onEvent_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcVirtualKeyboardAPI1(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcVirtualKeyboardAPI1_1 => i_JcVirtualKeyboardAPI1_m_jinit__JcVirtualKeyboardAPI1_1(mut rt, jthis, a[0])
+        Z_jm__onVirtualKeyboardEvent_1 => i_JcVirtualKeyboardAPI1_m_jm__onVirtualKeyboardEvent_1(mut rt, jthis, a[0])
+        Z_jm__onEvent_1 => i_JcVirtualKeyboardAPI1_m_jm__onEvent_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcVirtualKeyboardAPI1_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcVirtualKeyboardAPI1] {
+        rt.ci[K_JcVirtualKeyboardAPI1] = true
+        jt1 = s_JcVirtualKeyboard_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcVirtualKeyboardAPI1][X_JcVirtualKeyboardAPI1_f_MIN__API] = jI(1)
+        rt.sv[K_JcVirtualKeyboardAPI1][X_JcVirtualKeyboardAPI1_f_MAX__API] = jI(2)
+    }
+    JNULL
+}
+fn s_JcVirtualKeyboardAPI1_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__activity: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcVirtualKeyboardAPI1_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcVirtualKeyboardAPI1_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcVirtualKeyboardAPI1, false)
+    jdz = i_JcVirtualKeyboardAPI1_m_jinit__JcVirtualKeyboardAPI1_1(mut rt, jt1, v_l__activity)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcVirtualKeyboardAPI1_m_jinit__JcVirtualKeyboardAPI1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__activity: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcVirtualKeyboard_m_jinit__JcVirtualKeyboard_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcVirtualKeyboardAPI1_m_jm__onVirtualKeyboardEvent_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__virtualKeyboardEvent: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__virtualKeyboardEvent, JNULL) && !(jr_inst(mut rt, v_l__virtualKeyboardEvent, "JcVirtualKeyboardEvent"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcVirtualKeyboard, Z_jm__onVirtualKeyboardEvent_1, [v_l__virtualKeyboardEvent])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcVirtualKeyboard, Z_jm__onVirtualKeyboardEvent_1, [v_l__virtualKeyboardEvent])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcVirtualKeyboardAPI1_m_jm__onEvent_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__eventObject: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__eventObject, JNULL) && !(jr_inst(mut rt, v_l__eventObject, "JcAllBinaryEventObject"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcVirtualKeyboard, Z_jm__onEvent_1, [v_l__eventObject])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcVirtualKeyboard, Z_jm__onEvent_1, [v_l__eventObject])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

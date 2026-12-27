@@ -1,0 +1,329 @@
+// Generated Code Do Not Modify
+
+//@class JcPreciseConstantVelocityMovement class
+//@sel Z_jinit__JcPreciseConstantVelocityMovement_2
+//@sel Z_jm__init_3
+//@sel Z_jm__process_1
+//@fld Q_f__accumulatedX
+//@fld Q_f__accumulatedY
+//@fld Q_f__accumulatedZ
+//@fld Q_f__factorValue
+fn jsd_JcPreciseConstantVelocityMovement(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcPreciseConstantVelocityMovement] = jsv
+}
+fn jdesc_JcPreciseConstantVelocityMovement(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPreciseConstantVelocityMovement] {
+        return K_JcPreciseConstantVelocityMovement
+    }
+    jr_desc_new(mut rt, K_JcPreciseConstantVelocityMovement, "JcPreciseConstantVelocityMovement", "org.allbinary.physics.movement", "class", jhas_JcPreciseConstantVelocityMovement, jdisp_JcPreciseConstantVelocityMovement, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBasicConstantVelocityMovement(mut rt)
+    jr_set_super(mut rt, K_JcPreciseConstantVelocityMovement, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPreciseConstantVelocityMovement, Q_f__accumulatedX, jI(0))
+    jr_add_slot(mut rt, K_JcPreciseConstantVelocityMovement, Q_f__accumulatedY, jI(0))
+    jr_add_slot(mut rt, K_JcPreciseConstantVelocityMovement, Q_f__accumulatedZ, jI(0))
+    jr_add_slot(mut rt, K_JcPreciseConstantVelocityMovement, Q_f__factorValue, jI(0))
+    jr_link(mut rt, K_JcPreciseConstantVelocityMovement)
+    K_JcPreciseConstantVelocityMovement
+}
+fn jss_JcPreciseConstantVelocityMovement(mut rt: Rt) {
+    let _ = s_JcPreciseConstantVelocityMovement_m_jclinit_0(mut rt)
+}
+fn jhas_JcPreciseConstantVelocityMovement(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPreciseConstantVelocityMovement_2 => true
+        Z_jm__init_3 => true
+        Z_jm__process_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcPreciseConstantVelocityMovement(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPreciseConstantVelocityMovement_2 => i_JcPreciseConstantVelocityMovement_m_jinit__JcPreciseConstantVelocityMovement_2(mut rt, jthis, a[0], a[1])
+        Z_jm__init_3 => i_JcPreciseConstantVelocityMovement_m_jm__init_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__process_1 => i_JcPreciseConstantVelocityMovement_m_jm__process_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPreciseConstantVelocityMovement_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcPreciseConstantVelocityMovement] {
+        rt.ci[K_JcPreciseConstantVelocityMovement] = true
+        jt1 = s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcPreciseConstantVelocityMovement_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__basicDecimal: JV = a1
+    let v_l__velocityProperties: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPreciseConstantVelocityMovement_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPreciseConstantVelocityMovement_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPreciseConstantVelocityMovement, false)
+    jdz = i_JcPreciseConstantVelocityMovement_m_jinit__JcPreciseConstantVelocityMovement_2(mut rt, jt1, v_l__basicDecimal, v_l__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPreciseConstantVelocityMovement_m_jinit__JcPreciseConstantVelocityMovement_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__basicDecimal: JV = a1
+    let v_l__velocityProperties: JV = a2
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBasicConstantVelocityMovement_m_jinit__JcBasicConstantVelocityMovement_2(mut rt, jthis, v_l__basicDecimal, v_l__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcScaleFactorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DEFAULT__SCALE__VALUE)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__factorValue, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPreciseConstantVelocityMovement_m_jm__init_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__speedBasicDecimal: JV = a1
+    let v_l__angle: JV = a2
+    let v_l__otherAngle: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__speedBasicDecimal, JNULL) && !(jr_inst(mut rt, v_l__speedBasicDecimal, "JcBasicDecimal"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasicConstantVelocityMovement, Z_jm__init_3, [v_l__speedBasicDecimal, v_l__angle, v_l__otherAngle])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    JNULL
+}
+fn i_JcPreciseConstantVelocityMovement_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__layer: JV = a1
+    let (v_l__mathUtil, v_l__velocityProperties, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__layer, JNULL) && !(jr_inst(mut rt, v_l__layer, "JcAllBinaryGameLayer"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasicConstantVelocityMovement, Z_jm__process_1, [v_l__layer])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcMathUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__mathUtil = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__getVelocityProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__velocityProperties = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__accumulatedX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__velocityProperties, Z_jm__getVelocityXBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_add_l(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_conv(mut rt, jt5, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__accumulatedX, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__accumulatedY)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__velocityProperties, Z_jm__getVelocityYBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_add_l(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_conv(mut rt, jt5, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__accumulatedY, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__accumulatedZ)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__velocityProperties, Z_jm__getVelocityZBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_add_l(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_conv(mut rt, jt5, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__accumulatedZ, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__accumulatedX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__factorValue)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__accumulatedY)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jthis, Q_f__factorValue)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_div_i(mut rt, jt4, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_getf(mut rt, jthis, Q_f__accumulatedZ)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_getf(mut rt, jthis, Q_f__factorValue)
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_op_div_i(mut rt, jt7, jt8)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_send(mut rt, v_l__layer, Z_jm__moveDXYZ_3, [jt3, jt6, jt9])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__accumulatedX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__mathUtil, Z_jm__abs_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__factorValue)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jdz = jr_setf(mut rt, jthis, Q_f__accumulatedX, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__accumulatedY)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__mathUtil, Z_jm__abs_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__factorValue)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jdz = jr_setf(mut rt, jthis, Q_f__accumulatedY, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__accumulatedZ)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__mathUtil, Z_jm__abs_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__factorValue)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jdz = jr_setf(mut rt, jthis, Q_f__accumulatedZ, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

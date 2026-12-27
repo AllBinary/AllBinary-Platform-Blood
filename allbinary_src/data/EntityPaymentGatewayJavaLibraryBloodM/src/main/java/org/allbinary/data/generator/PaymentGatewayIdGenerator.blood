@@ -1,0 +1,137 @@
+// Generated Code Do Not Modify
+
+//@class JcPaymentGatewayIdGenerator class
+//@sel Z_jinit__JcPaymentGatewayIdGenerator_0
+//@fld Q_f__IDFILE
+fn jsd_JcPaymentGatewayIdGenerator(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcPaymentGatewayIdGenerator] = jsv
+}
+fn jdesc_JcPaymentGatewayIdGenerator(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPaymentGatewayIdGenerator] {
+        return K_JcPaymentGatewayIdGenerator
+    }
+    jr_desc_new(mut rt, K_JcPaymentGatewayIdGenerator, "JcPaymentGatewayIdGenerator", "org.allbinary.data.generator", "class", jhas_JcPaymentGatewayIdGenerator, jdisp_JcPaymentGatewayIdGenerator, jnewi_JcPaymentGatewayIdGenerator)
+    let jsup: u64 = jdesc_JcUniqueIdGenerator(mut rt)
+    jr_set_super(mut rt, K_JcPaymentGatewayIdGenerator, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPaymentGatewayIdGenerator, Q_f__IDFILE, JNULL)
+    jr_link(mut rt, K_JcPaymentGatewayIdGenerator)
+    K_JcPaymentGatewayIdGenerator
+}
+fn jss_JcPaymentGatewayIdGenerator(mut rt: Rt) {
+    let _ = s_JcPaymentGatewayIdGenerator_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPaymentGatewayIdGenerator(mut rt: Rt) -> JV {
+    s_JcPaymentGatewayIdGenerator_m_jnew_0(mut rt)
+}
+fn jhas_JcPaymentGatewayIdGenerator(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPaymentGatewayIdGenerator_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcPaymentGatewayIdGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPaymentGatewayIdGenerator_0 => i_JcPaymentGatewayIdGenerator_m_jinit__JcPaymentGatewayIdGenerator_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPaymentGatewayIdGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcPaymentGatewayIdGenerator] {
+        rt.ci[K_JcPaymentGatewayIdGenerator] = true
+        jt1 = s_JcUniqueIdGenerator_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcPaymentGatewayIdGenerator_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPaymentGatewayIdGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPaymentGatewayIdGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPaymentGatewayIdGenerator, false)
+    jdz = i_JcPaymentGatewayIdGenerator_m_jinit__JcPaymentGatewayIdGenerator_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPaymentGatewayIdGenerator_m_jinit__JcPaymentGatewayIdGenerator_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcUniqueIdGenerator_m_jinit__JcUniqueIdGenerator_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "paymentgatewayId")
+    jdz = jr_setf(mut rt, jthis, Q_f__IDFILE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = s_JcURLGLOBALS_m_jm__getMainPath_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__INIT__PATH)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__IDFILE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcUniqueIdGenerator(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcUniqueIdGenerator][X_JcUniqueIdGenerator_f_EXT]
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__IDFILE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_supsend(mut rt, jthis, jdesc_JcUniqueIdGenerator, Z_jm__setFile_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

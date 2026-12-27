@@ -1,0 +1,122 @@
+// Generated Code Do Not Modify
+
+//@class JcPlayerTypesFactory class
+//@sel Z_jinit__JcPlayerTypesFactory_0
+//@fld Q_f__PLAYER__TYPE__ONE
+//@fld Q_f__PLAYER__TYPE__TWO
+//@fld Q_f__PLAYER__TYPE__THREE
+const X_JcPlayerTypesFactory_f_SINGLETON: u64 = 0
+fn jsd_JcPlayerTypesFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcPlayerTypesFactory] = jsv
+}
+fn jdesc_JcPlayerTypesFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPlayerTypesFactory] {
+        return K_JcPlayerTypesFactory
+    }
+    jr_desc_new(mut rt, K_JcPlayerTypesFactory, "JcPlayerTypesFactory", "org.allbinary.game", "class", jhas_JcPlayerTypesFactory, jdisp_JcPlayerTypesFactory, jnewi_JcPlayerTypesFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPlayerTypesFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPlayerTypesFactory, Q_f__PLAYER__TYPE__ONE, JNULL)
+    jr_add_slot(mut rt, K_JcPlayerTypesFactory, Q_f__PLAYER__TYPE__TWO, JNULL)
+    jr_add_slot(mut rt, K_JcPlayerTypesFactory, Q_f__PLAYER__TYPE__THREE, JNULL)
+    jr_link(mut rt, K_JcPlayerTypesFactory)
+    K_JcPlayerTypesFactory
+}
+fn jss_JcPlayerTypesFactory(mut rt: Rt) {
+    let _ = s_JcPlayerTypesFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPlayerTypesFactory(mut rt: Rt) -> JV {
+    s_JcPlayerTypesFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcPlayerTypesFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPlayerTypesFactory_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcPlayerTypesFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPlayerTypesFactory_0 => i_JcPlayerTypesFactory_m_jinit__JcPlayerTypesFactory_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPlayerTypesFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcPlayerTypesFactory] {
+        rt.ci[K_JcPlayerTypesFactory] = true
+        jt1 = s_JcPlayerTypesFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPlayerTypesFactory][X_JcPlayerTypesFactory_f_SINGLETON] = jt1
+    }
+    JNULL
+}
+fn s_JcPlayerTypesFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPlayerTypesFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPlayerTypesFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPlayerTypesFactory, false)
+    jdz = i_JcPlayerTypesFactory_m_jinit__JcPlayerTypesFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPlayerTypesFactory_m_jinit__JcPlayerTypesFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Player Type One")
+    jt2 = s_JcPlayerType_m_jnew_2(mut rt, jt1, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__PLAYER__TYPE__ONE, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Player Type Two")
+    jt2 = s_JcPlayerType_m_jnew_2(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__PLAYER__TYPE__TWO, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Player Type Three")
+    jt2 = s_JcPlayerType_m_jnew_2(mut rt, jt1, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__PLAYER__TYPE__THREE, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPlayerTypesFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPlayerTypesFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPlayerTypesFactory][X_JcPlayerTypesFactory_f_SINGLETON]
+    return jt1
+    JNULL
+}
+

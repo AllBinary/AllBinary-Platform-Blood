@@ -1,0 +1,167 @@
+// Generated Code Do Not Modify
+
+//@class JcAccelerometerSensorFactory class
+//@sel Z_jinit__JcAccelerometerSensorFactory_0
+const X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor: u64 = 0
+fn jsd_JcAccelerometerSensorFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcAccelerometerSensorFactory] = jsv
+}
+fn jdesc_JcAccelerometerSensorFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAccelerometerSensorFactory] {
+        return K_JcAccelerometerSensorFactory
+    }
+    jr_desc_new(mut rt, K_JcAccelerometerSensorFactory, "JcAccelerometerSensorFactory", "org.allbinary.input.accelerometer", "class", jhas_JcAccelerometerSensorFactory, jdisp_JcAccelerometerSensorFactory, jnewi_JcAccelerometerSensorFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcAccelerometerSensorFactory, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcAccelerometerSensorFactory)
+    K_JcAccelerometerSensorFactory
+}
+fn jss_JcAccelerometerSensorFactory(mut rt: Rt) {
+    let _ = s_JcAccelerometerSensorFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAccelerometerSensorFactory(mut rt: Rt) -> JV {
+    s_JcAccelerometerSensorFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcAccelerometerSensorFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAccelerometerSensorFactory_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcAccelerometerSensorFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAccelerometerSensorFactory_0 => i_JcAccelerometerSensorFactory_m_jinit__JcAccelerometerSensorFactory_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAccelerometerSensorFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcAccelerometerSensorFactory] {
+        rt.ci[K_JcAccelerometerSensorFactory] = true
+    }
+    JNULL
+}
+fn s_JcAccelerometerSensorFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAccelerometerSensorFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAccelerometerSensorFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAccelerometerSensorFactory, false)
+    jdz = i_JcAccelerometerSensorFactory_m_jinit__JcAccelerometerSensorFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAccelerometerSensorFactory_m_jinit__JcAccelerometerSensorFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAccelerometerSensorFactory_m_jm__init_0(mut rt: Rt) -> JV {
+    let (v_l__features, v_l__sensorFeatureFactory, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcAccelerometerSensorFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__features = jt1
+    jt1 = s_JcSensorFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__sensorFeatureFactory = jt1
+    jt1 = jr_getf(mut rt, v_l__sensorFeatureFactory, Q_f__ORIENTATION__SENSORS)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__features, Z_jm__isFeature_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_s(mut rt, "No Orientation Sensors")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_getf(mut rt, v_l__sensorFeatureFactory, Q_f__SIMULATED__ORIENTATION__SENSORS)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__features, Z_jm__isFeature_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt2) {
+            jt1 = jr_s(mut rt, "No Simulation Sensors")
+            jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_getf(mut rt, v_l__sensorFeatureFactory, Q_f__NO__ORIENTATION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__features, Z_jm__isFeature_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt2) {
+                jt1 = s_JcNoAccelerometerSensor_m_jnew_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                rt.sv[K_JcAccelerometerSensorFactory][X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor] = jt1
+            } else {
+                jt1 = jr_s(mut rt, "Not Such SensorFeature")
+                jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jr_throw(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    JNULL
+}
+fn s_JcAccelerometerSensorFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAccelerometerSensorFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAccelerometerSensorFactory][X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor]
+    return jt1
+    JNULL
+}
+

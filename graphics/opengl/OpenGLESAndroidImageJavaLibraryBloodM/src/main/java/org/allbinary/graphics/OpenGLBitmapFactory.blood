@@ -1,0 +1,176 @@
+// Generated Code Do Not Modify
+
+//@class JcOpenGLBitmapFactory class
+//@sel Z_jinit__JcOpenGLBitmapFactory_0
+//@sel Z_jm__createBitmap_3
+//@sel Z_jm__decodeStream_1
+//@sel Z_jm__createBitmap_1
+//@fld Q_f__ARGB__8888
+const X_JcOpenGLBitmapFactory_f_instance: u64 = 0
+fn jsd_JcOpenGLBitmapFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcOpenGLBitmapFactory] = jsv
+}
+fn jdesc_JcOpenGLBitmapFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcOpenGLBitmapFactory] {
+        return K_JcOpenGLBitmapFactory
+    }
+    jr_desc_new(mut rt, K_JcOpenGLBitmapFactory, "JcOpenGLBitmapFactory", "org.allbinary.graphics", "class", jhas_JcOpenGLBitmapFactory, jdisp_JcOpenGLBitmapFactory, jnewi_JcOpenGLBitmapFactory)
+    let jsup: u64 = jdesc_JcPlatformBitmapBaseFactory(mut rt)
+    jr_set_super(mut rt, K_JcOpenGLBitmapFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcOpenGLBitmapFactory, Q_f__ARGB__8888, JNULL)
+    jr_link(mut rt, K_JcOpenGLBitmapFactory)
+    K_JcOpenGLBitmapFactory
+}
+fn jss_JcOpenGLBitmapFactory(mut rt: Rt) {
+    let _ = s_JcOpenGLBitmapFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcOpenGLBitmapFactory(mut rt: Rt) -> JV {
+    s_JcOpenGLBitmapFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcOpenGLBitmapFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcOpenGLBitmapFactory_0 => true
+        Z_jm__createBitmap_3 => true
+        Z_jm__decodeStream_1 => true
+        Z_jm__createBitmap_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcOpenGLBitmapFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcOpenGLBitmapFactory_0 => i_JcOpenGLBitmapFactory_m_jinit__JcOpenGLBitmapFactory_0(mut rt, jthis)
+        Z_jm__createBitmap_3 => i_JcOpenGLBitmapFactory_m_jm__createBitmap_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__decodeStream_1 => i_JcOpenGLBitmapFactory_m_jm__decodeStream_1(mut rt, jthis, a[0])
+        Z_jm__createBitmap_1 => i_JcOpenGLBitmapFactory_m_jm__createBitmap_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcOpenGLBitmapFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcOpenGLBitmapFactory] {
+        rt.ci[K_JcOpenGLBitmapFactory] = true
+        jt1 = s_JcPlatformBitmapBaseFactory_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcOpenGLBitmapFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcOpenGLBitmapFactory][X_JcOpenGLBitmapFactory_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcOpenGLBitmapFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcOpenGLBitmapFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcOpenGLBitmapFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcOpenGLBitmapFactory, false)
+    jdz = i_JcOpenGLBitmapFactory_m_jinit__JcOpenGLBitmapFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcOpenGLBitmapFactory_m_jinit__JcOpenGLBitmapFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcPlatformBitmapBaseFactory_m_jinit__JcPlatformBitmapBaseFactory_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcBitmap(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBitmap][X_JcBitmap_f_Config]
+    jt2 = jr_getf(mut rt, jt1, Q_f__ARGB__8888)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcOpenGLBitmapConfig_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__ARGB__8888, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcOpenGLBitmapFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcOpenGLBitmapFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcOpenGLBitmapFactory][X_JcOpenGLBitmapFactory_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcOpenGLBitmapFactory_m_jm__createBitmap_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__width: JV = a1
+    let v_l__height: JV = a2
+    let v_l__config: JV = a3
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, v_l__config, Q_f__bitmapConfig)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcBitmap_m_jm__createBitmap_3(mut rt, v_l__width, v_l__height, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcOpenGLBitmap_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+fn i_JcOpenGLBitmapFactory_m_jm__decodeStream_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__inputStream: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBitmapFactory_m_jm__decodeStream_1(mut rt, v_l__inputStream)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcOpenGLBitmap_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcOpenGLBitmapFactory_m_jm__createBitmap_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__image: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__image, JNULL) && !(jr_inst(mut rt, v_l__image, "JcImage"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcPlatformBitmapBaseFactory, Z_jm__createBitmap_1, [v_l__image])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_send(mut rt, v_l__image, Z_jm__getBitmap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcOpenGLBitmap_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+

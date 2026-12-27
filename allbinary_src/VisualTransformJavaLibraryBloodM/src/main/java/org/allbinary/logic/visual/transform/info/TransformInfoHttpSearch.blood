@@ -1,0 +1,244 @@
+// Generated Code Do Not Modify
+
+//@class JcTransformInfoHttpSearch class
+//@sel Z_jinit__JcTransformInfoHttpSearch_1
+//@sel Z_jm__getPath_0
+//@sel Z_jm__getTemplateFilePath_0
+//@sel Z_jm__getObjectConfigFilePath_0
+//@sel Z_jm__getDataFilePath_0
+fn jsd_JcTransformInfoHttpSearch(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcTransformInfoHttpSearch] = jsv
+}
+fn jdesc_JcTransformInfoHttpSearch(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTransformInfoHttpSearch] {
+        return K_JcTransformInfoHttpSearch
+    }
+    jr_desc_new(mut rt, K_JcTransformInfoHttpSearch, "JcTransformInfoHttpSearch", "org.allbinary.logic.visual.transform.info", "class", jhas_JcTransformInfoHttpSearch, jdisp_JcTransformInfoHttpSearch, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcTransformInfoHttp(mut rt)
+    jr_set_super(mut rt, K_JcTransformInfoHttpSearch, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcTransformInfoHttpSearch)
+    K_JcTransformInfoHttpSearch
+}
+fn jss_JcTransformInfoHttpSearch(mut rt: Rt) {
+    let _ = s_JcTransformInfoHttpSearch_m_jclinit_0(mut rt)
+}
+fn jhas_JcTransformInfoHttpSearch(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTransformInfoHttpSearch_1 => true
+        Z_jm__getPath_0 => true
+        Z_jm__getTemplateFilePath_0 => true
+        Z_jm__getObjectConfigFilePath_0 => true
+        Z_jm__getDataFilePath_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcTransformInfoHttpSearch(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTransformInfoHttpSearch_1 => i_JcTransformInfoHttpSearch_m_jinit__JcTransformInfoHttpSearch_1(mut rt, jthis, a[0])
+        Z_jm__getPath_0 => i_JcTransformInfoHttpSearch_m_jm__getPath_0(mut rt, jthis)
+        Z_jm__getTemplateFilePath_0 => i_JcTransformInfoHttpSearch_m_jm__getTemplateFilePath_0(mut rt, jthis)
+        Z_jm__getObjectConfigFilePath_0 => i_JcTransformInfoHttpSearch_m_jm__getObjectConfigFilePath_0(mut rt, jthis)
+        Z_jm__getDataFilePath_0 => i_JcTransformInfoHttpSearch_m_jm__getDataFilePath_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTransformInfoHttpSearch_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcTransformInfoHttpSearch] {
+        rt.ci[K_JcTransformInfoHttpSearch] = true
+        jt1 = s_JcTransformInfoHttp_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcTransformInfoHttpSearch_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__searchRequest: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTransformInfoHttpSearch_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTransformInfoHttpSearch_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTransformInfoHttpSearch, false)
+    jdz = i_JcTransformInfoHttpSearch_m_jinit__JcTransformInfoHttpSearch_1(mut rt, jt1, v_l__searchRequest)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTransformInfoHttpSearch_m_jinit__JcTransformInfoHttpSearch_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__searchRequest: JV = a1
+    let (v_l__dataFileName, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__searchRequest, Z_jm__getPropertiesHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__searchRequest, Z_jm__getPageContext_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = i_JcTransformInfoHttp_m_jinit__JcTransformInfoHttp_2(mut rt, jthis, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__searchRequest, Z_jm__getStoreFront_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, jt2, JNULL) {
+        jt1 = jr_send(mut rt, v_l__searchRequest, Z_jm__getStoreFront_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jthis, Z_jm__setStoreName_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jthis, Z_jm__setStoreName_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__searchRequest, Z_jm__getXslFile_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__dataFileName = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__setTemplateFile_1, [v_l__dataFileName])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTransformInfoHttpSearch_m_jm__getPath_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = s_JcURLGLOBALS_m_jm__getMainPath_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFREEBLISKET__PATH__GLOBALS_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__XSLPATH)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getStoreName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATOR)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTransformInfoHttpSearch_m_jm__getTemplateFilePath_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getPath_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getTemplateFile_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcAbPath_m_jnew_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+fn i_JcTransformInfoHttpSearch_m_jm__getObjectConfigFilePath_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getPath_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getObjectConfigFile_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcAbPath_m_jnew_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+fn i_JcTransformInfoHttpSearch_m_jm__getDataFilePath_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getPath_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getDataFile_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcAbPath_m_jnew_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+

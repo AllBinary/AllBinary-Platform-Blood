@@ -1,0 +1,341 @@
+// Generated Code Do Not Modify
+
+//@class JcTimeUtil class
+//@sel Z_jinit__JcTimeUtil_0
+//@sel Z_jm__setCalendar_5
+//@sel Z_jm__setCalendarWithTime_7
+//@sel Z_jm__setExpirationCalendar_7
+//@sel Z_jm__getTotalTime_6
+const X_JcTimeUtil_f_instance: u64 = 0
+const X_JcTimeUtil_f_calendar: u64 = 1
+fn jsd_JcTimeUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcTimeUtil] = jsv
+}
+fn jdesc_JcTimeUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTimeUtil] {
+        return K_JcTimeUtil
+    }
+    jr_desc_new(mut rt, K_JcTimeUtil, "JcTimeUtil", "org.allbinary.time", "class", jhas_JcTimeUtil, jdisp_JcTimeUtil, jnewi_JcTimeUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcTimeUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcTimeUtil)
+    K_JcTimeUtil
+}
+fn jss_JcTimeUtil(mut rt: Rt) {
+    let _ = s_JcTimeUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcTimeUtil(mut rt: Rt) -> JV {
+    s_JcTimeUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcTimeUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTimeUtil_0 => true
+        Z_jm__setCalendar_5 => true
+        Z_jm__setCalendarWithTime_7 => true
+        Z_jm__setExpirationCalendar_7 => true
+        Z_jm__getTotalTime_6 => true
+        _ => false
+    }
+}
+fn jdisp_JcTimeUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTimeUtil_0 => i_JcTimeUtil_m_jinit__JcTimeUtil_0(mut rt, jthis)
+        Z_jm__setCalendar_5 => i_JcTimeUtil_m_jm__setCalendar_5(mut rt, jthis, a[0], a[1], a[2], a[3], a[4])
+        Z_jm__setCalendarWithTime_7 => i_JcTimeUtil_m_jm__setCalendarWithTime_7(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5], a[6])
+        Z_jm__setExpirationCalendar_7 => i_JcTimeUtil_m_jm__setExpirationCalendar_7(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5], a[6])
+        Z_jm__getTotalTime_6 => i_JcTimeUtil_m_jm__getTotalTime_6(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTimeUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcTimeUtil] {
+        rt.ci[K_JcTimeUtil] = true
+        jt1 = s_JcTimeUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_instance] = jt1
+        jt1 = s_JcCalendar_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_calendar] = jt1
+    }
+    JNULL
+}
+fn s_JcTimeUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTimeUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTimeUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTimeUtil, false)
+    jdz = i_JcTimeUtil_m_jinit__JcTimeUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTimeUtil_m_jinit__JcTimeUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcTimeUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTimeUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcTimeUtil_m_jm__setCalendar_5(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__calendar: JV = a1
+    let v_l__yearString: JV = a2
+    let v_l__monthString: JV = a3
+    let v_l__dayString: JV = a4
+    let v_l__hourString: JV = a5
+    let (v_l__year, v_l__month, v_l__day, v_l__hour, jt1, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__yearString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__year = jt1
+    jt1 = jr_send(mut rt, v_l__monthString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__month = jt1
+    jt1 = jr_send(mut rt, v_l__dayString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__day = jt1
+    jt1 = jr_send(mut rt, v_l__hourString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hour = jt1
+    jt1 = jr_send(mut rt, v_l__calendar, Z_jm__set_5, [v_l__year, v_l__month, v_l__day, v_l__hour, jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTimeUtil_m_jm__setCalendarWithTime_7(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV) -> JV {
+    let v_l__calendar: JV = a1
+    let v_l__yearString: JV = a2
+    let v_l__monthString: JV = a3
+    let v_l__dayString: JV = a4
+    let v_l__hourString: JV = a5
+    let v_l__minuteString: JV = a6
+    let v_l__secondString: JV = a7
+    let (v_l__year, v_l__month, v_l__day, v_l__hour, v_l__minute, v_l__second, jt1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__yearString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__year = jt1
+    jt1 = jr_send(mut rt, v_l__monthString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__month = jt1
+    jt1 = jr_send(mut rt, v_l__dayString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__day = jt1
+    jt1 = jr_send(mut rt, v_l__hourString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hour = jt1
+    jt1 = jr_send(mut rt, v_l__minuteString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__minute = jt1
+    jt1 = jr_send(mut rt, v_l__secondString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__second = jt1
+    jt1 = jr_send(mut rt, v_l__calendar, Z_jm__set_6, [v_l__year, v_l__month, v_l__day, v_l__hour, v_l__minute, v_l__second])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTimeUtil_m_jm__setExpirationCalendar_7(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV) -> JV {
+    let v_l__calendar: JV = a1
+    let v_l__yearsString: JV = a2
+    let v_l__monthsString: JV = a3
+    let v_l__daysString: JV = a4
+    let v_l__hoursString: JV = a5
+    let v_l__minutesString: JV = a6
+    let v_l__secondsString: JV = a7
+    let (v_l__year, v_l__month, v_l__day, v_l__hour, v_l__minute, v_l__second, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jss_JcCalendar(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_YEAR]
+    jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__yearsString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__year = jt4
+    jss_JcCalendar(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_MONTH]
+    jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__monthsString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__month = jt4
+    jss_JcCalendar(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_DAY__OF__MONTH]
+    jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__daysString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__day = jt4
+    jss_JcCalendar(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_HOUR]
+    jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hoursString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hour = jt4
+    jss_JcCalendar(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_MINUTE]
+    jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__minutesString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__minute = jt4
+    jss_JcCalendar(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_SECOND]
+    jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__secondsString, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__second = jt4
+    jt1 = jr_send(mut rt, v_l__calendar, Z_jm__set_6, [v_l__year, v_l__month, v_l__day, v_l__hour, v_l__minute, v_l__second])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTimeUtil_m_jm__getTotalTime_6(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV) -> JV {
+    let v_l__yearString: JV = a1
+    let v_l__monthString: JV = a2
+    let v_l__dayString: JV = a3
+    let v_l__hourString: JV = a4
+    let v_l__minuteString: JV = a5
+    let v_l__secondString: JV = a6
+    let (v_l__time, v_l__timeDelta, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_calendar]
+    jt2 = jr_send(mut rt, jt1, Z_jm__getTimeInMillis_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__time = jt2
+    jt1 = rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_calendar]
+    jt2 = jr_send(mut rt, jthis, Z_jm__setExpirationCalendar_7, [jt1, v_l__yearString, v_l__monthString, v_l__dayString, v_l__hourString, v_l__minuteString, v_l__secondString])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_calendar]
+    jt2 = jr_send(mut rt, jt1, Z_jm__getTimeInMillis_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__timeDelta = jt2
+    jt1 = jr_op_sub_l(mut rt, v_l__timeDelta, v_l__time)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

@@ -1,0 +1,856 @@
+// Generated Code Do Not Modify
+
+//@class JcNameSpaceRequestParam class
+//@sel Z_jinit__JcNameSpaceRequestParam_2
+//@sel Z_jm__getPackages_0
+//@sel Z_jm__getPackageProperties_1
+//@sel Z_jm__getValue_0
+//@sel Z_jm__generatePackagePropertiesHashMap_1
+//@fld Q_f__logUtil
+//@fld Q_f__nameSpaceVector
+//@fld Q_f__nameSpacePropertiesHashMap
+//@fld Q_f__value
+fn jsd_JcNameSpaceRequestParam(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcNameSpaceRequestParam] = jsv
+}
+fn jdesc_JcNameSpaceRequestParam(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcNameSpaceRequestParam] {
+        return K_JcNameSpaceRequestParam
+    }
+    jr_desc_new(mut rt, K_JcNameSpaceRequestParam, "JcNameSpaceRequestParam", "org.allbinary.logic.communication.http.request", "class", jhas_JcNameSpaceRequestParam, jdisp_JcNameSpaceRequestParam, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcNameSpaceRequestParam, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcNameSpaceRequestParam, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcNameSpaceRequestParam, Q_f__nameSpaceVector, JNULL)
+    jr_add_slot(mut rt, K_JcNameSpaceRequestParam, Q_f__nameSpacePropertiesHashMap, JNULL)
+    jr_add_slot(mut rt, K_JcNameSpaceRequestParam, Q_f__value, JNULL)
+    jr_link(mut rt, K_JcNameSpaceRequestParam)
+    K_JcNameSpaceRequestParam
+}
+fn jss_JcNameSpaceRequestParam(mut rt: Rt) {
+    let _ = s_JcNameSpaceRequestParam_m_jclinit_0(mut rt)
+}
+fn jhas_JcNameSpaceRequestParam(s: i64) -> bool {
+    match s {
+        Z_jinit__JcNameSpaceRequestParam_2 => true
+        Z_jm__getPackages_0 => true
+        Z_jm__getPackageProperties_1 => true
+        Z_jm__getValue_0 => true
+        Z_jm__generatePackagePropertiesHashMap_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcNameSpaceRequestParam(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcNameSpaceRequestParam_2 => i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getPackages_0 => i_JcNameSpaceRequestParam_m_jm__getPackages_0(mut rt, jthis)
+        Z_jm__getPackageProperties_1 => i_JcNameSpaceRequestParam_m_jm__getPackageProperties_1(mut rt, jthis, a[0])
+        Z_jm__getValue_0 => i_JcNameSpaceRequestParam_m_jm__getValue_0(mut rt, jthis)
+        Z_jm__generatePackagePropertiesHashMap_1 => i_JcNameSpaceRequestParam_m_jm__generatePackagePropertiesHashMap_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcNameSpaceRequestParam_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcNameSpaceRequestParam] {
+        rt.ci[K_JcNameSpaceRequestParam] = true
+    }
+    JNULL
+}
+fn s_JcNameSpaceRequestParam_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__nameSpace: JV = a1
+    let v_l__value: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNameSpaceRequestParam_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcNameSpaceRequestParam_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcNameSpaceRequestParam, false)
+    jdz = i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2(mut rt, jt1, v_l__nameSpace, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNameSpaceRequestParam_m_jinit__JcNameSpaceRequestParam_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__nameSpace: JV = a1
+    let v_l__value: JV = a2
+    let (v_l__beginIndex, v_l__packages, v_l__sepTokenizer, v_l__nameSpaceWithPropertiesVector, v_l__nameSpaceAndPropertiesTokenizer, v_l__packageIndex, v_l__list, v_l__index, v_l__size, v_l__nameSpaceWithProperties, v_l__nameSpaceAndPropertiesVector, v_l__packageName, v_l__properties, v_l__packagePropertiesHashMap, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__nameSpaceVector, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__nameSpacePropertiesHashMap, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__value, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcNameSpaceRequestParamData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_NAME]
+    jt2 = jr_send(mut rt, v_l__nameSpace, Z_jm__indexOf_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__beginIndex = jt2
+    jb1 = jr_lt(mut rt, v_l__beginIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_s(mut rt, "Not a NameSpaceRequest")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jss_JcNameSpaceRequestParamData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_NAME]
+    jt2 = jr_send(mut rt, jt1, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, v_l__beginIndex, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcNameSpaceRequestParamData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_SEP]
+    jt5 = jr_send(mut rt, jt4, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_add_i(mut rt, jt3, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, v_l__nameSpace, Z_jm__substring_1, [jt6])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__packages = jt7
+    jss_JcNameSpaceRequestParamData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_SEP]
+    jt2 = s_JcTokenizer_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__sepTokenizer = jt2
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__sepTokenizer, Z_jm__getTokensFromString_2, [v_l__packages, jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__nameSpaceWithPropertiesVector = jt2
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__HTTPREQUEST)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "\nSep Tokens: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__nameSpaceWithPropertiesVector, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_s(mut rt, "NameSpaceRequestParam()")
+        jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jss_JcNameSpaceRequestParamData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_PROPERTIES]
+    jt2 = s_JcTokenizer_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__nameSpaceAndPropertiesTokenizer = jt2
+    v_l__packageIndex = jI(0)
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__list = jt1
+    v_l__index = jI(0)
+    jt1 = jr_send(mut rt, v_l__nameSpaceWithPropertiesVector, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = v_l__index
+        v_l__index = jr_inc(mut rt, jt1, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__nameSpaceWithPropertiesVector, Z_jm__get_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__nameSpaceWithProperties = jt2
+        jt1 = jr_send(mut rt, v_l__list, Z_jm__clear_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__nameSpaceAndPropertiesTokenizer, Z_jm__getTokensFromString_2, [v_l__nameSpaceWithProperties, v_l__list])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__nameSpaceAndPropertiesVector = jt1
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__HTTPREQUEST)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "\nPackageName and PackageName Properties Tokens: ")
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__nameSpaceAndPropertiesVector, Z_jm__toString_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_cat(mut rt, jt3, jt5)
+            if rt.xp {
+                return JNULL
+            }
+            jt7 = jr_s(mut rt, "NameSpaceRequestParam()")
+            jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__nameSpaceAndPropertiesVector, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_send(mut rt, v_l__nameSpaceAndPropertiesVector, Z_jm__get_1, [jI(0)])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__packageName = jt1
+            if jr_jeq(mut rt, v_l__packageName, JNULL) {
+                jt1 = jr_s(mut rt, "Package Name Is Null")
+                jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jr_throw(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__nameSpaceVector)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__packageName])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__nameSpaceAndPropertiesVector, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_gt(mut rt, jt1, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__nameSpaceAndPropertiesVector, Z_jm__get_1, [jI(1)])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__properties = jt1
+                jt1 = jr_send(mut rt, jthis, Z_jm__generatePackagePropertiesHashMap_1, [v_l__properties])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__packagePropertiesHashMap = jt1
+                jt1 = jr_getf(mut rt, jthis, Q_f__nameSpacePropertiesHashMap)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_str(mut rt, v_l__packageIndex)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__packagePropertiesHashMap])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            v_l__packageIndex = jr_inc(mut rt, v_l__packageIndex, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__HTTPREQUEST)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "NameSpace: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__nameSpaceVector)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_str(mut rt, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_cat(mut rt, jt3, jt6)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_s(mut rt, "NameSpaceRequestParam()")
+        jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcNameSpaceRequestParam_m_jm__getPackages_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__HTTPREQUEST)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "NameSpace: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__nameSpaceVector)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_str(mut rt, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_cat(mut rt, jt3, jt6)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_s(mut rt, "getPackages()")
+        jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__nameSpaceVector)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNameSpaceRequestParam_m_jm__getPackageProperties_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__packageIndex: JV = a1
+    let (v_l__packagePropertiesHashMap, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__nameSpacePropertiesHashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_str(mut rt, v_l__packageIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__packagePropertiesHashMap = jt3
+    if jr_jeq(mut rt, v_l__packagePropertiesHashMap, JNULL) {
+        jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__packagePropertiesHashMap = jt2
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__HTTPREQUEST)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Package Properties: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__packagePropertiesHashMap, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_s(mut rt, "getPackagesProperties()")
+        jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__packagePropertiesHashMap
+    JNULL
+}
+fn i_JcNameSpaceRequestParam_m_jm__getValue_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__HTTPREQUEST)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "\nValue: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__value)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_s(mut rt, "getValue()")
+        jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__value)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNameSpaceRequestParam_m_jm__generatePackagePropertiesHashMap_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__properties: JV = a1
+    let (v_l__propertiesTokenizer, v_l__packagePropertiesHashMap, v_l__propertyVector, v_l__list, v_l__propertyTokenizer, v_l__index, v_l__size, v_l__property, v_l__propertyNameValueVector, v_l__index2, v_l__propertyName, v_l__propertyValue, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jss_JcNameSpaceRequestParamData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR]
+    jt2 = s_JcTokenizer_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__propertiesTokenizer = jt2
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__packagePropertiesHashMap = jt2
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__propertiesTokenizer, Z_jm__getTokensFromString_2, [v_l__properties, jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__propertyVector = jt2
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__list = jt1
+    jt1 = s_JcHtmlNameMathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EQUALS)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcTokenizer_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__propertyTokenizer = jt3
+    v_l__index = jI(0)
+    jt1 = jr_send(mut rt, v_l__propertyVector, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    while true {
+        jb1 = jr_lt(mut rt, v_l__index, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__propertyVector, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__property = jt1
+        jt1 = jr_send(mut rt, v_l__list, Z_jm__clear_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__propertyTokenizer, Z_jm__getTokensFromString_2, [v_l__property, v_l__list])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__propertyNameValueVector = jt1
+        v_l__index2 = jI(0)
+        while true {
+            jt1 = v_l__index2
+            jt2 = jr_send(mut rt, v_l__propertyNameValueVector, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = v_l__index2
+            v_l__index2 = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__propertyNameValueVector, Z_jm__get_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__propertyName = jt2
+            jt1 = jr_send(mut rt, v_l__propertyNameValueVector, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_gt(mut rt, jt1, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = v_l__index2
+                v_l__index2 = jr_inc(mut rt, jt1, 'i', jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__propertyNameValueVector, Z_jm__get_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__propertyValue = jt2
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__HTTPREQUEST)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                if rt.xp {
+                    return JNULL
+                }
+                if jr_tb(mut rt, jt4) {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_s(mut rt, "\nProperty Name: ")
+                    jt3 = jr_str(mut rt, jt2)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt4 = jr_str(mut rt, v_l__propertyName)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt5 = jr_cat(mut rt, jt3, jt4)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt6 = jr_str(mut rt, jt5)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt7 = jr_s(mut rt, "\nProperty Value: ")
+                    jt8 = jr_str(mut rt, jt7)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt9 = jr_cat(mut rt, jt6, jt8)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt10 = jr_str(mut rt, jt9)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt11 = jr_str(mut rt, v_l__propertyValue)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt12 = jr_cat(mut rt, jt10, jt11)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt13 = jr_s(mut rt, "generatePackagePropertiesHashMap()")
+                    jt14 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt12, jthis, jt13])
+                    if rt.xp {
+                        return JNULL
+                    }
+                }
+                jt1 = jr_send(mut rt, v_l__packagePropertiesHashMap, Z_jm__put_2, [v_l__propertyName, v_l__propertyValue])
+                if rt.xp {
+                    return JNULL
+                }
+            } else {
+                jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_send(mut rt, v_l__packagePropertiesHashMap, Z_jm__put_2, [v_l__propertyName, jt2])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    return v_l__packagePropertiesHashMap
+    JNULL
+}
+

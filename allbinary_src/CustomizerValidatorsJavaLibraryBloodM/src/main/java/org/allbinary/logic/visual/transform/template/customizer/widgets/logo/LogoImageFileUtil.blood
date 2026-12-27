@@ -1,0 +1,190 @@
+// Generated Code Do Not Modify
+
+//@class JcLogoImageFileUtil class
+//@sel Z_jinit__JcLogoImageFileUtil_2
+//@sel Z_jm__saveFiles_1
+//@fld Q_f__directory
+//@fld Q_f__fileName
+//@fld Q_f__imageFileAbPath
+fn jsd_JcLogoImageFileUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcLogoImageFileUtil] = jsv
+}
+fn jdesc_JcLogoImageFileUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcLogoImageFileUtil] {
+        return K_JcLogoImageFileUtil
+    }
+    jr_desc_new(mut rt, K_JcLogoImageFileUtil, "JcLogoImageFileUtil", "org.allbinary.logic.visual.transform.template.customizer.widgets.logo", "class", jhas_JcLogoImageFileUtil, jdisp_JcLogoImageFileUtil, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcLogoImageFileUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcLogoImageFileUtil, Q_f__directory, JNULL)
+    jr_add_slot(mut rt, K_JcLogoImageFileUtil, Q_f__fileName, JNULL)
+    jr_add_slot(mut rt, K_JcLogoImageFileUtil, Q_f__imageFileAbPath, JNULL)
+    jr_link(mut rt, K_JcLogoImageFileUtil)
+    K_JcLogoImageFileUtil
+}
+fn jss_JcLogoImageFileUtil(mut rt: Rt) {
+    let _ = s_JcLogoImageFileUtil_m_jclinit_0(mut rt)
+}
+fn jhas_JcLogoImageFileUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcLogoImageFileUtil_2 => true
+        Z_jm__saveFiles_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcLogoImageFileUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcLogoImageFileUtil_2 => i_JcLogoImageFileUtil_m_jinit__JcLogoImageFileUtil_2(mut rt, jthis, a[0], a[1])
+        Z_jm__saveFiles_1 => i_JcLogoImageFileUtil_m_jm__saveFiles_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcLogoImageFileUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcLogoImageFileUtil] {
+        rt.ci[K_JcLogoImageFileUtil] = true
+    }
+    JNULL
+}
+fn s_JcLogoImageFileUtil_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__imageAbPath: JV = a1
+    let v_l__imageFile: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLogoImageFileUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcLogoImageFileUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcLogoImageFileUtil, false)
+    jdz = i_JcLogoImageFileUtil_m_jinit__JcLogoImageFileUtil_2(mut rt, jt1, v_l__imageAbPath, v_l__imageFile)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcLogoImageFileUtil_m_jinit__JcLogoImageFileUtil_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__imageAbPath: JV = a1
+    let v_l__imageFile: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcDirectory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__directory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__fileName, v_l__imageFile)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageFileAbPath, v_l__imageAbPath)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcLogoImageFileUtil_m_jm__saveFiles_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__fileItem: JV = a1
+    let (v_l__originalImageFile, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__fileName)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, JNULL) {
+        jt1 = jr_s(mut rt, "Image File Name Was Null")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__directory)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__imageFileAbPath)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__create_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt3)) {
+        jt1 = jr_s(mut rt, "Unable to save file to non creatable directory")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__imageFileAbPath)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_str(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__fileName)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_str(mut rt, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_cat(mut rt, jt3, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = s_JcAbFile_m_jm__createAbFile_1(mut rt, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__originalImageFile = jt7
+    jt1 = jr_send(mut rt, v_l__originalImageFile, Z_jm__createNewFile_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFileUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__fileItem, Z_jm__get_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcByteArrayInputStream_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__write_2, [jt3, v_l__originalImageFile])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

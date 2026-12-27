@@ -1,0 +1,171 @@
+// Generated Code Do Not Modify
+
+//@class JcGameSpeed class
+//@sel Z_jinit__JcGameSpeed_0
+//@sel Z_jm__getSpeed_0
+//@sel Z_jm__getDelay_0
+const X_JcGameSpeed_f_instance: u64 = 0
+fn jsd_JcGameSpeed(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcGameSpeed] = jsv
+}
+fn jdesc_JcGameSpeed(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcGameSpeed] {
+        return K_JcGameSpeed
+    }
+    jr_desc_new(mut rt, K_JcGameSpeed, "JcGameSpeed", "org.allbinary.game.configuration", "class", jhas_JcGameSpeed, jdisp_JcGameSpeed, jnewi_JcGameSpeed)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcGameSpeed, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcGameSpeed)
+    K_JcGameSpeed
+}
+fn jss_JcGameSpeed(mut rt: Rt) {
+    let _ = s_JcGameSpeed_m_jclinit_0(mut rt)
+}
+fn jnewi_JcGameSpeed(mut rt: Rt) -> JV {
+    s_JcGameSpeed_m_jnew_0(mut rt)
+}
+fn jhas_JcGameSpeed(s: i64) -> bool {
+    match s {
+        Z_jinit__JcGameSpeed_0 => true
+        Z_jm__getSpeed_0 => true
+        Z_jm__getDelay_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcGameSpeed(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcGameSpeed_0 => i_JcGameSpeed_m_jinit__JcGameSpeed_0(mut rt, jthis)
+        Z_jm__getSpeed_0 => i_JcGameSpeed_m_jm__getSpeed_0(mut rt, jthis)
+        Z_jm__getDelay_0 => i_JcGameSpeed_m_jm__getDelay_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcGameSpeed_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcGameSpeed] {
+        rt.ci[K_JcGameSpeed] = true
+        jt1 = s_JcGameSpeed_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGameSpeed][X_JcGameSpeed_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcGameSpeed_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGameSpeed_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcGameSpeed_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcGameSpeed, false)
+    jdz = i_JcGameSpeed_m_jinit__JcGameSpeed_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGameSpeed_m_jinit__JcGameSpeed_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGameSpeed_m_jm__getSpeed_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__speedGameConfiguration, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcGameConfigurationCentral_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPEED)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__speedGameConfiguration = jt2
+    jt1 = jr_send(mut rt, v_l__speedGameConfiguration, Z_jm__getMaxValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__speedGameConfiguration, Z_jm__getValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_sub_i(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_add_i(mut rt, jt5, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    return jt6
+    JNULL
+}
+fn i_JcGameSpeed_m_jm__getDelay_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__speedGameConfiguration, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcGameConfigurationCentral_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPEED)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__speedGameConfiguration = jt2
+    jt1 = jr_send(mut rt, v_l__speedGameConfiguration, Z_jm__getMaxValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__speedGameConfiguration, Z_jm__getValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_sub_i(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_mul_i(mut rt, jI(19), jt5)
+    if rt.xp {
+        return JNULL
+    }
+    return jt6
+    JNULL
+}
+fn s_JcGameSpeed_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGameSpeed_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcGameSpeed][X_JcGameSpeed_f_instance]
+    return jt1
+    JNULL
+}
+

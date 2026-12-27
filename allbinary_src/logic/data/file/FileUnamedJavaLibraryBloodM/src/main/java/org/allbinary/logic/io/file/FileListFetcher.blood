@@ -1,0 +1,916 @@
+// Generated Code Do Not Modify
+
+//@class JcFileListFetcher class
+//@sel Z_jinit__JcFileListFetcher_0
+//@sel Z_jm__getFiles_1
+//@sel Z_jm__getFiles_2
+//@sel Z_jm__getFiles____1_2
+//@sel Z_jm__getFiles____2_2
+//@sel Z_jm__getFiles_3
+//@sel Z_jm__getTrackedFiles_2
+//@sel Z_jm__getTrackedFiles____1_2
+//@sel Z_jm__getTrackedFiles____2_2
+//@sel Z_jm__getDirectories_1
+//@fld Q_f__subDirectory
+const X_JcFileListFetcher_f_instance: u64 = 0
+fn jsd_JcFileListFetcher(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcFileListFetcher] = jsv
+}
+fn jdesc_JcFileListFetcher(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcFileListFetcher] {
+        return K_JcFileListFetcher
+    }
+    jr_desc_new(mut rt, K_JcFileListFetcher, "JcFileListFetcher", "org.allbinary.logic.io.file", "class", jhas_JcFileListFetcher, jdisp_JcFileListFetcher, jnewi_JcFileListFetcher)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcFileListFetcher, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcFileListFetcher, Q_f__subDirectory, JNULL)
+    jr_link(mut rt, K_JcFileListFetcher)
+    K_JcFileListFetcher
+}
+fn jss_JcFileListFetcher(mut rt: Rt) {
+    let _ = s_JcFileListFetcher_m_jclinit_0(mut rt)
+}
+fn jnewi_JcFileListFetcher(mut rt: Rt) -> JV {
+    s_JcFileListFetcher_m_jnew_0(mut rt)
+}
+fn jhas_JcFileListFetcher(s: i64) -> bool {
+    match s {
+        Z_jinit__JcFileListFetcher_0 => true
+        Z_jm__getFiles_1 => true
+        Z_jm__getFiles_2 => true
+        Z_jm__getFiles____1_2 => true
+        Z_jm__getFiles____2_2 => true
+        Z_jm__getFiles_3 => true
+        Z_jm__getTrackedFiles_2 => true
+        Z_jm__getTrackedFiles____1_2 => true
+        Z_jm__getTrackedFiles____2_2 => true
+        Z_jm__getDirectories_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcFileListFetcher(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcFileListFetcher_0 => i_JcFileListFetcher_m_jinit__JcFileListFetcher_0(mut rt, jthis)
+        Z_jm__getFiles_1 => i_JcFileListFetcher_m_jm__getFiles_1(mut rt, jthis, a[0])
+        Z_jm__getFiles_2 => i_JcFileListFetcher_m_jm__getFiles_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getFiles____1_2 => i_JcFileListFetcher_m_jm__getFiles____1_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getFiles____2_2 => i_JcFileListFetcher_m_jm__getFiles____2_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getFiles_3 => i_JcFileListFetcher_m_jm__getFiles_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getTrackedFiles_2 => i_JcFileListFetcher_m_jm__getTrackedFiles_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getTrackedFiles____1_2 => i_JcFileListFetcher_m_jm__getTrackedFiles____1_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getTrackedFiles____2_2 => i_JcFileListFetcher_m_jm__getTrackedFiles____2_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getDirectories_1 => i_JcFileListFetcher_m_jm__getDirectories_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcFileListFetcher_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcFileListFetcher] {
+        rt.ci[K_JcFileListFetcher] = true
+        jt1 = s_JcFileListFetcher_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFileListFetcher][X_JcFileListFetcher_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcFileListFetcher_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFileListFetcher_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcFileListFetcher_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcFileListFetcher, false)
+    jdz = i_JcFileListFetcher_m_jinit__JcFileListFetcher_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFileListFetcher_m_jinit__JcFileListFetcher_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSubDirectory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__subDirectory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFileListFetcher_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFileListFetcher_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFileListFetcher][X_JcFileListFetcher_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcFileListFetcher_m_jm__getFiles_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__path: JV = a1
+    let (v_l__files, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__subDirectory)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__path)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__search_1, [jt2])
+        if rt.xp {
+            break
+        }
+        v_l__files = jt3
+        return v_l__files
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, v_l__e, Z_jm__printStackTrace_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_s(mut rt, "Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_s(mut rt, "\nMsg: ")
+            jt7 = jr_str(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_cat(mut rt, jt5, jt7)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_str(mut rt, jt8)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, v_l__e, Z_jm__getMessage_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt11 = jr_str(mut rt, jt10)
+            if rt.xp {
+                return JNULL
+            }
+            jt12 = jr_cat(mut rt, jt9, jt11)
+            if rt.xp {
+                return JNULL
+            }
+            jt13 = jr_str(mut rt, jt12)
+            if rt.xp {
+                return JNULL
+            }
+            jt14 = jr_rt_println_1(mut rt, jt13)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    return JNULL
+    JNULL
+}
+fn i_JcFileListFetcher_m_jm__getFiles_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__path: JV = a1
+    let v_l__includeExtensions: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__getFiles____1_2, Z_jm__getFiles____2_2], ["jm_getFiles__1", "jm_getFiles__2"], ["T,[", "T,T"], [v_l__path, v_l__includeExtensions])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFileListFetcher_m_jm__getFiles____1_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__path: JV = a1
+    let v_l__includeExtensions: JV = a2
+    let (v_l__includeExtensionBasicArrayList, v_l__size, v_l__index, v_l__visitorFileFilter, v_l__files, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__includeExtensionBasicArrayList = jt1
+        jt1 = jr_alen(mut rt, v_l__includeExtensions)
+        if rt.xp {
+            break
+        }
+        v_l__size = jt1
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jb1 = jr_lt(mut rt, jt1, v_l__size)
+            if rt.xp {
+                break
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__includeExtensions, v_l__index)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__includeExtensionBasicArrayList, Z_jm__add_1, [jt1])
+            if rt.xp {
+                break
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcDirectoryOrIncludeFileExtensionBooleanFileVisitor_m_jnew_1(mut rt, v_l__includeExtensionBasicArrayList)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcVisitorFileFilter_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__visitorFileFilter = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__subDirectory)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__path)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__search_2, [v_l__visitorFileFilter, jt2])
+        if rt.xp {
+            break
+        }
+        v_l__files = jt3
+        return v_l__files
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, v_l__e, Z_jm__printStackTrace_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_s(mut rt, "Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_s(mut rt, "\nMsg: ")
+            jt7 = jr_str(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_cat(mut rt, jt5, jt7)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_str(mut rt, jt8)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, v_l__e, Z_jm__getMessage_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt11 = jr_str(mut rt, jt10)
+            if rt.xp {
+                return JNULL
+            }
+            jt12 = jr_cat(mut rt, jt9, jt11)
+            if rt.xp {
+                return JNULL
+            }
+            jt13 = jr_str(mut rt, jt12)
+            if rt.xp {
+                return JNULL
+            }
+            jt14 = jr_rt_println_1(mut rt, jt13)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    return JNULL
+    JNULL
+}
+fn i_JcFileListFetcher_m_jm__getFiles____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__path: JV = a1
+    let v_l__includeExtension: JV = a2
+    let (v_l__includeExtensionBasicArrayList, v_l__visitorFileFilter, v_l__files, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__includeExtensionBasicArrayList = jt1
+        jt1 = jr_send(mut rt, v_l__includeExtensionBasicArrayList, Z_jm__add_1, [v_l__includeExtension])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcDirectoryOrIncludeFileExtensionBooleanFileVisitor_m_jnew_1(mut rt, v_l__includeExtensionBasicArrayList)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcVisitorFileFilter_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__visitorFileFilter = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__subDirectory)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__path)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__search_2, [v_l__visitorFileFilter, jt2])
+        if rt.xp {
+            break
+        }
+        v_l__files = jt3
+        return v_l__files
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, v_l__e, Z_jm__printStackTrace_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_s(mut rt, "Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_s(mut rt, "\nMsg: ")
+            jt7 = jr_str(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_cat(mut rt, jt5, jt7)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_str(mut rt, jt8)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, v_l__e, Z_jm__getMessage_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt11 = jr_str(mut rt, jt10)
+            if rt.xp {
+                return JNULL
+            }
+            jt12 = jr_cat(mut rt, jt9, jt11)
+            if rt.xp {
+                return JNULL
+            }
+            jt13 = jr_str(mut rt, jt12)
+            if rt.xp {
+                return JNULL
+            }
+            jt14 = jr_rt_println_1(mut rt, jt13)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    return JNULL
+    JNULL
+}
+fn i_JcFileListFetcher_m_jm__getFiles_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__path: JV = a1
+    let v_l__pathIncludes: JV = a2
+    let v_l__includeExtension: JV = a3
+    let (v_l__includeExtensionBasicArrayList, v_l__visitorFileFilter, v_l__files, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__includeExtensionBasicArrayList = jt1
+        jt1 = jr_send(mut rt, v_l__includeExtensionBasicArrayList, Z_jm__add_1, [v_l__includeExtension])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcDirectoryOrIncludeFileExtensionBooleanFileVisitor_m_jnew_2(mut rt, v_l__includeExtensionBasicArrayList, v_l__pathIncludes)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcVisitorFileFilter_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__visitorFileFilter = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__subDirectory)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__path)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__search_2, [v_l__visitorFileFilter, jt2])
+        if rt.xp {
+            break
+        }
+        v_l__files = jt3
+        return v_l__files
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, v_l__e, Z_jm__printStackTrace_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_s(mut rt, "Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_s(mut rt, "\nMsg: ")
+            jt7 = jr_str(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_cat(mut rt, jt5, jt7)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_str(mut rt, jt8)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, v_l__e, Z_jm__getMessage_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt11 = jr_str(mut rt, jt10)
+            if rt.xp {
+                return JNULL
+            }
+            jt12 = jr_cat(mut rt, jt9, jt11)
+            if rt.xp {
+                return JNULL
+            }
+            jt13 = jr_str(mut rt, jt12)
+            if rt.xp {
+                return JNULL
+            }
+            jt14 = jr_rt_println_1(mut rt, jt13)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    return JNULL
+    JNULL
+}
+fn i_JcFileListFetcher_m_jm__getTrackedFiles_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__path: JV = a1
+    let v_l__includeExtensions: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__getTrackedFiles____1_2, Z_jm__getTrackedFiles____2_2], ["jm_getTrackedFiles__1", "jm_getTrackedFiles__2"], ["T,[", "T,T"], [v_l__path, v_l__includeExtensions])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFileListFetcher_m_jm__getTrackedFiles____1_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__path: JV = a1
+    let v_l__includeExtensions: JV = a2
+    let (v_l__includeExtensionBasicArrayList, v_l__size, v_l__index, v_l__visitorFileFilter, v_l__files, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__includeExtensionBasicArrayList = jt1
+        jt1 = jr_alen(mut rt, v_l__includeExtensions)
+        if rt.xp {
+            break
+        }
+        v_l__size = jt1
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jb1 = jr_lt(mut rt, jt1, v_l__size)
+            if rt.xp {
+                break
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__includeExtensions, v_l__index)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__includeExtensionBasicArrayList, Z_jm__add_1, [jt1])
+            if rt.xp {
+                break
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_m_jnew_1(mut rt, v_l__includeExtensionBasicArrayList)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcVisitorFileFilter_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__visitorFileFilter = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__subDirectory)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__path)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__search_2, [v_l__visitorFileFilter, jt2])
+        if rt.xp {
+            break
+        }
+        v_l__files = jt3
+        return v_l__files
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, v_l__e, Z_jm__printStackTrace_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_s(mut rt, "Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_s(mut rt, "\nMsg: ")
+            jt7 = jr_str(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_cat(mut rt, jt5, jt7)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_str(mut rt, jt8)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, v_l__e, Z_jm__getMessage_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt11 = jr_str(mut rt, jt10)
+            if rt.xp {
+                return JNULL
+            }
+            jt12 = jr_cat(mut rt, jt9, jt11)
+            if rt.xp {
+                return JNULL
+            }
+            jt13 = jr_str(mut rt, jt12)
+            if rt.xp {
+                return JNULL
+            }
+            jt14 = jr_rt_println_1(mut rt, jt13)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    return JNULL
+    JNULL
+}
+fn i_JcFileListFetcher_m_jm__getTrackedFiles____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__path: JV = a1
+    let v_l__includeExtension: JV = a2
+    let (v_l__includeExtensionBasicArrayList, v_l__visitorFileFilter, v_l__files, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__includeExtensionBasicArrayList = jt1
+        jt1 = jr_send(mut rt, v_l__includeExtensionBasicArrayList, Z_jm__add_1, [v_l__includeExtension])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcDirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor_m_jnew_1(mut rt, v_l__includeExtensionBasicArrayList)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcVisitorFileFilter_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__visitorFileFilter = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__subDirectory)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__path)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__search_2, [v_l__visitorFileFilter, jt2])
+        if rt.xp {
+            break
+        }
+        v_l__files = jt3
+        return v_l__files
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, v_l__e, Z_jm__printStackTrace_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_s(mut rt, "Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_s(mut rt, "\nMsg: ")
+            jt7 = jr_str(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_cat(mut rt, jt5, jt7)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_str(mut rt, jt8)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, v_l__e, Z_jm__getMessage_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt11 = jr_str(mut rt, jt10)
+            if rt.xp {
+                return JNULL
+            }
+            jt12 = jr_cat(mut rt, jt9, jt11)
+            if rt.xp {
+                return JNULL
+            }
+            jt13 = jr_str(mut rt, jt12)
+            if rt.xp {
+                return JNULL
+            }
+            jt14 = jr_rt_println_1(mut rt, jt13)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    return JNULL
+    JNULL
+}
+fn i_JcFileListFetcher_m_jm__getDirectories_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__path: JV = a1
+    let (v_l__visitorFileFilter, v_l__files, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcDirectoryBooleanFileVisitor_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcVisitorFileFilter_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__visitorFileFilter = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__subDirectory)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__path)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__search_2, [v_l__visitorFileFilter, jt2])
+        if rt.xp {
+            break
+        }
+        v_l__files = jt3
+        return v_l__files
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, v_l__e, Z_jm__printStackTrace_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_s(mut rt, "Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_s(mut rt, "\nMsg: ")
+            jt7 = jr_str(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_cat(mut rt, jt5, jt7)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_str(mut rt, jt8)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, v_l__e, Z_jm__getMessage_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt11 = jr_str(mut rt, jt10)
+            if rt.xp {
+                return JNULL
+            }
+            jt12 = jr_cat(mut rt, jt9, jt11)
+            if rt.xp {
+                return JNULL
+            }
+            jt13 = jr_str(mut rt, jt12)
+            if rt.xp {
+                return JNULL
+            }
+            jt14 = jr_rt_println_1(mut rt, jt13)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    return JNULL
+    JNULL
+}
+

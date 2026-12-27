@@ -1,0 +1,116 @@
+// Generated Code Do Not Modify
+
+//@class JcPlayerOwnedRTSLayers class
+//@sel Z_jinit__JcPlayerOwnedRTSLayers_0
+//@sel Z_jm__toString_0
+//@fld Q_f__rtsLayerList
+fn jsd_JcPlayerOwnedRTSLayers(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcPlayerOwnedRTSLayers] = jsv
+}
+fn jdesc_JcPlayerOwnedRTSLayers(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPlayerOwnedRTSLayers] {
+        return K_JcPlayerOwnedRTSLayers
+    }
+    jr_desc_new(mut rt, K_JcPlayerOwnedRTSLayers, "JcPlayerOwnedRTSLayers", "org.allbinary.game.layer", "class", jhas_JcPlayerOwnedRTSLayers, jdisp_JcPlayerOwnedRTSLayers, jnewi_JcPlayerOwnedRTSLayers)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPlayerOwnedRTSLayers, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPlayerOwnedRTSLayers, Q_f__rtsLayerList, JNULL)
+    jr_link(mut rt, K_JcPlayerOwnedRTSLayers)
+    K_JcPlayerOwnedRTSLayers
+}
+fn jss_JcPlayerOwnedRTSLayers(mut rt: Rt) {
+    let _ = s_JcPlayerOwnedRTSLayers_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPlayerOwnedRTSLayers(mut rt: Rt) -> JV {
+    s_JcPlayerOwnedRTSLayers_m_jnew_0(mut rt)
+}
+fn jhas_JcPlayerOwnedRTSLayers(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPlayerOwnedRTSLayers_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcPlayerOwnedRTSLayers(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPlayerOwnedRTSLayers_0 => i_JcPlayerOwnedRTSLayers_m_jinit__JcPlayerOwnedRTSLayers_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcPlayerOwnedRTSLayers_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPlayerOwnedRTSLayers_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcPlayerOwnedRTSLayers] {
+        rt.ci[K_JcPlayerOwnedRTSLayers] = true
+    }
+    JNULL
+}
+fn s_JcPlayerOwnedRTSLayers_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPlayerOwnedRTSLayers_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPlayerOwnedRTSLayers_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPlayerOwnedRTSLayers, false)
+    jdz = i_JcPlayerOwnedRTSLayers_m_jinit__JcPlayerOwnedRTSLayers_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPlayerOwnedRTSLayers_m_jinit__JcPlayerOwnedRTSLayers_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__rtsLayerList, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPlayerOwnedRTSLayers_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_s(mut rt, "All: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__rtsLayerList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

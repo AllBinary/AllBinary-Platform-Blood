@@ -1,0 +1,443 @@
+// Generated Code Do Not Modify
+
+//@class JcPtsDamageFloaters class
+//@sel Z_jinit__JcPtsDamageFloaters_1
+//@sel Z_jm__add_1
+//@sel Z_jm__paint_1
+//@fld Q_f__basicSetColorUtil
+//@fld Q_f__layerInterface
+//@fld Q_f__lastDamage
+//@fld Q_f__lastDamageString
+//@fld Q_f__lastDamageStringSizeArray
+//@fld Q_f__circularIndexUtil
+//@fld Q_f__primitiveLongUtil
+//@fld Q_f__myRandomFactory
+const X_JcPtsDamageFloaters_f_basicColorArrayIndexer: u64 = 0
+fn jsd_JcPtsDamageFloaters(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcPtsDamageFloaters] = jsv
+}
+fn jdesc_JcPtsDamageFloaters(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPtsDamageFloaters] {
+        return K_JcPtsDamageFloaters
+    }
+    jr_desc_new(mut rt, K_JcPtsDamageFloaters, "JcPtsDamageFloaters", "org.allbinary.game.combat.damage", "class", jhas_JcPtsDamageFloaters, jdisp_JcPtsDamageFloaters, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcDamageFloaters(mut rt)
+    jr_set_super(mut rt, K_JcPtsDamageFloaters, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPtsDamageFloaters, Q_f__basicSetColorUtil, JNULL)
+    jr_add_slot(mut rt, K_JcPtsDamageFloaters, Q_f__layerInterface, JNULL)
+    jr_add_slot(mut rt, K_JcPtsDamageFloaters, Q_f__lastDamage, JNULL)
+    jr_add_slot(mut rt, K_JcPtsDamageFloaters, Q_f__lastDamageString, JNULL)
+    jr_add_slot(mut rt, K_JcPtsDamageFloaters, Q_f__lastDamageStringSizeArray, JNULL)
+    jr_add_slot(mut rt, K_JcPtsDamageFloaters, Q_f__circularIndexUtil, JNULL)
+    jr_add_slot(mut rt, K_JcPtsDamageFloaters, Q_f__primitiveLongUtil, JNULL)
+    jr_add_slot(mut rt, K_JcPtsDamageFloaters, Q_f__myRandomFactory, JNULL)
+    jr_link(mut rt, K_JcPtsDamageFloaters)
+    K_JcPtsDamageFloaters
+}
+fn jss_JcPtsDamageFloaters(mut rt: Rt) {
+    let _ = s_JcPtsDamageFloaters_m_jclinit_0(mut rt)
+}
+fn jhas_JcPtsDamageFloaters(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPtsDamageFloaters_1 => true
+        Z_jm__add_1 => true
+        Z_jm__paint_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcPtsDamageFloaters(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPtsDamageFloaters_1 => i_JcPtsDamageFloaters_m_jinit__JcPtsDamageFloaters_1(mut rt, jthis, a[0])
+        Z_jm__add_1 => i_JcPtsDamageFloaters_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__paint_1 => i_JcPtsDamageFloaters_m_jm__paint_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPtsDamageFloaters_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcPtsDamageFloaters] {
+        rt.ci[K_JcPtsDamageFloaters] = true
+        jt1 = s_JcDamageFloaters_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__WHITE)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__RED)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_getf(mut rt, jt5, Q_f__YELLOW)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_getf(mut rt, jt7, Q_f__BLUE)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_arr(mut rt, [jt2, jt4, jt6, jt8])
+        jt10 = s_JcBasicColorArrayIndexer_m_jnew_1(mut rt, jt9)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPtsDamageFloaters][X_JcPtsDamageFloaters_f_basicColorArrayIndexer] = jt10
+    }
+    JNULL
+}
+fn s_JcPtsDamageFloaters_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__layerInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPtsDamageFloaters_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPtsDamageFloaters_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPtsDamageFloaters, false)
+    jdz = i_JcPtsDamageFloaters_m_jinit__JcPtsDamageFloaters_1(mut rt, jt1, v_l__layerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPtsDamageFloaters_m_jinit__JcPtsDamageFloaters_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__layerInterface: JV = a1
+    let (v_l__CHAR__ARRAY, v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = i_JcDamageFloaters_m_jinit__JcDamageFloaters_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicColorSetUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__basicSetColorUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(5)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lastDamage, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(5), jI(0)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lastDamageString, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(5)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lastDamageStringSizeArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCircularIndexUtil_m_jm__createInstance_1(mut rt, jI(5))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__circularIndexUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcMyRandomFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__myRandomFactory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPrimitiveLongUtil_m_jm__createPowerOfTen_1(mut rt, jI(100000))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__primitiveLongUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__layerInterface, v_l__layerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCharArrayFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getZeroCharArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__CHAR__ARRAY = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__lastDamageString)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt3
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_ge(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__lastDamageString)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, v_l__CHAR__ARRAY)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(-1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcPtsDamageFloaters_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__damage: JV = a1
+    let (v_l__index, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__circularIndexUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getIndex_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__lastDamage)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, v_l__index, v_l__damage)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__lastDamageString)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__primitiveLongUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__lastDamage)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_aget(mut rt, jt3, v_l__index)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt2, Z_jm__getCharArray_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, v_l__index, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__lastDamageStringSizeArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__primitiveLongUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getCurrentTotalDigits_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, v_l__index, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__circularIndexUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__next_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPtsDamageFloaters_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (v_l__viewPosition, v_l__x, v_l__y, v_l__index, v_l__delta, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__layerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getViewPosition_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__viewPosition = jt2
+    jt1 = jr_send(mut rt, v_l__viewPosition, Z_jm__getX_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__x = jt1
+    jt1 = jr_send(mut rt, v_l__viewPosition, Z_jm__getY_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__y = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__lastDamage)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt3
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_ge(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__lastDamage)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, jt2, jI(0)) {
+            jt1 = jr_op_add_i(mut rt, v_l__index, jI(2))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_mul_i(mut rt, jI(10), jt1)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__delta = jt2
+            jt1 = jr_getf(mut rt, jthis, Q_f__basicSetColorUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = rt.sv[K_JcPtsDamageFloaters][X_JcPtsDamageFloaters_f_basicColorArrayIndexer]
+            jt3 = jr_send(mut rt, jt2, Z_jm__get_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__setBasicColorP_2, [v_l__graphics, jt3])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__lastDamageString)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jthis, Q_f__lastDamageStringSizeArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_aget(mut rt, jt3, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_getf(mut rt, jthis, Q_f__myRandomFactory)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_send(mut rt, jt5, Z_jm__getNextInt_1, [v_l__delta])
+            if rt.xp {
+                return JNULL
+            }
+            jt7 = jr_op_sub_i(mut rt, v_l__x, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_op_sub_i(mut rt, v_l__y, v_l__delta)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_send(mut rt, v_l__graphics, Z_jm__drawChars_6, [jt2, jI(0), jt4, jt7, jt8, jI(0)])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcPtsDamageFloaters][X_JcPtsDamageFloaters_f_basicColorArrayIndexer]
+            jt2 = jr_send(mut rt, jt1, Z_jm__next_0, [])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__lastDamage)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(-1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

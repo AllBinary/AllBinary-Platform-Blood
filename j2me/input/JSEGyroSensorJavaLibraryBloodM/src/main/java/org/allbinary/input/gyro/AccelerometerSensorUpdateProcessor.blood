@@ -1,0 +1,178 @@
+// Generated Code Do Not Modify
+
+//@class JcAccelerometerSensorUpdateProcessor class
+//@sel Z_jinit__JcAccelerometerSensorUpdateProcessor_0
+//@sel Z_jm__process_0
+fn jsd_JcAccelerometerSensorUpdateProcessor(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAccelerometerSensorUpdateProcessor] = jsv
+}
+fn jdesc_JcAccelerometerSensorUpdateProcessor(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAccelerometerSensorUpdateProcessor] {
+        return K_JcAccelerometerSensorUpdateProcessor
+    }
+    jr_desc_new(mut rt, K_JcAccelerometerSensorUpdateProcessor, "JcAccelerometerSensorUpdateProcessor", "org.allbinary.input.gyro", "class", jhas_JcAccelerometerSensorUpdateProcessor, jdisp_JcAccelerometerSensorUpdateProcessor, jnewi_JcAccelerometerSensorUpdateProcessor)
+    let jsup: u64 = jdesc_JcProcessor(mut rt)
+    jr_set_super(mut rt, K_JcAccelerometerSensorUpdateProcessor, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcAccelerometerSensorUpdateProcessor)
+    K_JcAccelerometerSensorUpdateProcessor
+}
+fn jss_JcAccelerometerSensorUpdateProcessor(mut rt: Rt) {
+    let _ = s_JcAccelerometerSensorUpdateProcessor_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAccelerometerSensorUpdateProcessor(mut rt: Rt) -> JV {
+    s_JcAccelerometerSensorUpdateProcessor_m_jnew_0(mut rt)
+}
+fn jhas_JcAccelerometerSensorUpdateProcessor(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAccelerometerSensorUpdateProcessor_0 => true
+        Z_jm__process_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcAccelerometerSensorUpdateProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAccelerometerSensorUpdateProcessor_0 => i_JcAccelerometerSensorUpdateProcessor_m_jinit__JcAccelerometerSensorUpdateProcessor_0(mut rt, jthis)
+        Z_jm__process_0 => i_JcAccelerometerSensorUpdateProcessor_m_jm__process_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAccelerometerSensorUpdateProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAccelerometerSensorUpdateProcessor] {
+        rt.ci[K_JcAccelerometerSensorUpdateProcessor] = true
+        jt1 = s_JcProcessor_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcAccelerometerSensorUpdateProcessor_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAccelerometerSensorUpdateProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAccelerometerSensorUpdateProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAccelerometerSensorUpdateProcessor, false)
+    jdz = i_JcAccelerometerSensorUpdateProcessor_m_jinit__JcAccelerometerSensorUpdateProcessor_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAccelerometerSensorUpdateProcessor_m_jinit__JcAccelerometerSensorUpdateProcessor_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcProcessor_m_jinit__JcProcessor_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAccelerometerSensorUpdateProcessor_m_jm__process_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__sensorFeatureFactory, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcSensorFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__sensorFeatureFactory = jt1
+    jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__sensorFeatureFactory, Q_f__ORIENTATION__SENSORS)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__isFeature_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt3) {
+        jt1 = s_JcAccelerometerSensorFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcSingleKeyPressGameKeyFromMotionGestureEventListener_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__setCompleteMotionGestureInputEventListener_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, v_l__sensorFeatureFactory, Q_f__SIMULATED__ORIENTATION__SENSORS)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__isFeature_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt3) {
+            jt1 = s_JcAccelerometerSensorFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcSingleKeyPressGameKeyFromMotionGestureEventListener_m_jnew_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jt1, Z_jm__setCompleteMotionGestureInputEventListener_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__sensorFeatureFactory, Q_f__NO__ORIENTATION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jt1, Z_jm__isFeature_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt3) {
+                jt1 = s_JcAccelerometerSensorFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = s_JcNoCompleteMotionGestureInputEventListener_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_send(mut rt, jt1, Z_jm__setCompleteMotionGestureInputEventListener_1, [jt2])
+                if rt.xp {
+                    return JNULL
+                }
+            } else {
+                jt1 = jr_s(mut rt, "Sensor Feature Not Set")
+                jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jr_throw(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    JNULL
+}
+

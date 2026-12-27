@@ -1,0 +1,875 @@
+// Generated Code Do Not Modify
+
+//@class JcSqlConnectionPool class
+//@sel Z_jinit__JcSqlConnectionPool_0
+//@sel Z_jm__get_1
+//@sel Z_jm__add_2
+//@fld Q_f__lockObject
+//@fld Q_f__logUtil
+//@fld Q_f__stdUtil
+//@fld Q_f__connectionHashMap
+//@fld Q_f__FIRST__NEW__CONNECTION__CREATED
+//@fld Q_f__FIRST
+//@fld Q_f__NEW__CONNECTION__FOR
+//@fld Q_f__CREATED
+//@fld Q_f__NUMBER__OF__SQL__CONNECTIONS__FOR
+//@fld Q_f__NUMBER__OF__SQL__CONNECTION__VECTORS
+//@fld Q_f__IS
+//@fld Q_f__CONNECTION__ALLREADY__CLOSED
+//@fld Q_f__METHOD__GET
+//@fld Q_f__METHOD__ADD
+const X_JcSqlConnectionPool_f_instance: u64 = 0
+fn jsd_JcSqlConnectionPool(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcSqlConnectionPool] = jsv
+}
+fn jdesc_JcSqlConnectionPool(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcSqlConnectionPool] {
+        return K_JcSqlConnectionPool
+    }
+    jr_desc_new(mut rt, K_JcSqlConnectionPool, "JcSqlConnectionPool", "org.allbinary.logic.communication.sql.connection.pool", "class", jhas_JcSqlConnectionPool, jdisp_JcSqlConnectionPool, jnewi_JcSqlConnectionPool)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcSqlConnectionPool, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__stdUtil, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__connectionHashMap, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__FIRST__NEW__CONNECTION__CREATED, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__FIRST, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__NEW__CONNECTION__FOR, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__CREATED, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__NUMBER__OF__SQL__CONNECTIONS__FOR, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__NUMBER__OF__SQL__CONNECTION__VECTORS, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__IS, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__CONNECTION__ALLREADY__CLOSED, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__METHOD__GET, JNULL)
+    jr_add_slot(mut rt, K_JcSqlConnectionPool, Q_f__METHOD__ADD, JNULL)
+    jr_link(mut rt, K_JcSqlConnectionPool)
+    K_JcSqlConnectionPool
+}
+fn jss_JcSqlConnectionPool(mut rt: Rt) {
+    let _ = s_JcSqlConnectionPool_m_jclinit_0(mut rt)
+}
+fn jnewi_JcSqlConnectionPool(mut rt: Rt) -> JV {
+    s_JcSqlConnectionPool_m_jnew_0(mut rt)
+}
+fn jhas_JcSqlConnectionPool(s: i64) -> bool {
+    match s {
+        Z_jinit__JcSqlConnectionPool_0 => true
+        Z_jm__get_1 => true
+        Z_jm__add_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcSqlConnectionPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcSqlConnectionPool_0 => i_JcSqlConnectionPool_m_jinit__JcSqlConnectionPool_0(mut rt, jthis)
+        Z_jm__get_1 => i_JcSqlConnectionPool_m_jm__get_1(mut rt, jthis, a[0])
+        Z_jm__add_2 => i_JcSqlConnectionPool_m_jm__add_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcSqlConnectionPool_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcSqlConnectionPool] {
+        rt.ci[K_JcSqlConnectionPool] = true
+        jt1 = s_JcSqlConnectionPool_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcSqlConnectionPool][X_JcSqlConnectionPool_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcSqlConnectionPool_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSqlConnectionPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcSqlConnectionPool][X_JcSqlConnectionPool_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcSqlConnectionPool_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSqlConnectionPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcSqlConnectionPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcSqlConnectionPool, false)
+    jdz = i_JcSqlConnectionPool_m_jinit__JcSqlConnectionPool_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSqlConnectionPool_m_jinit__JcSqlConnectionPool_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__stdUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__connectionHashMap, JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "First New Connection Created: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__FIRST__NEW__CONNECTION__CREATED, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "First ")
+    jdz = jr_setf(mut rt, jthis, Q_f__FIRST, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "New Connection For ")
+    jdz = jr_setf(mut rt, jthis, Q_f__NEW__CONNECTION__FOR, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Created")
+    jdz = jr_setf(mut rt, jthis, Q_f__CREATED, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Number Of Sql Connections for: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__NUMBER__OF__SQL__CONNECTIONS__FOR, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Number Of Sql Connection Vectors: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__NUMBER__OF__SQL__CONNECTION__VECTORS, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " is ")
+    jdz = jr_setf(mut rt, jthis, Q_f__IS, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Connection AllReady Closed")
+    jdz = jr_setf(mut rt, jthis, Q_f__CONNECTION__ALLREADY__CLOSED, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "get()")
+    jdz = jr_setf(mut rt, jthis, Q_f__METHOD__GET, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "add()")
+    jdz = jr_setf(mut rt, jthis, Q_f__METHOD__ADD, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcSqlConnectionPool_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__url: JV = a1
+    let (v_l__connectionVector, v_l__stringBuffer, v_l__size, v_l__i, v_l__sqlConnection, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__connectionHashMap)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, JNULL) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__stdUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__connectionHashMap, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGPOOL)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__FIRST__NEW__CONNECTION__CREATED)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_str(mut rt, v_l__url)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__GET)
+            if rt.xp {
+                return JNULL
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = s_JcDriverManager_m_jm__getConnection_1(mut rt, v_l__url)
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    } else {
+        jt1 = jr_getf(mut rt, jthis, Q_f__connectionHashMap)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__url])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__connectionVector = jt2
+        if jr_jeq(mut rt, v_l__connectionVector, JNULL) {
+            jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__connectionVector = jt1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGPOOL)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__stringBuffer = jt1
+                jt1 = jr_getf(mut rt, jthis, Q_f__FIRST)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__NEW__CONNECTION__FOR)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__url])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__CREATED)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jthis, Q_f__METHOD__GET)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = s_JcDriverManager_m_jm__getConnection_1(mut rt, v_l__url)
+            if rt.xp {
+                return JNULL
+            }
+            return jt1
+        } else {
+            jt1 = jr_send(mut rt, v_l__connectionVector, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt1, jI(0)) {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGPOOL)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                if rt.xp {
+                    return JNULL
+                }
+                if jr_tb(mut rt, jt4) {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt3 = jr_getf(mut rt, jthis, Q_f__NEW__CONNECTION__FOR)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt5 = jr_send(mut rt, jt4, Z_jm__append_1, [v_l__url])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt6 = jr_getf(mut rt, jthis, Q_f__CREATED)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt7 = jr_send(mut rt, jt5, Z_jm__append_1, [jt6])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt8 = jr_send(mut rt, jt7, Z_jm__toString_0, [])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt9 = jr_getf(mut rt, jthis, Q_f__METHOD__GET)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt10 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt8, jthis, jt9])
+                    if rt.xp {
+                        return JNULL
+                    }
+                }
+                jt1 = s_JcDriverManager_m_jm__getConnection_1(mut rt, v_l__url)
+                if rt.xp {
+                    return JNULL
+                }
+                return jt1
+            } else {
+                jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__stringBuffer = jt1
+                jt1 = jr_send(mut rt, v_l__connectionVector, Z_jm__size_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__size = jt1
+                v_l__i = jI(0)
+                while true {
+                    jt1 = v_l__i
+                    jb1 = jr_lt(mut rt, jt1, v_l__size)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    if !(jb1) {
+                        break
+                    }
+                    jt1 = jr_send(mut rt, v_l__connectionVector, Z_jm__get_1, [v_l__i])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__sqlConnection = jt1
+                    jt1 = jr_send(mut rt, v_l__sqlConnection, Z_jm__isClosed_0, [])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    if !(jr_tb(mut rt, jt1)) {
+                        jt1 = jr_send(mut rt, v_l__connectionVector, Z_jm__remove_1, [v_l__sqlConnection])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt1 = jr_getf(mut rt, jthis, Q_f__connectionHashMap)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt2 = jr_send(mut rt, jt1, Z_jm__put_2, [v_l__url, v_l__connectionVector])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jss_JcLogConfigTypes(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGPOOL)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        if jr_tb(mut rt, jt4) {
+                            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt1 = jr_getf(mut rt, jthis, Q_f__NUMBER__OF__SQL__CONNECTIONS__FOR)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__url])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt1 = jr_getf(mut rt, jthis, Q_f__IS)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt1 = jr_send(mut rt, v_l__connectionVector, Z_jm__size_0, [])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt2 = jr_getf(mut rt, jthis, Q_f__NUMBER__OF__SQL__CONNECTION__VECTORS)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt3 = jr_str(mut rt, jt2)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt4 = jr_getf(mut rt, jthis, Q_f__connectionHashMap)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt5 = jr_send(mut rt, jt4, Z_jm__size_0, [])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt6 = jr_str(mut rt, jt5)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt7 = jr_cat(mut rt, jt3, jt6)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt8 = jr_getf(mut rt, jthis, Q_f__METHOD__GET)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt3 = jr_getf(mut rt, jthis, Q_f__METHOD__GET)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                            if rt.xp {
+                                return JNULL
+                            }
+                        }
+                        return v_l__sqlConnection
+                    }
+                    v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+                    if rt.xp {
+                        return JNULL
+                    }
+                }
+            }
+        }
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGPOOL)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__stringBuffer = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__NEW__CONNECTION__FOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__url])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__CREATED)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__METHOD__GET)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = s_JcDriverManager_m_jm__getConnection_1(mut rt, v_l__url)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSqlConnectionPool_m_jm__add_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__url: JV = a1
+    let v_l__sqlConnection: JV = a2
+    let (v_l__connectionVector, v_l__stringBuffer, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__sqlConnection, Z_jm__isClosed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt1)) {
+        v_l__connectionVector = JNULL
+        jt1 = jr_getf(mut rt, jthis, Q_f__connectionHashMap)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt1, JNULL) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__stdUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__connectionHashMap, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__connectionVector = jt1
+            jt1 = jr_send(mut rt, v_l__connectionVector, Z_jm__add_1, [v_l__sqlConnection])
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_getf(mut rt, jthis, Q_f__connectionHashMap)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__url])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__connectionVector = jt2
+            if jr_jeq(mut rt, v_l__connectionVector, JNULL) {
+                jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__connectionVector = jt1
+            }
+            jt1 = jr_send(mut rt, v_l__connectionVector, Z_jm__add_1, [v_l__sqlConnection])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__connectionHashMap)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__put_2, [v_l__url, v_l__connectionVector])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGPOOL)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__stringBuffer = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__NUMBER__OF__SQL__CONNECTIONS__FOR)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__url])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__IS)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__connectionVector, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__NUMBER__OF__SQL__CONNECTION__VECTORS)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__connectionHashMap)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt4, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_str(mut rt, jt5)
+            if rt.xp {
+                return JNULL
+            }
+            jt7 = jr_cat(mut rt, jt3, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__SQLLOGGINGPOOL)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__CONNECTION__ALLREADY__CLOSED)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

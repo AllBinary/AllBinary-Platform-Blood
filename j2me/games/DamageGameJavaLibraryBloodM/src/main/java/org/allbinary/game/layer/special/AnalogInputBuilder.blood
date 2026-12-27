@@ -1,0 +1,263 @@
+// Generated Code Do Not Modify
+
+//@class JcAnalogInputBuilder class
+//@sel Z_jinit__JcAnalogInputBuilder_0
+//@sel Z_jm__disable_2
+//@sel Z_jm__enable_2
+const X_JcAnalogInputBuilder_f_instance: u64 = 0
+fn jsd_JcAnalogInputBuilder(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcAnalogInputBuilder] = jsv
+}
+fn jdesc_JcAnalogInputBuilder(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnalogInputBuilder] {
+        return K_JcAnalogInputBuilder
+    }
+    jr_desc_new(mut rt, K_JcAnalogInputBuilder, "JcAnalogInputBuilder", "org.allbinary.game.layer.special", "class", jhas_JcAnalogInputBuilder, jdisp_JcAnalogInputBuilder, jnewi_JcAnalogInputBuilder)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcAnalogInputBuilder, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcAnalogInputBuilder)
+    K_JcAnalogInputBuilder
+}
+fn jss_JcAnalogInputBuilder(mut rt: Rt) {
+    let _ = s_JcAnalogInputBuilder_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAnalogInputBuilder(mut rt: Rt) -> JV {
+    s_JcAnalogInputBuilder_m_jnew_0(mut rt)
+}
+fn jhas_JcAnalogInputBuilder(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAnalogInputBuilder_0 => true
+        Z_jm__disable_2 => true
+        Z_jm__enable_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnalogInputBuilder(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAnalogInputBuilder_0 => i_JcAnalogInputBuilder_m_jinit__JcAnalogInputBuilder_0(mut rt, jthis)
+        Z_jm__disable_2 => i_JcAnalogInputBuilder_m_jm__disable_2(mut rt, jthis, a[0], a[1])
+        Z_jm__enable_2 => i_JcAnalogInputBuilder_m_jm__enable_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAnalogInputBuilder_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAnalogInputBuilder] {
+        rt.ci[K_JcAnalogInputBuilder] = true
+        jt1 = s_JcAnalogInputBuilder_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcAnalogInputBuilder][X_JcAnalogInputBuilder_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcAnalogInputBuilder_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAnalogInputBuilder_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAnalogInputBuilder_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAnalogInputBuilder, false)
+    jdz = i_JcAnalogInputBuilder_m_jinit__JcAnalogInputBuilder_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAnalogInputBuilder_m_jinit__JcAnalogInputBuilder_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAnalogInputBuilder_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAnalogInputBuilder_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAnalogInputBuilder][X_JcAnalogInputBuilder_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcAnalogInputBuilder_m_jm__disable_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__inputProcessorArray: JV = a1
+    let v_l__collidableDestroyableDamageableLayer: JV = a2
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
+    jt2 = s_JcSpecialUpGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
+    jt2 = s_JcSpecialDownGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+    jt2 = s_JcSpecialRightGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
+    jt2 = s_JcSpecialLeftGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM0]
+    jt2 = s_JcSpecial1GameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM5]
+    jt2 = s_JcSpecial3GameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAnalogInputBuilder_m_jm__enable_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__inputProcessorArray: JV = a1
+    let v_l__collidableDestroyableDamageableLayer: JV = a2
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
+    jt2 = s_JcSpecialAnalogUpGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
+    jt2 = s_JcSpecialAnalogDownGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+    jt2 = s_JcSpecialAnalogRightGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
+    jt2 = s_JcSpecialAnalogLeftGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM0]
+    jt2 = s_JcSpecialAnalogLeftTriggerGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM5]
+    jt2 = s_JcSpecialAnalogRightTriggerGameInputProcessor_m_jnew_1(mut rt, v_l__collidableDestroyableDamageableLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__inputProcessorArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

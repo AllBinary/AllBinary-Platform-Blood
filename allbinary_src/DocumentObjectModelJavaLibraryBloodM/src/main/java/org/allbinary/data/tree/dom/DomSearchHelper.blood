@@ -1,0 +1,274 @@
+// Generated Code Do Not Modify
+
+//@class JcDomSearchHelper class
+//@sel Z_jinit__JcDomSearchHelper_0
+fn jsd_JcDomSearchHelper(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcDomSearchHelper] = jsv
+}
+fn jdesc_JcDomSearchHelper(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDomSearchHelper] {
+        return K_JcDomSearchHelper
+    }
+    jr_desc_new(mut rt, K_JcDomSearchHelper, "JcDomSearchHelper", "org.allbinary.data.tree.dom", "class", jhas_JcDomSearchHelper, jdisp_JcDomSearchHelper, jnewi_JcDomSearchHelper)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcDomSearchHelper, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcDomSearchHelper)
+    K_JcDomSearchHelper
+}
+fn jss_JcDomSearchHelper(mut rt: Rt) {
+    let _ = s_JcDomSearchHelper_m_jclinit_0(mut rt)
+}
+fn jnewi_JcDomSearchHelper(mut rt: Rt) -> JV {
+    s_JcDomSearchHelper_m_jnew_0(mut rt)
+}
+fn jhas_JcDomSearchHelper(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDomSearchHelper_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcDomSearchHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDomSearchHelper_0 => i_JcDomSearchHelper_m_jinit__JcDomSearchHelper_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDomSearchHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcDomSearchHelper] {
+        rt.ci[K_JcDomSearchHelper] = true
+    }
+    JNULL
+}
+fn s_JcDomSearchHelper_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDomSearchHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDomSearchHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDomSearchHelper, false)
+    jdz = i_JcDomSearchHelper_m_jinit__JcDomSearchHelper_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDomSearchHelper_m_jinit__JcDomSearchHelper_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcDomSearchHelper_m_jm__getNodeNoThrow_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__nodeName: JV = a1
+    let v_l__nodeList: JV = a2
+    let (v_l__numberOfNodes, v_l__index, v_l__node, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jdz = s_JcDomSearchHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__nodeList, Z_jm__getLength_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__numberOfNodes = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__numberOfNodes)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__nodeList, Z_jm__item_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__node = jt1
+        jt1 = jr_send(mut rt, v_l__node, Z_jm__getNodeName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [v_l__nodeName])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt2, jI(0)) {
+            return v_l__node
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return JNULL
+    JNULL
+}
+fn s_JcDomSearchHelper_m_jm__getNode_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__nodeName: JV = a1
+    let v_l__nodeList: JV = a2
+    let (v_l__node, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcDomSearchHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcDomSearchHelper_m_jm__getNodeNoThrow_2(mut rt, v_l__nodeName, v_l__nodeList)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__node = jt1
+    if !jr_jeq(mut rt, v_l__node, JNULL) {
+        return v_l__node
+    } else {
+        jt1 = jr_str(mut rt, v_l__nodeName)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, " Node Not Found in search")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_cat(mut rt, jt1, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = s_JcException_m_jnew_1(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt5)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcDomSearchHelper_m_jm__getChildNodeList_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__nodeName: JV = a1
+    let v_l__nodeList: JV = a2
+    let (v_l__node, jt1, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jdz = s_JcDomSearchHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, v_l__nodeName, v_l__nodeList)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__node = jt1
+    jt1 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcDomSearchHelper_m_jm__getAllNodes_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__nodeName: JV = a1
+    let v_l__nodeList: JV = a2
+    let (v_l__vector, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcDomSearchHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcDomSearchHelper_m_jm__getAllNodesNoThrow_2(mut rt, v_l__nodeName, v_l__nodeList)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__vector = jt1
+    if jr_jeq(mut rt, v_l__vector, JNULL) {
+        jt1 = jr_str(mut rt, v_l__nodeName)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, " Node Not Found in search")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_cat(mut rt, jt1, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = s_JcException_m_jnew_1(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt5)
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        return v_l__vector
+    }
+    JNULL
+}
+fn s_JcDomSearchHelper_m_jm__getAllNodesNoThrow_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__nodeName: JV = a1
+    let v_l__nodeList: JV = a2
+    let (v_l__nodeVector, v_l__numberOfNodes, v_l__index, v_l__node, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jdz = s_JcDomSearchHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__nodeVector = jt1
+    jt1 = jr_send(mut rt, v_l__nodeList, Z_jm__getLength_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__numberOfNodes = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__numberOfNodes)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__nodeList, Z_jm__item_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__node = jt1
+        jt1 = jr_send(mut rt, v_l__node, Z_jm__getNodeName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [v_l__nodeName])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt2, jI(0)) {
+            jt1 = jr_send(mut rt, v_l__nodeVector, Z_jm__add_1, [v_l__node])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__nodeVector
+    JNULL
+}
+

@@ -1,0 +1,183 @@
+// Generated Code Do Not Modify
+
+//@class JcEndGameInfo class
+//@sel Z_jinit__JcEndGameInfo_0
+//@sel Z_jm__update_2
+//@sel Z_jm__getGameOverStr_0
+//@sel Z_jm__setGameOverStr_1
+//@sel Z_jm__getWinStr_0
+//@sel Z_jm__setWinStr_1
+//@fld Q_f__NORMAL__GAME__OVER
+//@fld Q_f__NORMAL__GAME__OVER__WIN
+//@fld Q_f__gameOverStr
+//@fld Q_f__winStr
+fn jsd_JcEndGameInfo(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcEndGameInfo] = jsv
+}
+fn jdesc_JcEndGameInfo(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcEndGameInfo] {
+        return K_JcEndGameInfo
+    }
+    jr_desc_new(mut rt, K_JcEndGameInfo, "JcEndGameInfo", "org.allbinary.game.displayable.canvas", "class", jhas_JcEndGameInfo, jdisp_JcEndGameInfo, jnewi_JcEndGameInfo)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcEndGameInfo, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcEndGameInfo, Q_f__NORMAL__GAME__OVER, JNULL)
+    jr_add_slot(mut rt, K_JcEndGameInfo, Q_f__NORMAL__GAME__OVER__WIN, JNULL)
+    jr_add_slot(mut rt, K_JcEndGameInfo, Q_f__gameOverStr, JNULL)
+    jr_add_slot(mut rt, K_JcEndGameInfo, Q_f__winStr, JNULL)
+    jr_link(mut rt, K_JcEndGameInfo)
+    K_JcEndGameInfo
+}
+fn jss_JcEndGameInfo(mut rt: Rt) {
+    let _ = s_JcEndGameInfo_m_jclinit_0(mut rt)
+}
+fn jnewi_JcEndGameInfo(mut rt: Rt) -> JV {
+    s_JcEndGameInfo_m_jnew_0(mut rt)
+}
+fn jhas_JcEndGameInfo(s: i64) -> bool {
+    match s {
+        Z_jinit__JcEndGameInfo_0 => true
+        Z_jm__update_2 => true
+        Z_jm__getGameOverStr_0 => true
+        Z_jm__setGameOverStr_1 => true
+        Z_jm__getWinStr_0 => true
+        Z_jm__setWinStr_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcEndGameInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcEndGameInfo_0 => i_JcEndGameInfo_m_jinit__JcEndGameInfo_0(mut rt, jthis)
+        Z_jm__update_2 => i_JcEndGameInfo_m_jm__update_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getGameOverStr_0 => i_JcEndGameInfo_m_jm__getGameOverStr_0(mut rt, jthis)
+        Z_jm__setGameOverStr_1 => i_JcEndGameInfo_m_jm__setGameOverStr_1(mut rt, jthis, a[0])
+        Z_jm__getWinStr_0 => i_JcEndGameInfo_m_jm__getWinStr_0(mut rt, jthis)
+        Z_jm__setWinStr_1 => i_JcEndGameInfo_m_jm__setWinStr_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcEndGameInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcEndGameInfo] {
+        rt.ci[K_JcEndGameInfo] = true
+    }
+    JNULL
+}
+fn s_JcEndGameInfo_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcEndGameInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcEndGameInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcEndGameInfo, false)
+    jdz = i_JcEndGameInfo_m_jinit__JcEndGameInfo_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcEndGameInfo_m_jinit__JcEndGameInfo_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Game Over")
+    jdz = jr_setf(mut rt, jthis, Q_f__NORMAL__GAME__OVER, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "You Won")
+    jdz = jr_setf(mut rt, jthis, Q_f__NORMAL__GAME__OVER__WIN, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameOverStr, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameOverStr)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__winStr, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcEndGameInfo_m_jm__update_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__gameInfo: JV = a1
+    let v_l__myCanvas: JV = a2
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__NORMAL__GAME__OVER)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setGameOverStr_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__NORMAL__GAME__OVER__WIN)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setWinStr_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcEndGameInfo_m_jm__getGameOverStr_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameOverStr)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcEndGameInfo_m_jm__setGameOverStr_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameOverStr: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__gameOverStr, v_l__gameOverStr)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcEndGameInfo_m_jm__getWinStr_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__winStr)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcEndGameInfo_m_jm__setWinStr_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__winStr: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__winStr, v_l__winStr)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

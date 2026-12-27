@@ -1,0 +1,370 @@
+// Generated Code Do Not Modify
+
+//@class JcUniqueIdGenerator class
+//@sel Z_jinit__JcUniqueIdGenerator_0
+//@sel Z_jm__initialize_1
+//@sel Z_jm__setFile_2
+//@sel Z_jm__getNext_0
+//@fld Q_f__lockObject
+//@fld Q_f__logUtil
+//@fld Q_f__newFile
+//@fld Q_f__id
+const X_JcUniqueIdGenerator_f_EXT: u64 = 0
+fn jsd_JcUniqueIdGenerator(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcUniqueIdGenerator] = jsv
+}
+fn jdesc_JcUniqueIdGenerator(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcUniqueIdGenerator] {
+        return K_JcUniqueIdGenerator
+    }
+    jr_desc_new(mut rt, K_JcUniqueIdGenerator, "JcUniqueIdGenerator", "org.allbinary.data.generator", "class", jhas_JcUniqueIdGenerator, jdisp_JcUniqueIdGenerator, jnewi_JcUniqueIdGenerator)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcUniqueIdGenerator, jsup)
+    jr_add_interface_name(mut rt, K_JcUniqueIdGenerator, "JcIdGeneratorInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcUniqueIdGenerator, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcUniqueIdGenerator, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcUniqueIdGenerator, Q_f__newFile, JNULL)
+    jr_add_slot(mut rt, K_JcUniqueIdGenerator, Q_f__id, jI(0))
+    jr_link(mut rt, K_JcUniqueIdGenerator)
+    K_JcUniqueIdGenerator
+}
+fn jss_JcUniqueIdGenerator(mut rt: Rt) {
+    let _ = s_JcUniqueIdGenerator_m_jclinit_0(mut rt)
+}
+fn jnewi_JcUniqueIdGenerator(mut rt: Rt) -> JV {
+    s_JcUniqueIdGenerator_m_jnew_0(mut rt)
+}
+fn jhas_JcUniqueIdGenerator(s: i64) -> bool {
+    match s {
+        Z_jinit__JcUniqueIdGenerator_0 => true
+        Z_jm__initialize_1 => true
+        Z_jm__setFile_2 => true
+        Z_jm__getNext_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcUniqueIdGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcUniqueIdGenerator_0 => i_JcUniqueIdGenerator_m_jinit__JcUniqueIdGenerator_0(mut rt, jthis)
+        Z_jm__initialize_1 => i_JcUniqueIdGenerator_m_jm__initialize_1(mut rt, jthis, a[0])
+        Z_jm__setFile_2 => i_JcUniqueIdGenerator_m_jm__setFile_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getNext_0 => i_JcUniqueIdGenerator_m_jm__getNext_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcUniqueIdGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcUniqueIdGenerator] {
+        rt.ci[K_JcUniqueIdGenerator] = true
+        jt1 = jr_s(mut rt, ".unq")
+        rt.sv[K_JcUniqueIdGenerator][X_JcUniqueIdGenerator_f_EXT] = jt1
+    }
+    JNULL
+}
+fn s_JcUniqueIdGenerator_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcUniqueIdGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcUniqueIdGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcUniqueIdGenerator, false)
+    jdz = i_JcUniqueIdGenerator_m_jinit__JcUniqueIdGenerator_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcUniqueIdGenerator_m_jinit__JcUniqueIdGenerator_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__id, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUniqueIdGenerator_m_jm__initialize_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (v_l__idData, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__newFile)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createNewFile_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcDataOutputStreamFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__newFile)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__getInstanceForAbFile_1, [jt2])
+        if rt.xp {
+            break
+        }
+        v_l__idData = jt3
+        jt1 = jr_send(mut rt, v_l__idData, Z_jm__writeLong_1, [v_l__value])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__IDLOGGING)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__commonStrings = jt1
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_s(mut rt, "initialize")
+                jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUniqueIdGenerator_m_jm__setFile_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__filePathName: JV = a1
+    let v_l__name: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__filePathName)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__newFile, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUniqueIdGenerator_m_jm__getNext_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__idData, v_l__idOutData, v_l__idFile, v_l__idOutFile, v_l__idLong, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__idData = JNULL
+    v_l__idOutData = JNULL
+    jfs1 = 0
+    while true {
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__newFile)
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcAbFileInputStream_m_jm__createFromAbFile_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            v_l__idFile = jt2
+            jt1 = s_JcAbDataInputStream_m_jnew_1(mut rt, v_l__idFile)
+            if rt.xp {
+                break
+            }
+            v_l__idData = jt1
+            jt1 = jr_send(mut rt, v_l__idData, Z_jm__readLong_0, [])
+            if rt.xp {
+                break
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__id, jt1)
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__newFile)
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcAbFileOutputStream_m_jm__createFromAbFile_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            v_l__idOutFile = jt2
+            jt1 = s_JcAbDataOutputStream_m_jnew_1(mut rt, v_l__idOutFile)
+            if rt.xp {
+                break
+            }
+            v_l__idOutData = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__id)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_op_add_l(mut rt, jt1, jI(1))
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, v_l__idOutData, Z_jm__writeLong_1, [jt2])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__id)
+            if rt.xp {
+                break
+            }
+            v_l__idLong = jt1
+            jt1 = jr_send(mut rt, v_l__idLong, Z_jm__toString_0, [])
+            if rt.xp {
+                break
+            }
+            jfr1 = jt1
+            jfs1 = 1
+            jbk = 2
+            break
+            break
+        }
+        if jbk == 2 {
+            jbk = 0
+            break
+        }
+        if rt.xp {
+            jex2 = rt.xv
+            if jr_catch_match(mut rt, jex2, ["JcException"]) {
+                jr_clear(mut rt)
+                v_l__e = jex2
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__IDLOGGING)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt4) {
+                    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    v_l__commonStrings = jt1
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_s(mut rt, "getNext")
+                    jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+                    if rt.xp {
+                        break
+                    }
+                }
+                jfr1 = jr_s(mut rt, "Error")
+                jfs1 = 1
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        break
+    }
+    jfe1 = rt.xp
+    jfv1 = rt.xv
+    jr_clear(mut rt)
+    jt1 = s_JcStreamUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__close_1, [v_l__idData])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStreamUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__close_1, [v_l__idOutData])
+    if rt.xp {
+        return JNULL
+    }
+    if jfe1 {
+        jr_rethrow(mut rt, jfv1)
+        return JNULL
+    }
+    if jfs1 == 1 {
+        return jfr1
+    }
+    JNULL
+}
+

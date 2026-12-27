@@ -1,0 +1,810 @@
+// Generated Code Do Not Modify
+
+//@class JcPathParser class
+//@sel Z_jinit__JcPathParser_0
+fn jsd_JcPathParser(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcPathParser] = jsv
+}
+fn jdesc_JcPathParser(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPathParser] {
+        return K_JcPathParser
+    }
+    jr_desc_new(mut rt, K_JcPathParser, "JcPathParser", "org.allbinary.animation", "class", jhas_JcPathParser, jdisp_JcPathParser, jnewi_JcPathParser)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPathParser, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcPathParser)
+    K_JcPathParser
+}
+fn jss_JcPathParser(mut rt: Rt) {
+    let _ = s_JcPathParser_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPathParser(mut rt: Rt) -> JV {
+    s_JcPathParser_m_jnew_0(mut rt)
+}
+fn jhas_JcPathParser(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPathParser_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcPathParser(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPathParser_0 => i_JcPathParser_m_jinit__JcPathParser_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPathParser_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcPathParser] {
+        rt.ci[K_JcPathParser] = true
+    }
+    JNULL
+}
+fn s_JcPathParser_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPathParser_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPathParser_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPathParser, false)
+    jdz = i_JcPathParser_m_jinit__JcPathParser_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPathParser_m_jinit__JcPathParser_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPathParser_m_jm__tokenize_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__d: JV = a1
+    let (v_l__tokens, v_l__sb, v_l__i, v_l__c, v_l__res, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jdz = s_JcPathParser_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__tokens = jt1
+    jt1 = s_JcStringBuffer_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__sb = jt1
+    v_l__i = jI(0)
+    while true {
+        jt1 = v_l__i
+        jt2 = jr_send(mut rt, v_l__d, Z_jm__length_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__d, Z_jm__charAt_1, [v_l__i])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__c = jt1
+        if ((((jr_jeq(mut rt, v_l__c, jI(32)) || jr_jeq(mut rt, v_l__c, jI(44))) || jr_jeq(mut rt, v_l__c, jI(9))) || jr_jeq(mut rt, v_l__c, jI(10))) || jr_jeq(mut rt, v_l__c, jI(13))) {
+            jt1 = jr_send(mut rt, v_l__sb, Z_jm__length_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_gt(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__sb, Z_jm__toString_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__tokens, Z_jm__add_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_send(mut rt, v_l__sb, Z_jm__setLength_1, [jI(0)])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        } else if (((((((((jr_jeq(mut rt, v_l__c, jI(77)) || jr_jeq(mut rt, v_l__c, jI(109))) || jr_jeq(mut rt, v_l__c, jI(76))) || jr_jeq(mut rt, v_l__c, jI(108))) || jr_jeq(mut rt, v_l__c, jI(86))) || jr_jeq(mut rt, v_l__c, jI(118))) || jr_jeq(mut rt, v_l__c, jI(67))) || jr_jeq(mut rt, v_l__c, jI(99))) || jr_jeq(mut rt, v_l__c, jI(90))) || jr_jeq(mut rt, v_l__c, jI(122))) {
+            jt1 = jr_send(mut rt, v_l__sb, Z_jm__length_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_gt(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__sb, Z_jm__toString_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__tokens, Z_jm__add_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_send(mut rt, v_l__sb, Z_jm__setLength_1, [jI(0)])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_chs(mut rt, v_l__c)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__tokens, Z_jm__add_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_chs(mut rt, v_l__c)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__sb, Z_jm__append_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__sb, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__sb, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__tokens, Z_jm__add_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__tokens, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__res = jt2
+    jt1 = jr_send(mut rt, v_l__tokens, Z_jm__toArrayType_1, [v_l__res])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__res
+    JNULL
+}
+fn s_JcPathParser_m_jm__parsePath_4(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__d: JV = a1
+    let v_l__outX: JV = a2
+    let v_l__outY: JV = a3
+    let v_l__maxPoints: JV = a4
+    let (v_l__tokens, v_l__count, v_l__fixedPoint, v_l__curX, v_l__curY, v_l__startX, v_l__startY, v_l__idx, v_l__tok, v_l__cmd, v_l__x, v_l__y, v_l__x1, v_l__y1, v_l__x2, v_l__y2, v_l__x3, v_l__y3, jt1, jt2, jt3, jt4, jt5, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
+    jdz = s_JcPathParser_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPathParser_m_jm__tokenize_1(mut rt, v_l__d)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__tokens = jt1
+    jt1 = jr_arr(mut rt, [jI(0)])
+    v_l__count = jt1
+    jt1 = s_JcFixedPoint_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fixedPoint = jt1
+    v_l__curX = jI(0)
+    v_l__curY = jI(0)
+    v_l__startX = jI(0)
+    v_l__startY = jI(0)
+    v_l__idx = jI(0)
+    while true {
+        jt1 = v_l__idx
+        jt2 = jr_alen(mut rt, v_l__tokens)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = v_l__idx
+        v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__tok = jt2
+        jt1 = jr_send(mut rt, v_l__tok, Z_jm__charAt_1, [jI(0)])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__cmd = jt1
+        if (jr_jeq(mut rt, v_l__cmd, jI(77)) || jr_jeq(mut rt, v_l__cmd, jI(109))) {
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt4
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt4
+            if jr_jeq(mut rt, v_l__cmd, jI(109)) {
+                jt1 = jr_op_add_i(mut rt, v_l__x, v_l__curX)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__x = jt1
+                jt1 = jr_op_add_i(mut rt, v_l__y, v_l__curY)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__y = jt1
+            }
+            v_l__curX = v_l__x
+            v_l__curY = v_l__y
+            v_l__startX = v_l__x
+            v_l__startY = v_l__y
+            jt1 = jr_aget(mut rt, v_l__count, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__outX, jt1, v_l__curX)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_aget(mut rt, v_l__count, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__outY, jt1, v_l__curY)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_ainc(mut rt, v_l__count, jI(0), 'i', jI(1), false)
+            if rt.xp {
+                return JNULL
+            }
+        } else if (jr_jeq(mut rt, v_l__cmd, jI(76)) || jr_jeq(mut rt, v_l__cmd, jI(108))) {
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt4
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt4
+            if jr_jeq(mut rt, v_l__cmd, jI(108)) {
+                jt1 = jr_op_add_i(mut rt, v_l__x, v_l__curX)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__x = jt1
+                jt1 = jr_op_add_i(mut rt, v_l__y, v_l__curY)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__y = jt1
+            }
+            v_l__curX = v_l__x
+            v_l__curY = v_l__y
+            jt1 = jr_aget(mut rt, v_l__count, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__outX, jt1, v_l__curX)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_aget(mut rt, v_l__count, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__outY, jt1, v_l__curY)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_ainc(mut rt, v_l__count, jI(0), 'i', jI(1), false)
+            if rt.xp {
+                return JNULL
+            }
+        } else if (jr_jeq(mut rt, v_l__cmd, jI(86)) || jr_jeq(mut rt, v_l__cmd, jI(118))) {
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt4
+            if jr_jeq(mut rt, v_l__cmd, jI(118)) {
+                jt1 = jr_op_add_i(mut rt, v_l__y, v_l__curY)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__y = jt1
+            }
+            v_l__curY = v_l__y
+            jt1 = jr_aget(mut rt, v_l__count, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__outX, jt1, v_l__curX)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_aget(mut rt, v_l__count, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__outY, jt1, v_l__curY)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_ainc(mut rt, v_l__count, jI(0), 'i', jI(1), false)
+            if rt.xp {
+                return JNULL
+            }
+        } else if (jr_jeq(mut rt, v_l__cmd, jI(67)) || jr_jeq(mut rt, v_l__cmd, jI(99))) {
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x1 = jt4
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y1 = jt4
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x2 = jt4
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y2 = jt4
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x3 = jt4
+            jt1 = v_l__idx
+            v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y3 = jt4
+            if jr_jeq(mut rt, v_l__cmd, jI(99)) {
+                jt1 = jr_op_add_i(mut rt, v_l__x1, v_l__curX)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__x1 = jt1
+                jt1 = jr_op_add_i(mut rt, v_l__y1, v_l__curY)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__y1 = jt1
+                jt1 = jr_op_add_i(mut rt, v_l__x2, v_l__curX)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__x2 = jt1
+                jt1 = jr_op_add_i(mut rt, v_l__y2, v_l__curY)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__y2 = jt1
+                jt1 = jr_op_add_i(mut rt, v_l__x3, v_l__curX)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__x3 = jt1
+                jt1 = jr_op_add_i(mut rt, v_l__y3, v_l__curY)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__y3 = jt1
+            }
+            jt1 = s_JcPGUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__flattenCubicBezier_12, [v_l__curX, v_l__curY, v_l__x1, v_l__y1, v_l__x2, v_l__y2, v_l__x3, v_l__y3, v_l__outX, v_l__outY, v_l__count, v_l__maxPoints])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__curX = v_l__x3
+            v_l__curY = v_l__y3
+        } else if (jr_jeq(mut rt, v_l__cmd, jI(90)) || jr_jeq(mut rt, v_l__cmd, jI(122))) {
+            v_l__curX = v_l__startX
+            v_l__curY = v_l__startY
+            jt1 = jr_aget(mut rt, v_l__count, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__outX, jt1, v_l__curX)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_aget(mut rt, v_l__count, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__outY, jt1, v_l__curY)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_ainc(mut rt, v_l__count, jI(0), 'i', jI(1), false)
+            if rt.xp {
+                return JNULL
+            }
+        }
+        while true {
+            jt1 = v_l__idx
+            jt2 = jr_alen(mut rt, v_l__tokens)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jb2 = jb1
+            if jb2 {
+                jt3 = v_l__idx
+                jt4 = jr_aget(mut rt, v_l__tokens, jt3)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = s_JcPathParser_m_jm__isCommand_1(mut rt, jt4)
+                if rt.xp {
+                    return JNULL
+                }
+                jb2 = !(jr_tb(mut rt, jt5))
+            }
+            if !(jb2) {
+                break
+            }
+            if (((jr_jeq(mut rt, v_l__cmd, jI(77)) || jr_jeq(mut rt, v_l__cmd, jI(109))) || jr_jeq(mut rt, v_l__cmd, jI(76))) || jr_jeq(mut rt, v_l__cmd, jI(108))) {
+                jt1 = v_l__idx
+                v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__x = jt4
+                jt1 = v_l__idx
+                v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__y = jt4
+                if (jr_jeq(mut rt, v_l__cmd, jI(109)) || jr_jeq(mut rt, v_l__cmd, jI(108))) {
+                    jt1 = jr_op_add_i(mut rt, v_l__x, v_l__curX)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__x = jt1
+                    jt1 = jr_op_add_i(mut rt, v_l__y, v_l__curY)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__y = jt1
+                }
+                v_l__curX = v_l__x
+                v_l__curY = v_l__y
+                jt1 = jr_aget(mut rt, v_l__count, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, v_l__outX, jt1, v_l__curX)
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_aget(mut rt, v_l__count, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, v_l__outY, jt1, v_l__curY)
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_ainc(mut rt, v_l__count, jI(0), 'i', jI(1), false)
+                if rt.xp {
+                    return JNULL
+                }
+            } else if (jr_jeq(mut rt, v_l__cmd, jI(86)) || jr_jeq(mut rt, v_l__cmd, jI(118))) {
+                jt1 = v_l__idx
+                v_l__idx = jr_inc(mut rt, jt1, 'i', jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, v_l__tokens, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = s_JcDouble_m_jm__parseDouble_1(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toFixed_1, [jt3])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__y = jt4
+                if jr_jeq(mut rt, v_l__cmd, jI(118)) {
+                    jt1 = jr_op_add_i(mut rt, v_l__y, v_l__curY)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__y = jt1
+                }
+                v_l__curY = v_l__y
+                jt1 = jr_aget(mut rt, v_l__count, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, v_l__outX, jt1, v_l__curX)
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_aget(mut rt, v_l__count, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, v_l__outY, jt1, v_l__curY)
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_ainc(mut rt, v_l__count, jI(0), 'i', jI(1), false)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    jt1 = jr_aget(mut rt, v_l__count, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcPathParser_m_jm__isCommand_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__tok: JV = a1
+    let (v_l__c, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, false, 0, JNULL)
+    jdz = s_JcPathParser_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__tok, Z_jm__charAt_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__c = jt1
+    jt1 = jr_s(mut rt, "MmLlVvCcZz")
+    jt2 = jr_sendh(mut rt, "jm_indexOf", "C", jt1, Z_jm__indexOf_1, [v_l__c])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, jt2, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    return jB(jb1)
+    JNULL
+}
+

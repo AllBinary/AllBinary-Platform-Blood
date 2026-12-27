@@ -1,0 +1,249 @@
+// Generated Code Do Not Modify
+
+//@class JcMineLayer class
+//@sel Z_jinit__JcMineLayer_1
+//@sel Z_jm__initXYZ_3
+//@sel Z_jm__damage_2
+//@sel Z_jm__getDamage_1
+//@sel Z_jm__setDestroyed_1
+//@fld Q_f__viewPositionEventHandler
+const X_JcMineLayer_f_NAME: u64 = 0
+fn jsd_JcMineLayer(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcMineLayer] = jsv
+}
+fn jdesc_JcMineLayer(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcMineLayer] {
+        return K_JcMineLayer
+    }
+    jr_desc_new(mut rt, K_JcMineLayer, "JcMineLayer", "org.allbinary.game.ag.layer.weapon.mine", "class", jhas_JcMineLayer, jdisp_JcMineLayer, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcSimpleWeaponLayer(mut rt)
+    jr_set_super(mut rt, K_JcMineLayer, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcMineLayer, Q_f__viewPositionEventHandler, JNULL)
+    jr_link(mut rt, K_JcMineLayer)
+    K_JcMineLayer
+}
+fn jss_JcMineLayer(mut rt: Rt) {
+    let _ = s_JcMineLayer_m_jclinit_0(mut rt)
+}
+fn jhas_JcMineLayer(s: i64) -> bool {
+    match s {
+        Z_jinit__JcMineLayer_1 => true
+        Z_jm__initXYZ_3 => true
+        Z_jm__damage_2 => true
+        Z_jm__getDamage_1 => true
+        Z_jm__setDestroyed_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcMineLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcMineLayer_1 => i_JcMineLayer_m_jinit__JcMineLayer_1(mut rt, jthis, a[0])
+        Z_jm__initXYZ_3 => i_JcMineLayer_m_jm__initXYZ_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__damage_2 => i_JcMineLayer_m_jm__damage_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getDamage_1 => i_JcMineLayer_m_jm__getDamage_1(mut rt, jthis, a[0])
+        Z_jm__setDestroyed_1 => i_JcMineLayer_m_jm__setDestroyed_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcMineLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcMineLayer] {
+        rt.ci[K_JcMineLayer] = true
+        jt1 = s_JcSimpleWeaponLayer_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "MineLayer")
+        rt.sv[K_JcMineLayer][X_JcMineLayer_f_NAME] = jt1
+    }
+    JNULL
+}
+fn s_JcMineLayer_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__viewPosition: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcMineLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcMineLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcMineLayer, false)
+    jdz = i_JcMineLayer_m_jinit__JcMineLayer_1(mut rt, jt1, v_l__viewPosition)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMineLayer_m_jinit__JcMineLayer_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__viewPosition: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcMineLayer][X_JcMineLayer_f_NAME]
+    jss_JcRemoteInfo(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcRemoteInfo][X_JcRemoteInfo_f_REMOTE__INFO]
+    jt3 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcNoMovementFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt4, Z_jm__getMovmentInstance_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = s_JcMineWeaponResources_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_getf(mut rt, jt7, Q_f__RESOURCE)
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, jt6, Z_jm__get_1, [jt8])
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_send(mut rt, jt9, Z_jm__getInstance_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = s_JcSimpleWeaponLayer_m_jm__createDestroyed_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = s_JcPointFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = jr_getf(mut rt, jt12, Q_f__ZERO__ZERO)
+    if rt.xp {
+        return JNULL
+    }
+    jt14 = s_JcRectangle_m_jnew_3(mut rt, jt13, jI(10), jI(10))
+    if rt.xp {
+        return JNULL
+    }
+    jt15 = i_JcSimpleWeaponLayer_m_jinit__JcSimpleWeaponLayer_8(mut rt, jthis, jt1, jt2, jt3, jt5, jt10, jt11, jt14, v_l__viewPosition)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcViewPositionEventHandler_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__viewPositionEventHandler, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMineLayer_m_jm__initXYZ_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__x: JV = a1
+    let v_l__y: JV = a2
+    let v_l__z: JV = a3
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_op_add_i(mut rt, v_l__x, jI(5))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, v_l__y, jI(5))
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__setPosition_3, [jt1, jt2, v_l__z])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__viewPositionEventHandler)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__addListener_1, [jthis])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSecondaryPlayerQueueFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcDropWeaponSound_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMineLayer_m_jm__damage_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__damage: JV = a1
+    let v_l__damageType: JV = a2
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getInitDamage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__totalDamage, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcMineLayer_m_jm__getDamage_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__damageType: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcSimpleWeaponLayer, Z_jm__getDamage_1, [v_l__damageType])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getInitDamage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcMineLayer_m_jm__setDestroyed_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__destroyed: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcSimpleWeaponLayer, Z_jm__setDestroyed_1, [v_l__destroyed])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__isDestroyed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__viewPositionEventHandler)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__removeListener_1, [jthis])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

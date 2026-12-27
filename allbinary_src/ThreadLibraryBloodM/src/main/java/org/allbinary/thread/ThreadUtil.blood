@@ -1,0 +1,162 @@
+// Generated Code Do Not Modify
+
+//@class JcThreadUtil class
+//@sel Z_jinit__JcThreadUtil_0
+//@sel Z_jm__isRunning_1
+//@sel Z_jm__join_1
+//@fld Q_f__logUtil
+//@fld Q_f__JOIN
+const X_JcThreadUtil_f_instance: u64 = 0
+fn jsd_JcThreadUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcThreadUtil] = jsv
+}
+fn jdesc_JcThreadUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcThreadUtil] {
+        return K_JcThreadUtil
+    }
+    jr_desc_new(mut rt, K_JcThreadUtil, "JcThreadUtil", "org.allbinary.thread", "class", jhas_JcThreadUtil, jdisp_JcThreadUtil, jnewi_JcThreadUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcThreadUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcThreadUtil, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcThreadUtil, Q_f__JOIN, JNULL)
+    jr_link(mut rt, K_JcThreadUtil)
+    K_JcThreadUtil
+}
+fn jss_JcThreadUtil(mut rt: Rt) {
+    let _ = s_JcThreadUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcThreadUtil(mut rt: Rt) -> JV {
+    s_JcThreadUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcThreadUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcThreadUtil_0 => true
+        Z_jm__isRunning_1 => true
+        Z_jm__join_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcThreadUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcThreadUtil_0 => i_JcThreadUtil_m_jinit__JcThreadUtil_0(mut rt, jthis)
+        Z_jm__isRunning_1 => i_JcThreadUtil_m_jm__isRunning_1(mut rt, jthis, a[0])
+        Z_jm__join_1 => i_JcThreadUtil_m_jm__join_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcThreadUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcThreadUtil] {
+        rt.ci[K_JcThreadUtil] = true
+        jt1 = s_JcThreadUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcThreadUtil][X_JcThreadUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcThreadUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcThreadUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcThreadUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcThreadUtil, false)
+    jdz = i_JcThreadUtil_m_jinit__JcThreadUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcThreadUtil_m_jinit__JcThreadUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "join")
+    jdz = jr_setf(mut rt, jthis, Q_f__JOIN, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcThreadUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcThreadUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcThreadUtil][X_JcThreadUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcThreadUtil_m_jm__isRunning_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__thread: JV = a1
+    let (jt1, jb1, jbk, jdz): (JV, bool, i64, JV) = (JNULL, false, 0, JNULL)
+    jb1 = !jr_jeq(mut rt, v_l__thread, JNULL)
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__thread, Z_jm__isAlive_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_tb(mut rt, jt1)
+    }
+    if jb1 {
+        return jB(true)
+    } else {
+        return jB(false)
+    }
+    JNULL
+}
+fn i_JcThreadUtil_m_jm__join_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__thread: JV = a1
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcThreadUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isRunning_1, [v_l__thread])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Waiting for Thread To Join/End")
+        jt3 = jr_getf(mut rt, jthis, Q_f__JOIN)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__thread, Z_jm__join_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

@@ -1,0 +1,1407 @@
+// Generated Code Do Not Modify
+
+//@class JcCategoryRequestHelper class
+//@sel Z_jinit__JcCategoryRequestHelper_2
+//@sel Z_jm__getXmlData_0
+//@sel Z_jm__setCategoryLoader_1
+//@sel Z_jm__insert_0
+//@sel Z_jm__delete_0
+//@sel Z_jm__viewCategory_0
+//@sel Z_jm__viewCategories_0
+//@sel Z_jm__update_0
+//@fld Q_f__logUtil
+//@fld Q_f__pageContext
+//@fld Q_f__hashMap
+//@fld Q_f__request
+//@fld Q_f__categoryLoaderInterface
+//@fld Q_f__categoryInterface
+//@fld Q_f__childCategoryInterface
+//@fld Q_f__transformInfoInterface
+const X_JcCategoryRequestHelper_f_categoryRequest: u64 = 0
+fn jsd_JcCategoryRequestHelper(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcCategoryRequestHelper] = jsv
+}
+fn jdesc_JcCategoryRequestHelper(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCategoryRequestHelper] {
+        return K_JcCategoryRequestHelper
+    }
+    jr_desc_new(mut rt, K_JcCategoryRequestHelper, "JcCategoryRequestHelper", "admin.taghelpers", "class", jhas_JcCategoryRequestHelper, jdisp_JcCategoryRequestHelper, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcModifyTable(mut rt)
+    jr_set_super(mut rt, K_JcCategoryRequestHelper, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCategoryRequestHelper, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcCategoryRequestHelper, Q_f__pageContext, JNULL)
+    jr_add_slot(mut rt, K_JcCategoryRequestHelper, Q_f__hashMap, JNULL)
+    jr_add_slot(mut rt, K_JcCategoryRequestHelper, Q_f__request, JNULL)
+    jr_add_slot(mut rt, K_JcCategoryRequestHelper, Q_f__categoryLoaderInterface, JNULL)
+    jr_add_slot(mut rt, K_JcCategoryRequestHelper, Q_f__categoryInterface, JNULL)
+    jr_add_slot(mut rt, K_JcCategoryRequestHelper, Q_f__childCategoryInterface, JNULL)
+    jr_add_slot(mut rt, K_JcCategoryRequestHelper, Q_f__transformInfoInterface, JNULL)
+    jr_link(mut rt, K_JcCategoryRequestHelper)
+    K_JcCategoryRequestHelper
+}
+fn jss_JcCategoryRequestHelper(mut rt: Rt) {
+    let _ = s_JcCategoryRequestHelper_m_jclinit_0(mut rt)
+}
+fn jhas_JcCategoryRequestHelper(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCategoryRequestHelper_2 => true
+        Z_jm__getXmlData_0 => true
+        Z_jm__setCategoryLoader_1 => true
+        Z_jm__insert_0 => true
+        Z_jm__delete_0 => true
+        Z_jm__viewCategory_0 => true
+        Z_jm__viewCategories_0 => true
+        Z_jm__update_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcCategoryRequestHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCategoryRequestHelper_2 => i_JcCategoryRequestHelper_m_jinit__JcCategoryRequestHelper_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getXmlData_0 => i_JcCategoryRequestHelper_m_jm__getXmlData_0(mut rt, jthis)
+        Z_jm__setCategoryLoader_1 => i_JcCategoryRequestHelper_m_jm__setCategoryLoader_1(mut rt, jthis, a[0])
+        Z_jm__insert_0 => i_JcCategoryRequestHelper_m_jm__insert_0(mut rt, jthis)
+        Z_jm__delete_0 => i_JcCategoryRequestHelper_m_jm__delete_0(mut rt, jthis)
+        Z_jm__viewCategory_0 => i_JcCategoryRequestHelper_m_jm__viewCategory_0(mut rt, jthis)
+        Z_jm__viewCategories_0 => i_JcCategoryRequestHelper_m_jm__viewCategories_0(mut rt, jthis)
+        Z_jm__update_0 => i_JcCategoryRequestHelper_m_jm__update_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCategoryRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcCategoryRequestHelper] {
+        rt.ci[K_JcCategoryRequestHelper] = true
+        jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "<")
+        jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = s_JcCategoryData_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__REQUEST)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt3, Z_jm__append_1, [jt5])
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_s(mut rt, ">")
+        jt8 = jr_send(mut rt, jt6, Z_jm__append_1, [jt7])
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcCategoryRequestHelper][X_JcCategoryRequestHelper_f_categoryRequest] = jt9
+    }
+    JNULL
+}
+fn s_JcCategoryRequestHelper_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let v_l__pageContext: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCategoryRequestHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCategoryRequestHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCategoryRequestHelper, false)
+    jdz = i_JcCategoryRequestHelper_m_jinit__JcCategoryRequestHelper_2(mut rt, jt1, v_l__hashMap, v_l__pageContext)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCategoryRequestHelper_m_jinit__JcCategoryRequestHelper_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let v_l__pageContext: JV = a2
+    let (v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = i_JcModifyTable_m_jinit__JcModifyTable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    while true {
+        jt1 = jr_send(mut rt, v_l__pageContext, Z_jm__getRequest_0, [])
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__request, jt1)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__pageContext, v_l__pageContext)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__hashMap, v_l__hashMap)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getXmlData_0, [])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__TAGHELPERERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "CategoryRequestHelper()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCategoryRequestHelper_m_jm__getXmlData_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__map, v_l__categoryData, v_l__keys, v_l__keyArray, v_l__size, v_l__xmlRequest, v_l__index, v_l__document, v_l__requestNode, v_l__parentCategoryNode, v_l__categoryNode, v_l__childCategoryNode, v_l__e, jt1, jt2, jt3, jt4, jt5, jb1, jb2, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__request)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getParameterMap_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__map = jt2
+        jt1 = s_JcCategoryData_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__categoryData = jt1
+        jt1 = jr_send(mut rt, v_l__map, Z_jm__keySet_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__keys = jt1
+        jt1 = jr_send(mut rt, v_l__keys, Z_jm__toArray_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__keyArray = jt1
+        jt1 = jr_alen(mut rt, v_l__keyArray)
+        if rt.xp {
+            break
+        }
+        v_l__size = jt1
+        jb1 = jr_gt(mut rt, v_l__size, jI(0))
+        if rt.xp {
+            break
+        }
+        if jb1 {
+            jt1 = jr_aget(mut rt, v_l__keyArray, jI(0))
+            if rt.xp {
+                break
+            }
+            v_l__xmlRequest = jt1
+            v_l__index = jI(1)
+            while true {
+                jb1 = jr_lt(mut rt, v_l__index, v_l__size)
+                if rt.xp {
+                    break
+                }
+                jb2 = jb1
+                if jb2 {
+                    jt1 = rt.sv[K_JcCategoryRequestHelper][X_JcCategoryRequestHelper_f_categoryRequest]
+                    jt2 = jr_send(mut rt, v_l__xmlRequest, Z_jm__startsWith_1, [jt1])
+                    if rt.xp {
+                        break
+                    }
+                    jb2 = !(jr_tb(mut rt, jt2))
+                }
+                if !(jb2) {
+                    break
+                }
+                jt1 = jr_aget(mut rt, v_l__keyArray, v_l__index)
+                if rt.xp {
+                    break
+                }
+                v_l__xmlRequest = jt1
+                jt1 = rt.sv[K_JcCategoryRequestHelper][X_JcCategoryRequestHelper_f_categoryRequest]
+                jt2 = jr_send(mut rt, v_l__xmlRequest, Z_jm__startsWith_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt2) {
+                    break
+                }
+            }
+            if rt.xp {
+                break
+            }
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__TAGHELPER)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_s(mut rt, "getXmlData()")
+                jt3 = jr_send(mut rt, jt1, Z_jm__putF_3, [v_l__xmlRequest, jthis, jt2])
+                if rt.xp {
+                    break
+                }
+            }
+            jt1 = s_JcDomDocumentHelper_m_jm__create_1(mut rt, v_l__xmlRequest)
+            if rt.xp {
+                break
+            }
+            v_l__document = jt1
+            jt1 = jr_getf(mut rt, v_l__categoryData, Q_f__REQUEST)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__document, Z_jm__getChildNodes_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__requestNode = jt3
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__TAGHELPER)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    break
+                }
+                jt2 = s_JcXmlDocumentHelper_m_jm__toString_1(mut rt, v_l__document)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_s(mut rt, "getXmlData()")
+                jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                if rt.xp {
+                    break
+                }
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__setCategoryLoader_1, [v_l__requestNode])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, v_l__categoryData, Q_f__PARENT)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__requestNode, Z_jm__getChildNodes_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__parentCategoryNode = jt3
+            jt1 = jr_getf(mut rt, v_l__categoryData, Q_f__NAME)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__parentCategoryNode, Z_jm__getChildNodes_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__categoryNode = jt3
+            jt1 = jr_getf(mut rt, jthis, Q_f__transformInfoInterface)
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcStoreCategoryFactory_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, jt2, Z_jm__getRootInstanceFromNode_1, [v_l__categoryNode])
+            if rt.xp {
+                break
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__categoryInterface, jt3)
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__categoryLoaderInterface)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__categoryInterface)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
+            if rt.xp {
+                break
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__categoryInterface, jt3)
+            if rt.xp {
+                break
+            }
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__TAGHELPER)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__categoryInterface)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, jt1, Z_jm__log_0, [])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_s(mut rt, "Loaded Parent Category")
+                jt3 = jr_s(mut rt, "getXmlData()")
+                jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                if rt.xp {
+                    break
+                }
+            }
+            jt1 = jr_getf(mut rt, v_l__categoryData, Q_f__NAME)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__requestNode, Z_jm__getChildNodes_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = s_JcDomSearchHelper_m_jm__getNodeNoThrow_2(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__childCategoryNode = jt3
+            if !jr_jeq(mut rt, v_l__childCategoryNode, JNULL) {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__TAGHELPER)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt4) {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_s(mut rt, "Loading Child Category")
+                    jt3 = jr_s(mut rt, "getXmlData()")
+                    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                    if rt.xp {
+                        break
+                    }
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__transformInfoInterface)
+                if rt.xp {
+                    break
+                }
+                jt2 = s_JcStoreCategoryFactory_m_jnew_1(mut rt, jt1)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, jt2, Z_jm__getInstance_1, [v_l__childCategoryNode])
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__childCategoryInterface, jt3)
+                if rt.xp {
+                    break
+                }
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__TAGHELPER)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt4) {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__childCategoryInterface)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, jt1, Z_jm__log_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_s(mut rt, "Loaded Child Category")
+                    jt3 = jr_s(mut rt, "getXmlData()")
+                    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                    if rt.xp {
+                        break
+                    }
+                }
+            } else {
+                jt1 = jr_getf(mut rt, jthis, Q_f__categoryInterface)
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__childCategoryInterface, jt1)
+                if rt.xp {
+                    break
+                }
+            }
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__TAGHELPERERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "getXmlData()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCategoryRequestHelper_m_jm__setCategoryLoader_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__requestNode: JV = a1
+    let (v_l__storeNameNode, v_l__storeName, v_l__storeFrontInterface, v_l__storeCategoryFactory, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStoreFrontData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__requestNode, Z_jm__getChildNodes_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__storeNameNode = jt4
+    if !jr_jeq(mut rt, v_l__storeNameNode, JNULL) {
+        jt1 = s_JcDomNodeHelper_m_jm__getTextNodeValue_1(mut rt, v_l__storeNameNode)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__storeName = jt1
+        if !jr_jeq(mut rt, v_l__storeName, JNULL) {
+            jt1 = s_JcStoreFrontFactory_m_jm__getInstance_1(mut rt, v_l__storeName)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__storeFrontInterface = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__hashMap)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcTransformInfoBasic_m_jnew_3(mut rt, v_l__storeFrontInterface, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__transformInfoInterface, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__transformInfoInterface)
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt1, JNULL) {
+                jt1 = jr_s(mut rt, "TransformInfo null")
+                jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jr_throw(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__transformInfoInterface)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcStoreCategoryFactory_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__storeCategoryFactory = jt2
+            jt1 = s_JcCategoryLoaderFactory_m_jm__getInstance_1(mut rt, v_l__storeCategoryFactory)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__categoryLoaderInterface, jt1)
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_s(mut rt, "Store Name Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__storeName)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = s_JcException_m_jnew_1(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt5)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcCategoryRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__success, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        v_l__success = jr_s(mut rt, "Successfully Added the following to the Category table")
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGS)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "inserting")
+            jt3 = jr_s(mut rt, "insert()")
+            jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__categoryLoaderInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__categoryInterface)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__childCategoryInterface)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__insert_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGS)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "insert()")
+            jt3 = jr_send(mut rt, jt1, Z_jm__putF_3, [v_l__success, jthis, jt2])
+            if rt.xp {
+                break
+            }
+        }
+        return v_l__success
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to add item to Category")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "insert()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCategoryRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__success, v_l__e, v_l__error, v_l__e2, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jbk, jdz, jex1, jex2): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL, JNULL)
+    while true {
+        jt1 = jr_s(mut rt, "Successfully Removed ")
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcCategoryData_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__NAME)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            break
+        }
+        jt6 = jr_cat(mut rt, jt2, jt5)
+        if rt.xp {
+            break
+        }
+        jt7 = jr_str(mut rt, jt6)
+        if rt.xp {
+            break
+        }
+        jt8 = jr_s(mut rt, "=")
+        jt9 = jr_str(mut rt, jt8)
+        if rt.xp {
+            break
+        }
+        jt10 = jr_cat(mut rt, jt7, jt9)
+        if rt.xp {
+            break
+        }
+        jt11 = jr_str(mut rt, jt10)
+        if rt.xp {
+            break
+        }
+        jt12 = jr_getf(mut rt, jthis, Q_f__childCategoryInterface)
+        if rt.xp {
+            break
+        }
+        jt13 = jr_send(mut rt, jt12, Z_jm__getPath_0, [])
+        if rt.xp {
+            break
+        }
+        jt14 = jr_str(mut rt, jt13)
+        if rt.xp {
+            break
+        }
+        jt15 = jr_cat(mut rt, jt11, jt14)
+        if rt.xp {
+            break
+        }
+        v_l__success = jt15
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGS)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "Deleting")
+            jt3 = jr_s(mut rt, "delete()")
+            jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__categoryLoaderInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__categoryInterface)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__childCategoryInterface)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__delete_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGS)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "delete()")
+            jt3 = jr_send(mut rt, jt1, Z_jm__putF_3, [v_l__success, jthis, jt2])
+            if rt.xp {
+                break
+            }
+        }
+        return v_l__success
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            while true {
+                jt1 = jr_s(mut rt, "Failed to remove category: ")
+                jt2 = jr_str(mut rt, jt1)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jthis, Q_f__childCategoryInterface)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt3, Z_jm__getPath_0, [])
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_str(mut rt, jt4)
+                if rt.xp {
+                    break
+                }
+                jt6 = jr_cat(mut rt, jt2, jt5)
+                if rt.xp {
+                    break
+                }
+                v_l__error = jt6
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt4) {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                    if rt.xp {
+                        break
+                    }
+                    jt4 = jr_s(mut rt, "delete()")
+                    jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                    if rt.xp {
+                        break
+                    }
+                }
+                return v_l__error
+                break
+            }
+            if rt.xp {
+                jex2 = rt.xv
+                if jr_catch_match(mut rt, jex2, ["JcException"]) {
+                    jr_clear(mut rt)
+                    v_l__e2 = jex2
+                    v_l__error = jr_s(mut rt, "Failed to remove category and show the path of the failed category")
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    if jr_tb(mut rt, jt4) {
+                        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt4 = jr_s(mut rt, "delete()")
+                        jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e2])
+                        if rt.xp {
+                            return JNULL
+                        }
+                    }
+                    return v_l__error
+                }
+            }
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCategoryRequestHelper_m_jm__viewCategory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__document, v_l__xmlString, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__childCategoryInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcCategoryComponent_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__toXmlDoc_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__document = jt3
+        jt1 = s_JcXmlDocumentHelper_m_jm__toString_1(mut rt, v_l__document)
+        if rt.xp {
+            break
+        }
+        v_l__xmlString = jt1
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGS)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "viewCategory()")
+            jt3 = jr_send(mut rt, jt1, Z_jm__putF_3, [v_l__xmlString, jthis, jt2])
+            if rt.xp {
+                break
+            }
+        }
+        return v_l__xmlString
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to get Category")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "viewCategory()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCategoryRequestHelper_m_jm__viewCategories_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__success, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+        if rt.xp {
+            break
+        }
+        v_l__success = jt2
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGS)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "viewCategories()")
+            jt3 = jr_send(mut rt, jt1, Z_jm__putF_3, [v_l__success, jthis, jt2])
+            if rt.xp {
+                break
+            }
+        }
+        return v_l__success
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to view Categories table")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "viewCategories()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCategoryRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__success, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        v_l__success = jr_s(mut rt, "New Item Successfully added")
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGS)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "update()")
+            jt3 = jr_send(mut rt, jt1, Z_jm__putF_3, [v_l__success, jthis, jt2])
+            if rt.xp {
+                break
+            }
+        }
+        return v_l__success
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to add Item")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "update()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

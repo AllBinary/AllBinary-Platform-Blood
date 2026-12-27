@@ -1,0 +1,254 @@
+// Generated Code Do Not Modify
+
+//@class JcStoreFrontView class
+//@sel Z_jinit__JcStoreFrontView_1
+//@sel Z_jm__toXmlNode_1
+//@fld Q_f__logUtil
+//@fld Q_f__storeFrontInterface
+fn jsd_JcStoreFrontView(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcStoreFrontView] = jsv
+}
+fn jdesc_JcStoreFrontView(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcStoreFrontView] {
+        return K_JcStoreFrontView
+    }
+    jr_desc_new(mut rt, K_JcStoreFrontView, "JcStoreFrontView", "org.allbinary.business.context.modules.storefront", "class", jhas_JcStoreFrontView, jdisp_JcStoreFrontView, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcStoreFrontView, jsup)
+    jr_add_interface_name(mut rt, K_JcStoreFrontView, "JcDomNodeInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcStoreFrontView, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcStoreFrontView, Q_f__storeFrontInterface, JNULL)
+    jr_link(mut rt, K_JcStoreFrontView)
+    K_JcStoreFrontView
+}
+fn jss_JcStoreFrontView(mut rt: Rt) {
+    let _ = s_JcStoreFrontView_m_jclinit_0(mut rt)
+}
+fn jhas_JcStoreFrontView(s: i64) -> bool {
+    match s {
+        Z_jinit__JcStoreFrontView_1 => true
+        Z_jm__toXmlNode_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcStoreFrontView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcStoreFrontView_1 => i_JcStoreFrontView_m_jinit__JcStoreFrontView_1(mut rt, jthis, a[0])
+        Z_jm__toXmlNode_1 => i_JcStoreFrontView_m_jm__toXmlNode_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcStoreFrontView_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcStoreFrontView] {
+        rt.ci[K_JcStoreFrontView] = true
+    }
+    JNULL
+}
+fn s_JcStoreFrontView_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__storeFrontInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStoreFrontView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcStoreFrontView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcStoreFrontView, false)
+    jdz = i_JcStoreFrontView_m_jinit__JcStoreFrontView_1(mut rt, jt1, v_l__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStoreFrontView_m_jinit__JcStoreFrontView_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__storeFrontInterface: JV = a1
+    let (v_l__commonStrings, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__commonStrings = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Constructing: StoreFrontView for: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__storeFrontInterface, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_getf(mut rt, v_l__commonStrings, Q_f__GET__INSTANCE)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__storeFrontInterface, v_l__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStoreFrontView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__document: JV = a1
+    let (v_l__hashMap, v_l__storeFrontData, v_l__node, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hashMap = jt2
+    jt1 = s_JcStoreFrontData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__storeFrontData = jt1
+    jt1 = jr_getf(mut rt, v_l__storeFrontData, Q_f__CURRENTHOMEHOSTNAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getCurrentHomeHostName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__storeFrontData, Q_f__CURRENTHOMEHOSTNAMEPATH)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getCurrentHomeHostNamePath_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__storeFrontData, Q_f__CURRENTHOSTNAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getCurrentHostName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__storeFrontData, Q_f__CURRENTHOSTNAMEPATH)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getCurrentHostNamePath_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcBasketData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBasketData][X_JcBasketData_f_NAME]
+    jt2 = jr_getf(mut rt, jthis, Q_f__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getBasketName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__storeFrontData, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, v_l__hashMap)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__node = jt2
+    return v_l__node
+    JNULL
+}
+

@@ -1,0 +1,125 @@
+// Generated Code Do Not Modify
+
+//@class JcViewCustomizersTag class
+//@sel Z_jinit__JcViewCustomizersTag_0
+//@sel Z_jm__doStartTag_0
+fn jsd_JcViewCustomizersTag(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcViewCustomizersTag] = jsv
+}
+fn jdesc_JcViewCustomizersTag(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcViewCustomizersTag] {
+        return K_JcViewCustomizersTag
+    }
+    jr_desc_new(mut rt, K_JcViewCustomizersTag, "JcViewCustomizersTag", "tags.admin.customizers", "class", jhas_JcViewCustomizersTag, jdisp_JcViewCustomizersTag, jnewi_JcViewCustomizersTag)
+    let jsup: u64 = jdesc_JcStoreValidationTransformTag(mut rt)
+    jr_set_super(mut rt, K_JcViewCustomizersTag, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcViewCustomizersTag)
+    K_JcViewCustomizersTag
+}
+fn jss_JcViewCustomizersTag(mut rt: Rt) {
+    let _ = s_JcViewCustomizersTag_m_jclinit_0(mut rt)
+}
+fn jnewi_JcViewCustomizersTag(mut rt: Rt) -> JV {
+    s_JcViewCustomizersTag_m_jnew_0(mut rt)
+}
+fn jhas_JcViewCustomizersTag(s: i64) -> bool {
+    match s {
+        Z_jinit__JcViewCustomizersTag_0 => true
+        Z_jm__doStartTag_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcViewCustomizersTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcViewCustomizersTag_0 => i_JcViewCustomizersTag_m_jinit__JcViewCustomizersTag_0(mut rt, jthis)
+        Z_jm__doStartTag_0 => i_JcViewCustomizersTag_m_jm__doStartTag_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcViewCustomizersTag_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcViewCustomizersTag] {
+        rt.ci[K_JcViewCustomizersTag] = true
+        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcViewCustomizersTag_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcViewCustomizersTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcViewCustomizersTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcViewCustomizersTag, false)
+    jdz = i_JcViewCustomizersTag_m_jinit__JcViewCustomizersTag_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcViewCustomizersTag_m_jinit__JcViewCustomizersTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcStoreValidationTransformTag_m_jinit__JcStoreValidationTransformTag_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcViewCustomizersTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, jt1, jt2, jbk, jdz, jex1): (JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_s(mut rt, "Add Validation Customizers View")
+        jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_s(mut rt, "views.admin.customizers.CustomizersValidationView")
+        jt2 = jr_send(mut rt, jthis, Z_jm__setObjectFile_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcStoreValidationTransformTag, Z_jm__doStartTag_0, [])
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcStoreValidationTransformTag(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcStoreValidationTransformTag][X_JcStoreValidationTransformTag_f_SKIP__BODY]
+            return jt1
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

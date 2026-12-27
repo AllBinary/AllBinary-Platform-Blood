@@ -1,0 +1,230 @@
+// Generated Code Do Not Modify
+
+//@class JcFrameUtil class
+//@sel Z_jinit__JcFrameUtil_0
+//@sel Z_jm__getFrameForAngle_2
+//@sel Z_jm__getFrameAngle_2
+//@sel Z_jm__adjustAngleToFrameAngle_1
+const X_JcFrameUtil_f_instance: u64 = 0
+fn jsd_JcFrameUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcFrameUtil] = jsv
+}
+fn jdesc_JcFrameUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcFrameUtil] {
+        return K_JcFrameUtil
+    }
+    jr_desc_new(mut rt, K_JcFrameUtil, "JcFrameUtil", "org.allbinary.math", "class", jhas_JcFrameUtil, jdisp_JcFrameUtil, jnewi_JcFrameUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcFrameUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcFrameUtil)
+    K_JcFrameUtil
+}
+fn jss_JcFrameUtil(mut rt: Rt) {
+    let _ = s_JcFrameUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcFrameUtil(mut rt: Rt) -> JV {
+    s_JcFrameUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcFrameUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcFrameUtil_0 => true
+        Z_jm__getFrameForAngle_2 => true
+        Z_jm__getFrameAngle_2 => true
+        Z_jm__adjustAngleToFrameAngle_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcFrameUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcFrameUtil_0 => i_JcFrameUtil_m_jinit__JcFrameUtil_0(mut rt, jthis)
+        Z_jm__getFrameForAngle_2 => i_JcFrameUtil_m_jm__getFrameForAngle_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getFrameAngle_2 => i_JcFrameUtil_m_jm__getFrameAngle_2(mut rt, jthis, a[0], a[1])
+        Z_jm__adjustAngleToFrameAngle_1 => i_JcFrameUtil_m_jm__adjustAngleToFrameAngle_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcFrameUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcFrameUtil] {
+        rt.ci[K_JcFrameUtil] = true
+        jt1 = s_JcFrameUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFrameUtil][X_JcFrameUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcFrameUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFrameUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFrameUtil][X_JcFrameUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcFrameUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFrameUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcFrameUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcFrameUtil, false)
+    jdz = i_JcFrameUtil_m_jinit__JcFrameUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFrameUtil_m_jinit__JcFrameUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcFrameUtil_m_jm__getFrameForAngle_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__angle: JV = a1
+    let v_l__angleIncrement: JV = a2
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_conv(mut rt, v_l__angle, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__adjustAngleToFrameAngle_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_i(mut rt, jt2, v_l__angleIncrement)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+fn i_JcFrameUtil_m_jm__getFrameAngle_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__frame: JV = a1
+    let v_l__angleIncrement: JV = a2
+    let (v_l__frameAngle, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_op_mul_i(mut rt, v_l__angleIncrement, v_l__frame)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_i(mut rt, jt1, jI(90))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__frameAngle = jt2
+    jt1 = jr_send(mut rt, jthis, Z_jm__adjustAngleToFrameAngle_1, [v_l__frameAngle])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFrameUtil_m_jm__adjustAngleToFrameAngle_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__currentAngle: JV = a1
+    let (v_l__angleFactory, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcAngleFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__angleFactory = jt1
+    jb1 = jr_gt(mut rt, v_l__currentAngle, jI(359))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, v_l__angleFactory, Q_f__TOTAL__ANGLE)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_sub_i(mut rt, v_l__currentAngle, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__currentAngle = jt3
+        while true {
+            jb1 = jr_gt(mut rt, v_l__currentAngle, jI(359))
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, v_l__angleFactory, Q_f__TOTAL__ANGLE)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_conv(mut rt, jt1, 'i')
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_op_sub_i(mut rt, v_l__currentAngle, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__currentAngle = jt3
+        }
+    }
+    jb1 = jr_lt(mut rt, v_l__currentAngle, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, v_l__angleFactory, Q_f__TOTAL__ANGLE)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_add_i(mut rt, v_l__currentAngle, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__currentAngle = jt3
+        while true {
+            jb1 = jr_lt(mut rt, v_l__currentAngle, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, v_l__angleFactory, Q_f__TOTAL__ANGLE)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_conv(mut rt, jt1, 'i')
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_op_add_i(mut rt, v_l__currentAngle, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__currentAngle = jt3
+        }
+    }
+    return v_l__currentAngle
+    JNULL
+}
+

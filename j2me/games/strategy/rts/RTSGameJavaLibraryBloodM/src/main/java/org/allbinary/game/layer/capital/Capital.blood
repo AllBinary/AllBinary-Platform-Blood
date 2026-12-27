@@ -1,0 +1,126 @@
+// Generated Code Do Not Modify
+
+//@class JcCapital class
+//@sel Z_jinit__JcCapital_0
+//@sel Z_jm__getTotalMoney_0
+//@sel Z_jm__removeMoney_1
+//@sel Z_jm__addMoney_1
+//@fld Q_f__value
+fn jsd_JcCapital(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCapital] = jsv
+}
+fn jdesc_JcCapital(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCapital] {
+        return K_JcCapital
+    }
+    jr_desc_new(mut rt, K_JcCapital, "JcCapital", "org.allbinary.game.layer.capital", "class", jhas_JcCapital, jdisp_JcCapital, jnewi_JcCapital)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcCapital, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCapital, Q_f__value, jI(0))
+    jr_link(mut rt, K_JcCapital)
+    K_JcCapital
+}
+fn jss_JcCapital(mut rt: Rt) {
+    let _ = s_JcCapital_m_jclinit_0(mut rt)
+}
+fn jnewi_JcCapital(mut rt: Rt) -> JV {
+    s_JcCapital_m_jnew_0(mut rt)
+}
+fn jhas_JcCapital(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCapital_0 => true
+        Z_jm__getTotalMoney_0 => true
+        Z_jm__removeMoney_1 => true
+        Z_jm__addMoney_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcCapital(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCapital_0 => i_JcCapital_m_jinit__JcCapital_0(mut rt, jthis)
+        Z_jm__getTotalMoney_0 => i_JcCapital_m_jm__getTotalMoney_0(mut rt, jthis)
+        Z_jm__removeMoney_1 => i_JcCapital_m_jm__removeMoney_1(mut rt, jthis, a[0])
+        Z_jm__addMoney_1 => i_JcCapital_m_jm__addMoney_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCapital_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcCapital] {
+        rt.ci[K_JcCapital] = true
+    }
+    JNULL
+}
+fn s_JcCapital_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCapital_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCapital_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCapital, false)
+    jdz = i_JcCapital_m_jinit__JcCapital_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCapital_m_jinit__JcCapital_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCapital_m_jm__getTotalMoney_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__value)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCapital_m_jm__removeMoney_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__points: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__value)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_i(mut rt, jt1, v_l__points)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__value, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCapital_m_jm__addMoney_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__points: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__value)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, jt1, v_l__points)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__value, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

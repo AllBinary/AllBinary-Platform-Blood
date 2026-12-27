@@ -1,0 +1,799 @@
+// Generated Code Do Not Modify
+
+//@class JcBuildingInfoHudPaintable class
+//@sel Z_jinit__JcBuildingInfoHudPaintable_0
+//@sel Z_jm__updateMeasurement_1
+//@sel Z_jm__setBasicColorP_1
+//@sel Z_jm__paint_1
+//@sel Z_jm__updateSelectionInfo_0
+//@sel Z_jm__setRtsLayer_1
+//@fld Q_f__logUtil
+//@fld Q_f__HEALTH
+//@fld Q_f__productivityHud
+//@fld Q_f__efficiencyHud
+//@fld Q_f__healthHud
+//@fld Q_f__maxHealthHud
+//@fld Q_f__rtsLayer
+//@fld Q_f__currentHealth
+const X_JcBuildingInfoHudPaintable_f_instance: u64 = 0
+fn jsd_JcBuildingInfoHudPaintable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBuildingInfoHudPaintable] = jsv
+}
+fn jdesc_JcBuildingInfoHudPaintable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBuildingInfoHudPaintable] {
+        return K_JcBuildingInfoHudPaintable
+    }
+    jr_desc_new(mut rt, K_JcBuildingInfoHudPaintable, "JcBuildingInfoHudPaintable", "org.allbinary.game.layer.building", "class", jhas_JcBuildingInfoHudPaintable, jdisp_JcBuildingInfoHudPaintable, jnewi_JcBuildingInfoHudPaintable)
+    let jsup: u64 = jdesc_JcSelectionHudPaintable(mut rt)
+    jr_set_super(mut rt, K_JcBuildingInfoHudPaintable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable, Q_f__HEALTH, JNULL)
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable, Q_f__productivityHud, JNULL)
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable, Q_f__efficiencyHud, JNULL)
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable, Q_f__healthHud, JNULL)
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable, Q_f__maxHealthHud, JNULL)
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable, Q_f__rtsLayer, JNULL)
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable, Q_f__currentHealth, jI(0))
+    jr_link(mut rt, K_JcBuildingInfoHudPaintable)
+    K_JcBuildingInfoHudPaintable
+}
+fn jss_JcBuildingInfoHudPaintable(mut rt: Rt) {
+    let _ = s_JcBuildingInfoHudPaintable_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBuildingInfoHudPaintable(mut rt: Rt) -> JV {
+    s_JcBuildingInfoHudPaintable_m_jnew_0(mut rt)
+}
+fn jhas_JcBuildingInfoHudPaintable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBuildingInfoHudPaintable_0 => true
+        Z_jm__updateMeasurement_1 => true
+        Z_jm__setBasicColorP_1 => true
+        Z_jm__paint_1 => true
+        Z_jm__updateSelectionInfo_0 => true
+        Z_jm__setRtsLayer_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcBuildingInfoHudPaintable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBuildingInfoHudPaintable_0 => i_JcBuildingInfoHudPaintable_m_jinit__JcBuildingInfoHudPaintable_0(mut rt, jthis)
+        Z_jm__updateMeasurement_1 => i_JcBuildingInfoHudPaintable_m_jm__updateMeasurement_1(mut rt, jthis, a[0])
+        Z_jm__setBasicColorP_1 => i_JcBuildingInfoHudPaintable_m_jm__setBasicColorP_1(mut rt, jthis, a[0])
+        Z_jm__paint_1 => i_JcBuildingInfoHudPaintable_m_jm__paint_1(mut rt, jthis, a[0])
+        Z_jm__updateSelectionInfo_0 => i_JcBuildingInfoHudPaintable_m_jm__updateSelectionInfo_0(mut rt, jthis)
+        Z_jm__setRtsLayer_1 => i_JcBuildingInfoHudPaintable_m_jm__setRtsLayer_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBuildingInfoHudPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBuildingInfoHudPaintable] {
+        rt.ci[K_JcBuildingInfoHudPaintable] = true
+        jt1 = s_JcSelectionHudPaintable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcBuildingInfoHudPaintable_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBuildingInfoHudPaintable][X_JcBuildingInfoHudPaintable_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcBuildingInfoHudPaintable_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBuildingInfoHudPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBuildingInfoHudPaintable][X_JcBuildingInfoHudPaintable_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcBuildingInfoHudPaintable_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBuildingInfoHudPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBuildingInfoHudPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBuildingInfoHudPaintable, false)
+    jdz = i_JcBuildingInfoHudPaintable_m_jinit__JcBuildingInfoHudPaintable_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBuildingInfoHudPaintable_m_jinit__JcBuildingInfoHudPaintable_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__numberStringHudFactory, v_l__productivityHud, v_l__efficiencyHud, v_l__healthHud, v_l__maxHealthHud, v_l__basicHudFactory, v_l__basicColor, v_l__textX, v_l__y, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = i_JcSelectionHudPaintable_m_jinit__JcSelectionHudPaintable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Health:")
+    jdz = jr_setf(mut rt, jthis, Q_f__HEALTH, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcNullPathFindingLayer(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNullPathFindingLayer][X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER]
+    jdz = jr_setf(mut rt, jthis, Q_f__rtsLayer, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentHealth, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNumberStringHudFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__numberStringHudFactory = jt1
+    jt1 = jr_getf(mut rt, v_l__numberStringHudFactory, Q_f__NULL__NUMBER__STRING__HUD)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__productivityHud = jt1
+    jt1 = jr_getf(mut rt, v_l__numberStringHudFactory, Q_f__NULL__NUMBER__STRING__HUD)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__efficiencyHud = jt1
+    jt1 = jr_getf(mut rt, v_l__numberStringHudFactory, Q_f__NULL__NUMBER__STRING__HUD)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__healthHud = jt1
+    jt1 = jr_getf(mut rt, v_l__numberStringHudFactory, Q_f__NULL__NUMBER__STRING__HUD)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__maxHealthHud = jt1
+    while true {
+        jt1 = s_JcBasicHudFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__basicHudFactory = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__getBasicColorP_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__basicColor = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__textX)
+        if rt.xp {
+            break
+        }
+        v_l__textX = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__y)
+        if rt.xp {
+            break
+        }
+        v_l__y = jt1
+        jt1 = jr_s(mut rt, "Productivity:")
+        jt2 = s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jnew_9(mut rt, jt1, jI(999), v_l__basicHudFactory, v_l__basicColor, v_l__textX, v_l__y, jI(1), jI(0), jB(true))
+        if rt.xp {
+            break
+        }
+        v_l__productivityHud = jt2
+        jt1 = jr_s(mut rt, "Efficiency:")
+        jt2 = s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jnew_9(mut rt, jt1, jI(999), v_l__basicHudFactory, v_l__basicColor, v_l__textX, v_l__y, jI(2), jI(0), jB(false))
+        if rt.xp {
+            break
+        }
+        v_l__efficiencyHud = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__HEALTH)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jnew_9(mut rt, jt1, jI(99999), v_l__basicHudFactory, v_l__basicColor, v_l__textX, v_l__y, jI(3), jI(0), jB(true))
+        if rt.xp {
+            break
+        }
+        v_l__healthHud = jt2
+        jt1 = jr_s(mut rt, "/ ")
+        jt2 = jr_getf(mut rt, jthis, Q_f__HEALTH)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__length_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_op_add_i(mut rt, jt3, jI(1))
+        if rt.xp {
+            break
+        }
+        jt5 = s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jnew_9(mut rt, jt1, jI(99999), v_l__basicHudFactory, v_l__basicColor, v_l__textX, v_l__y, jI(3), jt4, jB(false))
+        if rt.xp {
+            break
+        }
+        v_l__maxHealthHud = jt5
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__CONSTRUCTOR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__productivityHud, v_l__productivityHud)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__efficiencyHud, v_l__efficiencyHud)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__healthHud, v_l__healthHud)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__maxHealthHud, v_l__maxHealthHud)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBuildingInfoHudPaintable_m_jm__updateMeasurement_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (v_l__font, v_l__totalLength, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcSelectionHudPaintable, Z_jm__updateMeasurement_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_send(mut rt, v_l__graphics, Z_jm__getFont_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__font = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__HEALTH)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcMathUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__currentHealth)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt3, Z_jm__getTotalDigits_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_add_i(mut rt, jt2, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__totalLength = jt6
+    jt1 = jr_getf(mut rt, jthis, Q_f__maxHealthHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__textX)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcMyFontProcessor_m_jm__defaultStringWidth_2(mut rt, v_l__font, v_l__totalLength)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt1, Z_jm__setX_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcMyFontProcessor_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__myFontProcessor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBuildingInfoHudPaintable_m_jm__setBasicColorP_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__basicColor: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__basicColor, JNULL) && !(jr_inst(mut rt, v_l__basicColor, "JcBasicColor"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcSelectionHudPaintable, Z_jm__setBasicColorP_1, [v_l__basicColor])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcSelectionHudPaintable, Z_jm__setBasicColorP_1, [v_l__basicColor])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__productivityHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__setBasicColorP_1, [v_l__basicColor])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__efficiencyHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__setBasicColorP_1, [v_l__basicColor])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__healthHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__setBasicColorP_1, [v_l__basicColor])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__maxHealthHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__setBasicColorP_1, [v_l__basicColor])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBuildingInfoHudPaintable_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcSelectionHudPaintable, Z_jm__paint_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcSelectionHudPaintable, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__myFontProcessor)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__process_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__productivityHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__efficiencyHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__healthHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__maxHealthHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getAnimationInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__imageX)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__y)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__paintXY_3, [v_l__graphics, jt2, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBuildingInfoHudPaintable_m_jm__updateSelectionInfo_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__buildingLayer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__rtsLayer)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__buildingLayer = jt1
+    jt1 = jr_send(mut rt, v_l__buildingLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__buildingLayer, Z_jm__getVerticleBuildAnimationInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setAnimationInterface_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__productivityHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__buildingLayer, Z_jm__getProductivity_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__set_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__efficiencyHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__buildingLayer, Z_jm__getEfficiency_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_i(mut rt, jt2, jI(100))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__set_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__buildingLayer, Z_jm__getHealthInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getHealth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentHealth, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__healthHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__currentHealth)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__set_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__updateMyFontProcessor)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__myFontProcessor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__maxHealthHud)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__buildingLayer, Z_jm__getHealthInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getMaxHealth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__set_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBuildingInfoHudPaintable_m_jm__setRtsLayer_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__rtsLayer: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__rtsLayer, v_l__rtsLayer)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcBuildingInfoHudPaintable_BuildingNumberHud class
+//@sel Z_jinit__JcBuildingInfoHudPaintable__BuildingNumberHud_9
+//@sel Z_jm__updateMeasurement_1
+//@fld Q_f__baseTextX
+//@fld Q_f__baseY
+//@fld Q_f__row
+//@fld Q_f__prefixLength
+//@fld Q_f__positionBeforeMeasurement
+fn jsd_JcBuildingInfoHudPaintable__BuildingNumberHud(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBuildingInfoHudPaintable__BuildingNumberHud] = jsv
+}
+fn jdesc_JcBuildingInfoHudPaintable__BuildingNumberHud(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBuildingInfoHudPaintable__BuildingNumberHud] {
+        return K_JcBuildingInfoHudPaintable__BuildingNumberHud
+    }
+    jr_desc_new(mut rt, K_JcBuildingInfoHudPaintable__BuildingNumberHud, "JcBuildingInfoHudPaintable_BuildingNumberHud", "org.allbinary.game.layer.building", "class", jhas_JcBuildingInfoHudPaintable__BuildingNumberHud, jdisp_JcBuildingInfoHudPaintable__BuildingNumberHud, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcNumberStringHud(mut rt)
+    jr_set_super(mut rt, K_JcBuildingInfoHudPaintable__BuildingNumberHud, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable__BuildingNumberHud, Q_f__baseTextX, jI(0))
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable__BuildingNumberHud, Q_f__baseY, jI(0))
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable__BuildingNumberHud, Q_f__row, jI(0))
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable__BuildingNumberHud, Q_f__prefixLength, jI(0))
+    jr_add_slot(mut rt, K_JcBuildingInfoHudPaintable__BuildingNumberHud, Q_f__positionBeforeMeasurement, jB(false))
+    jr_link(mut rt, K_JcBuildingInfoHudPaintable__BuildingNumberHud)
+    K_JcBuildingInfoHudPaintable__BuildingNumberHud
+}
+fn jss_JcBuildingInfoHudPaintable__BuildingNumberHud(mut rt: Rt) {
+    let _ = s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jclinit_0(mut rt)
+}
+fn jhas_JcBuildingInfoHudPaintable__BuildingNumberHud(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBuildingInfoHudPaintable__BuildingNumberHud_9 => true
+        Z_jm__updateMeasurement_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcBuildingInfoHudPaintable__BuildingNumberHud(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBuildingInfoHudPaintable__BuildingNumberHud_9 => i_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jinit__JcBuildingInfoHudPaintable__BuildingNumberHud_9(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8])
+        Z_jm__updateMeasurement_1 => i_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jm__updateMeasurement_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBuildingInfoHudPaintable__BuildingNumberHud] {
+        rt.ci[K_JcBuildingInfoHudPaintable__BuildingNumberHud] = true
+        jt1 = s_JcNumberStringHud_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jnew_9(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV, a8: JV, a9: JV) -> JV {
+    let v_l__label: JV = a1
+    let v_l__maximum: JV = a2
+    let v_l__basicHudFactory: JV = a3
+    let v_l__basicColor: JV = a4
+    let v_l__baseTextX: JV = a5
+    let v_l__baseY: JV = a6
+    let v_l__row: JV = a7
+    let v_l__prefixLength: JV = a8
+    let v_l__positionBeforeMeasurement: JV = a9
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBuildingInfoHudPaintable__BuildingNumberHud, false)
+    jdz = i_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jinit__JcBuildingInfoHudPaintable__BuildingNumberHud_9(mut rt, jt1, v_l__label, v_l__maximum, v_l__basicHudFactory, v_l__basicColor, v_l__baseTextX, v_l__baseY, v_l__row, v_l__prefixLength, v_l__positionBeforeMeasurement)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jinit__JcBuildingInfoHudPaintable__BuildingNumberHud_9(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV, a8: JV, a9: JV) -> JV {
+    let v_l__label: JV = a1
+    let v_l__maximum: JV = a2
+    let v_l__basicHudFactory: JV = a3
+    let v_l__basicColor: JV = a4
+    let v_l__baseTextX: JV = a5
+    let v_l__baseY: JV = a6
+    let v_l__row: JV = a7
+    let v_l__prefixLength: JV = a8
+    let v_l__positionBeforeMeasurement: JV = a9
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, v_l__basicHudFactory, Q_f__ABSOLUTE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__basicHudFactory, Q_f__HORIZONTAL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = i_JcNumberStringHud_m_jinit__JcNumberStringHud_6(mut rt, jthis, v_l__label, v_l__maximum, jt1, jt2, jI(0), v_l__basicColor)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__baseTextX, v_l__baseTextX)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__baseY, v_l__baseY)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__row, v_l__row)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__prefixLength, v_l__prefixLength)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__positionBeforeMeasurement, v_l__positionBeforeMeasurement)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBuildingInfoHudPaintable__BuildingNumberHud_m_jm__updateMeasurement_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (v_l__font, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcNumberStringHud, Z_jm__updateMeasurement_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__positionBeforeMeasurement)
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt1)) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcNumberStringHud, Z_jm__updateMeasurement_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__graphics, Z_jm__getFont_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__font = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__baseTextX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__prefixLength)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__font, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_mul_i(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_add_i(mut rt, jt1, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__updateMaxWidth, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__baseY)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__row)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__font, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_mul_i(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_add_i(mut rt, jt1, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__updateMaxHeight, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__positionBeforeMeasurement)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcNumberStringHud, Z_jm__updateMeasurement_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

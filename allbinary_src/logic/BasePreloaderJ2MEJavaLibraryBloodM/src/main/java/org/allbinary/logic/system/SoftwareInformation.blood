@@ -1,0 +1,204 @@
+// Generated Code Do Not Modify
+
+//@class JcSoftwareInformation class
+//@sel Z_jinit__JcSoftwareInformation_3
+//@sel Z_jm__getName_0
+//@sel Z_jm__getVersion_0
+//@sel Z_jm__toShortString_0
+//@sel Z_jm__toString_0
+//@fld Q_f__name
+//@fld Q_f__shortName
+//@fld Q_f__version
+fn jsd_JcSoftwareInformation(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcSoftwareInformation] = jsv
+}
+fn jdesc_JcSoftwareInformation(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcSoftwareInformation] {
+        return K_JcSoftwareInformation
+    }
+    jr_desc_new(mut rt, K_JcSoftwareInformation, "JcSoftwareInformation", "org.allbinary.logic.system", "class", jhas_JcSoftwareInformation, jdisp_JcSoftwareInformation, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcSoftwareInformation, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcSoftwareInformation, Q_f__name, JNULL)
+    jr_add_slot(mut rt, K_JcSoftwareInformation, Q_f__shortName, JNULL)
+    jr_add_slot(mut rt, K_JcSoftwareInformation, Q_f__version, JNULL)
+    jr_link(mut rt, K_JcSoftwareInformation)
+    K_JcSoftwareInformation
+}
+fn jss_JcSoftwareInformation(mut rt: Rt) {
+    let _ = s_JcSoftwareInformation_m_jclinit_0(mut rt)
+}
+fn jhas_JcSoftwareInformation(s: i64) -> bool {
+    match s {
+        Z_jinit__JcSoftwareInformation_3 => true
+        Z_jm__getName_0 => true
+        Z_jm__getVersion_0 => true
+        Z_jm__toShortString_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcSoftwareInformation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcSoftwareInformation_3 => i_JcSoftwareInformation_m_jinit__JcSoftwareInformation_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getName_0 => i_JcSoftwareInformation_m_jm__getName_0(mut rt, jthis)
+        Z_jm__getVersion_0 => i_JcSoftwareInformation_m_jm__getVersion_0(mut rt, jthis)
+        Z_jm__toShortString_0 => i_JcSoftwareInformation_m_jm__toShortString_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcSoftwareInformation_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcSoftwareInformation_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcSoftwareInformation] {
+        rt.ci[K_JcSoftwareInformation] = true
+    }
+    JNULL
+}
+fn s_JcSoftwareInformation_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__name: JV = a1
+    let v_l__version: JV = a2
+    let v_l__shortName: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSoftwareInformation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcSoftwareInformation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcSoftwareInformation, false)
+    jdz = i_JcSoftwareInformation_m_jinit__JcSoftwareInformation_3(mut rt, jt1, v_l__name, v_l__version, v_l__shortName)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSoftwareInformation_m_jinit__JcSoftwareInformation_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__name: JV = a1
+    let v_l__version: JV = a2
+    let v_l__shortName: JV = a3
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__name, v_l__name)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__version, v_l__version)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__shortName])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcKotlinUtil_m_jm__getShortName_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt4, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__shortName, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcSoftwareInformation_m_jm__getName_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__name)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSoftwareInformation_m_jm__getVersion_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__version)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSoftwareInformation_m_jm__toShortString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__shortName)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSoftwareInformation_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__NAME, v_l__VERSION, v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__NAME = jr_s(mut rt, "Name: ")
+    v_l__VERSION = jr_s(mut rt, "Version: ")
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__NAME])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__VERSION])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getVersion_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

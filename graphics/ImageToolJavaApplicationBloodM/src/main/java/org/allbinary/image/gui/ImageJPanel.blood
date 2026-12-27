@@ -1,0 +1,275 @@
+// Generated Code Do Not Modify
+
+//@class JcImageJPanel class
+//@sel Z_jinit__JcImageJPanel_1
+//@sel Z_jm__paint_1
+//@sel Z_jm__initComponents_0
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__canvasStrings
+//@fld Q_f__isDrawn
+//@fld Q_f__bufferedImage
+fn jsd_JcImageJPanel(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcImageJPanel] = jsv
+}
+fn jdesc_JcImageJPanel(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImageJPanel] {
+        return K_JcImageJPanel
+    }
+    jr_desc_new(mut rt, K_JcImageJPanel, "JcImageJPanel", "org.allbinary.image.gui", "class", jhas_JcImageJPanel, jdisp_JcImageJPanel, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcJPanel(mut rt)
+    jr_set_super(mut rt, K_JcImageJPanel, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcImageJPanel, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcImageJPanel, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcImageJPanel, Q_f__canvasStrings, JNULL)
+    jr_add_slot(mut rt, K_JcImageJPanel, Q_f__isDrawn, jB(false))
+    jr_add_slot(mut rt, K_JcImageJPanel, Q_f__bufferedImage, JNULL)
+    jr_link(mut rt, K_JcImageJPanel)
+    K_JcImageJPanel
+}
+fn jss_JcImageJPanel(mut rt: Rt) {
+    let _ = s_JcImageJPanel_m_jclinit_0(mut rt)
+}
+fn jhas_JcImageJPanel(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImageJPanel_1 => true
+        Z_jm__paint_1 => true
+        Z_jm__initComponents_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcImageJPanel(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImageJPanel_1 => i_JcImageJPanel_m_jinit__JcImageJPanel_1(mut rt, jthis, a[0])
+        Z_jm__paint_1 => i_JcImageJPanel_m_jm__paint_1(mut rt, jthis, a[0])
+        Z_jm__initComponents_0 => i_JcImageJPanel_m_jm__initComponents_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImageJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcImageJPanel] {
+        rt.ci[K_JcImageJPanel] = true
+        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcImageJPanel_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__bufferedImage: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImageJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImageJPanel, false)
+    jdz = i_JcImageJPanel_m_jinit__JcImageJPanel_1(mut rt, jt1, v_l__bufferedImage)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageJPanel_m_jinit__JcImageJPanel_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__bufferedImage: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcJPanel_m_jinit__JcJPanel_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCanvasStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__canvasStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__isDrawn, jB(false))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__initComponents_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__bufferedImage, v_l__bufferedImage)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__bufferedImage)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getWidth_1, [JNULL])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__bufferedImage)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getHeight_1, [JNULL])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jthis, Z_jm__setSize_2, [jt2, jt4])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageJPanel_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__isDrawn)
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt1)) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__canvasStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__PAINT)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__bufferedImage)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__bufferedImage)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getWidth_1, [JNULL])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__bufferedImage)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__getHeight_1, [JNULL])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, v_l__graphics, Z_jm__drawImage_6, [jt1, jI(0), jI(0), jt3, jt5, JNULL])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__isDrawn, jB(true))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__layout, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcGroupLayout_m_jnew_1(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__layout = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__setLayout_1, [v_l__layout])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcGroupLayout(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
+    jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__layout, Z_jm__createParallelGroup_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcShort(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
+    jt5 = jr_send(mut rt, jt3, Z_jm__addGap_3, [jI(0), jI(400), jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, v_l__layout, Z_jm__setHorizontalGroup_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcGroupLayout(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
+    jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__layout, Z_jm__createParallelGroup_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcShort(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
+    jt5 = jr_send(mut rt, jt3, Z_jm__addGap_3, [jI(0), jI(300), jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, v_l__layout, Z_jm__setVerticalGroup_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

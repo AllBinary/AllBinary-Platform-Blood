@@ -1,0 +1,92 @@
+// Generated Code Do Not Modify
+
+//@class JcAbSqlData class
+//@sel Z_jinit__JcAbSqlData_0
+const X_JcAbSqlData_f_ANYSINGLECHARACTERMATCH: u64 = 0
+const X_JcAbSqlData_f_ANYMULTICHARACTERMATCH: u64 = 1
+const X_JcAbSqlData_f_MAXNUM: u64 = 2
+const X_JcAbSqlData_f_MINSTRING: u64 = 3
+const X_JcAbSqlData_f_MAXSTRING: u64 = 4
+const X_JcAbSqlData_f_MAXBLOB: u64 = 5
+fn jsd_JcAbSqlData(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(jI(0))
+    jsv.push(jI(0))
+    jsv.push(jI(0))
+    jsv.push(jI(0))
+    rt.sv[K_JcAbSqlData] = jsv
+}
+fn jdesc_JcAbSqlData(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAbSqlData] {
+        return K_JcAbSqlData
+    }
+    jr_desc_new(mut rt, K_JcAbSqlData, "JcAbSqlData", "org.allbinary.logic.communication.sql", "class", jhas_JcAbSqlData, jdisp_JcAbSqlData, jnewi_JcAbSqlData)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcAbSqlData, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcAbSqlData)
+    K_JcAbSqlData
+}
+fn jss_JcAbSqlData(mut rt: Rt) {
+    let _ = s_JcAbSqlData_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAbSqlData(mut rt: Rt) -> JV {
+    s_JcAbSqlData_m_jnew_0(mut rt)
+}
+fn jhas_JcAbSqlData(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAbSqlData_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcAbSqlData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAbSqlData_0 => i_JcAbSqlData_m_jinit__JcAbSqlData_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAbSqlData_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAbSqlData] {
+        rt.ci[K_JcAbSqlData] = true
+        jt1 = jr_s(mut rt, "_")
+        rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_ANYSINGLECHARACTERMATCH] = jt1
+        jt1 = jr_s(mut rt, "%")
+        rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_ANYMULTICHARACTERMATCH] = jt1
+        rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM] = jI(19)
+        rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MINSTRING] = jI(1)
+        rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING] = jI(255)
+        rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB] = jI(32000)
+    }
+    JNULL
+}
+fn s_JcAbSqlData_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbSqlData_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAbSqlData_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAbSqlData, false)
+    jdz = i_JcAbSqlData_m_jinit__JcAbSqlData_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAbSqlData_m_jinit__JcAbSqlData_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

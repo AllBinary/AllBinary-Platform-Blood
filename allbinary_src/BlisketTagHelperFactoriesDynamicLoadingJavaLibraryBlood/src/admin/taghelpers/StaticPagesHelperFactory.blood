@@ -1,0 +1,97 @@
+// Generated Code Do Not Modify
+
+//@class JcStaticPagesHelperFactory class
+//@sel Z_jinit__JcStaticPagesHelperFactory_0
+//@sel Z_jm__getInstance_2
+const X_JcStaticPagesHelperFactory_f_CLASSNAME: u64 = 0
+const X_JcStaticPagesHelperFactory_f_FACTORYNAME: u64 = 1
+fn jsd_JcStaticPagesHelperFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcStaticPagesHelperFactory] = jsv
+}
+fn jdesc_JcStaticPagesHelperFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcStaticPagesHelperFactory] {
+        return K_JcStaticPagesHelperFactory
+    }
+    jr_desc_new(mut rt, K_JcStaticPagesHelperFactory, "JcStaticPagesHelperFactory", "admin.taghelpers", "class", jhas_JcStaticPagesHelperFactory, jdisp_JcStaticPagesHelperFactory, jnewi_JcStaticPagesHelperFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcStaticPagesHelperFactory, jsup)
+    jr_add_interface_name(mut rt, K_JcStaticPagesHelperFactory, "JcTagHelperFactoryInterface")
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcStaticPagesHelperFactory)
+    K_JcStaticPagesHelperFactory
+}
+fn jss_JcStaticPagesHelperFactory(mut rt: Rt) {
+    let _ = s_JcStaticPagesHelperFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcStaticPagesHelperFactory(mut rt: Rt) -> JV {
+    s_JcStaticPagesHelperFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcStaticPagesHelperFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcStaticPagesHelperFactory_0 => true
+        Z_jm__getInstance_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcStaticPagesHelperFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcStaticPagesHelperFactory_0 => i_JcStaticPagesHelperFactory_m_jinit__JcStaticPagesHelperFactory_0(mut rt, jthis)
+        Z_jm__getInstance_2 => i_JcStaticPagesHelperFactory_m_jm__getInstance_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcStaticPagesHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcStaticPagesHelperFactory] {
+        rt.ci[K_JcStaticPagesHelperFactory] = true
+        jt1 = jr_s(mut rt, "admin.taghelpers.StaticPagesHelper")
+        rt.sv[K_JcStaticPagesHelperFactory][X_JcStaticPagesHelperFactory_f_CLASSNAME] = jt1
+        jt1 = jr_s(mut rt, "StaticPagesHelperFactory")
+        rt.sv[K_JcStaticPagesHelperFactory][X_JcStaticPagesHelperFactory_f_FACTORYNAME] = jt1
+    }
+    JNULL
+}
+fn s_JcStaticPagesHelperFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStaticPagesHelperFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcStaticPagesHelperFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcStaticPagesHelperFactory, false)
+    jdz = i_JcStaticPagesHelperFactory_m_jinit__JcStaticPagesHelperFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStaticPagesHelperFactory_m_jinit__JcStaticPagesHelperFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStaticPagesHelperFactory_m_jm__getInstance_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let v_l__pageContext: JV = a2
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcStaticPagesHelperFactory][X_JcStaticPagesHelperFactory_f_FACTORYNAME]
+    jt2 = rt.sv[K_JcStaticPagesHelperFactory][X_JcStaticPagesHelperFactory_f_CLASSNAME]
+    jt3 = s_JcHelperFactory_m_jm__getInstance_4(mut rt, jt1, jt2, v_l__hashMap, v_l__pageContext)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+

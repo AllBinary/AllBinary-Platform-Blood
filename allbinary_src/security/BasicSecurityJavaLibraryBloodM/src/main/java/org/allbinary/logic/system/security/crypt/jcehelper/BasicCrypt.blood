@@ -1,0 +1,266 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicCrypt class
+//@sel Z_jinit__JcBasicCrypt_1
+//@sel Z_jm__encrypt_1
+//@sel Z_jm__decrypt_1
+//@sel Z_jm__mutilate_1
+//@fld Q_f__byteUtil
+//@fld Q_f__key
+fn jsd_JcBasicCrypt(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBasicCrypt] = jsv
+}
+fn jdesc_JcBasicCrypt(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicCrypt] {
+        return K_JcBasicCrypt
+    }
+    jr_desc_new(mut rt, K_JcBasicCrypt, "JcBasicCrypt", "org.allbinary.logic.system.security.crypt.jcehelper", "class", jhas_JcBasicCrypt, jdisp_JcBasicCrypt, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasicCrypt, jsup)
+    jr_add_interface_name(mut rt, K_JcBasicCrypt, "JcCryptInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicCrypt, Q_f__byteUtil, JNULL)
+    jr_add_slot(mut rt, K_JcBasicCrypt, Q_f__key, JNULL)
+    jr_link(mut rt, K_JcBasicCrypt)
+    K_JcBasicCrypt
+}
+fn jss_JcBasicCrypt(mut rt: Rt) {
+    let _ = s_JcBasicCrypt_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasicCrypt(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicCrypt_1 => true
+        Z_jm__encrypt_1 => true
+        Z_jm__decrypt_1 => true
+        Z_jm__mutilate_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicCrypt(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicCrypt_1 => i_JcBasicCrypt_m_jinit__JcBasicCrypt_1(mut rt, jthis, a[0])
+        Z_jm__encrypt_1 => i_JcBasicCrypt_m_jm__encrypt_1(mut rt, jthis, a[0])
+        Z_jm__decrypt_1 => i_JcBasicCrypt_m_jm__decrypt_1(mut rt, jthis, a[0])
+        Z_jm__mutilate_1 => i_JcBasicCrypt_m_jm__mutilate_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicCrypt_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcBasicCrypt] {
+        rt.ci[K_JcBasicCrypt] = true
+    }
+    JNULL
+}
+fn s_JcBasicCrypt_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__keyAsString: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicCrypt_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicCrypt_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicCrypt, false)
+    jdz = i_JcBasicCrypt_m_jinit__JcBasicCrypt_1(mut rt, jt1, v_l__keyAsString)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicCrypt_m_jinit__JcBasicCrypt_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__keyAsString: JV = a1
+    let (v_l__key, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcByteUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__byteUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__BYTE__ARRAY)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__key = jt2
+    while true {
+        jt1 = s_JcTsUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getByteArray_1, [v_l__keyAsString])
+        if rt.xp {
+            break
+        }
+        v_l__key = jt2
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "AbCrypt(alg,key)")
+            jt3 = s_JcPreLogUtil_m_jm__putOE_4(mut rt, jt1, jthis, jt2, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__key, v_l__key)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicCrypt_m_jm__encrypt_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__array: JV = a1
+    let (v_l__e, jt1, jt2, jt3, jbk, jdz, jex1): (JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__mutilate_1, [v_l__array])
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_s(mut rt, "Encrypt Failed")
+            jt2 = jr_s(mut rt, "encrypt")
+            jt3 = s_JcPreLogUtil_m_jm__putOE_4(mut rt, jt1, jthis, jt2, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__NULL__BYTE__ARRAY)
+            if rt.xp {
+                return JNULL
+            }
+            return jt2
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicCrypt_m_jm__decrypt_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__array: JV = a1
+    let (v_l__e, jt1, jt2, jt3, jbk, jdz, jex1): (JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__mutilate_1, [v_l__array])
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_s(mut rt, "decrypt Failed")
+            jt2 = jr_s(mut rt, "decrypt")
+            jt3 = s_JcPreLogUtil_m_jm__putOE_4(mut rt, jt1, jthis, jt2, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__NULL__BYTE__ARRAY)
+            if rt.xp {
+                return JNULL
+            }
+            return jt2
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicCrypt_m_jm__mutilate_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__array: JV = a1
+    let (v_l__value, v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__value = jI(0)
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jt2 = jr_getf(mut rt, jthis, Q_f__key)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_alen(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__key)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__value = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__byteUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__xor_2, [v_l__array, v_l__value])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__array = jt2
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__array
+    JNULL
+}
+

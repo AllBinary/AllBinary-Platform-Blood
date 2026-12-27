@@ -1,0 +1,97 @@
+// Generated Code Do Not Modify
+
+//@class JcCustomItemsHelperFactory class
+//@sel Z_jinit__JcCustomItemsHelperFactory_0
+//@sel Z_jm__getInstance_2
+const X_JcCustomItemsHelperFactory_f_CLASSNAME: u64 = 0
+const X_JcCustomItemsHelperFactory_f_FACTORYNAME: u64 = 1
+fn jsd_JcCustomItemsHelperFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcCustomItemsHelperFactory] = jsv
+}
+fn jdesc_JcCustomItemsHelperFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCustomItemsHelperFactory] {
+        return K_JcCustomItemsHelperFactory
+    }
+    jr_desc_new(mut rt, K_JcCustomItemsHelperFactory, "JcCustomItemsHelperFactory", "admin.taghelpers", "class", jhas_JcCustomItemsHelperFactory, jdisp_JcCustomItemsHelperFactory, jnewi_JcCustomItemsHelperFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcCustomItemsHelperFactory, jsup)
+    jr_add_interface_name(mut rt, K_JcCustomItemsHelperFactory, "JcTagHelperFactoryInterface")
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcCustomItemsHelperFactory)
+    K_JcCustomItemsHelperFactory
+}
+fn jss_JcCustomItemsHelperFactory(mut rt: Rt) {
+    let _ = s_JcCustomItemsHelperFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcCustomItemsHelperFactory(mut rt: Rt) -> JV {
+    s_JcCustomItemsHelperFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcCustomItemsHelperFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCustomItemsHelperFactory_0 => true
+        Z_jm__getInstance_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcCustomItemsHelperFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCustomItemsHelperFactory_0 => i_JcCustomItemsHelperFactory_m_jinit__JcCustomItemsHelperFactory_0(mut rt, jthis)
+        Z_jm__getInstance_2 => i_JcCustomItemsHelperFactory_m_jm__getInstance_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCustomItemsHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCustomItemsHelperFactory] {
+        rt.ci[K_JcCustomItemsHelperFactory] = true
+        jt1 = jr_s(mut rt, "admin.taghelpers.CustomItemsHelper")
+        rt.sv[K_JcCustomItemsHelperFactory][X_JcCustomItemsHelperFactory_f_CLASSNAME] = jt1
+        jt1 = jr_s(mut rt, "CustomItemselperFactory")
+        rt.sv[K_JcCustomItemsHelperFactory][X_JcCustomItemsHelperFactory_f_FACTORYNAME] = jt1
+    }
+    JNULL
+}
+fn s_JcCustomItemsHelperFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCustomItemsHelperFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCustomItemsHelperFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCustomItemsHelperFactory, false)
+    jdz = i_JcCustomItemsHelperFactory_m_jinit__JcCustomItemsHelperFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCustomItemsHelperFactory_m_jinit__JcCustomItemsHelperFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCustomItemsHelperFactory_m_jm__getInstance_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let v_l__pageContext: JV = a2
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcCustomItemsHelperFactory][X_JcCustomItemsHelperFactory_f_FACTORYNAME]
+    jt2 = rt.sv[K_JcCustomItemsHelperFactory][X_JcCustomItemsHelperFactory_f_CLASSNAME]
+    jt3 = s_JcHelperFactory_m_jm__getInstance_4(mut rt, jt1, jt2, v_l__hashMap, v_l__pageContext)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+

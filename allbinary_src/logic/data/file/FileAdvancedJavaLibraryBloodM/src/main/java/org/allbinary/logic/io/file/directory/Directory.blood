@@ -1,0 +1,783 @@
+// Generated Code Do Not Modify
+
+//@class JcDirectory class
+//@sel Z_jinit__JcDirectory_0
+//@sel Z_jm__create_1
+//@sel Z_jm__create____1_1
+//@sel Z_jm__remove_1
+//@sel Z_jm__remove____1_1
+//@sel Z_jm__create____2_1
+//@sel Z_jm__remove____2_1
+//@sel Z_jm__search_2
+//@sel Z_jm__search____1_2
+//@sel Z_jm__search_3
+//@sel Z_jm__search____1_3
+//@sel Z_jm__search_1
+//@sel Z_jm__search____2_2
+//@sel Z_jm__search____3_2
+//@sel Z_jm__search____2_3
+//@sel Z_jm__search____4_2
+//@sel Z_jm__search____3_3
+const X_JcDirectory_f_instance: u64 = 0
+fn jsd_JcDirectory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcDirectory] = jsv
+}
+fn jdesc_JcDirectory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDirectory] {
+        return K_JcDirectory
+    }
+    jr_desc_new(mut rt, K_JcDirectory, "JcDirectory", "org.allbinary.logic.io.file.directory", "class", jhas_JcDirectory, jdisp_JcDirectory, jnewi_JcDirectory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcDirectory, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcDirectory)
+    K_JcDirectory
+}
+fn jss_JcDirectory(mut rt: Rt) {
+    let _ = s_JcDirectory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcDirectory(mut rt: Rt) -> JV {
+    s_JcDirectory_m_jnew_0(mut rt)
+}
+fn jhas_JcDirectory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDirectory_0 => true
+        Z_jm__create_1 => true
+        Z_jm__create____1_1 => true
+        Z_jm__remove_1 => true
+        Z_jm__remove____1_1 => true
+        Z_jm__create____2_1 => true
+        Z_jm__remove____2_1 => true
+        Z_jm__search_2 => true
+        Z_jm__search____1_2 => true
+        Z_jm__search_3 => true
+        Z_jm__search____1_3 => true
+        Z_jm__search_1 => true
+        Z_jm__search____2_2 => true
+        Z_jm__search____3_2 => true
+        Z_jm__search____2_3 => true
+        Z_jm__search____4_2 => true
+        Z_jm__search____3_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcDirectory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDirectory_0 => i_JcDirectory_m_jinit__JcDirectory_0(mut rt, jthis)
+        Z_jm__create_1 => i_JcDirectory_m_jm__create_1(mut rt, jthis, a[0])
+        Z_jm__create____1_1 => i_JcDirectory_m_jm__create____1_1(mut rt, jthis, a[0])
+        Z_jm__remove_1 => i_JcDirectory_m_jm__remove_1(mut rt, jthis, a[0])
+        Z_jm__remove____1_1 => i_JcDirectory_m_jm__remove____1_1(mut rt, jthis, a[0])
+        Z_jm__create____2_1 => i_JcDirectory_m_jm__create____2_1(mut rt, jthis, a[0])
+        Z_jm__remove____2_1 => i_JcDirectory_m_jm__remove____2_1(mut rt, jthis, a[0])
+        Z_jm__search_2 => i_JcDirectory_m_jm__search_2(mut rt, jthis, a[0], a[1])
+        Z_jm__search____1_2 => i_JcDirectory_m_jm__search____1_2(mut rt, jthis, a[0], a[1])
+        Z_jm__search_3 => i_JcDirectory_m_jm__search_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__search____1_3 => i_JcDirectory_m_jm__search____1_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__search_1 => i_JcDirectory_m_jm__search_1(mut rt, jthis, a[0])
+        Z_jm__search____2_2 => i_JcDirectory_m_jm__search____2_2(mut rt, jthis, a[0], a[1])
+        Z_jm__search____3_2 => i_JcDirectory_m_jm__search____3_2(mut rt, jthis, a[0], a[1])
+        Z_jm__search____2_3 => i_JcDirectory_m_jm__search____2_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__search____4_2 => i_JcDirectory_m_jm__search____4_2(mut rt, jthis, a[0], a[1])
+        Z_jm__search____3_3 => i_JcDirectory_m_jm__search____3_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDirectory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcDirectory] {
+        rt.ci[K_JcDirectory] = true
+        jt1 = s_JcDirectory_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcDirectory][X_JcDirectory_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcDirectory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDirectory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcDirectory][X_JcDirectory_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcDirectory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDirectory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDirectory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDirectory, false)
+    jdz = i_JcDirectory_m_jinit__JcDirectory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDirectory_m_jinit__JcDirectory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcDirectory_m_jm__create_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__directoryAbPath: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__create____1_1, Z_jm__create____2_1], ["jm_create__1", "jm_create__2"], ["L:JcAbPath", "T"], [v_l__directoryAbPath])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDirectory_m_jm__create____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__directoryAbPath: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__directoryAbPath, Z_jm__toFileSystemString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__create_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcDirectory_m_jm__remove_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__existingDirectoryAbPath: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__remove____1_1, Z_jm__remove____2_1], ["jm_remove__1", "jm_remove__2"], ["L:JcAbPath", "T"], [v_l__existingDirectoryAbPath])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDirectory_m_jm__remove____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__existingDirectoryAbPath: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__existingDirectoryAbPath, Z_jm__toFileSystemString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__remove_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcDirectory_m_jm__create____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__directory: JV = a1
+    let (v_l__directoryFile, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcFileFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [v_l__directory])
+        if rt.xp {
+            break
+        }
+        v_l__directoryFile = jt2
+        jt1 = jr_send(mut rt, v_l__directoryFile, Z_jm__isDirectory_0, [])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_s(mut rt, "Creating Directories: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, v_l__directory)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_s(mut rt, "create")
+            jt6 = s_JcPreLogUtil_m_jm__put_3(mut rt, jt4, jthis, jt5)
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__directoryFile, Z_jm__mkdirs_0, [])
+            if rt.xp {
+                break
+            }
+            if !(jr_tb(mut rt, jt1)) {
+                return jB(false)
+            }
+        }
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_s(mut rt, "Error Creating Directories: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__directory)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_s(mut rt, "create")
+            jt6 = s_JcPreLogUtil_m_jm__putOE_4(mut rt, jt4, jthis, jt5, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcDirectory_m_jm__remove____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__existingDirectory: JV = a1
+    let (v_l__existingDirectoryFile, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcFileFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [v_l__existingDirectory])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__existingDirectoryFile = jt2
+    jt1 = jr_send(mut rt, v_l__existingDirectoryFile, Z_jm__isDirectory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, v_l__existingDirectoryFile, Z_jm__list_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_alen(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt2, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_s(mut rt, "Did not remove category: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__existingDirectory)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_s(mut rt, " because files exist")
+            jt7 = jr_str(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_cat(mut rt, jt5, jt7)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = s_JcException_m_jnew_1(mut rt, jt8)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt9)
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_send(mut rt, v_l__existingDirectoryFile, Z_jm__delete_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt1) {
+                jt1 = jr_s(mut rt, "Successfully Removed: ")
+                jt2 = jr_str(mut rt, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_str(mut rt, v_l__existingDirectory)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_cat(mut rt, jt2, jt3)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_s(mut rt, "Directory")
+                jt6 = jr_s(mut rt, "remove")
+                jt7 = s_JcPreLogUtil_m_jm__put_3(mut rt, jt4, jt5, jt6)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    } else {
+        jt1 = jr_s(mut rt, "Category Directory Is Missing:")
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_str(mut rt, v_l__existingDirectory)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_cat(mut rt, jt2, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = s_JcException_m_jnew_1(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt5)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcDirectory_m_jm__search_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__fileFilter: JV = a1
+    let v_l__file: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__search____1_2, Z_jm__search____2_2, Z_jm__search____3_2, Z_jm__search____4_2], ["jm_search__1", "jm_search__2", "jm_search__3", "jm_search__4"], ["L:JcFileFilter,L:JcAbFile", "L:JcAbFile,Z", "T,L:JcAbFile", "I,L:JcAbFile"], [v_l__fileFilter, v_l__file])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDirectory_m_jm__search____1_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__fileFilter: JV = a1
+    let v_l__file: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__search_3, [v_l__fileFilter, v_l__file, jB(false)])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDirectory_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__fileFilter: JV = a1
+    let v_l__file: JV = a2
+    let v_l__isRecursiveSearch: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__search____1_3, Z_jm__search____2_3, Z_jm__search____3_3], ["jm_search__1", "jm_search__2", "jm_search__3"], ["L:JcFileFilter,L:JcAbFile,Z", "T,L:JcAbFile,Z", "I,L:JcAbFile,Z"], [v_l__fileFilter, v_l__file, v_l__isRecursiveSearch])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDirectory_m_jm__search____1_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__fileFilter: JV = a1
+    let v_l__file: JV = a2
+    let v_l__isRecursiveSearch: JV = a3
+    let (v_l__fileList, v_l__recursiveFileList, v_l__fileArray, v_l__files, v_l__size, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fileList = jt1
+    v_l__recursiveFileList = JNULL
+    jt1 = jr_send(mut rt, v_l__file, Z_jm__isDirectory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, v_l__file, Z_jm__listFilesFileFilter_1, [v_l__fileFilter])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__fileArray = jt1
+        if jr_jeq(mut rt, v_l__fileArray, JNULL) {
+            return v_l__fileList
+        }
+        jt1 = s_JcFileWrapperUtil_m_jm__wrapFiles_1(mut rt, v_l__fileArray)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__files = jt1
+        if jr_jeq(mut rt, v_l__files, JNULL) {
+            return v_l__fileList
+        }
+        jt1 = jr_alen(mut rt, v_l__files)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__size = jt1
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jb1 = jr_lt(mut rt, jt1, v_l__size)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__files, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__fileList, Z_jm__add_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, v_l__isRecursiveSearch) {
+                jt1 = jr_aget(mut rt, v_l__files, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, jthis, Z_jm__search_3, [v_l__fileFilter, jt1, v_l__isRecursiveSearch])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__recursiveFileList = jt2
+                jt1 = jr_send(mut rt, v_l__fileList, Z_jm__addAllList_1, [v_l__recursiveFileList])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    return v_l__fileList
+    JNULL
+}
+fn i_JcDirectory_m_jm__search_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__file: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__search_2, [v_l__file, jB(false)])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDirectory_m_jm__search____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__file: JV = a1
+    let v_l__isRecursiveSearch: JV = a2
+    let (v_l__fileList, v_l__recursiveFileList, v_l__fileArray, v_l__files, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fileList = jt1
+    v_l__recursiveFileList = JNULL
+    jt1 = jr_send(mut rt, v_l__file, Z_jm__isDirectory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, v_l__file, Z_jm__listFiles_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__fileArray = jt1
+        if jr_jeq(mut rt, v_l__fileArray, JNULL) {
+            return v_l__fileList
+        }
+        jt1 = s_JcFileWrapperUtil_m_jm__wrapFiles_1(mut rt, v_l__fileArray)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__files = jt1
+        if jr_jeq(mut rt, v_l__files, JNULL) {
+            return v_l__fileList
+        }
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_alen(mut rt, v_l__files)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__files, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__fileList, Z_jm__add_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, v_l__isRecursiveSearch) {
+                jt1 = jr_aget(mut rt, v_l__files, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, jthis, Z_jm__search_2, [jt1, v_l__isRecursiveSearch])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__recursiveFileList = jt2
+                jt1 = jr_send(mut rt, v_l__fileList, Z_jm__addAllList_1, [v_l__recursiveFileList])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    return v_l__fileList
+    JNULL
+}
+fn i_JcDirectory_m_jm__search____3_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__searchValue: JV = a1
+    let v_l__file: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__search_3, [v_l__searchValue, v_l__file, jB(false)])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDirectory_m_jm__search____2_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__searchValue: JV = a1
+    let v_l__file: JV = a2
+    let v_l__isRecursiveSearch: JV = a3
+    let (v_l__fileList, v_l__recursiveFileList, v_l__fileArray, v_l__files, v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fileList = jt1
+    v_l__recursiveFileList = JNULL
+    jt1 = jr_send(mut rt, v_l__file, Z_jm__isDirectory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, v_l__file, Z_jm__listFiles_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__fileArray = jt1
+        if jr_jeq(mut rt, v_l__fileArray, JNULL) {
+            return v_l__fileList
+        }
+        jt1 = s_JcFileWrapperUtil_m_jm__wrapFiles_1(mut rt, v_l__fileArray)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__files = jt1
+        if jr_jeq(mut rt, v_l__files, JNULL) {
+            return v_l__fileList
+        }
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_alen(mut rt, v_l__files)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__files, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getPath_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jt2, Z_jm__indexOf_1, [v_l__searchValue])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_ge(mut rt, jt3, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_aget(mut rt, v_l__files, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__fileList, Z_jm__add_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            if jr_tb(mut rt, v_l__isRecursiveSearch) {
+                jt1 = jr_aget(mut rt, v_l__files, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, jthis, Z_jm__search_3, [v_l__searchValue, jt1, v_l__isRecursiveSearch])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__recursiveFileList = jt2
+                jt1 = jr_send(mut rt, v_l__fileList, Z_jm__addAllList_1, [v_l__recursiveFileList])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    return v_l__fileList
+    JNULL
+}
+fn i_JcDirectory_m_jm__search____4_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__level: JV = a1
+    let v_l__file: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__search_3, [v_l__level, v_l__file, jB(false)])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDirectory_m_jm__search____3_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__level: JV = a1
+    let v_l__file: JV = a2
+    let v_l__isRecursiveSearch: JV = a3
+    let (v_l__fileList, v_l__recursiveFileList, v_l__fileArray, v_l__files, v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fileList = jt1
+    v_l__recursiveFileList = JNULL
+    jt1 = jr_send(mut rt, v_l__file, Z_jm__isDirectory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, v_l__file, Z_jm__listFiles_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__fileArray = jt1
+        if jr_jeq(mut rt, v_l__fileArray, JNULL) {
+            return v_l__fileList
+        }
+        jt1 = s_JcFileWrapperUtil_m_jm__wrapFiles_1(mut rt, v_l__fileArray)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__files = jt1
+        if jr_jeq(mut rt, v_l__files, JNULL) {
+            return v_l__fileList
+        }
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_alen(mut rt, v_l__files)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__files, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__fileList, Z_jm__add_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_le(mut rt, v_l__level, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                return v_l__fileList
+            }
+            jt1 = jr_op_sub_i(mut rt, v_l__level, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__files, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jthis, Z_jm__search_3, [jt1, jt2, v_l__isRecursiveSearch])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__recursiveFileList = jt3
+            jt1 = jr_send(mut rt, v_l__fileList, Z_jm__addAllList_1, [v_l__recursiveFileList])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    return v_l__fileList
+    JNULL
+}
+

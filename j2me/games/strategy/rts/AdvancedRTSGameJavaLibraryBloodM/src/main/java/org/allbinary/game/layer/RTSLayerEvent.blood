@@ -1,0 +1,149 @@
+// Generated Code Do Not Modify
+
+//@class JcRTSLayerEvent class
+//@sel Z_jinit__JcRTSLayerEvent_1
+//@sel Z_jm__toString_0
+//@sel Z_jm__getRtsLayer_0
+//@sel Z_jm__setRtsLayer_1
+//@fld Q_f__rtsLayer
+fn jsd_JcRTSLayerEvent(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcRTSLayerEvent] = jsv
+}
+fn jdesc_JcRTSLayerEvent(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcRTSLayerEvent] {
+        return K_JcRTSLayerEvent
+    }
+    jr_desc_new(mut rt, K_JcRTSLayerEvent, "JcRTSLayerEvent", "org.allbinary.game.layer", "class", jhas_JcRTSLayerEvent, jdisp_JcRTSLayerEvent, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcAllBinaryEventObject(mut rt)
+    jr_set_super(mut rt, K_JcRTSLayerEvent, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcRTSLayerEvent, Q_f__rtsLayer, JNULL)
+    jr_link(mut rt, K_JcRTSLayerEvent)
+    K_JcRTSLayerEvent
+}
+fn jss_JcRTSLayerEvent(mut rt: Rt) {
+    let _ = s_JcRTSLayerEvent_m_jclinit_0(mut rt)
+}
+fn jhas_JcRTSLayerEvent(s: i64) -> bool {
+    match s {
+        Z_jinit__JcRTSLayerEvent_1 => true
+        Z_jm__toString_0 => true
+        Z_jm__getRtsLayer_0 => true
+        Z_jm__setRtsLayer_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcRTSLayerEvent(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcRTSLayerEvent_1 => i_JcRTSLayerEvent_m_jinit__JcRTSLayerEvent_1(mut rt, jthis, a[0])
+        Z_jm__toString_0 => i_JcRTSLayerEvent_m_jm__toString_0(mut rt, jthis)
+        Z_jm__getRtsLayer_0 => i_JcRTSLayerEvent_m_jm__getRtsLayer_0(mut rt, jthis)
+        Z_jm__setRtsLayer_1 => i_JcRTSLayerEvent_m_jm__setRtsLayer_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcRTSLayerEvent_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcRTSLayerEvent] {
+        rt.ci[K_JcRTSLayerEvent] = true
+        jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcRTSLayerEvent_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__rtsLayer: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcRTSLayerEvent_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcRTSLayerEvent_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcRTSLayerEvent, false)
+    jdz = i_JcRTSLayerEvent_m_jinit__JcRTSLayerEvent_1(mut rt, jt1, v_l__rtsLayer)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRTSLayerEvent_m_jinit__JcRTSLayerEvent_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__rtsLayer: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcAllBinaryEventObject_m_jinit__JcAllBinaryEventObject_1(mut rt, jthis, v_l__rtsLayer)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcNullPathFindingLayer(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNullPathFindingLayer][X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER]
+    jdz = jr_setf(mut rt, jthis, Q_f__rtsLayer, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRTSLayerEvent_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_s(mut rt, "RTSLayerEvent: \n")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "RTSLayer: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getRtsLayer_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRTSLayerEvent_m_jm__getRtsLayer_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__rtsLayer)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRTSLayerEvent_m_jm__setRtsLayer_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__rtsLayer: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__rtsLayer, v_l__rtsLayer)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

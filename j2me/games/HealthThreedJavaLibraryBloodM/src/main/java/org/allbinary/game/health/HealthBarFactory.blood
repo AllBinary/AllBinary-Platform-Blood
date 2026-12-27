@@ -1,0 +1,127 @@
+// Generated Code Do Not Modify
+
+//@class JcHealthBarFactory class
+//@sel Z_jinit__JcHealthBarFactory_0
+//@sel Z_jm__getInstance_4
+fn jsd_JcHealthBarFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcHealthBarFactory] = jsv
+}
+fn jdesc_JcHealthBarFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcHealthBarFactory] {
+        return K_JcHealthBarFactory
+    }
+    jr_desc_new(mut rt, K_JcHealthBarFactory, "JcHealthBarFactory", "org.allbinary.game.health", "class", jhas_JcHealthBarFactory, jdisp_JcHealthBarFactory, jnewi_JcHealthBarFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcHealthBarFactory, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcHealthBarFactory)
+    K_JcHealthBarFactory
+}
+fn jss_JcHealthBarFactory(mut rt: Rt) {
+    let _ = s_JcHealthBarFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcHealthBarFactory(mut rt: Rt) -> JV {
+    s_JcHealthBarFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcHealthBarFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcHealthBarFactory_0 => true
+        Z_jm__getInstance_4 => true
+        _ => false
+    }
+}
+fn jdisp_JcHealthBarFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcHealthBarFactory_0 => i_JcHealthBarFactory_m_jinit__JcHealthBarFactory_0(mut rt, jthis)
+        Z_jm__getInstance_4 => i_JcHealthBarFactory_m_jm__getInstance_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcHealthBarFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcHealthBarFactory] {
+        rt.ci[K_JcHealthBarFactory] = true
+    }
+    JNULL
+}
+fn s_JcHealthBarFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHealthBarFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcHealthBarFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcHealthBarFactory, false)
+    jdz = i_JcHealthBarFactory_m_jinit__JcHealthBarFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHealthBarFactory_m_jinit__JcHealthBarFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHealthBarFactory_m_jm__getInstance_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__layerInterface: JV = a1
+    let v_l__healthInterface: JV = a2
+    let v_l__location: JV = a3
+    let v_l__direction: JV = a4
+    let (v_l__featuredAnimationInterfaceFactoryInterfaceFactory, v_l__healthBarAnimationInterfaceFactory, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcOpenGLFeatureUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isAnyThreed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__featuredAnimationInterfaceFactoryInterfaceFactory = jt1
+        jss_JcHealth(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcHealth][X_JcHealth_f_NAME]
+        jt2 = jr_send(mut rt, v_l__featuredAnimationInterfaceFactoryInterfaceFactory, Z_jm__get_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__healthBarAnimationInterfaceFactory = jt2
+        jt1 = jr_send(mut rt, v_l__healthBarAnimationInterfaceFactory, Z_jm__getInstanceByLocation_2, [v_l__layerInterface, v_l__location])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcHealthBar_m_jnew_4(mut rt, v_l__layerInterface, v_l__healthInterface, jt1, v_l__direction)
+        if rt.xp {
+            return JNULL
+        }
+        return jt2
+    } else {
+        jt1 = s_JcHealthBarTwodAnimation_m_jnew_2(mut rt, v_l__layerInterface, v_l__location)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcHealthBar_m_jnew_4(mut rt, v_l__layerInterface, v_l__healthInterface, jt1, v_l__direction)
+        if rt.xp {
+            return JNULL
+        }
+        return jt2
+    }
+    JNULL
+}
+

@@ -1,0 +1,247 @@
+// Generated Code Do Not Modify
+
+//@class JcDownloadItemsTag class
+//@sel Z_jinit__JcDownloadItemsTag_0
+//@sel Z_jm__doStartTag_0
+fn jsd_JcDownloadItemsTag(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcDownloadItemsTag] = jsv
+}
+fn jdesc_JcDownloadItemsTag(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDownloadItemsTag] {
+        return K_JcDownloadItemsTag
+    }
+    jr_desc_new(mut rt, K_JcDownloadItemsTag, "JcDownloadItemsTag", "admin.tags", "class", jhas_JcDownloadItemsTag, jdisp_JcDownloadItemsTag, jnewi_JcDownloadItemsTag)
+    let jsup: u64 = jdesc_JcTableTag(mut rt)
+    jr_set_super(mut rt, K_JcDownloadItemsTag, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcDownloadItemsTag)
+    K_JcDownloadItemsTag
+}
+fn jss_JcDownloadItemsTag(mut rt: Rt) {
+    let _ = s_JcDownloadItemsTag_m_jclinit_0(mut rt)
+}
+fn jnewi_JcDownloadItemsTag(mut rt: Rt) -> JV {
+    s_JcDownloadItemsTag_m_jnew_0(mut rt)
+}
+fn jhas_JcDownloadItemsTag(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDownloadItemsTag_0 => true
+        Z_jm__doStartTag_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcDownloadItemsTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDownloadItemsTag_0 => i_JcDownloadItemsTag_m_jinit__JcDownloadItemsTag_0(mut rt, jthis)
+        Z_jm__doStartTag_0 => i_JcDownloadItemsTag_m_jm__doStartTag_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDownloadItemsTag_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcDownloadItemsTag] {
+        rt.ci[K_JcDownloadItemsTag] = true
+        jt1 = s_JcTableTag_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcDownloadItemsTag_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDownloadItemsTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDownloadItemsTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDownloadItemsTag, false)
+    jdz = i_JcDownloadItemsTag_m_jinit__JcDownloadItemsTag_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDownloadItemsTag_m_jinit__JcDownloadItemsTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcTableTag_m_jinit__JcTableTag_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcDownloadItemsHelperFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setTagHelperFactory_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcDownloadItemsRequestHelperFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setTagRequestHelperFactory_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcDownloadItemsTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__parentTag, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jb1, jb2, jb3, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__isEnabled_0, [])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt1) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+            if rt.xp {
+                break
+            }
+            if !jr_jeq(mut rt, jt1, JNULL) {
+                jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                if rt.xp {
+                    break
+                }
+                jss_JcGLOBALS2(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_BACKUP]
+                jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                if rt.xp {
+                    break
+                }
+                jb1 = !jr_jeq(mut rt, jt3, jI(0))
+                if jb1 {
+                    jt4 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jss_JcGLOBALS2(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt5 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_RESTORE]
+                    jt6 = jr_send(mut rt, jt4, Z_jm__compareTo_1, [jt5])
+                    if rt.xp {
+                        break
+                    }
+                    jb1 = !jr_jeq(mut rt, jt6, jI(0))
+                }
+                jb2 = jb1
+                if jb2 {
+                    jt7 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt8 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                    if rt.xp {
+                        break
+                    }
+                    jt9 = jr_getf(mut rt, jt8, Q_f__CREATE)
+                    if rt.xp {
+                        break
+                    }
+                    jt10 = jr_send(mut rt, jt7, Z_jm__compareTo_1, [jt9])
+                    if rt.xp {
+                        break
+                    }
+                    jb2 = !jr_jeq(mut rt, jt10, jI(0))
+                }
+                jb3 = jb2
+                if jb3 {
+                    jt11 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt12 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                    if rt.xp {
+                        break
+                    }
+                    jt13 = jr_getf(mut rt, jt12, Q_f__DROP)
+                    if rt.xp {
+                        break
+                    }
+                    jt14 = jr_send(mut rt, jt11, Z_jm__compareTo_1, [jt13])
+                    if rt.xp {
+                        break
+                    }
+                    jb3 = !jr_jeq(mut rt, jt14, jI(0))
+                }
+                if jb3 {
+                    jt1 = jr_send(mut rt, jthis, Z_jm__getParent_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    v_l__parentTag = jt1
+                    jt1 = s_JcParentInventoryTagHelper_m_jm__getInstance_0(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, jt1, Z_jm__isValid_2, [jthis, v_l__parentTag])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_send(mut rt, jthis, Z_jm__getPropertiesHashMap_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jss_JcAbTagData(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = rt.sv[K_JcAbTagData][X_JcAbTagData_f_PARENT]
+                    jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__parentTag])
+                    if rt.xp {
+                        break
+                    }
+                }
+                jt1 = jr_supsend(mut rt, jthis, jdesc_JcTableTag, Z_jm__doStartTag_0, [])
+                if rt.xp {
+                    break
+                }
+                return jt1
+            }
+        }
+        jss_JcTableTag(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcTableTag(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
+            return jt1
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

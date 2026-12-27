@@ -1,0 +1,123 @@
+// Generated Code Do Not Modify
+
+//@class JcClassLoaderUtil class
+//@sel Z_jinit__JcClassLoaderUtil_0
+fn jsd_JcClassLoaderUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcClassLoaderUtil] = jsv
+}
+fn jdesc_JcClassLoaderUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcClassLoaderUtil] {
+        return K_JcClassLoaderUtil
+    }
+    jr_desc_new(mut rt, K_JcClassLoaderUtil, "JcClassLoaderUtil", "org.allbinary.logic.java.anyType.clazz.loader", "class", jhas_JcClassLoaderUtil, jdisp_JcClassLoaderUtil, jnewi_JcClassLoaderUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcClassLoaderUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcClassLoaderUtil)
+    K_JcClassLoaderUtil
+}
+fn jss_JcClassLoaderUtil(mut rt: Rt) {
+    let _ = s_JcClassLoaderUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcClassLoaderUtil(mut rt: Rt) -> JV {
+    s_JcClassLoaderUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcClassLoaderUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcClassLoaderUtil_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcClassLoaderUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcClassLoaderUtil_0 => i_JcClassLoaderUtil_m_jinit__JcClassLoaderUtil_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcClassLoaderUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcClassLoaderUtil] {
+        rt.ci[K_JcClassLoaderUtil] = true
+    }
+    JNULL
+}
+fn s_JcClassLoaderUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcClassLoaderUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcClassLoaderUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcClassLoaderUtil, false)
+    jdz = i_JcClassLoaderUtil_m_jinit__JcClassLoaderUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcClassLoaderUtil_m_jinit__JcClassLoaderUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcClassLoaderUtil_m_jm__getName_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__anyType: JV = a1
+    let (v_l__classLoader, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcClassLoaderUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getClassLoader_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__classLoader = jt2
+    if !jr_jeq(mut rt, v_l__classLoader, JNULL) {
+        jt1 = jr_s(mut rt, "ClassLoader: ")
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__classLoader, Z_jm__getClass_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt2, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        return jt6
+    }
+    jt1 = jr_s(mut rt, "Unable to get ClassLoader")
+    jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

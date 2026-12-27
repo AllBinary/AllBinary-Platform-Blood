@@ -1,0 +1,794 @@
+// Generated Code Do Not Modify
+
+//@class JcAbPathUtilOld class
+//@sel Z_jinit__JcAbPathUtilOld_0
+//@sel Z_jm__getExtension_1
+//@sel Z_jm__getExtension____1_1
+//@sel Z_jm__getExtension____2_1
+//@sel Z_jm__getExtension____3_1
+//@sel Z_jm__getWithoutExtension_1
+//@sel Z_jm__getWithoutExtension____1_1
+//@sel Z_jm__getWithoutExtension____2_1
+//@sel Z_jm__getWithoutExtension____3_1
+//@sel Z_jm__isValid_1
+//@sel Z_jm__isValidStart_1
+//@sel Z_jm__isValidEnd_1
+//@sel Z_jm__adjustStart_1
+//@sel Z_jm__adjustEnd_1
+//@sel Z_jm__adjust_1
+//@sel Z_jm__getNameFromPath_1
+//@sel Z_jm__removeNameFromPath_1
+//@fld Q_f__lockObject
+//@fld Q_f__logUtil
+//@fld Q_f__abPathData
+//@fld Q_f__filePathData
+const X_JcAbPathUtilOld_f_instance: u64 = 0
+const X_JcAbPathUtilOld_f_MIN: u64 = 1
+fn jsd_JcAbPathUtilOld(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(jI(0))
+    rt.sv[K_JcAbPathUtilOld] = jsv
+}
+fn jdesc_JcAbPathUtilOld(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAbPathUtilOld] {
+        return K_JcAbPathUtilOld
+    }
+    jr_desc_new(mut rt, K_JcAbPathUtilOld, "JcAbPathUtilOld", "org.allbinary.logic.io.file.path", "class", jhas_JcAbPathUtilOld, jdisp_JcAbPathUtilOld, jnewi_JcAbPathUtilOld)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcAbPathUtilOld, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAbPathUtilOld, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcAbPathUtilOld, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcAbPathUtilOld, Q_f__abPathData, JNULL)
+    jr_add_slot(mut rt, K_JcAbPathUtilOld, Q_f__filePathData, JNULL)
+    jr_link(mut rt, K_JcAbPathUtilOld)
+    K_JcAbPathUtilOld
+}
+fn jss_JcAbPathUtilOld(mut rt: Rt) {
+    let _ = s_JcAbPathUtilOld_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAbPathUtilOld(mut rt: Rt) -> JV {
+    s_JcAbPathUtilOld_m_jnew_0(mut rt)
+}
+fn jhas_JcAbPathUtilOld(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAbPathUtilOld_0 => true
+        Z_jm__getExtension_1 => true
+        Z_jm__getExtension____1_1 => true
+        Z_jm__getExtension____2_1 => true
+        Z_jm__getExtension____3_1 => true
+        Z_jm__getWithoutExtension_1 => true
+        Z_jm__getWithoutExtension____1_1 => true
+        Z_jm__getWithoutExtension____2_1 => true
+        Z_jm__getWithoutExtension____3_1 => true
+        Z_jm__isValid_1 => true
+        Z_jm__isValidStart_1 => true
+        Z_jm__isValidEnd_1 => true
+        Z_jm__adjustStart_1 => true
+        Z_jm__adjustEnd_1 => true
+        Z_jm__adjust_1 => true
+        Z_jm__getNameFromPath_1 => true
+        Z_jm__removeNameFromPath_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcAbPathUtilOld(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAbPathUtilOld_0 => i_JcAbPathUtilOld_m_jinit__JcAbPathUtilOld_0(mut rt, jthis)
+        Z_jm__getExtension_1 => i_JcAbPathUtilOld_m_jm__getExtension_1(mut rt, jthis, a[0])
+        Z_jm__getExtension____1_1 => i_JcAbPathUtilOld_m_jm__getExtension____1_1(mut rt, jthis, a[0])
+        Z_jm__getExtension____2_1 => i_JcAbPathUtilOld_m_jm__getExtension____2_1(mut rt, jthis, a[0])
+        Z_jm__getExtension____3_1 => i_JcAbPathUtilOld_m_jm__getExtension____3_1(mut rt, jthis, a[0])
+        Z_jm__getWithoutExtension_1 => i_JcAbPathUtilOld_m_jm__getWithoutExtension_1(mut rt, jthis, a[0])
+        Z_jm__getWithoutExtension____1_1 => i_JcAbPathUtilOld_m_jm__getWithoutExtension____1_1(mut rt, jthis, a[0])
+        Z_jm__getWithoutExtension____2_1 => i_JcAbPathUtilOld_m_jm__getWithoutExtension____2_1(mut rt, jthis, a[0])
+        Z_jm__getWithoutExtension____3_1 => i_JcAbPathUtilOld_m_jm__getWithoutExtension____3_1(mut rt, jthis, a[0])
+        Z_jm__isValid_1 => i_JcAbPathUtilOld_m_jm__isValid_1(mut rt, jthis, a[0])
+        Z_jm__isValidStart_1 => i_JcAbPathUtilOld_m_jm__isValidStart_1(mut rt, jthis, a[0])
+        Z_jm__isValidEnd_1 => i_JcAbPathUtilOld_m_jm__isValidEnd_1(mut rt, jthis, a[0])
+        Z_jm__adjustStart_1 => i_JcAbPathUtilOld_m_jm__adjustStart_1(mut rt, jthis, a[0])
+        Z_jm__adjustEnd_1 => i_JcAbPathUtilOld_m_jm__adjustEnd_1(mut rt, jthis, a[0])
+        Z_jm__adjust_1 => i_JcAbPathUtilOld_m_jm__adjust_1(mut rt, jthis, a[0])
+        Z_jm__getNameFromPath_1 => i_JcAbPathUtilOld_m_jm__getNameFromPath_1(mut rt, jthis, a[0])
+        Z_jm__removeNameFromPath_1 => i_JcAbPathUtilOld_m_jm__removeNameFromPath_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAbPathUtilOld_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAbPathUtilOld] {
+        rt.ci[K_JcAbPathUtilOld] = true
+        jt1 = s_JcAbPathUtilOld_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcAbPathUtilOld][X_JcAbPathUtilOld_f_instance] = jt1
+        rt.sv[K_JcAbPathUtilOld][X_JcAbPathUtilOld_f_MIN] = jI(4)
+    }
+    JNULL
+}
+fn s_JcAbPathUtilOld_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbPathUtilOld_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAbPathUtilOld][X_JcAbPathUtilOld_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcAbPathUtilOld_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbPathUtilOld_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAbPathUtilOld_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAbPathUtilOld, false)
+    jdz = i_JcAbPathUtilOld_m_jinit__JcAbPathUtilOld_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jinit__JcAbPathUtilOld_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__abPathData, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFilePathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__filePathData, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__getExtension_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__abFilePath: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__getExtension____1_1, Z_jm__getExtension____2_1, Z_jm__getExtension____3_1], ["jm_getExtension__1", "jm_getExtension__2", "jm_getExtension__3"], ["L:JcAbFilePath", "L:JcAbPath", "T"], [v_l__abFilePath])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__getExtension____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__abFilePath: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__abFilePath, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getExtension_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__getExtension____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__abPath: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__abPath, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getExtension_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__getExtension____3_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__filePath: JV = a1
+    let (v_l__beginIndex, v_l__extension, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__filePath, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcAbPathUtilOld][X_JcAbPathUtilOld_f_MIN]
+    jb1 = jr_lt(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_s(mut rt, "Could not be a file path since its less that 4 characters")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__filePath, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcAbPathUtilOld][X_JcAbPathUtilOld_f_MIN]
+    jt3 = jr_op_sub_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__beginIndex = jt3
+    jt1 = jr_op_add_i(mut rt, v_l__beginIndex, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__filePath, Z_jm__substring_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__extension = jt2
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "FileExtension: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_str(mut rt, v_l__extension)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_s(mut rt, "getExtension()")
+        jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__extension
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__getWithoutExtension_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__abFilePath: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_overload_send(mut rt, jthis, [Z_jm__getWithoutExtension____1_1, Z_jm__getWithoutExtension____2_1, Z_jm__getWithoutExtension____3_1], ["jm_getWithoutExtension__1", "jm_getWithoutExtension__2", "jm_getWithoutExtension__3"], ["L:JcAbFilePath", "L:JcAbPath", "T"], [v_l__abFilePath])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__getWithoutExtension____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__abFilePath: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__abFilePath, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getWithoutExtension_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__getWithoutExtension____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__abPath: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__abPath, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getWithoutExtension_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__getWithoutExtension____3_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__filePath: JV = a1
+    let (v_l__endIndex, v_l__pathWithoutExtension, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__filePath, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcAbPathUtilOld][X_JcAbPathUtilOld_f_MIN]
+    jb1 = jr_lt(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_s(mut rt, "Could not be a file path since its less that 4 characters")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__filePath, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcAbPathUtilOld][X_JcAbPathUtilOld_f_MIN]
+    jt3 = jr_op_sub_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__endIndex = jt3
+    jt1 = jr_send(mut rt, v_l__filePath, Z_jm__substring_2, [jI(0), v_l__endIndex])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pathWithoutExtension = jt1
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "FileWithoutExtension: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_str(mut rt, v_l__pathWithoutExtension)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_s(mut rt, "getWithoutExtension()")
+        jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__pathWithoutExtension
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__isValid_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__path: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__isValidStart_1, [v_l__path])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__isValidEnd_1, [v_l__path])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt1) {
+            return jB(true)
+        }
+    }
+    return jB(false)
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__isValidStart_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__path: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__path, Z_jm__charAt_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__abPathData)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__SEPARATORCHAR)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jt3) {
+        return jB(true)
+    } else {
+        return jB(false)
+    }
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__isValidEnd_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__path: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isEmpty_1, [v_l__path])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        return jB(false)
+    }
+    jt1 = jr_send(mut rt, v_l__path, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_i(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__path, Z_jm__charAt_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__abPathData)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__SEPARATORCHAR)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt3, jt5) {
+        return jB(true)
+    } else {
+        return jB(false)
+    }
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__adjustStart_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__path: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__isValidStart_1, [v_l__path])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt1)) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__abPathData)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_str(mut rt, v_l__path)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__path = jt5
+    }
+    return v_l__path
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__adjustEnd_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__path: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__isValidEnd_1, [v_l__path])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt1)) {
+        jt1 = jr_str(mut rt, v_l__path)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__abPathData)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SEPARATOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_str(mut rt, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt1, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__path = jt5
+    }
+    return v_l__path
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__adjust_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__path: JV = a1
+    let (jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isEmpty_1, [v_l__path])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__abPathData)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATOR)
+        if rt.xp {
+            return JNULL
+        }
+        return jt2
+    }
+    jt1 = jr_s(mut rt, "\\")
+    jt2 = jr_send(mut rt, v_l__path, Z_jm__indexOf_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, jt2, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__abPathData)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATORCHAR)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_sendh(mut rt, "jm_replace", "CC", v_l__path, Z_jm__replace_2, [jI(92), jt2])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__path = jt3
+    }
+    return v_l__path
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__getNameFromPath_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__categoryPath: JV = a1
+    let (v_l__endIndex, v_l__categoryName, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__abPathData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATOR)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__categoryPath, Z_jm__lastIndexOf_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__endIndex = jt3
+    jb1 = jr_lt(mut rt, v_l__endIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__filePathData)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATORCHAR)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_sendh(mut rt, "jm_lastIndexOf", "C", v_l__categoryPath, Z_jm__lastIndexOf_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__endIndex = jt3
+    }
+    jb1 = jr_lt(mut rt, v_l__endIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        return v_l__categoryPath
+    }
+    jt1 = jr_send(mut rt, v_l__categoryPath, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, v_l__endIndex, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jt2) {
+        jt1 = jr_send(mut rt, v_l__categoryPath, Z_jm__substring_2, [jI(0), v_l__endIndex])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__categoryName = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__getNameFromPath_1, [v_l__categoryName])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    } else {
+        jt1 = jr_op_add_i(mut rt, v_l__endIndex, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__categoryPath, Z_jm__substring_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__categoryName = jt2
+        return v_l__categoryName
+    }
+    JNULL
+}
+fn i_JcAbPathUtilOld_m_jm__removeNameFromPath_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__categoryPath: JV = a1
+    let (v_l__endIndex, v_l__categoryName, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__abPathData)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATOR)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__categoryPath, Z_jm__lastIndexOf_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__endIndex = jt3
+    jb1 = jr_lt(mut rt, v_l__endIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__filePathData)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__SEPARATORCHAR)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_sendh(mut rt, "jm_lastIndexOf", "C", v_l__categoryPath, Z_jm__lastIndexOf_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__endIndex = jt3
+    }
+    jb1 = jr_lt(mut rt, v_l__endIndex, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = s_JcAbPath_m_jm__createAbPath_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_send(mut rt, v_l__categoryPath, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, v_l__endIndex, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jt2) {
+        jt1 = jr_op_sub_i(mut rt, v_l__endIndex, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__categoryPath, Z_jm__substring_2, [jI(0), jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jthis, Z_jm__removeNameFromPath_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        return jt3
+    } else {
+        jt1 = jr_send(mut rt, v_l__categoryPath, Z_jm__substring_2, [jI(0), v_l__endIndex])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__categoryName = jt1
+        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcAbPath_m_jnew_2(mut rt, v_l__categoryName, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        return jt3
+    }
+    JNULL
+}
+

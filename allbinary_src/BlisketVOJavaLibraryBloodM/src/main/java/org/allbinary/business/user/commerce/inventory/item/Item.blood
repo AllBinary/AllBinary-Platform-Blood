@@ -1,0 +1,586 @@
+// Generated Code Do Not Modify
+
+//@class JcItem class
+//@sel Z_jinit__JcItem_1
+//@sel Z_jinit__JcItem_0
+//@sel Z_jm__setData_1
+//@sel Z_jm__setGroup_1
+//@sel Z_jm__setTax_1
+//@sel Z_jm__setShippingType_1
+//@sel Z_jm__setShippingCost_1
+//@sel Z_jm__setShippingAddress_1
+//@sel Z_jm__setSpecial_1
+//@sel Z_jm__getGroup_0
+//@sel Z_jm__getTax_0
+//@sel Z_jm__getShippingType_0
+//@sel Z_jm__getShippingCost_0
+//@sel Z_jm__getShippingAddress_0
+//@sel Z_jm__getSpecial_0
+//@sel Z_jm__toHashMap_0
+//@fld Q_f__group
+//@fld Q_f__tax
+//@fld Q_f__shippingType
+//@fld Q_f__shippingCost
+//@fld Q_f__shippedDate
+//@fld Q_f__shippingAddress
+//@fld Q_f__special
+fn jsd_JcItem(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcItem] = jsv
+}
+fn jdesc_JcItem(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcItem] {
+        return K_JcItem
+    }
+    jr_desc_new(mut rt, K_JcItem, "JcItem", "org.allbinary.business.user.commerce.inventory.item", "class", jhas_JcItem, jdisp_JcItem, jnewi_JcItem)
+    let jsup: u64 = jdesc_JcBasicItem(mut rt)
+    jr_set_super(mut rt, K_JcItem, jsup)
+    jr_add_interface_name(mut rt, K_JcItem, "JcOrderItemInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcItem, Q_f__group, JNULL)
+    jr_add_slot(mut rt, K_JcItem, Q_f__tax, JNULL)
+    jr_add_slot(mut rt, K_JcItem, Q_f__shippingType, JNULL)
+    jr_add_slot(mut rt, K_JcItem, Q_f__shippingCost, JNULL)
+    jr_add_slot(mut rt, K_JcItem, Q_f__shippedDate, JNULL)
+    jr_add_slot(mut rt, K_JcItem, Q_f__shippingAddress, JNULL)
+    jr_add_slot(mut rt, K_JcItem, Q_f__special, JNULL)
+    jr_link(mut rt, K_JcItem)
+    K_JcItem
+}
+fn jss_JcItem(mut rt: Rt) {
+    let _ = s_JcItem_m_jclinit_0(mut rt)
+}
+fn jnewi_JcItem(mut rt: Rt) -> JV {
+    s_JcItem_m_jnew_0(mut rt)
+}
+fn jhas_JcItem(s: i64) -> bool {
+    match s {
+        Z_jinit__JcItem_1 => true
+        Z_jinit__JcItem_0 => true
+        Z_jm__setData_1 => true
+        Z_jm__setGroup_1 => true
+        Z_jm__setTax_1 => true
+        Z_jm__setShippingType_1 => true
+        Z_jm__setShippingCost_1 => true
+        Z_jm__setShippingAddress_1 => true
+        Z_jm__setSpecial_1 => true
+        Z_jm__getGroup_0 => true
+        Z_jm__getTax_0 => true
+        Z_jm__getShippingType_0 => true
+        Z_jm__getShippingCost_0 => true
+        Z_jm__getShippingAddress_0 => true
+        Z_jm__getSpecial_0 => true
+        Z_jm__toHashMap_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcItem(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcItem_1 => i_JcItem_m_jinit__JcItem_1(mut rt, jthis, a[0])
+        Z_jinit__JcItem_0 => i_JcItem_m_jinit__JcItem_0(mut rt, jthis)
+        Z_jm__setData_1 => i_JcItem_m_jm__setData_1(mut rt, jthis, a[0])
+        Z_jm__setGroup_1 => i_JcItem_m_jm__setGroup_1(mut rt, jthis, a[0])
+        Z_jm__setTax_1 => i_JcItem_m_jm__setTax_1(mut rt, jthis, a[0])
+        Z_jm__setShippingType_1 => i_JcItem_m_jm__setShippingType_1(mut rt, jthis, a[0])
+        Z_jm__setShippingCost_1 => i_JcItem_m_jm__setShippingCost_1(mut rt, jthis, a[0])
+        Z_jm__setShippingAddress_1 => i_JcItem_m_jm__setShippingAddress_1(mut rt, jthis, a[0])
+        Z_jm__setSpecial_1 => i_JcItem_m_jm__setSpecial_1(mut rt, jthis, a[0])
+        Z_jm__getGroup_0 => i_JcItem_m_jm__getGroup_0(mut rt, jthis)
+        Z_jm__getTax_0 => i_JcItem_m_jm__getTax_0(mut rt, jthis)
+        Z_jm__getShippingType_0 => i_JcItem_m_jm__getShippingType_0(mut rt, jthis)
+        Z_jm__getShippingCost_0 => i_JcItem_m_jm__getShippingCost_0(mut rt, jthis)
+        Z_jm__getShippingAddress_0 => i_JcItem_m_jm__getShippingAddress_0(mut rt, jthis)
+        Z_jm__getSpecial_0 => i_JcItem_m_jm__getSpecial_0(mut rt, jthis)
+        Z_jm__toHashMap_0 => i_JcItem_m_jm__toHashMap_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcItem_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcItem] {
+        rt.ci[K_JcItem] = true
+        jt1 = s_JcBasicItem_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcItem_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__itemHashMap: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcItem, false)
+    jdz = i_JcItem_m_jinit__JcItem_1(mut rt, jt1, v_l__itemHashMap)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcItem_m_jinit__JcItem_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__itemHashMap: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcBasicItem_m_jinit__JcBasicItem_1(mut rt, jthis, v_l__itemHashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setData_1, [v_l__itemHashMap])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcItem_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcItem, false)
+    jdz = i_JcItem_m_jinit__JcItem_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcItem_m_jinit__JcItem_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__EMPTY, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBasicItem_m_jinit__JcBasicItem_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__EMPTY = jt2
+    jdz = jr_setf(mut rt, jthis, Q_f__group, v_l__EMPTY)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__tax, v_l__EMPTY)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingType, v_l__EMPTY)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingCost, v_l__EMPTY)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStreetAddress_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingAddress, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__itemHashMap: JV = a1
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jss_JcShippingMethodData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_GROUP]
+    jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__group, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcOrderHistoryData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_TAX]
+    jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__tax, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcShippingMethodData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME]
+    jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingType, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcShippingMethodData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_COST]
+    jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingCost, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcOrderHistoryData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPEDDATE]
+    jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__shippedDate, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcStreetAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME]
+    jss_JcShippingAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_NAME]
+    jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__itemHashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcStreetAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STREET]
+    jss_JcShippingAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STREET]
+    jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__itemHashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcStreetAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CITY]
+    jss_JcShippingAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CITY]
+    jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__itemHashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcStreetAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATE]
+    jss_JcShippingAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STATE]
+    jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__itemHashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcStreetAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CODE]
+    jss_JcShippingAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CODE]
+    jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__itemHashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcStreetAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_COUNTRY]
+    jss_JcShippingAddressData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_COUNTRY]
+    jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__itemHashMap, Z_jm__put_2, [jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStreetAddress_m_jnew_1(mut rt, v_l__itemHashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingAddress, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcItem_m_jm__setGroup_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__group, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcItem_m_jm__setTax_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__tax, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcItem_m_jm__setShippingType_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingType, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcItem_m_jm__setShippingCost_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingCost, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcItem_m_jm__setShippingAddress_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__shippingAddress, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcItem_m_jm__setSpecial_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__special, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcItem_m_jm__getGroup_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__group)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcItem_m_jm__getTax_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__tax)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcItem_m_jm__getShippingType_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__shippingType)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcItem_m_jm__getShippingCost_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__shippingCost)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcItem_m_jm__getShippingAddress_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__shippingAddress)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcItem_m_jm__getSpecial_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__special)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__hashMap, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasicItem, Z_jm__toHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hashMap = jt1
+    jss_JcShippingMethodData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_GROUP]
+    jt2 = jr_getf(mut rt, jthis, Q_f__group)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcOrderHistoryData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_TAX]
+    jt2 = jr_getf(mut rt, jthis, Q_f__tax)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcShippingMethodData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME]
+    jt2 = jr_getf(mut rt, jthis, Q_f__shippingType)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcShippingMethodData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_COST]
+    jt2 = jr_getf(mut rt, jthis, Q_f__shippingCost)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcOrderHistoryData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPEDDATE]
+    jt2 = jr_getf(mut rt, jthis, Q_f__shippedDate)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcEntryData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPECIAL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__special)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt2, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__hashMap
+    JNULL
+}
+

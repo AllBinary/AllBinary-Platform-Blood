@@ -1,0 +1,1459 @@
+// Generated Code Do Not Modify
+
+//@class JcAddFileValidationView class
+//@sel Z_jinit__JcAddFileValidationView_1
+//@sel Z_jm__isValid_0
+//@sel Z_jm__toValidationInfoDoc_0
+//@sel Z_jm__toValidationInfoNode_1
+//@sel Z_jm__validationInfo_0
+//@sel Z_jm__isValid_2
+//@sel Z_jm__validationInfo_4
+//@sel Z_jm__getTransformInfoInterface_0
+//@fld Q_f__logUtil__AddFileValidationView
+//@fld Q_f__basicItemData__AddFileValidationView
+const X_JcAddFileValidationView_f_ADDPRODUCT: u64 = 0
+const X_JcAddFileValidationView_f_NEXTSTEP: u64 = 1
+fn jsd_JcAddFileValidationView(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcAddFileValidationView] = jsv
+}
+fn jdesc_JcAddFileValidationView(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAddFileValidationView] {
+        return K_JcAddFileValidationView
+    }
+    jr_desc_new(mut rt, K_JcAddFileValidationView, "JcAddFileValidationView", "views.admin.inventory", "class", jhas_JcAddFileValidationView, jdisp_JcAddFileValidationView, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcInventoryItemView(mut rt)
+    jr_set_super(mut rt, K_JcAddFileValidationView, jsup)
+    jr_add_interface_name(mut rt, K_JcAddFileValidationView, "JcValidationComponentInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAddFileValidationView, Q_f__logUtil__AddFileValidationView, JNULL)
+    jr_add_slot(mut rt, K_JcAddFileValidationView, Q_f__basicItemData__AddFileValidationView, JNULL)
+    jr_link(mut rt, K_JcAddFileValidationView)
+    K_JcAddFileValidationView
+}
+fn jss_JcAddFileValidationView(mut rt: Rt) {
+    let _ = s_JcAddFileValidationView_m_jclinit_0(mut rt)
+}
+fn jhas_JcAddFileValidationView(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAddFileValidationView_1 => true
+        Z_jm__isValid_0 => true
+        Z_jm__toValidationInfoDoc_0 => true
+        Z_jm__toValidationInfoNode_1 => true
+        Z_jm__validationInfo_0 => true
+        Z_jm__isValid_2 => true
+        Z_jm__validationInfo_4 => true
+        Z_jm__getTransformInfoInterface_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcAddFileValidationView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAddFileValidationView_1 => i_JcAddFileValidationView_m_jinit__JcAddFileValidationView_1(mut rt, jthis, a[0])
+        Z_jm__isValid_0 => i_JcAddFileValidationView_m_jm__isValid_0(mut rt, jthis)
+        Z_jm__toValidationInfoDoc_0 => i_JcAddFileValidationView_m_jm__toValidationInfoDoc_0(mut rt, jthis)
+        Z_jm__toValidationInfoNode_1 => i_JcAddFileValidationView_m_jm__toValidationInfoNode_1(mut rt, jthis, a[0])
+        Z_jm__validationInfo_0 => i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt, jthis)
+        Z_jm__isValid_2 => i_JcAddFileValidationView_m_jm__isValid_2(mut rt, jthis, a[0], a[1])
+        Z_jm__validationInfo_4 => i_JcAddFileValidationView_m_jm__validationInfo_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__getTransformInfoInterface_0 => i_JcAddFileValidationView_m_jm__getTransformInfoInterface_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAddFileValidationView_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcAddFileValidationView] {
+        rt.ci[K_JcAddFileValidationView] = true
+        jt1 = s_JcInventoryItemView_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "Add Product")
+        rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_ADDPRODUCT] = jt1
+        jt1 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__NEXT)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_s(mut rt, " Step")
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_NEXTSTEP] = jt6
+    }
+    JNULL
+}
+fn s_JcAddFileValidationView_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__transformInfoInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAddFileValidationView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAddFileValidationView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAddFileValidationView, false)
+    jdz = i_JcAddFileValidationView_m_jinit__JcAddFileValidationView_1(mut rt, jt1, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAddFileValidationView_m_jinit__JcAddFileValidationView_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__transformInfoInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcInventoryItemView_m_jinit__JcInventoryItemView_1(mut rt, jthis, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__AddFileValidationView, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicItemData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__basicItemData__AddFileValidationView, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__command, v_l__stringBuffer, v_l__basicItemValidation, v_l__storeFrontInterface, v_l__fullCategory, v_l__categoryFile, v_l__imageFileItemObject, v_l__fileItem, v_l__fileName, v_l__size, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jb2, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getRequestHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jss_JcGLOBALS2(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_ADMINCOMMAND]
+        jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
+        if rt.xp {
+            break
+        }
+        v_l__command = jt3
+        jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__isEmpty_1, [v_l__command])
+        if rt.xp {
+            break
+        }
+        jb2 = jr_tb(mut rt, jt2)
+        if !jb2 {
+            jt3 = rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_ADDPRODUCT]
+            jt4 = jr_send(mut rt, v_l__command, Z_jm__compareTo_1, [jt3])
+            if rt.xp {
+                break
+            }
+            jb1 = !jr_jeq(mut rt, jt4, jI(0))
+            if jb1 {
+                jt5 = rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_NEXTSTEP]
+                jt6 = jr_send(mut rt, v_l__command, Z_jm__compareTo_1, [jt5])
+                if rt.xp {
+                    break
+                }
+                jb1 = !jr_jeq(mut rt, jt6, jI(0))
+            }
+            jb2 = jb1
+        }
+        if jb2 {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                v_l__stringBuffer = jt1
+                jt1 = jr_s(mut rt, "Invalid AdminCommand: ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__command])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_s(mut rt, " must be: ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_ADDPRODUCT]
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_s(mut rt, " or ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_NEXTSTEP]
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_getf(mut rt, jt3, Q_f__IS__VALID)
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+                if rt.xp {
+                    break
+                }
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__itemInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcBasicItemValidation_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__basicItemValidation = jt2
+        jt1 = jr_send(mut rt, v_l__basicItemValidation, Z_jm__isValid_0, [])
+        if rt.xp {
+            break
+        }
+        if jr_jeq(mut rt, jt1, jB(false)) {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__basicItemValidation, Z_jm__validationInfo_0, [])
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_getf(mut rt, jt3, Q_f__IS__VALID)
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+                if rt.xp {
+                    break
+                }
+            }
+            return jB(false)
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getWeblisketSession_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getStoreName_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcStoreFrontFactory_m_jm__getInstance_1(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        v_l__storeFrontInterface = jt3
+        jt1 = jr_getf(mut rt, jthis, Q_f__itemInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__storeFrontInterface, Z_jm__getCategoryPath_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__itemInterface)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__getCategory_0, [])
+        if rt.xp {
+            break
+        }
+        jt6 = jr_str(mut rt, jt5)
+        if rt.xp {
+            break
+        }
+        jt7 = jr_cat(mut rt, jt3, jt6)
+        if rt.xp {
+            break
+        }
+        jt8 = jr_send(mut rt, jt1, Z_jm__setCategory_1, [jt7])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcURLGLOBALS_m_jm__getWebappPath_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__storeFrontInterface, Z_jm__getCurrentHostNamePath_0, [])
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt3, Z_jm__append_1, [jt4])
+        if rt.xp {
+            break
+        }
+        jt6 = jr_getf(mut rt, jthis, Q_f__itemInterface)
+        if rt.xp {
+            break
+        }
+        jt7 = jr_send(mut rt, jt6, Z_jm__getCategory_0, [])
+        if rt.xp {
+            break
+        }
+        jt8 = jr_send(mut rt, jt5, Z_jm__append_1, [jt7])
+        if rt.xp {
+            break
+        }
+        jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__fullCategory = jt9
+        jt1 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__fullCategory)
+        if rt.xp {
+            break
+        }
+        v_l__categoryFile = jt1
+        jt1 = jr_send(mut rt, v_l__categoryFile, Z_jm__isDirectory_0, [])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_s(mut rt, "Category Does Not Exist: ")
+                jt3 = jr_str(mut rt, jt2)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_str(mut rt, v_l__fullCategory)
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_cat(mut rt, jt3, jt4)
+                if rt.xp {
+                    break
+                }
+                jt6 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    break
+                }
+                jt7 = jr_getf(mut rt, jt6, Q_f__IS__VALID)
+                if rt.xp {
+                    break
+                }
+                jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt7])
+                if rt.xp {
+                    break
+                }
+            }
+            return jB(false)
+        }
+        jt1 = s_JcInventoryEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getInventoryEntityInstance_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__itemInterface)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__getId_0, [])
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt2, Z_jm__getItem_1, [jt4])
+        if rt.xp {
+            break
+        }
+        if !jr_jeq(mut rt, jt5, JNULL) {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_s(mut rt, "Item Already Exists")
+                jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_getf(mut rt, jt3, Q_f__IS__VALID)
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+                if rt.xp {
+                    break
+                }
+            }
+            return jB(false)
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getRequestHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__basicItemData__AddFileValidationView)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__IMAGE)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__get_1, [jt3])
+        if rt.xp {
+            break
+        }
+        v_l__imageFileItemObject = jt4
+        jt1 = s_JcHttpFileUploadUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__isValid_1, [v_l__imageFileItemObject])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt2) {
+            v_l__fileItem = v_l__imageFileItemObject
+            jt1 = jr_send(mut rt, v_l__fileItem, Z_jm__getName_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__fileName = jt1
+            jt1 = jr_send(mut rt, v_l__fileItem, Z_jm__getSize_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__size = jt1
+            jt1 = s_JcHttpFileUploadUtil_m_jm__log_1(mut rt, v_l__fileItem)
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__isValid_2, [v_l__fileName, v_l__size])
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, jt1, jB(false)) {
+                return jB(false)
+            }
+        }
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__VIEWERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_s(mut rt, "Exception in validation")
+                jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_getf(mut rt, jt3, Q_f__IS__VALID)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAddFileValidationView_m_jm__toValidationInfoDoc_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return JNULL
+    JNULL
+}
+fn i_JcAddFileValidationView_m_jm__toValidationInfoNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__document: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return JNULL
+    JNULL
+}
+fn i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, v_l__command, v_l__basicItemValidation, v_l__storeFrontInterface, v_l__fullCategory, v_l__categoryFile, v_l__e, v_l__anyType, v_l__fileItem, v_l__fileName, v_l__fileItemFieldName, v_l__size, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jb2, jbk, jdz, jex1, jex2): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL, JNULL, JNULL)
+    while true {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__stringBuffer = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__getRequestHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jss_JcGLOBALS2(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_ADMINCOMMAND]
+        jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
+        if rt.xp {
+            break
+        }
+        v_l__command = jt3
+        jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__isEmpty_1, [v_l__command])
+        if rt.xp {
+            break
+        }
+        jb2 = jr_tb(mut rt, jt2)
+        if !jb2 {
+            jt3 = rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_ADDPRODUCT]
+            jt4 = jr_send(mut rt, v_l__command, Z_jm__compareTo_1, [jt3])
+            if rt.xp {
+                break
+            }
+            jb1 = !jr_jeq(mut rt, jt4, jI(0))
+            if jb1 {
+                jt5 = rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_NEXTSTEP]
+                jt6 = jr_send(mut rt, v_l__command, Z_jm__compareTo_1, [jt5])
+                if rt.xp {
+                    break
+                }
+                jb1 = !jr_jeq(mut rt, jt6, jI(0))
+            }
+            jb2 = jb1
+        }
+        if jb2 {
+            jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+            if rt.xp {
+                break
+            }
+            return jt2
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__itemInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcBasicItemValidation_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__basicItemValidation = jt2
+        jt1 = jr_send(mut rt, v_l__basicItemValidation, Z_jm__isValid_0, [])
+        if rt.xp {
+            break
+        }
+        if jr_jeq(mut rt, jt1, jB(false)) {
+            jt1 = jr_send(mut rt, v_l__basicItemValidation, Z_jm__validationInfo_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_s(mut rt, "<br/>")
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getWeblisketSession_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getStoreName_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcStoreFrontFactory_m_jm__getInstance_1(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        v_l__storeFrontInterface = jt3
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcURLGLOBALS_m_jm__getWebappPath_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__storeFrontInterface, Z_jm__getCurrentHostNamePath_0, [])
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt3, Z_jm__append_1, [jt4])
+        if rt.xp {
+            break
+        }
+        jt6 = jr_getf(mut rt, jthis, Q_f__itemInterface)
+        if rt.xp {
+            break
+        }
+        jt7 = jr_send(mut rt, jt6, Z_jm__getCategory_0, [])
+        if rt.xp {
+            break
+        }
+        jt8 = jr_send(mut rt, jt5, Z_jm__append_1, [jt7])
+        if rt.xp {
+            break
+        }
+        jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__fullCategory = jt9
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "Category: ")
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__fullCategory)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_s(mut rt, "validationInfo()")
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__fullCategory)
+        if rt.xp {
+            break
+        }
+        v_l__categoryFile = jt1
+        jt1 = jr_send(mut rt, v_l__categoryFile, Z_jm__isDirectory_0, [])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_s(mut rt, "Category ")
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__itemInterface)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getCategory_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_s(mut rt, " does not exist.<br />")
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                break
+            }
+        }
+        while true {
+            jt1 = s_JcInventoryEntityFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getInventoryEntityInstance_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jthis, Q_f__itemInterface)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt3, Z_jm__getId_0, [])
+            if rt.xp {
+                break
+            }
+            jt5 = jr_send(mut rt, jt2, Z_jm__getItem_1, [jt4])
+            if rt.xp {
+                break
+            }
+            if !jr_jeq(mut rt, jt5, JNULL) {
+                jt1 = jr_s(mut rt, "Id is already in use. Refresh the page for a valid id.<br/>")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+            }
+            break
+        }
+        if rt.xp {
+            jex2 = rt.xv
+            if jr_catch_match(mut rt, jex2, ["JcMoneyException"]) {
+                jr_clear(mut rt)
+                v_l__e = jex2
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt4) {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_s(mut rt, "Existing Item With MoneyException")
+                    jt3 = jr_s(mut rt, "validationInfo()")
+                    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                    if rt.xp {
+                        break
+                    }
+                }
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getRequestHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__basicItemData__AddFileValidationView)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__IMAGE)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__get_1, [jt3])
+        if rt.xp {
+            break
+        }
+        v_l__anyType = jt4
+        jt1 = s_JcHttpFileUploadUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__isValid_1, [v_l__anyType])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt2) {
+            v_l__fileItem = v_l__anyType
+            jt1 = jr_send(mut rt, v_l__fileItem, Z_jm__getName_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__fileName = jt1
+            jt1 = jr_send(mut rt, v_l__fileItem, Z_jm__getFieldName_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__fileItemFieldName = jt1
+            jt1 = jr_send(mut rt, v_l__fileItem, Z_jm__getSize_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__size = jt1
+            jt1 = jr_send(mut rt, jthis, Z_jm__validationInfo_4, [v_l__stringBuffer, v_l__fileName, v_l__fileItemFieldName, v_l__size])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__VIEWERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_s(mut rt, "Failed to generate validation error info")
+                jt3 = jr_s(mut rt, "validationInfo()")
+                jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return jr_s(mut rt, "Error Getting Validation Info")
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAddFileValidationView_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__fileName: JV = a1
+    let v_l__size: JV = a2
+    let (v_l__fileData, v_l__pathData, v_l__extension, v_l__uploadMedia, v_l__stringBuffer, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcFileData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fileData = jt1
+    jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MINIMAGEFILESIZE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, v_l__size, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MAXIMAGEFILESIZE)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'l')
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, v_l__size, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__fileData, Q_f__MINLEN)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__fileData, Q_f__MAXLEN)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__isValidRequired_3, [v_l__fileName, jt2, jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if !(jr_tb(mut rt, jt4)) {
+                return jB(false)
+            } else {
+                jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__pathData = jt1
+                jt1 = jr_send(mut rt, v_l__pathData, Z_jm__getExtension_1, [v_l__fileName])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__extension = jt1
+                jt1 = s_JcUploadMediaSingleton_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__uploadMedia = jt1
+                jt1 = jr_send(mut rt, v_l__uploadMedia, Z_jm__isWriterSupported_1, [v_l__extension])
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = !(jr_tb(mut rt, jt1))
+                if jb1 {
+                    jt2 = jr_send(mut rt, v_l__uploadMedia, Z_jm__isReaderSupported_1, [v_l__extension])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jb1 = !(jr_tb(mut rt, jt2))
+                }
+                if jb1 {
+                    return jB(false)
+                }
+            }
+        } else {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__stringBuffer = jt1
+                jt1 = jr_s(mut rt, "File Size To Large: ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendlong_1, [v_l__size])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_s(mut rt, ">")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MAXIMAGEFILESIZE)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_getf(mut rt, jt3, Q_f__IS__VALID)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return jB(false)
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__processImageFiles_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__stringBuffer = jt1
+            jt1 = jr_s(mut rt, "File Size To Small: ")
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendlong_1, [v_l__size])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_s(mut rt, ">")
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MINIMAGEFILESIZE)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AddFileValidationView)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jt3, Q_f__IS__VALID)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        return jB(false)
+    }
+    return jB(true)
+    JNULL
+}
+fn i_JcAddFileValidationView_m_jm__validationInfo_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__stringBuffer: JV = a1
+    let v_l__fileName: JV = a2
+    let v_l__fileItemFieldName: JV = a3
+    let v_l__size: JV = a4
+    let (v_l__fileData, v_l__pathData, v_l__extension, v_l__uploadMedia, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcFileData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fileData = jt1
+    jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MINIMAGEFILESIZE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, v_l__size, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__basicItemData__AddFileValidationView)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__IMAGE)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__fileItemFieldName, Z_jm__compareTo_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt3, jI(0)) {
+            jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MAXIMAGEFILESIZE)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_conv(mut rt, jt1, 'l')
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, v_l__size, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, v_l__fileData, Q_f__MINLEN)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, v_l__fileData, Q_f__MAXLEN)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__isValidRequired_3, [v_l__fileName, jt2, jt3])
+                if rt.xp {
+                    return JNULL
+                }
+                if !(jr_tb(mut rt, jt4)) {
+                    jt1 = jr_s(mut rt, "FileName must be >")
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MINLEN)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt1 = jr_s(mut rt, " and <")
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MAXLEN)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt1 = jr_s(mut rt, "<br/>")
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                    if rt.xp {
+                        return JNULL
+                    }
+                } else {
+                    jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__pathData = jt1
+                    jt1 = jr_send(mut rt, v_l__pathData, Z_jm__getExtension_1, [v_l__fileName])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__extension = jt1
+                    jt1 = s_JcUploadMediaSingleton_m_jm__getInstance_0(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__uploadMedia = jt1
+                    jt1 = jr_send(mut rt, v_l__uploadMedia, Z_jm__isWriterSupported_1, [v_l__extension])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jb1 = !(jr_tb(mut rt, jt1))
+                    if jb1 {
+                        jt2 = jr_send(mut rt, v_l__uploadMedia, Z_jm__isReaderSupported_1, [v_l__extension])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jb1 = !(jr_tb(mut rt, jt2))
+                    }
+                    if jb1 {
+                        jt1 = jr_s(mut rt, "Image type: ")
+                        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__extension])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt1 = jr_s(mut rt, " not supported.<br />")
+                        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                        if rt.xp {
+                            return JNULL
+                        }
+                    }
+                }
+            } else {
+                jt1 = jr_s(mut rt, "Image File Is To Large. ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MINIMAGEFILESIZE)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_s(mut rt, " < > ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MAXIMAGEFILESIZE)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_s(mut rt, "<br/>")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    } else {
+        jt1 = jr_s(mut rt, "Image File Is To Small. ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MINIMAGEFILESIZE)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, " < > ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__fileData, Q_f__MAXIMAGEFILESIZE)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "<br/>")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAddFileValidationView_m_jm__getTransformInfoInterface_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcInventoryItemView, Z_jm__getTransformInfoInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

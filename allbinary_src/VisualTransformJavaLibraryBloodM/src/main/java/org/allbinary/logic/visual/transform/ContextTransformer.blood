@@ -1,0 +1,89 @@
+// Generated Code Do Not Modify
+
+//@class JcContextTransformer class
+//@sel Z_jinit__JcContextTransformer_2
+fn jsd_JcContextTransformer(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcContextTransformer] = jsv
+}
+fn jdesc_JcContextTransformer(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcContextTransformer] {
+        return K_JcContextTransformer
+    }
+    jr_desc_new(mut rt, K_JcContextTransformer, "JcContextTransformer", "org.allbinary.logic.visual.transform", "class", jhas_JcContextTransformer, jdisp_JcContextTransformer, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBasicTransformer(mut rt)
+    jr_set_super(mut rt, K_JcContextTransformer, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcContextTransformer)
+    K_JcContextTransformer
+}
+fn jss_JcContextTransformer(mut rt: Rt) {
+    let _ = s_JcContextTransformer_m_jclinit_0(mut rt)
+}
+fn jhas_JcContextTransformer(s: i64) -> bool {
+    match s {
+        Z_jinit__JcContextTransformer_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcContextTransformer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcContextTransformer_2 => i_JcContextTransformer_m_jinit__JcContextTransformer_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcContextTransformer_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcContextTransformer] {
+        rt.ci[K_JcContextTransformer] = true
+        jt1 = s_JcBasicTransformer_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcContextTransformer_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__transformInfoInterface: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcContextTransformer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcContextTransformer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcContextTransformer, false)
+    jdz = i_JcContextTransformer_m_jinit__JcContextTransformer_2(mut rt, jt1, v_l__abeClientInformation, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcContextTransformer_m_jinit__JcContextTransformer_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__transformInfoInterface: JV = a2
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBasicTransformer_m_jinit__JcBasicTransformer_2(mut rt, jthis, v_l__abeClientInformation, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getURIResolver_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcContextUriResolver_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__setURIResolver_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

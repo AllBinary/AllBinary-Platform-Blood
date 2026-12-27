@@ -1,0 +1,231 @@
+// Generated Code Do Not Modify
+
+//@class JcBasketHelper class
+//@sel Z_jinit__JcBasketHelper_2
+//@sel Z_jm__isBasketEmpty_0
+//@fld Q_f__logUtil
+//@fld Q_f__weblisketSession
+//@fld Q_f__storeFrontInterface
+//@fld Q_f__propertiesHashMap
+//@fld Q_f__pageContext
+//@fld Q_f__MAX
+fn jsd_JcBasketHelper(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBasketHelper] = jsv
+}
+fn jdesc_JcBasketHelper(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasketHelper] {
+        return K_JcBasketHelper
+    }
+    jr_desc_new(mut rt, K_JcBasketHelper, "JcBasketHelper", "admin.taghelpers", "class", jhas_JcBasketHelper, jdisp_JcBasketHelper, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcTagHelper(mut rt)
+    jr_set_super(mut rt, K_JcBasketHelper, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasketHelper, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcBasketHelper, Q_f__weblisketSession, JNULL)
+    jr_add_slot(mut rt, K_JcBasketHelper, Q_f__storeFrontInterface, JNULL)
+    jr_add_slot(mut rt, K_JcBasketHelper, Q_f__propertiesHashMap, JNULL)
+    jr_add_slot(mut rt, K_JcBasketHelper, Q_f__pageContext, JNULL)
+    jr_add_slot(mut rt, K_JcBasketHelper, Q_f__MAX, jI(0))
+    jr_link(mut rt, K_JcBasketHelper)
+    K_JcBasketHelper
+}
+fn jss_JcBasketHelper(mut rt: Rt) {
+    let _ = s_JcBasketHelper_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasketHelper(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasketHelper_2 => true
+        Z_jm__isBasketEmpty_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasketHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasketHelper_2 => i_JcBasketHelper_m_jinit__JcBasketHelper_2(mut rt, jthis, a[0], a[1])
+        Z_jm__isBasketEmpty_0 => i_JcBasketHelper_m_jm__isBasketEmpty_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasketHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasketHelper] {
+        rt.ci[K_JcBasketHelper] = true
+        jt1 = s_JcTagHelper_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBasketHelper_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let v_l__pageContext: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasketHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasketHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasketHelper, false)
+    jdz = i_JcBasketHelper_m_jinit__JcBasketHelper_2(mut rt, jt1, v_l__hashMap, v_l__pageContext)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasketHelper_m_jinit__JcBasketHelper_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let v_l__pageContext: JV = a2
+    let (v_l__storeName, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcTagHelper_m_jinit__JcTagHelper_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__MAX, jI(200))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__propertiesHashMap, v_l__hashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pageContext, v_l__pageContext)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__propertiesHashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStoreFrontData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__NAME)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__get_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__storeName = jt4
+    if !jr_jeq(mut rt, v_l__storeName, JNULL) {
+        jt1 = s_JcStoreFrontFactory_m_jm__getInstance_1(mut rt, v_l__storeName)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__storeFrontInterface, jt1)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = s_JcWeblisketSession_m_jnew_2(mut rt, v_l__hashMap, v_l__pageContext)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__weblisketSession, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasketHelper_m_jm__isBasketEmpty_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__basket, v_l__e, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__weblisketSession)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getOrder_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getBasket_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__basket = jt3
+        jt1 = jr_send(mut rt, v_l__basket, Z_jm__getNumberOfItems_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+        if rt.xp {
+            break
+        }
+        jb1 = jr_le(mut rt, jt2, jI(0))
+        if rt.xp {
+            break
+        }
+        if jb1 {
+            return jB(true)
+        } else {
+            return jB(false)
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "isBasketEmpty()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return jB(true)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

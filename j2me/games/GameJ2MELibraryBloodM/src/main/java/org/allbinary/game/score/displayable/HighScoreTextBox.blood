@@ -1,0 +1,418 @@
+// Generated Code Do Not Modify
+
+//@class JcHighScoreTextBox class
+//@sel Z_jinit__JcHighScoreTextBox_9
+//@sel Z_jm__initCommands_1
+//@sel Z_jm__open_0
+//@sel Z_jm__close_0
+//@sel Z_jm__update_0
+//@sel Z_jm__paint_1
+//@sel Z_jm__saveHighScore_0
+//@sel Z_jm__submit_0
+//@fld Q_f__virtualKeyboardEventHandler
+//@fld Q_f__highScoreUtil
+//@fld Q_f__pleaseWait
+//@fld Q_f__paintable
+//@fld Q_f__submitted
+fn jsd_JcHighScoreTextBox(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcHighScoreTextBox] = jsv
+}
+fn jdesc_JcHighScoreTextBox(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcHighScoreTextBox] {
+        return K_JcHighScoreTextBox
+    }
+    jr_desc_new(mut rt, K_JcHighScoreTextBox, "JcHighScoreTextBox", "org.allbinary.game.score.displayable", "class", jhas_JcHighScoreTextBox, jdisp_JcHighScoreTextBox, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcCustomTextBox(mut rt)
+    jr_set_super(mut rt, K_JcHighScoreTextBox, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcHighScoreTextBox, Q_f__virtualKeyboardEventHandler, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreTextBox, Q_f__highScoreUtil, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreTextBox, Q_f__pleaseWait, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreTextBox, Q_f__paintable, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreTextBox, Q_f__submitted, jB(false))
+    jr_link(mut rt, K_JcHighScoreTextBox)
+    K_JcHighScoreTextBox
+}
+fn jss_JcHighScoreTextBox(mut rt: Rt) {
+    let _ = s_JcHighScoreTextBox_m_jclinit_0(mut rt)
+}
+fn jhas_JcHighScoreTextBox(s: i64) -> bool {
+    match s {
+        Z_jinit__JcHighScoreTextBox_9 => true
+        Z_jm__initCommands_1 => true
+        Z_jm__open_0 => true
+        Z_jm__close_0 => true
+        Z_jm__update_0 => true
+        Z_jm__paint_1 => true
+        Z_jm__saveHighScore_0 => true
+        Z_jm__submit_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcHighScoreTextBox(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcHighScoreTextBox_9 => i_JcHighScoreTextBox_m_jinit__JcHighScoreTextBox_9(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8])
+        Z_jm__initCommands_1 => i_JcHighScoreTextBox_m_jm__initCommands_1(mut rt, jthis, a[0])
+        Z_jm__open_0 => i_JcHighScoreTextBox_m_jm__open_0(mut rt, jthis)
+        Z_jm__close_0 => i_JcHighScoreTextBox_m_jm__close_0(mut rt, jthis)
+        Z_jm__update_0 => i_JcHighScoreTextBox_m_jm__update_0(mut rt, jthis)
+        Z_jm__paint_1 => i_JcHighScoreTextBox_m_jm__paint_1(mut rt, jthis, a[0])
+        Z_jm__saveHighScore_0 => i_JcHighScoreTextBox_m_jm__saveHighScore_0(mut rt, jthis)
+        Z_jm__submit_0 => i_JcHighScoreTextBox_m_jm__submit_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcHighScoreTextBox_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcHighScoreTextBox] {
+        rt.ci[K_JcHighScoreTextBox] = true
+        jt1 = s_JcCustomTextBox_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcHighScoreTextBox_m_jnew_9(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV, a8: JV, a9: JV) -> JV {
+    let v_l__highScoresFactoryInterface: JV = a1
+    let v_l__highScoresHelper: JV = a2
+    let v_l__abeClientInformation: JV = a3
+    let v_l__gameInfo: JV = a4
+    let v_l__cmdListener: JV = a5
+    let v_l__name: JV = a6
+    let v_l__highScore: JV = a7
+    let v_l__backgrounBasicColor: JV = a8
+    let v_l__foregroundBasicColor: JV = a9
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHighScoreTextBox_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcHighScoreTextBox_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcHighScoreTextBox, false)
+    jdz = i_JcHighScoreTextBox_m_jinit__JcHighScoreTextBox_9(mut rt, jt1, v_l__highScoresFactoryInterface, v_l__highScoresHelper, v_l__abeClientInformation, v_l__gameInfo, v_l__cmdListener, v_l__name, v_l__highScore, v_l__backgrounBasicColor, v_l__foregroundBasicColor)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHighScoreTextBox_m_jinit__JcHighScoreTextBox_9(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV, a8: JV, a9: JV) -> JV {
+    let v_l__highScoresFactoryInterface: JV = a1
+    let v_l__highScoresHelper: JV = a2
+    let v_l__abeClientInformation: JV = a3
+    let v_l__gameInfo: JV = a4
+    let v_l__cmdListener: JV = a5
+    let v_l__name: JV = a6
+    let v_l__highScore: JV = a7
+    let v_l__backgrounBasicColor: JV = a8
+    let v_l__foregroundBasicColor: JV = a9
+    let (v_l__operatingSystemInterface, v_l__username, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "New High Score Enter Name:")
+    jss_JcTextField(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcTextField][X_JcTextField_f_ANY]
+    jt3 = s_JcFont_m_jm__getDefaultFont_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = i_JcCustomTextBox_m_jinit__JcCustomTextBox_8(mut rt, jthis, v_l__cmdListener, jt1, v_l__name, jI(12), jt2, jt3, v_l__backgrounBasicColor, v_l__foregroundBasicColor)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcVirtualKeyboardEventHandler_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__virtualKeyboardEventHandler, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__PLEASE__WAIT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__WHITE)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcSimpleTextPaintable_m_jnew_2(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pleaseWait, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullPaintable_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__paintable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__submitted, jB(false))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcHighScoreUtil_m_jnew_7(mut rt, v_l__highScoresFactoryInterface, v_l__highScoresHelper, v_l__abeClientInformation, v_l__gameInfo, v_l__cmdListener, v_l__name, v_l__highScore)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__highScoreUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcOperatingSystemFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getOperatingSystemInstance_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__operatingSystemInterface = jt2
+    jt1 = jr_send(mut rt, v_l__operatingSystemInterface, Z_jm__isOverScan_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = s_JcInApplicationPurchaseFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getUserName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__username = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__getTextFieldItem_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__setString_1, [v_l__username])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcHighScoreTextBox_m_jm__initCommands_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__cmdListener: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__removeAllCommands_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPostGameCommandFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__addCommands_1, [jthis])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcHighScoreUtil(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcHighScoreUtil][X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND]
+    jt2 = jr_send(mut rt, jthis, Z_jm__addCommand_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setCommandListener_1, [v_l__cmdListener])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreTextBox_m_jm__open_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__virtualKeyboardEventHandler)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__open_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullPaintable_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__paintable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcCustomTextBox, Z_jm__open_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreTextBox_m_jm__close_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__virtualKeyboardEventHandler)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__close_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__pleaseWait)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__paintable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__repaintBehavior)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__onChangeRepaint_1, [jthis])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcCustomTextBox, Z_jm__close_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcHighScoreUtil(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcHighScoreUtil][X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND]
+    jt2 = jr_send(mut rt, jthis, Z_jm__removeCommand_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__update_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__submitted)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__highScoreUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__saveHighScore_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = s_JcNullPaintable_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__paintable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__repaintBehavior)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__onChangeRepaint_1, [jthis])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreTextBox_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__name, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getTextFieldItem_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__name = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__highScoreUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__update_1, [v_l__name])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcCustomTextBox, Z_jm__update_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreTextBox_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCustomTextBox, Z_jm__paint_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcCustomTextBox, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__paintable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreTextBox_m_jm__saveHighScore_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__highScoreUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__saveHighScore_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreTextBox_m_jm__submit_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__highScoreUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__submit_1, [jthis])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,502 @@
+// Generated Code Do Not Modify
+
+//@class JcRemoteHighScores class
+//@sel Z_jinit__JcRemoteHighScores_7
+//@sel Z_jm__addHighScore_1
+//@sel Z_jm__update_1
+//@sel Z_jm__setAscending_1
+//@sel Z_jm__getAscending_0
+//@sel Z_jm__getSoftwareInformation_0
+//@fld Q_f__logUtil
+//@fld Q_f__enumerationUtil
+//@fld Q_f__abeClientInformation
+//@fld Q_f__softwareInformation
+//@fld Q_f__ascending
+//@fld Q_f__ASCENDING
+const X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT: u64 = 0
+const X_JcRemoteHighScores_f_hashTable: u64 = 1
+fn jsd_JcRemoteHighScores(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcRemoteHighScores] = jsv
+}
+fn jdesc_JcRemoteHighScores(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcRemoteHighScores] {
+        return K_JcRemoteHighScores
+    }
+    jr_desc_new(mut rt, K_JcRemoteHighScores, "JcRemoteHighScores", "org.allbinary.game.score.remote", "class", jhas_JcRemoteHighScores, jdisp_JcRemoteHighScores, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcHighScores(mut rt)
+    jr_set_super(mut rt, K_JcRemoteHighScores, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcRemoteHighScores, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcRemoteHighScores, Q_f__enumerationUtil, JNULL)
+    jr_add_slot(mut rt, K_JcRemoteHighScores, Q_f__abeClientInformation, JNULL)
+    jr_add_slot(mut rt, K_JcRemoteHighScores, Q_f__softwareInformation, JNULL)
+    jr_add_slot(mut rt, K_JcRemoteHighScores, Q_f__ascending, JNULL)
+    jr_add_slot(mut rt, K_JcRemoteHighScores, Q_f__ASCENDING, JNULL)
+    jr_link(mut rt, K_JcRemoteHighScores)
+    K_JcRemoteHighScores
+}
+fn jss_JcRemoteHighScores(mut rt: Rt) {
+    let _ = s_JcRemoteHighScores_m_jclinit_0(mut rt)
+}
+fn jhas_JcRemoteHighScores(s: i64) -> bool {
+    match s {
+        Z_jinit__JcRemoteHighScores_7 => true
+        Z_jm__addHighScore_1 => true
+        Z_jm__update_1 => true
+        Z_jm__setAscending_1 => true
+        Z_jm__getAscending_0 => true
+        Z_jm__getSoftwareInformation_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcRemoteHighScores(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcRemoteHighScores_7 => i_JcRemoteHighScores_m_jinit__JcRemoteHighScores_7(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5], a[6])
+        Z_jm__addHighScore_1 => i_JcRemoteHighScores_m_jm__addHighScore_1(mut rt, jthis, a[0])
+        Z_jm__update_1 => i_JcRemoteHighScores_m_jm__update_1(mut rt, jthis, a[0])
+        Z_jm__setAscending_1 => i_JcRemoteHighScores_m_jm__setAscending_1(mut rt, jthis, a[0])
+        Z_jm__getAscending_0 => i_JcRemoteHighScores_m_jm__getAscending_0(mut rt, jthis)
+        Z_jm__getSoftwareInformation_0 => i_JcRemoteHighScores_m_jm__getSoftwareInformation_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcRemoteHighScores_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcRemoteHighScores] {
+        rt.ci[K_JcRemoteHighScores] = true
+        jt1 = s_JcHighScores_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcRemoteHighScores][X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT] = jt1
+        jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createHashtable_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcRemoteHighScores][X_JcRemoteHighScores_f_hashTable] = jt2
+    }
+    JNULL
+}
+fn s_JcRemoteHighScores_m_jnew_7(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__softwareInformation: JV = a2
+    let v_l__gameInfo: JV = a3
+    let v_l__heading: JV = a4
+    let v_l__columnTwoHeading: JV = a5
+    let v_l__ascending: JV = a6
+    let v_l__preload: JV = a7
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcRemoteHighScores_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcRemoteHighScores_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcRemoteHighScores, false)
+    jdz = i_JcRemoteHighScores_m_jinit__JcRemoteHighScores_7(mut rt, jt1, v_l__abeClientInformation, v_l__softwareInformation, v_l__gameInfo, v_l__heading, v_l__columnTwoHeading, v_l__ascending, v_l__preload)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRemoteHighScores_m_jinit__JcRemoteHighScores_7(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__softwareInformation: JV = a2
+    let v_l__gameInfo: JV = a3
+    let v_l__heading: JV = a4
+    let v_l__columnTwoHeading: JV = a5
+    let v_l__ascending: JV = a6
+    let v_l__preload: JV = a7
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__gameInfo, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = i_JcHighScores_m_jinit__JcHighScores_3(mut rt, jthis, jt1, v_l__heading, v_l__columnTwoHeading)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcEnumerationUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__enumerationUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "ASCENDING")
+    jdz = jr_setf(mut rt, jthis, Q_f__ASCENDING, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__abeClientInformation, v_l__abeClientInformation)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__softwareInformation, v_l__softwareInformation)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setAscending_1, [v_l__ascending])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, v_l__preload) {
+        jt1 = s_JcRemoteHighScoresProcessorFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__abeClientInformation)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__process_3, [jthis, jt2, v_l__gameInfo])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcRemoteHighScores_m_jm__getInstance_6(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__softwareInformation: JV = a2
+    let v_l__gameInfo: JV = a3
+    let v_l__heading: JV = a4
+    let v_l__columnTwoHeading: JV = a5
+    let v_l__isAscending: JV = a6
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcRemoteHighScores_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcRemoteHighScores][X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT]
+    jt1 = s_JcRemoteHighScores_m_jm__getInstancePreload_7(mut rt, v_l__abeClientInformation, v_l__softwareInformation, v_l__gameInfo, v_l__heading, v_l__columnTwoHeading, v_l__isAscending, jB(true))
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcRemoteHighScores_m_jm__getInstancePreload_7(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__softwareInformation: JV = a2
+    let v_l__gameInfo: JV = a3
+    let v_l__heading: JV = a4
+    let v_l__columnTwoHeading: JV = a5
+    let v_l__isAscending: JV = a6
+    let v_l__preload: JV = a7
+    let (v_l__logUtil, v_l__highScores, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jdz = s_JcRemoteHighScores_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcRemoteHighScores][X_JcRemoteHighScores_f_CLASS__LOCK__OBJECT]
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__logUtil = jt1
+    while true {
+        jt1 = rt.sv[K_JcRemoteHighScores][X_JcRemoteHighScores_f_hashTable]
+        jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__gameInfo])
+        if rt.xp {
+            break
+        }
+        v_l__highScores = jt2
+        if jr_jeq(mut rt, v_l__highScores, JNULL) {
+            jt1 = s_JcRemoteHighScores_m_jnew_7(mut rt, v_l__abeClientInformation, v_l__softwareInformation, v_l__gameInfo, v_l__heading, v_l__columnTwoHeading, v_l__isAscending, v_l__preload)
+            if rt.xp {
+                break
+            }
+            v_l__highScores = jt1
+            jt1 = rt.sv[K_JcRemoteHighScores][X_JcRemoteHighScores_f_hashTable]
+            jt2 = jr_send(mut rt, jt1, Z_jm__put_2, [v_l__gameInfo, v_l__highScores])
+            if rt.xp {
+                break
+            }
+        }
+        return v_l__highScores
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcRemoteErrorHighScoresSingletonFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__GET__INSTANCE)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__logUtil, Z_jm__put_4, [jt1, jt2, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcRemoteErrorHighScoresSingletonFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            return jt1
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRemoteHighScores_m_jm__addHighScore_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__newHighScore: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__newHighScore, JNULL) && !(jr_inst(mut rt, v_l__newHighScore, "JcHighScore"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcHighScores, Z_jm__addHighScore_1, [v_l__newHighScore])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcRemoteHighScoresSubmissionProcessorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__abeClientInformation)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__process_3, [jthis, jt2, v_l__newHighScore])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRemoteHighScores_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__hashtable: JV = a1
+    let (v_l__vector, v_l__size, v_l__index, v_l__highScoreVector, v_l__displayName, v_l__score, v_l__longScore, v_l__highScore, v_l__NEXT__ELEMENT, v_l__commonStrings, v_l__enumeration, v_l__nextElement, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getList_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__clear_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcRemoteHighScoresData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__HIGH__SCORES)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__vector = jt3
+    if !jr_jeq(mut rt, v_l__vector, JNULL) {
+        jt1 = jr_send(mut rt, v_l__vector, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__size = jt1
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jb1 = jr_lt(mut rt, jt1, v_l__size)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__vector, Z_jm__get_1, [v_l__index])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__highScoreVector = jt1
+            jt1 = jr_send(mut rt, v_l__highScoreVector, Z_jm__get_1, [jI(0)])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__displayName = jt1
+            jt1 = jr_send(mut rt, v_l__highScoreVector, Z_jm__get_1, [jI(1)])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__score = jt1
+            jt1 = s_JcLong_m_jm__parseLong_1(mut rt, v_l__score)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__longScore = jt1
+            jt1 = jr_neg(mut rt, jI(1), 'i')
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcHighScore_m_jnew_4(mut rt, jt1, v_l__displayName, JNULL, v_l__longScore)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__highScore = jt2
+            jt1 = jr_send(mut rt, jthis, Z_jm__getList_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__highScore])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    } else {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__NEXT)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__append_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_s(mut rt, "Element: ")
+        jt6 = jr_send(mut rt, jt4, Z_jm__append_1, [jt5])
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__NEXT__ELEMENT = jt7
+        jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__commonStrings = jt1
+        jt1 = jr_send(mut rt, v_l__hashtable, Z_jm__elements_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__enumeration = jt1
+        v_l__nextElement = JNULL
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__enumerationUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__hasMoreElements_1, [v_l__enumeration])
+            if rt.xp {
+                return JNULL
+            }
+            if !(jr_tb(mut rt, jt2)) {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__enumerationUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__nextElement_1, [v_l__enumeration])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__nextElement = jt2
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_str(mut rt, v_l__NEXT__ELEMENT)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__nextElement)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_getf(mut rt, v_l__commonStrings, Q_f__PROCESS)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt4, jthis, jt5])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcRemoteHighScores_m_jm__setAscending_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__ascending: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__ascending, v_l__ascending)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRemoteHighScores_m_jm__getAscending_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__ascending)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRemoteHighScores_m_jm__getSoftwareInformation_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__softwareInformation)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

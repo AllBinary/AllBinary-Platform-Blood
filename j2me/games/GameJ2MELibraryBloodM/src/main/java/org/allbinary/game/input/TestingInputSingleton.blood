@@ -1,0 +1,736 @@
+// Generated Code Do Not Modify
+
+//@class JcTestingInputSingleton class
+//@sel Z_jinit__JcTestingInputSingleton_0
+//@sel Z_jm__initInputProcessors_0
+//@sel Z_jm__initInputProcessorsForTestInput_1
+//@sel Z_jm__processInputList_2
+//@sel Z_jm__processInput_1
+//@sel Z_jm__paint_1
+//@sel Z_jm__implmentsGameInputInterface_0
+//@fld Q_f__lockObject
+//@fld Q_f__inputProcessorArray
+//@fld Q_f__testInputPaintable
+const X_JcTestingInputSingleton_f_instance: u64 = 0
+fn jsd_JcTestingInputSingleton(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcTestingInputSingleton] = jsv
+}
+fn jdesc_JcTestingInputSingleton(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTestingInputSingleton] {
+        return K_JcTestingInputSingleton
+    }
+    jr_desc_new(mut rt, K_JcTestingInputSingleton, "JcTestingInputSingleton", "org.allbinary.game.input", "class", jhas_JcTestingInputSingleton, jdisp_JcTestingInputSingleton, jnewi_JcTestingInputSingleton)
+    let jsup: u64 = jdesc_JcAllBinaryGameLayer(mut rt)
+    jr_set_super(mut rt, K_JcTestingInputSingleton, jsup)
+    jr_add_interface_name(mut rt, K_JcTestingInputSingleton, "JcGameInputInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcTestingInputSingleton, Q_f__lockObject, JNULL)
+    jr_add_slot(mut rt, K_JcTestingInputSingleton, Q_f__inputProcessorArray, JNULL)
+    jr_add_slot(mut rt, K_JcTestingInputSingleton, Q_f__testInputPaintable, JNULL)
+    jr_link(mut rt, K_JcTestingInputSingleton)
+    K_JcTestingInputSingleton
+}
+fn jss_JcTestingInputSingleton(mut rt: Rt) {
+    let _ = s_JcTestingInputSingleton_m_jclinit_0(mut rt)
+}
+fn jnewi_JcTestingInputSingleton(mut rt: Rt) -> JV {
+    s_JcTestingInputSingleton_m_jnew_0(mut rt)
+}
+fn jhas_JcTestingInputSingleton(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTestingInputSingleton_0 => true
+        Z_jm__initInputProcessors_0 => true
+        Z_jm__initInputProcessorsForTestInput_1 => true
+        Z_jm__processInputList_2 => true
+        Z_jm__processInput_1 => true
+        Z_jm__paint_1 => true
+        Z_jm__implmentsGameInputInterface_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcTestingInputSingleton(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTestingInputSingleton_0 => i_JcTestingInputSingleton_m_jinit__JcTestingInputSingleton_0(mut rt, jthis)
+        Z_jm__initInputProcessors_0 => i_JcTestingInputSingleton_m_jm__initInputProcessors_0(mut rt, jthis)
+        Z_jm__initInputProcessorsForTestInput_1 => i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1(mut rt, jthis, a[0])
+        Z_jm__processInputList_2 => i_JcTestingInputSingleton_m_jm__processInputList_2(mut rt, jthis, a[0], a[1])
+        Z_jm__processInput_1 => i_JcTestingInputSingleton_m_jm__processInput_1(mut rt, jthis, a[0])
+        Z_jm__paint_1 => i_JcTestingInputSingleton_m_jm__paint_1(mut rt, jthis, a[0])
+        Z_jm__implmentsGameInputInterface_0 => i_JcTestingInputSingleton_m_jm__implmentsGameInputInterface_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTestingInputSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcTestingInputSingleton] {
+        rt.ci[K_JcTestingInputSingleton] = true
+        jt1 = s_JcAllBinaryGameLayer_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcTestingInputSingleton_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcTestingInputSingleton][X_JcTestingInputSingleton_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcTestingInputSingleton_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTestingInputSingleton_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcTestingInputSingleton][X_JcTestingInputSingleton_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcTestingInputSingleton_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTestingInputSingleton_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTestingInputSingleton_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTestingInputSingleton, false)
+    jdz = i_JcTestingInputSingleton_m_jinit__JcTestingInputSingleton_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTestingInputSingleton_m_jinit__JcTestingInputSingleton_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcRectangleFactory(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = rt.sv[K_JcRectangleFactory][X_JcRectangleFactory_f_SINGLETON]
+    jt4 = s_JcViewPosition_m_jm__getInstanceD_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = i_JcAllBinaryGameLayer_m_jinit__JcAllBinaryGameLayer_3(mut rt, jthis, jt2, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcInputFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__MAX)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_newarr(mut rt, [jt2], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__inputProcessorArray, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullPaintable_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__testInputPaintable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcGameInputProcessorUtil_m_jm__init_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTestingInputSingleton_m_jm__initInputProcessors_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__aTestInputInterface: JV = a1
+    let (v_l__testInputInterface, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__testInputInterface = v_l__aTestInputInterface
+    jdz = jr_setf(mut rt, jthis, Q_f__testInputPaintable, v_l__testInputInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
+    jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_alloc(mut rt, jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__1, false)
+    jt4 = jr_caps(mut rt, [v_l__testInputInterface])
+    jdz = jr_setf(mut rt, jt3, Q_jcap, jt4)
+    jdz = i_JcGameInputProcessor_m_jinit__JcGameInputProcessor_0(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
+    jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_alloc(mut rt, jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__2, false)
+    jt4 = jr_caps(mut rt, [v_l__testInputInterface])
+    jdz = jr_setf(mut rt, jt3, Q_jcap, jt4)
+    jdz = i_JcGameInputProcessor_m_jinit__JcGameInputProcessor_0(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
+    jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_alloc(mut rt, jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__3, false)
+    jt4 = jr_caps(mut rt, [v_l__testInputInterface])
+    jdz = jr_setf(mut rt, jt3, Q_jcap, jt4)
+    jdz = i_JcGameInputProcessor_m_jinit__JcGameInputProcessor_0(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+    jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_alloc(mut rt, jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__4, false)
+    jt4 = jr_caps(mut rt, [v_l__testInputInterface])
+    jdz = jr_setf(mut rt, jt3, Q_jcap, jt4)
+    jdz = i_JcGameInputProcessor_m_jinit__JcGameInputProcessor_0(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM7]
+    jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_alloc(mut rt, jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__5, false)
+    jt4 = jr_caps(mut rt, [v_l__testInputInterface])
+    jdz = jr_setf(mut rt, jt3, Q_jcap, jt4)
+    jdz = i_JcGameInputProcessor_m_jinit__JcGameInputProcessor_0(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
+    jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_alloc(mut rt, jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__6, false)
+    jt4 = jr_caps(mut rt, [v_l__testInputInterface])
+    jdz = jr_setf(mut rt, jt3, Q_jcap, jt4)
+    jdz = i_JcGameInputProcessor_m_jinit__JcGameInputProcessor_0(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcGameInputProcessorUtil_m_jm__init_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTestingInputSingleton_m_jm__processInputList_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__allbinaryLayerManager: JV = a1
+    let v_l__list: JV = a2
+    let (v_l__key, v_l__gameKeyEvent, v_l__size, v_l__index, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__key = jI(0)
+    v_l__gameKeyEvent = JNULL
+    jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__list, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__gameKeyEvent = jt2
+        jt1 = jr_send(mut rt, v_l__gameKeyEvent, Z_jm__getKey_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__key = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__key)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcGameKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = rt.sv[K_JcGameKeyEvent][X_JcGameKeyEvent_f_NONE]
+        jt4 = jr_send(mut rt, jt2, Z_jm__processEvent_2, [v_l__allbinaryLayerManager, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcTestingInputSingleton_m_jm__processInput_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allbinaryLayerManager: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__allbinaryLayerManager, JNULL) && !(jr_inst(mut rt, v_l__allbinaryLayerManager, "JcAllBinaryLayerManager"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcAllBinaryGameLayer, Z_jm__processInput_1, [v_l__allbinaryLayerManager])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getGameKeyEventList_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__processInputList_2, [v_l__allbinaryLayerManager, jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getGameKeyEventList_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__clear_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTestingInputSingleton_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__testInputPaintable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTestingInputSingleton_m_jm__implmentsGameInputInterface_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return jB(true)
+    JNULL
+}
+
+//@class JcAnon_org_allbinary_game_input_TestingInputSingleton_1 anonymous
+//@sel Z_jm__processEvent_2
+//@fld Q_jcap
+fn jsd_JcAnon__org__allbinary__game__input__TestingInputSingleton__1(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__1] = jsv
+}
+fn jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__1(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__1] {
+        return K_JcAnon__org__allbinary__game__input__TestingInputSingleton__1
+    }
+    jr_desc_new(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__1, "JcAnon_org_allbinary_game_input_TestingInputSingleton_1", "org.allbinary.game.input", "anonymous", jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__1, jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__1, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcGameInputProcessor(mut rt)
+    jr_set_super(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__1, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__1, Q_jcap, JNULL)
+    jr_link(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__1)
+    K_JcAnon__org__allbinary__game__input__TestingInputSingleton__1
+}
+fn jss_JcAnon__org__allbinary__game__input__TestingInputSingleton__1(mut rt: Rt) {
+}
+fn jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__1(s: i64) -> bool {
+    match s {
+        Z_jm__processEvent_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__1(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jm__processEvent_2 => i_JcAnon__org__allbinary__game__input__TestingInputSingleton__1_m_jm__processEvent_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn i_JcAnon__org__allbinary__game__input__TestingInputSingleton__1_m_jm__processEvent_2(mut rt: Rt, jself: JV, a1: JV, a2: JV) -> JV {
+    let jcp: JV = jr_getf(mut rt, jself, Q_jcap)
+    let v_l__testInputInterface: JV = jr_cap(mut rt, jcp, 0)
+    let v_l__allbinaryLayerManager: JV = a1
+    let v_l__gameKeyEvent: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__testInputInterface, Z_jm__up_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcAnon_org_allbinary_game_input_TestingInputSingleton_2 anonymous
+//@sel Z_jm__processEvent_2
+//@fld Q_jcap
+fn jsd_JcAnon__org__allbinary__game__input__TestingInputSingleton__2(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__2] = jsv
+}
+fn jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__2(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__2] {
+        return K_JcAnon__org__allbinary__game__input__TestingInputSingleton__2
+    }
+    jr_desc_new(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__2, "JcAnon_org_allbinary_game_input_TestingInputSingleton_2", "org.allbinary.game.input", "anonymous", jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__2, jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__2, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcGameInputProcessor(mut rt)
+    jr_set_super(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__2, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__2, Q_jcap, JNULL)
+    jr_link(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__2)
+    K_JcAnon__org__allbinary__game__input__TestingInputSingleton__2
+}
+fn jss_JcAnon__org__allbinary__game__input__TestingInputSingleton__2(mut rt: Rt) {
+}
+fn jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__2(s: i64) -> bool {
+    match s {
+        Z_jm__processEvent_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__2(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jm__processEvent_2 => i_JcAnon__org__allbinary__game__input__TestingInputSingleton__2_m_jm__processEvent_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn i_JcAnon__org__allbinary__game__input__TestingInputSingleton__2_m_jm__processEvent_2(mut rt: Rt, jself: JV, a1: JV, a2: JV) -> JV {
+    let jcp: JV = jr_getf(mut rt, jself, Q_jcap)
+    let v_l__testInputInterface: JV = jr_cap(mut rt, jcp, 0)
+    let v_l__allbinaryLayerManager: JV = a1
+    let v_l__gameKeyEvent: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__testInputInterface, Z_jm__down_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcAnon_org_allbinary_game_input_TestingInputSingleton_3 anonymous
+//@sel Z_jm__processEvent_2
+//@fld Q_jcap
+fn jsd_JcAnon__org__allbinary__game__input__TestingInputSingleton__3(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__3] = jsv
+}
+fn jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__3(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__3] {
+        return K_JcAnon__org__allbinary__game__input__TestingInputSingleton__3
+    }
+    jr_desc_new(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__3, "JcAnon_org_allbinary_game_input_TestingInputSingleton_3", "org.allbinary.game.input", "anonymous", jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__3, jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__3, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcGameInputProcessor(mut rt)
+    jr_set_super(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__3, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__3, Q_jcap, JNULL)
+    jr_link(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__3)
+    K_JcAnon__org__allbinary__game__input__TestingInputSingleton__3
+}
+fn jss_JcAnon__org__allbinary__game__input__TestingInputSingleton__3(mut rt: Rt) {
+}
+fn jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__3(s: i64) -> bool {
+    match s {
+        Z_jm__processEvent_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__3(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jm__processEvent_2 => i_JcAnon__org__allbinary__game__input__TestingInputSingleton__3_m_jm__processEvent_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn i_JcAnon__org__allbinary__game__input__TestingInputSingleton__3_m_jm__processEvent_2(mut rt: Rt, jself: JV, a1: JV, a2: JV) -> JV {
+    let jcp: JV = jr_getf(mut rt, jself, Q_jcap)
+    let v_l__testInputInterface: JV = jr_cap(mut rt, jcp, 0)
+    let v_l__allbinaryLayerManager: JV = a1
+    let v_l__gameKeyEvent: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__testInputInterface, Z_jm__left_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcAnon_org_allbinary_game_input_TestingInputSingleton_4 anonymous
+//@sel Z_jm__processEvent_2
+//@fld Q_jcap
+fn jsd_JcAnon__org__allbinary__game__input__TestingInputSingleton__4(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__4] = jsv
+}
+fn jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__4(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__4] {
+        return K_JcAnon__org__allbinary__game__input__TestingInputSingleton__4
+    }
+    jr_desc_new(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__4, "JcAnon_org_allbinary_game_input_TestingInputSingleton_4", "org.allbinary.game.input", "anonymous", jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__4, jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__4, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcGameInputProcessor(mut rt)
+    jr_set_super(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__4, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__4, Q_jcap, JNULL)
+    jr_link(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__4)
+    K_JcAnon__org__allbinary__game__input__TestingInputSingleton__4
+}
+fn jss_JcAnon__org__allbinary__game__input__TestingInputSingleton__4(mut rt: Rt) {
+}
+fn jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__4(s: i64) -> bool {
+    match s {
+        Z_jm__processEvent_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__4(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jm__processEvent_2 => i_JcAnon__org__allbinary__game__input__TestingInputSingleton__4_m_jm__processEvent_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn i_JcAnon__org__allbinary__game__input__TestingInputSingleton__4_m_jm__processEvent_2(mut rt: Rt, jself: JV, a1: JV, a2: JV) -> JV {
+    let jcp: JV = jr_getf(mut rt, jself, Q_jcap)
+    let v_l__testInputInterface: JV = jr_cap(mut rt, jcp, 0)
+    let v_l__allbinaryLayerManager: JV = a1
+    let v_l__gameKeyEvent: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__testInputInterface, Z_jm__right_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcAnon_org_allbinary_game_input_TestingInputSingleton_5 anonymous
+//@sel Z_jm__processEvent_2
+//@fld Q_jcap
+fn jsd_JcAnon__org__allbinary__game__input__TestingInputSingleton__5(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__5] = jsv
+}
+fn jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__5(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__5] {
+        return K_JcAnon__org__allbinary__game__input__TestingInputSingleton__5
+    }
+    jr_desc_new(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__5, "JcAnon_org_allbinary_game_input_TestingInputSingleton_5", "org.allbinary.game.input", "anonymous", jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__5, jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__5, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcGameInputProcessor(mut rt)
+    jr_set_super(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__5, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__5, Q_jcap, JNULL)
+    jr_link(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__5)
+    K_JcAnon__org__allbinary__game__input__TestingInputSingleton__5
+}
+fn jss_JcAnon__org__allbinary__game__input__TestingInputSingleton__5(mut rt: Rt) {
+}
+fn jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__5(s: i64) -> bool {
+    match s {
+        Z_jm__processEvent_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__5(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jm__processEvent_2 => i_JcAnon__org__allbinary__game__input__TestingInputSingleton__5_m_jm__processEvent_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn i_JcAnon__org__allbinary__game__input__TestingInputSingleton__5_m_jm__processEvent_2(mut rt: Rt, jself: JV, a1: JV, a2: JV) -> JV {
+    let jcp: JV = jr_getf(mut rt, jself, Q_jcap)
+    let v_l__testInputInterface: JV = jr_cap(mut rt, jcp, 0)
+    let v_l__allbinaryLayerManager: JV = a1
+    let v_l__gameKeyEvent: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__testInputInterface, Z_jm__strafeLeft_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcAnon_org_allbinary_game_input_TestingInputSingleton_6 anonymous
+//@sel Z_jm__processEvent_2
+//@fld Q_jcap
+fn jsd_JcAnon__org__allbinary__game__input__TestingInputSingleton__6(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__6] = jsv
+}
+fn jdesc_JcAnon__org__allbinary__game__input__TestingInputSingleton__6(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAnon__org__allbinary__game__input__TestingInputSingleton__6] {
+        return K_JcAnon__org__allbinary__game__input__TestingInputSingleton__6
+    }
+    jr_desc_new(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__6, "JcAnon_org_allbinary_game_input_TestingInputSingleton_6", "org.allbinary.game.input", "anonymous", jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__6, jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__6, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcGameInputProcessor(mut rt)
+    jr_set_super(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__6, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__6, Q_jcap, JNULL)
+    jr_link(mut rt, K_JcAnon__org__allbinary__game__input__TestingInputSingleton__6)
+    K_JcAnon__org__allbinary__game__input__TestingInputSingleton__6
+}
+fn jss_JcAnon__org__allbinary__game__input__TestingInputSingleton__6(mut rt: Rt) {
+}
+fn jhas_JcAnon__org__allbinary__game__input__TestingInputSingleton__6(s: i64) -> bool {
+    match s {
+        Z_jm__processEvent_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAnon__org__allbinary__game__input__TestingInputSingleton__6(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jm__processEvent_2 => i_JcAnon__org__allbinary__game__input__TestingInputSingleton__6_m_jm__processEvent_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn i_JcAnon__org__allbinary__game__input__TestingInputSingleton__6_m_jm__processEvent_2(mut rt: Rt, jself: JV, a1: JV, a2: JV) -> JV {
+    let jcp: JV = jr_getf(mut rt, jself, Q_jcap)
+    let v_l__testInputInterface: JV = jr_cap(mut rt, jcp, 0)
+    let v_l__allbinaryLayerManager: JV = a1
+    let v_l__gameKeyEvent: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__testInputInterface, Z_jm__strafeRight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

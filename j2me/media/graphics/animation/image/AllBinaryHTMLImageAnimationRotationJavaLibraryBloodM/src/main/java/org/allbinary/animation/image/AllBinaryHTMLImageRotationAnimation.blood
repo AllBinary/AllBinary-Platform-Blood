@@ -1,0 +1,568 @@
+// Generated Code Do Not Modify
+
+//@class JcAllBinaryHTMLImageRotationAnimation class
+//@sel Z_jinit__JcAllBinaryHTMLImageRotationAnimation_5
+//@sel Z_jm__getCanvasSurface_1
+//@sel Z_jm__setBasicColorP_1
+//@sel Z_jm__setAlpha_1
+//@sel Z_jm__nextRotation_0
+//@sel Z_jm__previousRotation_0
+//@sel Z_jm__updateImage_0
+//@sel Z_jm__setFrame_1
+//@sel Z_jm__swap_0
+//@sel Z_jm__paintXY_3
+//@fld Q_f__imageRotationUtil
+//@fld Q_f__imageModifierUtil
+//@fld Q_f__originalImage
+//@fld Q_f__twoImages
+//@fld Q_f__canvasSurfaceArray
+//@fld Q_f__imageToShow
+//@fld Q_f__bufferedImageIndex
+//@fld Q_f__alphaProcessor
+fn jsd_JcAllBinaryHTMLImageRotationAnimation(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAllBinaryHTMLImageRotationAnimation] = jsv
+}
+fn jdesc_JcAllBinaryHTMLImageRotationAnimation(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAllBinaryHTMLImageRotationAnimation] {
+        return K_JcAllBinaryHTMLImageRotationAnimation
+    }
+    jr_desc_new(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, "JcAllBinaryHTMLImageRotationAnimation", "org.allbinary.animation.image", "class", jhas_JcAllBinaryHTMLImageRotationAnimation, jdisp_JcAllBinaryHTMLImageRotationAnimation, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcImageBaseRotationAnimation(mut rt)
+    jr_set_super(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, Q_f__imageRotationUtil, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, Q_f__imageModifierUtil, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, Q_f__originalImage, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, Q_f__twoImages, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, Q_f__canvasSurfaceArray, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, Q_f__imageToShow, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, Q_f__bufferedImageIndex, jI(0))
+    jr_add_slot(mut rt, K_JcAllBinaryHTMLImageRotationAnimation, Q_f__alphaProcessor, JNULL)
+    jr_link(mut rt, K_JcAllBinaryHTMLImageRotationAnimation)
+    K_JcAllBinaryHTMLImageRotationAnimation
+}
+fn jss_JcAllBinaryHTMLImageRotationAnimation(mut rt: Rt) {
+    let _ = s_JcAllBinaryHTMLImageRotationAnimation_m_jclinit_0(mut rt)
+}
+fn jhas_JcAllBinaryHTMLImageRotationAnimation(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAllBinaryHTMLImageRotationAnimation_5 => true
+        Z_jm__getCanvasSurface_1 => true
+        Z_jm__setBasicColorP_1 => true
+        Z_jm__setAlpha_1 => true
+        Z_jm__nextRotation_0 => true
+        Z_jm__previousRotation_0 => true
+        Z_jm__updateImage_0 => true
+        Z_jm__setFrame_1 => true
+        Z_jm__swap_0 => true
+        Z_jm__paintXY_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcAllBinaryHTMLImageRotationAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAllBinaryHTMLImageRotationAnimation_5 => i_JcAllBinaryHTMLImageRotationAnimation_m_jinit__JcAllBinaryHTMLImageRotationAnimation_5(mut rt, jthis, a[0], a[1], a[2], a[3], a[4])
+        Z_jm__getCanvasSurface_1 => i_JcAllBinaryHTMLImageRotationAnimation_m_jm__getCanvasSurface_1(mut rt, jthis, a[0])
+        Z_jm__setBasicColorP_1 => i_JcAllBinaryHTMLImageRotationAnimation_m_jm__setBasicColorP_1(mut rt, jthis, a[0])
+        Z_jm__setAlpha_1 => i_JcAllBinaryHTMLImageRotationAnimation_m_jm__setAlpha_1(mut rt, jthis, a[0])
+        Z_jm__nextRotation_0 => i_JcAllBinaryHTMLImageRotationAnimation_m_jm__nextRotation_0(mut rt, jthis)
+        Z_jm__previousRotation_0 => i_JcAllBinaryHTMLImageRotationAnimation_m_jm__previousRotation_0(mut rt, jthis)
+        Z_jm__updateImage_0 => i_JcAllBinaryHTMLImageRotationAnimation_m_jm__updateImage_0(mut rt, jthis)
+        Z_jm__setFrame_1 => i_JcAllBinaryHTMLImageRotationAnimation_m_jm__setFrame_1(mut rt, jthis, a[0])
+        Z_jm__swap_0 => i_JcAllBinaryHTMLImageRotationAnimation_m_jm__swap_0(mut rt, jthis)
+        Z_jm__paintXY_3 => i_JcAllBinaryHTMLImageRotationAnimation_m_jm__paintXY_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAllBinaryHTMLImageRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAllBinaryHTMLImageRotationAnimation] {
+        rt.ci[K_JcAllBinaryHTMLImageRotationAnimation] = true
+        jt1 = s_JcImageBaseRotationAnimation_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcAllBinaryHTMLImageRotationAnimation_m_jnew_5(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__originalImage: JV = a1
+    let v_l__image: JV = a2
+    let v_l__angleInfo: JV = a3
+    let v_l__totalAngle: JV = a4
+    let v_l__animationBehavior: JV = a5
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAllBinaryHTMLImageRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAllBinaryHTMLImageRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAllBinaryHTMLImageRotationAnimation, false)
+    jdz = i_JcAllBinaryHTMLImageRotationAnimation_m_jinit__JcAllBinaryHTMLImageRotationAnimation_5(mut rt, jt1, v_l__originalImage, v_l__image, v_l__angleInfo, v_l__totalAngle, v_l__animationBehavior)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jinit__JcAllBinaryHTMLImageRotationAnimation_5(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__originalImage: JV = a1
+    let v_l__image: JV = a2
+    let v_l__angleInfo: JV = a3
+    let v_l__totalAngle: JV = a4
+    let v_l__animationBehavior: JV = a5
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcImageBaseRotationAnimation_m_jinit__JcImageBaseRotationAnimation_4(mut rt, jthis, v_l__image, v_l__angleInfo, v_l__totalAngle, v_l__animationBehavior)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcImageRotationUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageRotationUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcImageModifierUtil_m_jm__getInstanceOrCreate_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageModifierUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(2)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__twoImages, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(2)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__canvasSurfaceArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAlphaBaseProcessor_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__alphaProcessor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__originalImage, v_l__originalImage)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageToShow, v_l__image)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__twoImages)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jI(0), v_l__image)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__twoImages)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcImageCopyUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__createImage_1, [v_l__image])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jI(1), jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__canvasSurfaceArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__twoImages)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_aget(mut rt, jt2, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__getCanvasSurface_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jI(0), jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__canvasSurfaceArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__twoImages)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_aget(mut rt, jt2, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__getCanvasSurface_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jI(1), jt4)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jm__getCanvasSurface_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__image: JV = a1
+    let (v_l__htmlImage, v_l__canvasImage, v_l__canvasSurface, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__htmlImage = v_l__image
+    jt1 = jr_send(mut rt, v_l__htmlImage, Z_jm__getImage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__canvasImage = jt1
+    jt1 = jr_send(mut rt, v_l__htmlImage, Z_jm__getCanvasSurface_1, [v_l__canvasImage])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__canvasSurface = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__originalImage)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_i(mut rt, jt2, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__originalImage)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt4, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_div_i(mut rt, jt5, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, v_l__canvasSurface, Z_jm__translate_2, [jt3, jt6])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__canvasSurface
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jm__setBasicColorP_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__basicColor: JV = a1
+    let (v_l__changed, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__changed = jB(false)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getBasicColorP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_jeq(mut rt, jt1, JNULL)
+    if !jb1 {
+        jt2 = jr_send(mut rt, jthis, Z_jm__getBasicColorP_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__intValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__basicColor, Z_jm__intValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = !jr_jeq(mut rt, jt3, jt4)
+    }
+    if jb1 {
+        v_l__changed = jB(true)
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcImageBaseRotationAnimation, Z_jm__setBasicColorP_1, [v_l__basicColor])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, v_l__changed) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__updateImage_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jm__setAlpha_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__alpha: JV = a1
+    let (v_l__changed, jt1, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    v_l__changed = jB(false)
+    jt1 = jr_getf(mut rt, jthis, Q_f__alphaP)
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, jt1, v_l__alpha) {
+        v_l__changed = jB(true)
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcImageBaseRotationAnimation, Z_jm__setAlpha_1, [v_l__alpha])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, v_l__changed) {
+        jt1 = s_JcAlphaProcessor_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__alphaProcessor, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__updateImage_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jm__nextRotation_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcImageBaseRotationAnimation, Z_jm__nextRotation_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateImage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jm__previousRotation_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcImageBaseRotationAnimation, Z_jm__previousRotation_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateImage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jm__updateImage_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__canvasSurface, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__canvasSurfaceArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__bufferedImageIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_aget(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__canvasSurface = jt3
+    jt1 = jr_send(mut rt, v_l__canvasSurface, Z_jm__save_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__imageRotationUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__originalImage)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__twoImages)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__bufferedImageIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_aget(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_getf(mut rt, jthis, Q_f__angleInfo)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__getAngle_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_conv(mut rt, jt7, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_op_add_i(mut rt, jt8, jI(90))
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_send(mut rt, jt1, Z_jm__rotateImageCanvasSurfaceClear_4, [jt2, jt5, v_l__canvasSurface, jt9])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__alphaProcessor)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__imageModifierUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__originalImage)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__twoImages)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jthis, Q_f__bufferedImageIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_aget(mut rt, jt4, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_getf(mut rt, jthis, Q_f__alphaP)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt1, Z_jm__setAlpha_4, [jt2, jt3, jt6, jt7])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__imageRotationUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__originalImage)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__imageToShow)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__drawImage_3, [jt2, jt3, v_l__canvasSurface])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__canvasSurface, Z_jm__restore_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__swap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jm__setFrame_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__index: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcImageBaseRotationAnimation, Z_jm__setFrame_1, [v_l__index])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateImage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jm__swap_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__twoImages)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__bufferedImageIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_aget(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageToShow, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__bufferedImageIndex)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jI(0)) {
+        jdz = jr_setf(mut rt, jthis, Q_f__bufferedImageIndex, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jdz = jr_setf(mut rt, jthis, Q_f__bufferedImageIndex, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAllBinaryHTMLImageRotationAnimation_m_jm__paintXY_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let v_l__x: JV = a2
+    let v_l__y: JV = a3
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcImageBaseRotationAnimation, Z_jm__paintXY_3, [v_l__graphics, v_l__x, v_l__y])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__imageToShow)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__anchor)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__graphics, Z_jm__drawImage_4, [jt1, v_l__x, v_l__y, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

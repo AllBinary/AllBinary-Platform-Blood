@@ -1,0 +1,663 @@
+// Generated Code Do Not Modify
+
+//@class JcDesktopDefaultGameInputMapping class
+//@sel Z_jinit__JcDesktopDefaultGameInputMapping_0
+fn jsd_JcDesktopDefaultGameInputMapping(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcDesktopDefaultGameInputMapping] = jsv
+}
+fn jdesc_JcDesktopDefaultGameInputMapping(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDesktopDefaultGameInputMapping] {
+        return K_JcDesktopDefaultGameInputMapping
+    }
+    jr_desc_new(mut rt, K_JcDesktopDefaultGameInputMapping, "JcDesktopDefaultGameInputMapping", "org.allbinary.game.input", "class", jhas_JcDesktopDefaultGameInputMapping, jdisp_JcDesktopDefaultGameInputMapping, jnewi_JcDesktopDefaultGameInputMapping)
+    let jsup: u64 = jdesc_JcPersistentInputMapping(mut rt)
+    jr_set_super(mut rt, K_JcDesktopDefaultGameInputMapping, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcDesktopDefaultGameInputMapping)
+    K_JcDesktopDefaultGameInputMapping
+}
+fn jss_JcDesktopDefaultGameInputMapping(mut rt: Rt) {
+    let _ = s_JcDesktopDefaultGameInputMapping_m_jclinit_0(mut rt)
+}
+fn jnewi_JcDesktopDefaultGameInputMapping(mut rt: Rt) -> JV {
+    s_JcDesktopDefaultGameInputMapping_m_jnew_0(mut rt)
+}
+fn jhas_JcDesktopDefaultGameInputMapping(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDesktopDefaultGameInputMapping_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcDesktopDefaultGameInputMapping(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDesktopDefaultGameInputMapping_0 => i_JcDesktopDefaultGameInputMapping_m_jinit__JcDesktopDefaultGameInputMapping_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDesktopDefaultGameInputMapping_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcDesktopDefaultGameInputMapping] {
+        rt.ci[K_JcDesktopDefaultGameInputMapping] = true
+        jt1 = s_JcPersistentInputMapping_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcDesktopDefaultGameInputMapping_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDesktopDefaultGameInputMapping_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDesktopDefaultGameInputMapping_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDesktopDefaultGameInputMapping, false)
+    jdz = i_JcDesktopDefaultGameInputMapping_m_jinit__JcDesktopDefaultGameInputMapping_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDesktopDefaultGameInputMapping_m_jinit__JcDesktopDefaultGameInputMapping_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__inputToGameKeyMapping, v_l__pcKeyFactory, v_l__gameKeyFactory, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcGamePersistanceStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DEFAULT__INPUT__MAPPING__RECORD__ID)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = i_JcPersistentInputMapping_m_jinit__JcPersistentInputMapping_1(mut rt, jthis, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getInputMapping_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inputToGameKeyMapping = jt1
+    jt1 = s_JcPCKeyFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pcKeyFactory = jt1
+    jt1 = s_JcGameKeyFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__gameKeyFactory = jt1
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__FIRE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__ENTER)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM1)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__FOUR)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM1)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____P)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM1)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__p)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__UP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__DPAD__UP)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__DPAD__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__LEFT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__DPAD__LEFT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__RIGHT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__DPAD__RIGHT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM1)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__FIVE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM7)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____Y)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM9)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____I)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__UP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____U)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__LEFT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____H)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__RIGHT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____J)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____N)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM5)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____M)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM7)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__y)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM9)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__i)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__UP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__u)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__LEFT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__h)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__RIGHT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__j)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__n)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM5)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__m)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM7)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____Q)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM9)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____E)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__UP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____W)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__LEFT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____A)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__RIGHT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____D)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____S)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM5)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f____X)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM7)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__q)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM9)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__e)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__UP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__w)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__LEFT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__a)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__RIGHT)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__d)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__s)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM5)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__x)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM3)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__THREE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM0)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__ZERO)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM0)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__ONE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__NUM0)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__POUND)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__DEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__POUND)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__TWO)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__STAR)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__ESCAPE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__KEY__STAR)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__STAR)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__LEVEL__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__COMMA)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__gameKeyFactory, Q_f__LEVEL__UP)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__pcKeyFactory, Q_f__PERIOD)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__add_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

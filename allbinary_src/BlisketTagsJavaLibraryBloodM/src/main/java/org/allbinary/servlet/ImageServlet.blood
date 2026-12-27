@@ -1,0 +1,305 @@
+// Generated Code Do Not Modify
+
+//@class JcImageServlet class
+//@sel Z_jinit__JcImageServlet_0
+//@sel Z_jm__processRequest_2
+//@sel Z_jm__doGet_2
+//@sel Z_jm__doPost_2
+//@sel Z_jm__getServletInfo_0
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+fn jsd_JcImageServlet(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcImageServlet] = jsv
+}
+fn jdesc_JcImageServlet(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImageServlet] {
+        return K_JcImageServlet
+    }
+    jr_desc_new(mut rt, K_JcImageServlet, "JcImageServlet", "org.allbinary.servlet", "class", jhas_JcImageServlet, jdisp_JcImageServlet, jnewi_JcImageServlet)
+    let jsup: u64 = jdesc_JcHttpServlet(mut rt)
+    jr_set_super(mut rt, K_JcImageServlet, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcImageServlet, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcImageServlet, Q_f__commonStrings, JNULL)
+    jr_link(mut rt, K_JcImageServlet)
+    K_JcImageServlet
+}
+fn jss_JcImageServlet(mut rt: Rt) {
+    let _ = s_JcImageServlet_m_jclinit_0(mut rt)
+}
+fn jnewi_JcImageServlet(mut rt: Rt) -> JV {
+    s_JcImageServlet_m_jnew_0(mut rt)
+}
+fn jhas_JcImageServlet(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImageServlet_0 => true
+        Z_jm__processRequest_2 => true
+        Z_jm__doGet_2 => true
+        Z_jm__doPost_2 => true
+        Z_jm__getServletInfo_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcImageServlet(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImageServlet_0 => i_JcImageServlet_m_jinit__JcImageServlet_0(mut rt, jthis)
+        Z_jm__processRequest_2 => i_JcImageServlet_m_jm__processRequest_2(mut rt, jthis, a[0], a[1])
+        Z_jm__doGet_2 => i_JcImageServlet_m_jm__doGet_2(mut rt, jthis, a[0], a[1])
+        Z_jm__doPost_2 => i_JcImageServlet_m_jm__doPost_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getServletInfo_0 => i_JcImageServlet_m_jm__getServletInfo_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImageServlet_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcImageServlet] {
+        rt.ci[K_JcImageServlet] = true
+        jt1 = s_JcHttpServlet_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcImageServlet_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageServlet_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImageServlet_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImageServlet, false)
+    jdz = i_JcImageServlet_m_jinit__JcImageServlet_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageServlet_m_jinit__JcImageServlet_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcHttpServlet_m_jinit__JcHttpServlet_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageServlet_m_jm__processRequest_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__request: JV = a1
+    let v_l__response: JV = a2
+    let (v_l__inputStream, v_l__requestURI, v_l__file, v_l__outputStream, v_l__byteArray, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL, JNULL)
+    v_l__inputStream = JNULL
+    jfs1 = 0
+    while true {
+        while true {
+            jt1 = s_JcBlisketServletUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__init_1, [v_l__request])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__request, Z_jm__getRequestURI_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__requestURI = jt1
+            jt1 = s_JcURLGLOBALS_m_jm__getWebappPath_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, v_l__requestURI)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                break
+            }
+            jt5 = s_JcAbFile_m_jm__createAbFile_1(mut rt, jt4)
+            if rt.xp {
+                break
+            }
+            v_l__file = jt5
+            jt1 = s_JcCloudStreamUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getFileLocal_1, [v_l__file])
+            if rt.xp {
+                break
+            }
+            v_l__inputStream = jt2
+            jt1 = s_JcByteArrayOutputStream_m_jnew_1(mut rt, jI(8000))
+            if rt.xp {
+                break
+            }
+            v_l__outputStream = jt1
+            jt1 = s_JcStreamUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_newarr(mut rt, [jI(16384)], jI(0))
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, jt1, Z_jm__getByteArray_3, [v_l__inputStream, v_l__outputStream, jt2])
+            if rt.xp {
+                break
+            }
+            v_l__byteArray = jt3
+            jt1 = jr_s(mut rt, "image/jpeg;charset=utf-8")
+            jt2 = jr_send(mut rt, v_l__response, Z_jm__setContentType_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__response, Z_jm__getOutputStream_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__write_1, [v_l__byteArray])
+            if rt.xp {
+                break
+            }
+            break
+        }
+        if rt.xp {
+            jex2 = rt.xv
+            if jr_catch_match(mut rt, jex2, ["JcException"]) {
+                jr_clear(mut rt)
+                v_l__e = jex2
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+                jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__VIEWERROR)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt4) {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                    if rt.xp {
+                        break
+                    }
+                    jt4 = jr_s(mut rt, "processRequest()")
+                    jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                    if rt.xp {
+                        break
+                    }
+                }
+            }
+        }
+        if rt.xp {
+            break
+        }
+        break
+    }
+    jfe1 = rt.xp
+    jfv1 = rt.xv
+    jr_clear(mut rt)
+    jt1 = s_JcStreamUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__response, Z_jm__getOutputStream_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__close_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStreamUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__close_1, [v_l__inputStream])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt2)) {
+        jss_JcHttpServletResponse(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcHttpServletResponse][X_JcHttpServletResponse_f_SC__NOT__FOUND]
+        jt2 = jr_send(mut rt, v_l__response, Z_jm__sendError_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    if jfe1 {
+        jr_rethrow(mut rt, jfv1)
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageServlet_m_jm__doGet_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__request: JV = a1
+    let v_l__response: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__processRequest_2, [v_l__request, v_l__response])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageServlet_m_jm__doPost_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__request: JV = a1
+    let v_l__response: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__processRequest_2, [v_l__request, v_l__response])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageServlet_m_jm__getServletInfo_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return jr_s(mut rt, "Serves Up Image")
+    JNULL
+}
+

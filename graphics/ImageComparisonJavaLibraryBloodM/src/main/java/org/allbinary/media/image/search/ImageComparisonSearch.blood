@@ -1,0 +1,622 @@
+// Generated Code Do Not Modify
+
+//@class JcImageComparisonSearch class
+//@sel Z_jinit__JcImageComparisonSearch_3
+//@sel Z_jm__getMatchingPercent_0
+//@sel Z_jm__add_1
+//@sel Z_jm__getNonMatchingPixelVector_0
+//@sel Z_jm__toString_0
+//@sel Z_jm__getBufferedImages_0
+//@sel Z_jm__setBufferedImages_1
+//@sel Z_jm__getTolerance_0
+//@sel Z_jm__setTolerance_1
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__isSameHeight
+//@fld Q_f__isSameWidth
+//@fld Q_f__pixelsThatMatch
+//@fld Q_f__pixelsIgnored
+//@fld Q_f__imageHeight
+//@fld Q_f__imageWidth
+//@fld Q_f__tolerance
+//@fld Q_f__nonMatchingPixelVector
+//@fld Q_f__bufferedImages
+//@fld Q_f__matchingPercent
+fn jsd_JcImageComparisonSearch(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcImageComparisonSearch] = jsv
+}
+fn jdesc_JcImageComparisonSearch(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImageComparisonSearch] {
+        return K_JcImageComparisonSearch
+    }
+    jr_desc_new(mut rt, K_JcImageComparisonSearch, "JcImageComparisonSearch", "org.allbinary.media.image.search", "class", jhas_JcImageComparisonSearch, jdisp_JcImageComparisonSearch, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcImageComparisonSearch, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__isSameHeight, jB(false))
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__isSameWidth, jB(false))
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__pixelsThatMatch, jI(0))
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__pixelsIgnored, jI(0))
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__imageHeight, jI(0))
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__imageWidth, jI(0))
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__tolerance, jI(0))
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__nonMatchingPixelVector, JNULL)
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__bufferedImages, JNULL)
+    jr_add_slot(mut rt, K_JcImageComparisonSearch, Q_f__matchingPercent, jD(0.0))
+    jr_link(mut rt, K_JcImageComparisonSearch)
+    K_JcImageComparisonSearch
+}
+fn jss_JcImageComparisonSearch(mut rt: Rt) {
+    let _ = s_JcImageComparisonSearch_m_jclinit_0(mut rt)
+}
+fn jhas_JcImageComparisonSearch(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImageComparisonSearch_3 => true
+        Z_jm__getMatchingPercent_0 => true
+        Z_jm__add_1 => true
+        Z_jm__getNonMatchingPixelVector_0 => true
+        Z_jm__toString_0 => true
+        Z_jm__getBufferedImages_0 => true
+        Z_jm__setBufferedImages_1 => true
+        Z_jm__getTolerance_0 => true
+        Z_jm__setTolerance_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcImageComparisonSearch(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImageComparisonSearch_3 => i_JcImageComparisonSearch_m_jinit__JcImageComparisonSearch_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getMatchingPercent_0 => i_JcImageComparisonSearch_m_jm__getMatchingPercent_0(mut rt, jthis)
+        Z_jm__add_1 => i_JcImageComparisonSearch_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__getNonMatchingPixelVector_0 => i_JcImageComparisonSearch_m_jm__getNonMatchingPixelVector_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcImageComparisonSearch_m_jm__toString_0(mut rt, jthis)
+        Z_jm__getBufferedImages_0 => i_JcImageComparisonSearch_m_jm__getBufferedImages_0(mut rt, jthis)
+        Z_jm__setBufferedImages_1 => i_JcImageComparisonSearch_m_jm__setBufferedImages_1(mut rt, jthis, a[0])
+        Z_jm__getTolerance_0 => i_JcImageComparisonSearch_m_jm__getTolerance_0(mut rt, jthis)
+        Z_jm__setTolerance_1 => i_JcImageComparisonSearch_m_jm__setTolerance_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImageComparisonSearch_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcImageComparisonSearch] {
+        rt.ci[K_JcImageComparisonSearch] = true
+    }
+    JNULL
+}
+fn s_JcImageComparisonSearch_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__bufferedImage: JV = a1
+    let v_l__bufferedImage2: JV = a2
+    let v_l__tolerance: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageComparisonSearch_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImageComparisonSearch_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImageComparisonSearch, false)
+    jdz = i_JcImageComparisonSearch_m_jinit__JcImageComparisonSearch_3(mut rt, jt1, v_l__bufferedImage, v_l__bufferedImage2, v_l__tolerance)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageComparisonSearch_m_jinit__JcImageComparisonSearch_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__bufferedImage: JV = a1
+    let v_l__bufferedImage2: JV = a2
+    let v_l__tolerance: JV = a3
+    let (v_l__imageUtil, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__matchingPercent, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__nonMatchingPixelVector, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(2)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setBufferedImages_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getBufferedImages_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jI(0), v_l__bufferedImage)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getBufferedImages_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, jt1, jI(1), v_l__bufferedImage2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageHeight, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageWidth, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__bufferedImage2, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, jt1, jt2) {
+        jdz = jr_setf(mut rt, jthis, Q_f__isSameHeight, jB(false))
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__imageHeight)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__bufferedImage2, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_send(mut rt, v_l__bufferedImage2, Z_jm__getHeight_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__imageHeight, jt1)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    } else {
+        jdz = jr_setf(mut rt, jthis, Q_f__isSameHeight, jB(true))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__bufferedImage2, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, jt1, jt2) {
+        jdz = jr_setf(mut rt, jthis, Q_f__isSameWidth, jB(false))
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__imageWidth)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__bufferedImage2, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_send(mut rt, v_l__bufferedImage2, Z_jm__getWidth_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__imageWidth, jt1)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    } else {
+        jdz = jr_setf(mut rt, jthis, Q_f__isSameWidth, jB(true))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__isSameWidth)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = !(jr_tb(mut rt, jt1))
+    if !jb1 {
+        jt2 = jr_getf(mut rt, jthis, Q_f__isSameHeight)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = !(jr_tb(mut rt, jt2))
+    }
+    if jb1 {
+        jt1 = s_JcImageUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__imageUtil = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Images were not the same size? Most likely a resolution change.")
+        jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "1: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__imageUtil, Z_jm__toString_1, [v_l__bufferedImage])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_getf(mut rt, jt7, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt8])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "2: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__imageUtil, Z_jm__toString_1, [v_l__bufferedImage2])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_getf(mut rt, jt7, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt8])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcImageComparisonSearch_m_jm__getMatchingPercent_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__matchingPercent)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, jt2, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jt3) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__pixelsThatMatch)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__imageWidth)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__imageHeight)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_op_mul_i(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_conv(mut rt, jt5, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_op_div_d(mut rt, jt2, jt6)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__matchingPercent, jt7)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__matchingPercent)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageComparisonSearch_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__pixel: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__nonMatchingPixelVector)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__pixel])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageComparisonSearch_m_jm__getNonMatchingPixelVector_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__nonMatchingPixelVector)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageComparisonSearch_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jt34, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "ImageComparisonInfo: ")
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, " Number Of Matching Pixels: ")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_str(mut rt, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_getf(mut rt, jthis, Q_f__pixelsThatMatch)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_str(mut rt, jt7)
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_cat(mut rt, jt6, jt8)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_str(mut rt, jt9)
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_s(mut rt, "\nNumber Of Non-Matching Pixels: ")
+    jt12 = jr_str(mut rt, jt11)
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = jr_cat(mut rt, jt10, jt12)
+    if rt.xp {
+        return JNULL
+    }
+    jt14 = jr_str(mut rt, jt13)
+    if rt.xp {
+        return JNULL
+    }
+    jt15 = jr_send(mut rt, jthis, Z_jm__getNonMatchingPixelVector_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt16 = jr_send(mut rt, jt15, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt17 = jr_str(mut rt, jt16)
+    if rt.xp {
+        return JNULL
+    }
+    jt18 = jr_cat(mut rt, jt14, jt17)
+    if rt.xp {
+        return JNULL
+    }
+    jt19 = jr_str(mut rt, jt18)
+    if rt.xp {
+        return JNULL
+    }
+    jt20 = jr_s(mut rt, "\nNumber Of Pixels Ignored: ")
+    jt21 = jr_str(mut rt, jt20)
+    if rt.xp {
+        return JNULL
+    }
+    jt22 = jr_cat(mut rt, jt19, jt21)
+    if rt.xp {
+        return JNULL
+    }
+    jt23 = jr_str(mut rt, jt22)
+    if rt.xp {
+        return JNULL
+    }
+    jt24 = jr_getf(mut rt, jthis, Q_f__pixelsIgnored)
+    if rt.xp {
+        return JNULL
+    }
+    jt25 = jr_str(mut rt, jt24)
+    if rt.xp {
+        return JNULL
+    }
+    jt26 = jr_cat(mut rt, jt23, jt25)
+    if rt.xp {
+        return JNULL
+    }
+    jt27 = jr_str(mut rt, jt26)
+    if rt.xp {
+        return JNULL
+    }
+    jt28 = jr_s(mut rt, "\nMatching Percentage: ")
+    jt29 = jr_str(mut rt, jt28)
+    if rt.xp {
+        return JNULL
+    }
+    jt30 = jr_cat(mut rt, jt27, jt29)
+    if rt.xp {
+        return JNULL
+    }
+    jt31 = jr_str(mut rt, jt30)
+    if rt.xp {
+        return JNULL
+    }
+    jt32 = jr_send(mut rt, jthis, Z_jm__getMatchingPercent_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt33 = jr_fstr(mut rt, jt32)
+    if rt.xp {
+        return JNULL
+    }
+    jt34 = jr_cat(mut rt, jt31, jt33)
+    if rt.xp {
+        return JNULL
+    }
+    return jt34
+    JNULL
+}
+fn i_JcImageComparisonSearch_m_jm__getBufferedImages_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__bufferedImages)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageComparisonSearch_m_jm__setBufferedImages_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__bufferedImages: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__bufferedImages, v_l__bufferedImages)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageComparisonSearch_m_jm__getTolerance_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__tolerance)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageComparisonSearch_m_jm__setTolerance_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__tolerance: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__tolerance, v_l__tolerance)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

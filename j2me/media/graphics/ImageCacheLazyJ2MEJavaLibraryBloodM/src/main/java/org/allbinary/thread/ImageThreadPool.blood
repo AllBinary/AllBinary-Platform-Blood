@@ -1,0 +1,144 @@
+// Generated Code Do Not Modify
+
+//@class JcImageThreadPool class
+//@sel Z_jinit__JcImageThreadPool_3
+//@sel Z_jm__runTask_1
+//@sel Z_jm__startTask_1
+//@sel Z_jm__completedTask_1
+//@fld Q_f__logUtil__ImageThreadPool
+const X_JcImageThreadPool_f_instance: u64 = 0
+fn jsd_JcImageThreadPool(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcImageThreadPool] = jsv
+}
+fn jdesc_JcImageThreadPool(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImageThreadPool] {
+        return K_JcImageThreadPool
+    }
+    jr_desc_new(mut rt, K_JcImageThreadPool, "JcImageThreadPool", "org.allbinary.thread", "class", jhas_JcImageThreadPool, jdisp_JcImageThreadPool, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcThreadPool(mut rt)
+    jr_set_super(mut rt, K_JcImageThreadPool, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcImageThreadPool, Q_f__logUtil__ImageThreadPool, JNULL)
+    jr_link(mut rt, K_JcImageThreadPool)
+    K_JcImageThreadPool
+}
+fn jss_JcImageThreadPool(mut rt: Rt) {
+    let _ = s_JcImageThreadPool_m_jclinit_0(mut rt)
+}
+fn jhas_JcImageThreadPool(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImageThreadPool_3 => true
+        Z_jm__runTask_1 => true
+        Z_jm__startTask_1 => true
+        Z_jm__completedTask_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcImageThreadPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImageThreadPool_3 => i_JcImageThreadPool_m_jinit__JcImageThreadPool_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__runTask_1 => i_JcImageThreadPool_m_jm__runTask_1(mut rt, jthis, a[0])
+        Z_jm__startTask_1 => i_JcImageThreadPool_m_jm__startTask_1(mut rt, jthis, a[0])
+        Z_jm__completedTask_1 => i_JcImageThreadPool_m_jm__completedTask_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImageThreadPool_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcImageThreadPool] {
+        rt.ci[K_JcImageThreadPool] = true
+        jt1 = s_JcThreadPool_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "ImageLoader")
+        jss_JcThreadPool(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcThreadPool][X_JcThreadPool_f_NORMAL__PRIORITY]
+        jt3 = s_JcImageThreadPool_m_jnew_3(mut rt, jt1, jI(1), jt2)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcImageThreadPool][X_JcImageThreadPool_f_instance] = jt3
+    }
+    JNULL
+}
+fn s_JcImageThreadPool_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcImageThreadPool][X_JcImageThreadPool_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcImageThreadPool_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__poolName: JV = a1
+    let v_l__numThreads: JV = a2
+    let v_l__priority: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImageThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImageThreadPool, false)
+    jdz = i_JcImageThreadPool_m_jinit__JcImageThreadPool_3(mut rt, jt1, v_l__poolName, v_l__numThreads, v_l__priority)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageThreadPool_m_jinit__JcImageThreadPool_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__poolName: JV = a1
+    let v_l__numThreads: JV = a2
+    let v_l__priority: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcThreadPool_m_jinit__JcThreadPool_3(mut rt, jthis, v_l__poolName, v_l__numThreads, v_l__priority)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__ImageThreadPool, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageThreadPool_m_jm__runTask_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcThreadPool, Z_jm__runTask_1, [v_l__task])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageThreadPool_m_jm__startTask_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcImageThreadPool_m_jm__completedTask_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+

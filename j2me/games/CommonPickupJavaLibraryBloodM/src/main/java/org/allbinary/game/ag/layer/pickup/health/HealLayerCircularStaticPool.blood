@@ -1,0 +1,104 @@
+// Generated Code Do Not Modify
+
+//@class JcHealLayerCircularStaticPool class
+//@sel Z_jinit__JcHealLayerCircularStaticPool_2
+//@sel Z_jm__visit_1
+fn jsd_JcHealLayerCircularStaticPool(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcHealLayerCircularStaticPool] = jsv
+}
+fn jdesc_JcHealLayerCircularStaticPool(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcHealLayerCircularStaticPool] {
+        return K_JcHealLayerCircularStaticPool
+    }
+    jr_desc_new(mut rt, K_JcHealLayerCircularStaticPool, "JcHealLayerCircularStaticPool", "org.allbinary.game.ag.layer.pickup.health", "class", jhas_JcHealLayerCircularStaticPool, jdisp_JcHealLayerCircularStaticPool, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcAllBinaryLayerCircularPool(mut rt)
+    jr_set_super(mut rt, K_JcHealLayerCircularStaticPool, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcHealLayerCircularStaticPool)
+    K_JcHealLayerCircularStaticPool
+}
+fn jss_JcHealLayerCircularStaticPool(mut rt: Rt) {
+    let _ = s_JcHealLayerCircularStaticPool_m_jclinit_0(mut rt)
+}
+fn jhas_JcHealLayerCircularStaticPool(s: i64) -> bool {
+    match s {
+        Z_jinit__JcHealLayerCircularStaticPool_2 => true
+        Z_jm__visit_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcHealLayerCircularStaticPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcHealLayerCircularStaticPool_2 => i_JcHealLayerCircularStaticPool_m_jinit__JcHealLayerCircularStaticPool_2(mut rt, jthis, a[0], a[1])
+        Z_jm__visit_1 => i_JcHealLayerCircularStaticPool_m_jm__visit_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcHealLayerCircularStaticPool_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcHealLayerCircularStaticPool] {
+        rt.ci[K_JcHealLayerCircularStaticPool] = true
+        jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcHealLayerCircularStaticPool_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__allbinaryLayerFactoryInterface: JV = a1
+    let v_l__total: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHealLayerCircularStaticPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcHealLayerCircularStaticPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcHealLayerCircularStaticPool, false)
+    jdz = i_JcHealLayerCircularStaticPool_m_jinit__JcHealLayerCircularStaticPool_2(mut rt, jt1, v_l__allbinaryLayerFactoryInterface, v_l__total)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHealLayerCircularStaticPool_m_jinit__JcHealLayerCircularStaticPool_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__allbinaryLayerFactoryInterface: JV = a1
+    let v_l__total: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcAllBinaryLayerCircularPool_m_jinit__JcAllBinaryLayerCircularPool_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcAllBinaryLayerCircularPool, Z_jm__initAllBinaryLayerCircularPool_2, [v_l__allbinaryLayerFactoryInterface, v_l__total])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHealLayerCircularStaticPool_m_jm__visit_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__sourceLayerInterface: JV = a1
+    let (v_l__healLayer, v_l__healthInterfaceCompositeInterface, v_l__healthInterface, jt1, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getNextInstance_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__healLayer = jt1
+    v_l__healthInterfaceCompositeInterface = v_l__sourceLayerInterface
+    jt1 = jr_send(mut rt, v_l__healthInterfaceCompositeInterface, Z_jm__getHealthInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__healthInterface = jt1
+    jt1 = jr_send(mut rt, v_l__healLayer, Z_jm__visit_1, [v_l__healthInterface])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

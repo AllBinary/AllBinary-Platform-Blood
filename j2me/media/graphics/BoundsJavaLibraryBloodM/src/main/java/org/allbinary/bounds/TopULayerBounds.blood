@@ -1,0 +1,157 @@
+// Generated Code Do Not Modify
+
+//@class JcTopULayerBounds class
+//@sel Z_jinit__JcTopULayerBounds_1
+//@sel Z_jm__visit_1
+fn jsd_JcTopULayerBounds(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcTopULayerBounds] = jsv
+}
+fn jdesc_JcTopULayerBounds(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTopULayerBounds] {
+        return K_JcTopULayerBounds
+    }
+    jr_desc_new(mut rt, K_JcTopULayerBounds, "JcTopULayerBounds", "org.allbinary.bounds", "class", jhas_JcTopULayerBounds, jdisp_JcTopULayerBounds, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcLayerBounds(mut rt)
+    jr_set_super(mut rt, K_JcTopULayerBounds, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcTopULayerBounds)
+    K_JcTopULayerBounds
+}
+fn jss_JcTopULayerBounds(mut rt: Rt) {
+    let _ = s_JcTopULayerBounds_m_jclinit_0(mut rt)
+}
+fn jhas_JcTopULayerBounds(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTopULayerBounds_1 => true
+        Z_jm__visit_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcTopULayerBounds(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTopULayerBounds_1 => i_JcTopULayerBounds_m_jinit__JcTopULayerBounds_1(mut rt, jthis, a[0])
+        Z_jm__visit_1 => i_JcTopULayerBounds_m_jm__visit_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTopULayerBounds_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcTopULayerBounds] {
+        rt.ci[K_JcTopULayerBounds] = true
+        jt1 = s_JcLayerBounds_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcTopULayerBounds_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__rectangle: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTopULayerBounds_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTopULayerBounds_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTopULayerBounds, false)
+    jdz = i_JcTopULayerBounds_m_jinit__JcTopULayerBounds_1(mut rt, jt1, v_l__rectangle)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTopULayerBounds_m_jinit__JcTopULayerBounds_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__rectangle: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcLayerBounds_m_jinit__JcLayerBounds_1(mut rt, jthis, v_l__rectangle)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTopULayerBounds_m_jm__visit_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__boundsVisitorInterface: JV = a1
+    let (jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__boundsVisitorInterface, Z_jm__getX_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__rectangle)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getMaxX_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__boundsVisitorInterface, Z_jm__maxX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__boundsVisitorInterface, Z_jm__getX_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__rectangle)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getPoint_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getX_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__boundsVisitorInterface, Z_jm__minX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__boundsVisitorInterface, Z_jm__getY_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__rectangle)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getPoint_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getY_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__boundsVisitorInterface, Z_jm__minY_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

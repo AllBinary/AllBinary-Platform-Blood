@@ -1,0 +1,159 @@
+// Generated Code Do Not Modify
+
+//@class JcNoHighScoresFactory class
+//@sel Z_jinit__JcNoHighScoresFactory_0
+//@sel Z_jm__fetchHighScores_2
+//@sel Z_jm__createHighScoresHelper_0
+//@fld Q_f__logUtil
+//@fld Q_f__NO__HIGH__SCORES
+const X_JcNoHighScoresFactory_f_instance: u64 = 0
+fn jsd_JcNoHighScoresFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcNoHighScoresFactory] = jsv
+}
+fn jdesc_JcNoHighScoresFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcNoHighScoresFactory] {
+        return K_JcNoHighScoresFactory
+    }
+    jr_desc_new(mut rt, K_JcNoHighScoresFactory, "JcNoHighScoresFactory", "org.allbinary.game.score", "class", jhas_JcNoHighScoresFactory, jdisp_JcNoHighScoresFactory, jnewi_JcNoHighScoresFactory)
+    let jsup: u64 = jdesc_JcHighScoresBase(mut rt)
+    jr_set_super(mut rt, K_JcNoHighScoresFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcNoHighScoresFactory, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcNoHighScoresFactory, Q_f__NO__HIGH__SCORES, JNULL)
+    jr_link(mut rt, K_JcNoHighScoresFactory)
+    K_JcNoHighScoresFactory
+}
+fn jss_JcNoHighScoresFactory(mut rt: Rt) {
+    let _ = s_JcNoHighScoresFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcNoHighScoresFactory(mut rt: Rt) -> JV {
+    s_JcNoHighScoresFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcNoHighScoresFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcNoHighScoresFactory_0 => true
+        Z_jm__fetchHighScores_2 => true
+        Z_jm__createHighScoresHelper_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcNoHighScoresFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcNoHighScoresFactory_0 => i_JcNoHighScoresFactory_m_jinit__JcNoHighScoresFactory_0(mut rt, jthis)
+        Z_jm__fetchHighScores_2 => i_JcNoHighScoresFactory_m_jm__fetchHighScores_2(mut rt, jthis, a[0], a[1])
+        Z_jm__createHighScoresHelper_0 => i_JcNoHighScoresFactory_m_jm__createHighScoresHelper_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcNoHighScoresFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcNoHighScoresFactory] {
+        rt.ci[K_JcNoHighScoresFactory] = true
+        jt1 = s_JcHighScoresBase_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcNoHighScoresFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcNoHighScoresFactory][X_JcNoHighScoresFactory_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcNoHighScoresFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNoHighScoresFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNoHighScoresFactory][X_JcNoHighScoresFactory_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcNoHighScoresFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNoHighScoresFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcNoHighScoresFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcNoHighScoresFactory, false)
+    jdz = i_JcNoHighScoresFactory_m_jinit__JcNoHighScoresFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNoHighScoresFactory_m_jinit__JcNoHighScoresFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcHighScoresBase_m_jinit__JcHighScoresBase_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(0)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__NO__HIGH__SCORES, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcNoHighScoresFactory_m_jm__fetchHighScores_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__gameInfo: JV = a1
+    let v_l__highScoresResultsListener: JV = a2
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__gameInfo, JNULL) && !(jr_inst(mut rt, v_l__gameInfo, "JcGameInfo"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcHighScoresBase, Z_jm__fetchHighScores_2, [v_l__gameInfo, v_l__highScoresResultsListener])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "Getting No HighScores")
+    jt3 = jr_s(mut rt, "fetchHighScores")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__NO__HIGH__SCORES)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__highScoresResultsListener, Z_jm__setHighScoresArray_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcNoHighScoresFactory_m_jm__createHighScoresHelper_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHighScoresHelperBase_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

@@ -1,0 +1,392 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicRandomAI class
+//@sel Z_jinit__JcBasicRandomAI_4
+//@sel Z_jm__processAI_1
+//@fld Q_f__i__random
+//@fld Q_f__inputProbability
+//@fld Q_f__visitor
+//@fld Q_f__keyArray
+//@fld Q_f__myRandomFactory
+fn jsd_JcBasicRandomAI(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBasicRandomAI] = jsv
+}
+fn jdesc_JcBasicRandomAI(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicRandomAI] {
+        return K_JcBasicRandomAI
+    }
+    jr_desc_new(mut rt, K_JcBasicRandomAI, "JcBasicRandomAI", "org.allbinary.game.ag.ai.tactical", "class", jhas_JcBasicRandomAI, jdisp_JcBasicRandomAI, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBasicAI(mut rt)
+    jr_set_super(mut rt, K_JcBasicRandomAI, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicRandomAI, Q_f__i__random, jI(0))
+    jr_add_slot(mut rt, K_JcBasicRandomAI, Q_f__inputProbability, JNULL)
+    jr_add_slot(mut rt, K_JcBasicRandomAI, Q_f__visitor, JNULL)
+    jr_add_slot(mut rt, K_JcBasicRandomAI, Q_f__keyArray, JNULL)
+    jr_add_slot(mut rt, K_JcBasicRandomAI, Q_f__myRandomFactory, JNULL)
+    jr_link(mut rt, K_JcBasicRandomAI)
+    K_JcBasicRandomAI
+}
+fn jss_JcBasicRandomAI(mut rt: Rt) {
+    let _ = s_JcBasicRandomAI_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasicRandomAI(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicRandomAI_4 => true
+        Z_jm__processAI_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicRandomAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicRandomAI_4 => i_JcBasicRandomAI_m_jinit__JcBasicRandomAI_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__processAI_1 => i_JcBasicRandomAI_m_jm__processAI_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicRandomAI_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicRandomAI] {
+        rt.ci[K_JcBasicRandomAI] = true
+        jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBasicRandomAI_m_jnew_4(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__ownerLayerInterface: JV = a1
+    let v_l__gameInput: JV = a2
+    let v_l__inputProbability: JV = a3
+    let v_l__visitor: JV = a4
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicRandomAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicRandomAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicRandomAI, false)
+    jdz = i_JcBasicRandomAI_m_jinit__JcBasicRandomAI_4(mut rt, jt1, v_l__ownerLayerInterface, v_l__gameInput, v_l__inputProbability, v_l__visitor)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicRandomAI_m_jinit__JcBasicRandomAI_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__ownerLayerInterface: JV = a1
+    let v_l__gameInput: JV = a2
+    let v_l__inputProbability: JV = a3
+    let v_l__visitor: JV = a4
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBasicAI_m_jinit__JcBasicAI_2(mut rt, jthis, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__i__random, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM1]
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM7]
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
+    jt8 = jr_arr(mut rt, [jt1, jt2, jt3, jt4, jt5, jt6, jt7])
+    jdz = jr_setf(mut rt, jthis, Q_f__keyArray, jt8)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcMyRandomFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__myRandomFactory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__inputProbability, v_l__inputProbability)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__visitor, v_l__visitor)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicRandomAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryLayerManager: JV = a1
+    let (v_l__repeat, v_l__repeatLikelyhoodIntegerArray, v_l__likelyhoodIntegerArray, v_l__size, v_l__likelyhoodIntegerKeyArray, v_l__index, v_l__key, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__allBinaryLayerManager, JNULL) && !(jr_inst(mut rt, v_l__allBinaryLayerManager, "JcAllBinaryLayerManager"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processAI_1, [v_l__allBinaryLayerManager])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputProbability)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getTimeDelayHelper_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcGameTickTimeDelayHelperFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__startTime)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt2, Z_jm__isTime_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt5) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__myRandomFactory)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__inputProbability)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getMax_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getAbsoluteNextInt_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__i__random, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__repeat = jB(false)
+        jt1 = jr_getf(mut rt, jthis, Q_f__inputProbability)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getRepeatLikelyhoodIntegerArray_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__repeatLikelyhoodIntegerArray = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__getLastKey_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = !jr_jeq(mut rt, jt1, jt2)
+        if jb2 {
+            jt3 = jr_send(mut rt, jthis, Z_jm__getLastKey_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_aget(mut rt, v_l__repeatLikelyhoodIntegerArray, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt4, Z_jm__intValue_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__i__random)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_ge(mut rt, jt5, jt6)
+            if rt.xp {
+                return JNULL
+            }
+            jb2 = jb1
+        }
+        if jb2 {
+            v_l__repeat = jB(true)
+        }
+        if !(jr_tb(mut rt, v_l__repeat)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__inputProbability)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getLikelyhoodIntegerArray_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__likelyhoodIntegerArray = jt2
+            jt1 = jr_getf(mut rt, jthis, Q_f__myRandomFactory)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__inputProbability)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jt2, Z_jm__getMax_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__getAbsoluteNextInt_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__i__random, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__keyArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_alen(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__size = jt2
+            v_l__likelyhoodIntegerKeyArray = JNULL
+            v_l__index = jI(0)
+            while true {
+                jt1 = v_l__index
+                jb1 = jr_lt(mut rt, jt1, v_l__size)
+                if rt.xp {
+                    return JNULL
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__keyArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__key = jt2
+                jt1 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, v_l__key)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__likelyhoodIntegerKeyArray = jt1
+                jt1 = jr_alen(mut rt, v_l__likelyhoodIntegerArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_ge(mut rt, jt1, v_l__key)
+                if rt.xp {
+                    return JNULL
+                }
+                jb2 = jb1
+                if jb2 {
+                    jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerKeyArray, jI(0))
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jb2 = !jr_jeq(mut rt, jt2, JNULL)
+                }
+                if jb2 {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__i__random)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerKeyArray, jI(0))
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt3 = jr_send(mut rt, jt2, Z_jm__intValue_0, [])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jb1 = jr_ge(mut rt, jt1, jt3)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jb3 = jb1
+                    if jb3 {
+                        jt4 = jr_getf(mut rt, jthis, Q_f__i__random)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt5 = jr_aget(mut rt, v_l__likelyhoodIntegerKeyArray, jI(1))
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt6 = jr_send(mut rt, jt5, Z_jm__intValue_0, [])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jb2 = jr_lt(mut rt, jt4, jt6)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jb3 = jb2
+                    }
+                    if jb3 {
+                        jt1 = jr_send(mut rt, jthis, Z_jm__setLastKey_1, [v_l__key])
+                        if rt.xp {
+                            return JNULL
+                        }
+                        break
+                    }
+                }
+                v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__visitor)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__visit_1, [jthis])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

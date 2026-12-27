@@ -1,0 +1,150 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicHudFactory class
+//@sel Z_jinit__JcBasicHudFactory_0
+//@fld Q_f__DIRECTION__EXCEPTION
+//@fld Q_f__VERTICAL
+//@fld Q_f__HORIZONTAL
+//@fld Q_f__BOTTOMLEFT
+//@fld Q_f__BOTTOMRIGHT
+//@fld Q_f__TOPLEFT
+//@fld Q_f__TOPRIGHT
+//@fld Q_f__BOTTOMCENTER
+//@fld Q_f__TOPCENTER
+//@fld Q_f__ABSOLUTE
+const X_JcBasicHudFactory_f_instance: u64 = 0
+fn jsd_JcBasicHudFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBasicHudFactory] = jsv
+}
+fn jdesc_JcBasicHudFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicHudFactory] {
+        return K_JcBasicHudFactory
+    }
+    jr_desc_new(mut rt, K_JcBasicHudFactory, "JcBasicHudFactory", "org.allbinary.game.graphics.hud", "class", jhas_JcBasicHudFactory, jdisp_JcBasicHudFactory, jnewi_JcBasicHudFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasicHudFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__DIRECTION__EXCEPTION, JNULL)
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__VERTICAL, jI(0))
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__HORIZONTAL, jI(0))
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__BOTTOMLEFT, jI(0))
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__BOTTOMRIGHT, jI(0))
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__TOPLEFT, jI(0))
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__TOPRIGHT, jI(0))
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__BOTTOMCENTER, jI(0))
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__TOPCENTER, jI(0))
+    jr_add_slot(mut rt, K_JcBasicHudFactory, Q_f__ABSOLUTE, jI(0))
+    jr_link(mut rt, K_JcBasicHudFactory)
+    K_JcBasicHudFactory
+}
+fn jss_JcBasicHudFactory(mut rt: Rt) {
+    let _ = s_JcBasicHudFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBasicHudFactory(mut rt: Rt) -> JV {
+    s_JcBasicHudFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcBasicHudFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicHudFactory_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicHudFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicHudFactory_0 => i_JcBasicHudFactory_m_jinit__JcBasicHudFactory_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicHudFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicHudFactory] {
+        rt.ci[K_JcBasicHudFactory] = true
+        jt1 = s_JcBasicHudFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasicHudFactory][X_JcBasicHudFactory_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcBasicHudFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicHudFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBasicHudFactory][X_JcBasicHudFactory_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcBasicHudFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicHudFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicHudFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicHudFactory, false)
+    jdz = i_JcBasicHudFactory_m_jinit__JcBasicHudFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicHudFactory_m_jinit__JcBasicHudFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Only Horizontal Direction is Allowed Currently")
+    jdz = jr_setf(mut rt, jthis, Q_f__DIRECTION__EXCEPTION, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__VERTICAL, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__HORIZONTAL, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__BOTTOMLEFT, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__BOTTOMRIGHT, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__TOPLEFT, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__TOPRIGHT, jI(3))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__BOTTOMCENTER, jI(4))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__TOPCENTER, jI(5))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__ABSOLUTE, jI(6))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

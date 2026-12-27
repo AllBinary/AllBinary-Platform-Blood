@@ -1,0 +1,106 @@
+// Generated Code Do Not Modify
+
+//@class JcStringLocationPaintable class
+//@sel Z_jinit__JcStringLocationPaintable_1
+//@sel Z_jm__paintXY_3
+//@fld Q_f__value
+fn jsd_JcStringLocationPaintable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcStringLocationPaintable] = jsv
+}
+fn jdesc_JcStringLocationPaintable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcStringLocationPaintable] {
+        return K_JcStringLocationPaintable
+    }
+    jr_desc_new(mut rt, K_JcStringLocationPaintable, "JcStringLocationPaintable", "org.allbinary.graphics.paint", "class", jhas_JcStringLocationPaintable, jdisp_JcStringLocationPaintable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcLocationPaintable(mut rt)
+    jr_set_super(mut rt, K_JcStringLocationPaintable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcStringLocationPaintable, Q_f__value, JNULL)
+    jr_link(mut rt, K_JcStringLocationPaintable)
+    K_JcStringLocationPaintable
+}
+fn jss_JcStringLocationPaintable(mut rt: Rt) {
+    let _ = s_JcStringLocationPaintable_m_jclinit_0(mut rt)
+}
+fn jhas_JcStringLocationPaintable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcStringLocationPaintable_1 => true
+        Z_jm__paintXY_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcStringLocationPaintable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcStringLocationPaintable_1 => i_JcStringLocationPaintable_m_jinit__JcStringLocationPaintable_1(mut rt, jthis, a[0])
+        Z_jm__paintXY_3 => i_JcStringLocationPaintable_m_jm__paintXY_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcStringLocationPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcStringLocationPaintable] {
+        rt.ci[K_JcStringLocationPaintable] = true
+        jt1 = s_JcLocationPaintable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcStringLocationPaintable_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStringLocationPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcStringLocationPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcStringLocationPaintable, false)
+    jdz = i_JcStringLocationPaintable_m_jinit__JcStringLocationPaintable_1(mut rt, jt1, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStringLocationPaintable_m_jinit__JcStringLocationPaintable_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcLocationPaintable_m_jinit__JcLocationPaintable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__value, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStringLocationPaintable_m_jm__paintXY_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let v_l__x: JV = a2
+    let v_l__y: JV = a3
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcLocationPaintable, Z_jm__paintXY_3, [v_l__graphics, v_l__x, v_l__y])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__value)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__graphics, Z_jm__drawString_4, [jt1, v_l__x, v_l__y, jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

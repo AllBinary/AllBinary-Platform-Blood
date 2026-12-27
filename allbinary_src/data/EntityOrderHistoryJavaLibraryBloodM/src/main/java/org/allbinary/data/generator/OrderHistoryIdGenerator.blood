@@ -1,0 +1,137 @@
+// Generated Code Do Not Modify
+
+//@class JcOrderHistoryIdGenerator class
+//@sel Z_jinit__JcOrderHistoryIdGenerator_0
+//@fld Q_f__IDFILE
+fn jsd_JcOrderHistoryIdGenerator(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcOrderHistoryIdGenerator] = jsv
+}
+fn jdesc_JcOrderHistoryIdGenerator(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcOrderHistoryIdGenerator] {
+        return K_JcOrderHistoryIdGenerator
+    }
+    jr_desc_new(mut rt, K_JcOrderHistoryIdGenerator, "JcOrderHistoryIdGenerator", "org.allbinary.data.generator", "class", jhas_JcOrderHistoryIdGenerator, jdisp_JcOrderHistoryIdGenerator, jnewi_JcOrderHistoryIdGenerator)
+    let jsup: u64 = jdesc_JcUniqueIdGenerator(mut rt)
+    jr_set_super(mut rt, K_JcOrderHistoryIdGenerator, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcOrderHistoryIdGenerator, Q_f__IDFILE, JNULL)
+    jr_link(mut rt, K_JcOrderHistoryIdGenerator)
+    K_JcOrderHistoryIdGenerator
+}
+fn jss_JcOrderHistoryIdGenerator(mut rt: Rt) {
+    let _ = s_JcOrderHistoryIdGenerator_m_jclinit_0(mut rt)
+}
+fn jnewi_JcOrderHistoryIdGenerator(mut rt: Rt) -> JV {
+    s_JcOrderHistoryIdGenerator_m_jnew_0(mut rt)
+}
+fn jhas_JcOrderHistoryIdGenerator(s: i64) -> bool {
+    match s {
+        Z_jinit__JcOrderHistoryIdGenerator_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcOrderHistoryIdGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcOrderHistoryIdGenerator_0 => i_JcOrderHistoryIdGenerator_m_jinit__JcOrderHistoryIdGenerator_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcOrderHistoryIdGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcOrderHistoryIdGenerator] {
+        rt.ci[K_JcOrderHistoryIdGenerator] = true
+        jt1 = s_JcUniqueIdGenerator_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcOrderHistoryIdGenerator_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcOrderHistoryIdGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcOrderHistoryIdGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcOrderHistoryIdGenerator, false)
+    jdz = i_JcOrderHistoryIdGenerator_m_jinit__JcOrderHistoryIdGenerator_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcOrderHistoryIdGenerator_m_jinit__JcOrderHistoryIdGenerator_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcUniqueIdGenerator_m_jinit__JcUniqueIdGenerator_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "orderhistoryId")
+    jdz = jr_setf(mut rt, jthis, Q_f__IDFILE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = s_JcURLGLOBALS_m_jm__getMainPath_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__INIT__PATH)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__IDFILE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcUniqueIdGenerator(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcUniqueIdGenerator][X_JcUniqueIdGenerator_f_EXT]
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__IDFILE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_supsend(mut rt, jthis, jdesc_JcUniqueIdGenerator, Z_jm__setFile_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,208 @@
+// Generated Code Do Not Modify
+
+//@class JcVertex class
+//@sel Z_jinit__JcVertex_0
+//@sel Z_jm__toString_0
+//@fld Q_f__x
+//@fld Q_f__y
+//@fld Q_f__z
+fn jsd_JcVertex(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcVertex] = jsv
+}
+fn jdesc_JcVertex(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcVertex] {
+        return K_JcVertex
+    }
+    jr_desc_new(mut rt, K_JcVertex, "JcVertex", "org.allbinary.logic.math.vector", "class", jhas_JcVertex, jdisp_JcVertex, jnewi_JcVertex)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcVertex, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcVertex, Q_f__x, JNULL)
+    jr_add_slot(mut rt, K_JcVertex, Q_f__y, JNULL)
+    jr_add_slot(mut rt, K_JcVertex, Q_f__z, JNULL)
+    jr_link(mut rt, K_JcVertex)
+    K_JcVertex
+}
+fn jss_JcVertex(mut rt: Rt) {
+    let _ = s_JcVertex_m_jclinit_0(mut rt)
+}
+fn jnewi_JcVertex(mut rt: Rt) -> JV {
+    s_JcVertex_m_jnew_0(mut rt)
+}
+fn jhas_JcVertex(s: i64) -> bool {
+    match s {
+        Z_jinit__JcVertex_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcVertex(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcVertex_0 => i_JcVertex_m_jinit__JcVertex_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcVertex_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcVertex_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcVertex] {
+        rt.ci[K_JcVertex] = true
+    }
+    JNULL
+}
+fn s_JcVertex_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcVertex_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcVertex_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcVertex, false)
+    jdz = i_JcVertex_m_jinit__JcVertex_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcVertex_m_jinit__JcVertex_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicDecimal_m_jnew_1(mut rt, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__x, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicDecimal_m_jnew_1(mut rt, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__y, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicDecimal_m_jnew_1(mut rt, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__z, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcVertex_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, v_l__positionStrings, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = s_JcPositionStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__positionStrings = jt1
+    jt1 = jr_getf(mut rt, v_l__positionStrings, Q_f__X__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__x)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__positionStrings, Q_f__Y__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__y)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__positionStrings, Q_f__Z__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__z)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

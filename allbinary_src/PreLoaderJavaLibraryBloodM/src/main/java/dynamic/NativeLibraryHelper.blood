@@ -1,0 +1,92 @@
+// Generated Code Do Not Modify
+
+//@class JcNativeLibraryHelper class
+//@sel Z_jinit__JcNativeLibraryHelper_1
+//@sel Z_jm__load_0
+//@fld Q_f__library
+fn jsd_JcNativeLibraryHelper(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcNativeLibraryHelper] = jsv
+}
+fn jdesc_JcNativeLibraryHelper(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcNativeLibraryHelper] {
+        return K_JcNativeLibraryHelper
+    }
+    jr_desc_new(mut rt, K_JcNativeLibraryHelper, "JcNativeLibraryHelper", "dynamic", "class", jhas_JcNativeLibraryHelper, jdisp_JcNativeLibraryHelper, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcNativeLibraryHelper, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcNativeLibraryHelper, Q_f__library, JNULL)
+    jr_link(mut rt, K_JcNativeLibraryHelper)
+    K_JcNativeLibraryHelper
+}
+fn jss_JcNativeLibraryHelper(mut rt: Rt) {
+    let _ = s_JcNativeLibraryHelper_m_jclinit_0(mut rt)
+}
+fn jhas_JcNativeLibraryHelper(s: i64) -> bool {
+    match s {
+        Z_jinit__JcNativeLibraryHelper_1 => true
+        Z_jm__load_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcNativeLibraryHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcNativeLibraryHelper_1 => i_JcNativeLibraryHelper_m_jinit__JcNativeLibraryHelper_1(mut rt, jthis, a[0])
+        Z_jm__load_0 => i_JcNativeLibraryHelper_m_jm__load_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcNativeLibraryHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcNativeLibraryHelper] {
+        rt.ci[K_JcNativeLibraryHelper] = true
+    }
+    JNULL
+}
+fn s_JcNativeLibraryHelper_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__library: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNativeLibraryHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcNativeLibraryHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcNativeLibraryHelper, false)
+    jdz = i_JcNativeLibraryHelper_m_jinit__JcNativeLibraryHelper_1(mut rt, jt1, v_l__library)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNativeLibraryHelper_m_jinit__JcNativeLibraryHelper_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__library: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__library, v_l__library)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcNativeLibraryHelper_m_jm__load_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__library)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcSystem_m_jm__loadLibrary_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

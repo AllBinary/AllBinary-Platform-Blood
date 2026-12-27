@@ -1,0 +1,600 @@
+// Generated Code Do Not Modify
+
+//@class JcPolygonRasterizer class
+//@sel Z_jinit__JcPolygonRasterizer_0
+//@sel Z_jm__getPixelBuffer_6
+//@sel Z_jm__fillPolygon_7
+//@sel Z_jm__main_1
+const X_JcPolygonRasterizer_f_instance: u64 = 0
+fn jsd_JcPolygonRasterizer(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcPolygonRasterizer] = jsv
+}
+fn jdesc_JcPolygonRasterizer(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPolygonRasterizer] {
+        return K_JcPolygonRasterizer
+    }
+    jr_desc_new(mut rt, K_JcPolygonRasterizer, "JcPolygonRasterizer", "org.allbinary.animation", "class", jhas_JcPolygonRasterizer, jdisp_JcPolygonRasterizer, jnewi_JcPolygonRasterizer)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPolygonRasterizer, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcPolygonRasterizer)
+    K_JcPolygonRasterizer
+}
+fn jss_JcPolygonRasterizer(mut rt: Rt) {
+    let _ = s_JcPolygonRasterizer_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPolygonRasterizer(mut rt: Rt) -> JV {
+    s_JcPolygonRasterizer_m_jnew_0(mut rt)
+}
+fn jhas_JcPolygonRasterizer(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPolygonRasterizer_0 => true
+        Z_jm__getPixelBuffer_6 => true
+        Z_jm__fillPolygon_7 => true
+        Z_jm__main_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcPolygonRasterizer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPolygonRasterizer_0 => i_JcPolygonRasterizer_m_jinit__JcPolygonRasterizer_0(mut rt, jthis)
+        Z_jm__getPixelBuffer_6 => i_JcPolygonRasterizer_m_jm__getPixelBuffer_6(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5])
+        Z_jm__fillPolygon_7 => i_JcPolygonRasterizer_m_jm__fillPolygon_7(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5], a[6])
+        Z_jm__main_1 => i_JcPolygonRasterizer_m_jm__main_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPolygonRasterizer_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcPolygonRasterizer] {
+        rt.ci[K_JcPolygonRasterizer] = true
+        jt1 = s_JcPolygonRasterizer_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPolygonRasterizer][X_JcPolygonRasterizer_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcPolygonRasterizer_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPolygonRasterizer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPolygonRasterizer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPolygonRasterizer, false)
+    jdz = i_JcPolygonRasterizer_m_jinit__JcPolygonRasterizer_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPolygonRasterizer_m_jinit__JcPolygonRasterizer_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPolygonRasterizer_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPolygonRasterizer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPolygonRasterizer][X_JcPolygonRasterizer_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcPolygonRasterizer_m_jm__getPixelBuffer_6(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV) -> JV {
+    let v_l__svgPath: JV = a1
+    let v_l__pathX: JV = a2
+    let v_l__pathY: JV = a3
+    let v_l__pixelBuffer: JV = a4
+    let v_l__width: JV = a5
+    let v_l__height: JV = a6
+    let (v_l__pointCount, v_l__i, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_alen(mut rt, v_l__pathX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcPathParser_m_jm__parsePath_4(mut rt, v_l__svgPath, v_l__pathX, v_l__pathY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pointCount = jt2
+    v_l__i = jI(0)
+    while true {
+        jt1 = v_l__i
+        jt2 = jr_alen(mut rt, v_l__pixelBuffer)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_conv(mut rt, jI(4294967295), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__pixelBuffer, v_l__i, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = s_JcPolygonRasterizer_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jI(4294902015), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__fillPolygon_7, [v_l__pathX, v_l__pathY, v_l__pointCount, v_l__pixelBuffer, v_l__width, v_l__height, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__pixelBuffer
+    JNULL
+}
+fn i_JcPolygonRasterizer_m_jm__fillPolygon_7(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV) -> JV {
+    let v_l__polyX: JV = a1
+    let v_l__polyY: JV = a2
+    let v_l__numPoints: JV = a3
+    let v_l__buffer: JV = a4
+    let v_l__width: JV = a5
+    let v_l__height: JV = a6
+    let v_l__colorRGB: JV = a7
+    let (v_l__fixedPoint, v_l__x, v_l__y, v_l__minY, v_l__maxY, v_l__i, v_l__scanlineX, v_l__scanY, v_l__intersectCount, v_l__next, v_l__x1, v_l__y1, v_l__x2, v_l__y2, v_l__interX, v_l__j, v_l__temp, v_l__startX, v_l__endX, v_l__rowOffset, v_l__pixelX, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jb3, jb4, jb5, jb6, jb7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, bool, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, false, false, false, false, 0, JNULL)
+    jb1 = jr_lt(mut rt, v_l__numPoints, jI(3))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        return JNULL
+    }
+    jt1 = s_JcFixedPoint_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fixedPoint = jt1
+    jt1 = jr_newarr(mut rt, [v_l__numPoints], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__x = jt1
+    jt1 = jr_newarr(mut rt, [v_l__numPoints], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__y = jt1
+    v_l__minY = v_l__height
+    v_l__maxY = jI(0)
+    v_l__i = jI(0)
+    while true {
+        jt1 = v_l__i
+        jb1 = jr_lt(mut rt, jt1, v_l__numPoints)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__polyX, v_l__i)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toInt_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__x, v_l__i, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_aget(mut rt, v_l__polyY, v_l__i)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__fixedPoint, Z_jm__toInt_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__y, v_l__i, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_aget(mut rt, v_l__y, v_l__i)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, v_l__minY)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_aget(mut rt, v_l__y, v_l__i)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__minY = jt1
+        }
+        jt1 = jr_aget(mut rt, v_l__y, v_l__i)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt1, v_l__maxY)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_aget(mut rt, v_l__y, v_l__i)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__maxY = jt1
+        }
+        v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jb1 = jr_lt(mut rt, v_l__minY, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        v_l__minY = jI(0)
+    }
+    jb1 = jr_ge(mut rt, v_l__maxY, v_l__height)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_op_sub_i(mut rt, v_l__height, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__maxY = jt1
+    }
+    jt1 = jr_newarr(mut rt, [v_l__numPoints], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__scanlineX = jt1
+    v_l__scanY = v_l__minY
+    while true {
+        jt1 = v_l__scanY
+        jb1 = jr_le(mut rt, jt1, v_l__maxY)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        v_l__intersectCount = jI(0)
+        v_l__i = jI(0)
+        while true {
+            jt1 = v_l__i
+            jb1 = jr_lt(mut rt, jt1, v_l__numPoints)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_op_add_i(mut rt, v_l__i, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_rem_i(mut rt, jt1, v_l__numPoints)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__next = jt2
+            jt1 = jr_aget(mut rt, v_l__x, v_l__i)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x1 = jt1
+            jt1 = jr_aget(mut rt, v_l__y, v_l__i)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y1 = jt1
+            jt1 = jr_aget(mut rt, v_l__x, v_l__next)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x2 = jt1
+            jt1 = jr_aget(mut rt, v_l__y, v_l__next)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y2 = jt1
+            jb1 = jr_lt(mut rt, v_l__y1, v_l__scanY)
+            if rt.xp {
+                return JNULL
+            }
+            jb3 = jb1
+            if jb3 {
+                jb2 = jr_ge(mut rt, v_l__y2, v_l__scanY)
+                if rt.xp {
+                    return JNULL
+                }
+                jb3 = jb2
+            }
+            jb7 = jb3
+            if !jb7 {
+                jb4 = jr_lt(mut rt, v_l__y2, v_l__scanY)
+                if rt.xp {
+                    return JNULL
+                }
+                jb6 = jb4
+                if jb6 {
+                    jb5 = jr_ge(mut rt, v_l__y1, v_l__scanY)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jb6 = jb5
+                }
+                jb7 = jb6
+            }
+            if jb7 {
+                if !jr_jeq(mut rt, v_l__y2, v_l__y1) {
+                    jt1 = jr_op_sub_i(mut rt, v_l__scanY, v_l__y1)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_op_sub_i(mut rt, v_l__x2, v_l__x1)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt3 = jr_op_mul_i(mut rt, jt1, jt2)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt4 = jr_op_sub_i(mut rt, v_l__y2, v_l__y1)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt5 = jr_op_div_i(mut rt, jt3, jt4)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt6 = jr_op_add_i(mut rt, v_l__x1, jt5)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__interX = jt6
+                    jt1 = v_l__intersectCount
+                    v_l__intersectCount = jr_inc(mut rt, jt1, 'i', jI(1))
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jdz = jr_aset(mut rt, v_l__scanlineX, jt1, v_l__interX)
+                    if rt.xp {
+                        return JNULL
+                    }
+                }
+            }
+            v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__i = jI(0)
+        while true {
+            jt1 = v_l__i
+            jt2 = jr_op_sub_i(mut rt, v_l__intersectCount, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_op_add_i(mut rt, v_l__i, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            v_l__j = jt1
+            while true {
+                jt1 = v_l__j
+                jb1 = jr_lt(mut rt, jt1, v_l__intersectCount)
+                if rt.xp {
+                    return JNULL
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_aget(mut rt, v_l__scanlineX, v_l__i)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, v_l__scanlineX, v_l__j)
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_gt(mut rt, jt1, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    jt1 = jr_aget(mut rt, v_l__scanlineX, v_l__i)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__temp = jt1
+                    jt1 = jr_aget(mut rt, v_l__scanlineX, v_l__j)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jdz = jr_aset(mut rt, v_l__scanlineX, v_l__i, jt1)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jdz = jr_aset(mut rt, v_l__scanlineX, v_l__j, v_l__temp)
+                    if rt.xp {
+                        return JNULL
+                    }
+                }
+                v_l__j = jr_inc(mut rt, v_l__j, 'i', jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__i = jI(0)
+        while true {
+            jb1 = jr_lt(mut rt, v_l__i, v_l__intersectCount)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_op_add_i(mut rt, v_l__i, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_ge(mut rt, jt1, v_l__intersectCount)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__scanlineX, v_l__i)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__startX = jt1
+            jt1 = jr_op_add_i(mut rt, v_l__i, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__scanlineX, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__endX = jt2
+            jb1 = jr_lt(mut rt, v_l__startX, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                v_l__startX = jI(0)
+            }
+            jb1 = jr_ge(mut rt, v_l__endX, v_l__width)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_op_sub_i(mut rt, v_l__width, jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__endX = jt1
+            }
+            jt1 = jr_op_mul_i(mut rt, v_l__scanY, v_l__width)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__rowOffset = jt1
+            v_l__pixelX = v_l__startX
+            while true {
+                jt1 = v_l__pixelX
+                jb1 = jr_le(mut rt, jt1, v_l__endX)
+                if rt.xp {
+                    return JNULL
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_op_add_i(mut rt, v_l__rowOffset, v_l__pixelX)
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, v_l__buffer, jt1, v_l__colorRGB)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__pixelX = jr_inc(mut rt, v_l__pixelX, 'i', jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_op_add_i(mut rt, v_l__i, jI(2))
+            if rt.xp {
+                return JNULL
+            }
+            v_l__i = jt1
+        }
+        v_l__scanY = jr_inc(mut rt, v_l__scanY, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcPolygonRasterizer_m_jm__main_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__args: JV = a1
+    let (v_l__width, v_l__height, v_l__pathX, v_l__pathY, v_l__pixelBuffer, v_l__svgPath, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__width = jI(100)
+    v_l__height = jI(100)
+    jt1 = jr_newarr(mut rt, [jI(200)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pathX = jt1
+    jt1 = jr_newarr(mut rt, [jI(200)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pathY = jt1
+    jt1 = jr_op_mul_i(mut rt, v_l__width, v_l__height)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pixelBuffer = jt2
+    v_l__svgPath = jr_s(mut rt, "M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17.73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z")
+    jt1 = s_JcPolygonRasterizer_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getPixelBuffer_6, [v_l__svgPath, v_l__pathX, v_l__pathY, v_l__pixelBuffer, v_l__width, v_l__height])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,98 @@
+// Generated Code Do Not Modify
+
+//@class JcCompositeSound class
+//@sel Z_jinit__JcCompositeSound_1
+//@sel Z_jm__init_0
+fn jsd_JcCompositeSound(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCompositeSound] = jsv
+}
+fn jdesc_JcCompositeSound(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCompositeSound] {
+        return K_JcCompositeSound
+    }
+    jr_desc_new(mut rt, K_JcCompositeSound, "JcCompositeSound", "org.allbinary.media.audio", "class", jhas_JcCompositeSound, jdisp_JcCompositeSound, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcSound(mut rt)
+    jr_set_super(mut rt, K_JcCompositeSound, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcCompositeSound)
+    K_JcCompositeSound
+}
+fn jss_JcCompositeSound(mut rt: Rt) {
+    let _ = s_JcCompositeSound_m_jclinit_0(mut rt)
+}
+fn jhas_JcCompositeSound(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCompositeSound_1 => true
+        Z_jm__init_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcCompositeSound(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCompositeSound_1 => i_JcCompositeSound_m_jinit__JcCompositeSound_1(mut rt, jthis, a[0])
+        Z_jm__init_0 => i_JcCompositeSound_m_jm__init_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCompositeSound_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCompositeSound] {
+        rt.ci[K_JcCompositeSound] = true
+        jt1 = s_JcSound_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcCompositeSound_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__resource: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCompositeSound_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCompositeSound_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCompositeSound, false)
+    jdz = i_JcCompositeSound_m_jinit__JcCompositeSound_1(mut rt, jt1, v_l__resource)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCompositeSound_m_jinit__JcCompositeSound_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__resource: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcSound_m_jinit__JcSound_1(mut rt, jthis, v_l__resource)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCompositeSound_m_jm__init_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getResource_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcAllBinaryMediaManager_m_jm__createPlayer_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcPlayerComposite_m_jnew_2(mut rt, jt2, jI(570))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__setPlayerP_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

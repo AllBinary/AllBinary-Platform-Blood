@@ -1,0 +1,115 @@
+// Generated Code Do Not Modify
+
+//@class JcAppTest class
+//@sel Z_jinit__JcAppTest_0
+//@sel Z_jm__testAddition_0
+//@sel Z_jm__testStringEquality_0
+//@sel Z_jm__testBooleanAssertions_0
+fn jsd_JcAppTest(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAppTest] = jsv
+}
+fn jdesc_JcAppTest(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAppTest] {
+        return K_JcAppTest
+    }
+    jr_desc_new(mut rt, K_JcAppTest, "JcAppTest", "", "class", jhas_JcAppTest, jdisp_JcAppTest, jnewi_JcAppTest)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcAppTest, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcAppTest)
+    K_JcAppTest
+}
+fn jss_JcAppTest(mut rt: Rt) {
+    let _ = s_JcAppTest_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAppTest(mut rt: Rt) -> JV {
+    s_JcAppTest_m_jnew_0(mut rt)
+}
+fn jhas_JcAppTest(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAppTest_0 => true
+        Z_jm__testAddition_0 => true
+        Z_jm__testStringEquality_0 => true
+        Z_jm__testBooleanAssertions_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcAppTest(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAppTest_0 => i_JcAppTest_m_jinit__JcAppTest_0(mut rt, jthis)
+        Z_jm__testAddition_0 => i_JcAppTest_m_jm__testAddition_0(mut rt, jthis)
+        Z_jm__testStringEquality_0 => i_JcAppTest_m_jm__testStringEquality_0(mut rt, jthis)
+        Z_jm__testBooleanAssertions_0 => i_JcAppTest_m_jm__testBooleanAssertions_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAppTest_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcAppTest] {
+        rt.ci[K_JcAppTest] = true
+    }
+    JNULL
+}
+fn s_JcAppTest_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAppTest_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAppTest_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAppTest, false)
+    jdz = i_JcAppTest_m_jinit__JcAppTest_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAppTest_m_jinit__JcAppTest_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAppTest_m_jm__testAddition_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_op_add_i(mut rt, jI(1), jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcAssertions_m_jm__assertEquals_2(mut rt, jI(2), jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAppTest_m_jm__testStringEquality_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__expected, v_l__actual, jt1, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__expected = jr_s(mut rt, "Hello World!")
+    v_l__actual = jr_s(mut rt, "Hello World!")
+    jt1 = s_JcAssertions_m_jm__assertEquals_2(mut rt, v_l__expected, v_l__actual)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAppTest_m_jm__testBooleanAssertions_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAssertions_m_jm__assertTrue_1(mut rt, jB(true))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAssertions_m_jm__assertFalse_1(mut rt, jB(false))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

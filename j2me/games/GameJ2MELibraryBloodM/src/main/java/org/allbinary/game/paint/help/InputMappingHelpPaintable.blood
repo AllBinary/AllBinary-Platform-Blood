@@ -1,0 +1,1591 @@
+// Generated Code Do Not Modify
+
+//@class JcInputMappingHelpPaintable class
+//@sel Z_jinit__JcInputMappingHelpPaintable_3
+//@sel Z_jm__updateMeasurement_1
+//@sel Z_jm__update_2
+//@sel Z_jm__get_1
+//@sel Z_jm__paint_1
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__commonSeps
+//@fld Q_f__stringUtil
+//@fld Q_f__basicColorFactory
+//@fld Q_f__NONE
+//@fld Q_f__EMPTY__STRING
+//@fld Q_f__gameInputMappingArray
+//@fld Q_f__keyMappingArray
+//@fld Q_f__actionBasicColor
+//@fld Q_f__inputBasicColorArray
+//@fld Q_f__selectedBasicColor
+//@fld Q_f__updateMyFontProperties
+const X_JcInputMappingHelpPaintable_f_AND: u64 = 0
+const X_JcInputMappingHelpPaintable_f_SEP: u64 = 1
+const X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND: u64 = 2
+fn jsd_JcInputMappingHelpPaintable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcInputMappingHelpPaintable] = jsv
+}
+fn jdesc_JcInputMappingHelpPaintable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcInputMappingHelpPaintable] {
+        return K_JcInputMappingHelpPaintable
+    }
+    jr_desc_new(mut rt, K_JcInputMappingHelpPaintable, "JcInputMappingHelpPaintable", "org.allbinary.game.paint.help", "class", jhas_JcInputMappingHelpPaintable, jdisp_JcInputMappingHelpPaintable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcHelpPaintable(mut rt)
+    jr_set_super(mut rt, K_JcInputMappingHelpPaintable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__commonSeps, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__stringUtil, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__basicColorFactory, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__NONE, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__EMPTY__STRING, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__gameInputMappingArray, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__keyMappingArray, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__actionBasicColor, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__inputBasicColorArray, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__selectedBasicColor, JNULL)
+    jr_add_slot(mut rt, K_JcInputMappingHelpPaintable, Q_f__updateMyFontProperties, JNULL)
+    jr_link(mut rt, K_JcInputMappingHelpPaintable)
+    K_JcInputMappingHelpPaintable
+}
+fn jss_JcInputMappingHelpPaintable(mut rt: Rt) {
+    let _ = s_JcInputMappingHelpPaintable_m_jclinit_0(mut rt)
+}
+fn jhas_JcInputMappingHelpPaintable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcInputMappingHelpPaintable_3 => true
+        Z_jm__updateMeasurement_1 => true
+        Z_jm__update_2 => true
+        Z_jm__get_1 => true
+        Z_jm__paint_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcInputMappingHelpPaintable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcInputMappingHelpPaintable_3 => i_JcInputMappingHelpPaintable_m_jinit__JcInputMappingHelpPaintable_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__updateMeasurement_1 => i_JcInputMappingHelpPaintable_m_jm__updateMeasurement_1(mut rt, jthis, a[0])
+        Z_jm__update_2 => i_JcInputMappingHelpPaintable_m_jm__update_2(mut rt, jthis, a[0], a[1])
+        Z_jm__get_1 => i_JcInputMappingHelpPaintable_m_jm__get_1(mut rt, jthis, a[0])
+        Z_jm__paint_1 => i_JcInputMappingHelpPaintable_m_jm__paint_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcInputMappingHelpPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcInputMappingHelpPaintable] {
+        rt.ci[K_JcInputMappingHelpPaintable] = true
+        jt1 = s_JcHelpPaintable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, " and ")
+        rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_AND] = jt1
+        jt1 = jr_s(mut rt, ", ")
+        rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_SEP] = jt1
+        jt1 = jr_s(mut rt, ", and ")
+        rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND] = jt1
+    }
+    JNULL
+}
+fn s_JcInputMappingHelpPaintable_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__gameInputMappingArray: JV = a1
+    let v_l__backgroundBasicColor: JV = a2
+    let v_l__basicColor: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcInputMappingHelpPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcInputMappingHelpPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcInputMappingHelpPaintable, false)
+    jdz = i_JcInputMappingHelpPaintable_m_jinit__JcInputMappingHelpPaintable_3(mut rt, jt1, v_l__gameInputMappingArray, v_l__backgroundBasicColor, v_l__basicColor)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcInputMappingHelpPaintable_m_jinit__JcInputMappingHelpPaintable_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__gameInputMappingArray: JV = a1
+    let v_l__backgroundBasicColor: JV = a2
+    let v_l__basicColor: JV = a3
+    let (jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_s(mut rt, "Input Mapping")
+    jt2 = i_JcHelpPaintable_m_jinit__JcHelpPaintable_3(mut rt, jthis, jt1, v_l__backgroundBasicColor, v_l__basicColor)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonSeps, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__stringUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__basicColorFactory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameKeyFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NONE)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__NONE, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__EMPTY__STRING, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(0)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__keyMappingArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicColorUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__ZERO__ARRAY)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__actionBasicColor, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(0), jI(0)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__inputBasicColorArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcUpdateMyFontProperties_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__updateMyFontProperties, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameInputMappingArray, v_l__gameInputMappingArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__NONE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__NONE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__update_2, [jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__WHITE)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_jeq(mut rt, v_l__backgroundBasicColor, jt2)
+    if !jb1 {
+        jt3 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__WHITE)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_jeq(mut rt, v_l__basicColor, jt4)
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__RED)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__selectedBasicColor, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__WHITE)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__selectedBasicColor, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcInputMappingHelpPaintable_m_jm__updateMeasurement_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (v_l__font, v_l__updateMyFontProperties, v_l__stringMaker, v_l__inputInfo, v_l__size, v_l__list, v_l__keyMappings, v_l__actionString, v_l__input, v_l__size2, v_l__index, v_l__index2, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcHelpPaintable, Z_jm__updateMeasurement_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_send(mut rt, v_l__graphics, Z_jm__getFont_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__font = jt1
+    jt1 = s_JcUpdateMyFontProperties_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__updateMyFontProperties = jt1
+    jt1 = jr_send(mut rt, v_l__font, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, v_l__updateMyFontProperties, Q_f__charHeight, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringMaker = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputInfo)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inputInfo = jt1
+    jt1 = jr_alen(mut rt, v_l__inputInfo)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    jt1 = jr_newarr(mut rt, [v_l__size], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, v_l__updateMyFontProperties, Q_f__actionStringArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [v_l__size], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, v_l__updateMyFontProperties, Q_f__keymappingBeginWidthArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [v_l__size], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, v_l__updateMyFontProperties, Q_f__actionStringDeltaXArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [v_l__size, jI(0)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, v_l__updateMyFontProperties, Q_f__inputDeltaXArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [v_l__size, jI(0)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, v_l__updateMyFontProperties, Q_f__sepArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [v_l__size, jI(0)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, v_l__updateMyFontProperties, Q_f__sepWidthArray, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__list = JNULL
+    v_l__keyMappings = JNULL
+    v_l__actionString = JNULL
+    v_l__input = JNULL
+    v_l__size2 = jI(0)
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__keyMappingArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__list = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__get_1, [v_l__list])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__keyMappings = jt1
+        jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_aget(mut rt, v_l__inputInfo, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__COLON)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt2, Z_jm__append_1, [jt4])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_getf(mut rt, jt6, Q_f__SPACE)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_send(mut rt, jt5, Z_jm__append_1, [jt7])
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+        if rt.xp {
+            return JNULL
+        }
+        jt10 = jr_getf(mut rt, jt9, Q_f__SPACE)
+        if rt.xp {
+            return JNULL
+        }
+        jt11 = jr_send(mut rt, jt8, Z_jm__append_1, [jt10])
+        if rt.xp {
+            return JNULL
+        }
+        jt12 = jr_send(mut rt, jt11, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__actionString = jt12
+        jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__actionStringArray)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, v_l__actionString)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__keymappingBeginWidthArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__actionStringArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt2, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__append_1, [v_l__keyMappings])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt5, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_send(mut rt, v_l__font, Z_jm__stringWidth_1, [jt6])
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_op_shr_i(mut rt, jt7, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt8)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__actionStringDeltaXArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__font, Z_jm__stringWidth_1, [v_l__actionString])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__size2 = jt1
+        jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__inputDeltaXArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_newarr(mut rt, [v_l__size2], jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__sepArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_newarr(mut rt, [v_l__size2], JNULL)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__sepWidthArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_newarr(mut rt, [v_l__size2], jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index2 = jI(0)
+        while true {
+            jt1 = v_l__index2
+            jb1 = jr_lt(mut rt, jt1, v_l__size2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, v_l__list, Q_f__objectArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__input = jt2
+            jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__inputDeltaXArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__input, Z_jm__getName_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__font, Z_jm__stringWidth_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, jt2, v_l__index2, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__sepArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jthis, Q_f__EMPTY__STRING)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, jt2, v_l__index2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_op_add_i(mut rt, v_l__index2, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                if jr_jeq(mut rt, jt1, jI(2)) {
+                    jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__sepArray)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_aget(mut rt, jt1, v_l__index)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt3 = rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_AND]
+                    jdz = jr_aset(mut rt, jt2, v_l__index2, jt3)
+                    if rt.xp {
+                        return JNULL
+                    }
+                } else {
+                    jt1 = jr_op_add_i(mut rt, v_l__index2, jI(2))
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+                    if rt.xp {
+                        return JNULL
+                    }
+                    if jr_jeq(mut rt, jt1, jt2) {
+                        jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__sepArray)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt2 = jr_aget(mut rt, jt1, v_l__index)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt3 = rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND]
+                        jdz = jr_aset(mut rt, jt2, v_l__index2, jt3)
+                        if rt.xp {
+                            return JNULL
+                        }
+                    } else {
+                        jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__sepArray)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt2 = jr_aget(mut rt, jt1, v_l__index)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt3 = rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_SEP]
+                        jdz = jr_aset(mut rt, jt2, v_l__index2, jt3)
+                        if rt.xp {
+                            return JNULL
+                        }
+                    }
+                }
+            }
+            jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__sepArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt2, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__EMPTY__STRING)
+            if rt.xp {
+                return JNULL
+            }
+            if !jr_jeq(mut rt, jt3, jt4) {
+                jt1 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__sepWidthArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, v_l__updateMyFontProperties, Q_f__sepArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_aget(mut rt, jt3, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_aget(mut rt, jt4, v_l__index2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_send(mut rt, v_l__font, Z_jm__stringWidth_1, [jt5])
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt2, v_l__index2, jt6)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            v_l__index2 = jr_inc(mut rt, v_l__index2, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__updateMyFontProperties, v_l__updateMyFontProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcHelpPaintable, Z_jm__updateMeasurement_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcInputMappingHelpPaintable_m_jm__update_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__selectedGameKey: JV = a1
+    let v_l__selectedInput: JV = a2
+    let (v_l__stringMaker, v_l__gameKeyMapping, v_l__size, v_l__keyInfo, v_l__keyMappingArray, v_l__actionBasicColor, v_l__inputBasicColorArray, v_l__gameInputMapping, v_l__gameKey, v_l__list, v_l__index, v_l__size2, v_l__index2, v_l__indexOfSelectedInput, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringMaker = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__START__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_s(mut rt, "selected GameKey: ")
+    jt6 = jr_send(mut rt, jt4, Z_jm__append_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt7, Z_jm__toString_1, [v_l__selectedGameKey])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, jt6, Z_jm__append_1, [jt8])
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_s(mut rt, " Input: ")
+    jt11 = jr_send(mut rt, jt9, Z_jm__append_1, [jt10])
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = jr_send(mut rt, jt12, Z_jm__toString_1, [v_l__selectedInput])
+    if rt.xp {
+        return JNULL
+    }
+    jt14 = jr_send(mut rt, jt11, Z_jm__append_1, [jt13])
+    if rt.xp {
+        return JNULL
+    }
+    jt15 = jr_send(mut rt, jt14, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt16 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt17 = jr_getf(mut rt, jt16, Q_f__UPDATE)
+    if rt.xp {
+        return JNULL
+    }
+    jt18 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt15, jthis, jt17])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPlatformInputMappingFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getPersistentInputMappingInstance_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__gameKeyMapping = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameInputMappingArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt2
+    jt1 = jr_newarr(mut rt, [v_l__size], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__keyInfo = jt1
+    jt1 = jr_newarr(mut rt, [v_l__size], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__keyMappingArray = jt1
+    jt1 = jr_newarr(mut rt, [v_l__size], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__actionBasicColor = jt1
+    jt1 = jr_newarr(mut rt, [v_l__size], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inputBasicColorArray = jt1
+    v_l__gameInputMapping = JNULL
+    v_l__gameKey = JNULL
+    v_l__list = JNULL
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__gameInputMappingArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__gameInputMapping = jt2
+        jt1 = jr_send(mut rt, v_l__gameInputMapping, Z_jm__getGameKey_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__gameKey = jt1
+        jt1 = jr_send(mut rt, v_l__gameKeyMapping, Z_jm__getInputMapping_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getMappedInput_1, [v_l__gameKey])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__list = jt2
+        jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__size2 = jt1
+        jt1 = jr_newarr(mut rt, [v_l__size2], JNULL)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__inputBasicColorArray, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index2 = jI(0)
+        while true {
+            jt1 = v_l__index2
+            jb1 = jr_lt(mut rt, jt1, v_l__size2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__inputBasicColorArray, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__basicColor)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, jt1, v_l__index2, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__index2 = jr_inc(mut rt, v_l__index2, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+        if jr_jeq(mut rt, v_l__gameKey, v_l__selectedGameKey) {
+            jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "Found: selected GameKey: ")
+            jt3 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt4, Z_jm__toString_1, [v_l__selectedGameKey])
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_send(mut rt, jt3, Z_jm__append_1, [jt5])
+            if rt.xp {
+                return JNULL
+            }
+            jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_getf(mut rt, jt8, Q_f__UPDATE)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt9])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__selectedBasicColor)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__actionBasicColor, v_l__index, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__list, Z_jm__indexOf_1, [v_l__selectedInput])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__indexOfSelectedInput = jt1
+            jb1 = jr_ge(mut rt, v_l__indexOfSelectedInput, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_s(mut rt, "Found: selected Input: ")
+                jt3 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt2])
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_send(mut rt, jt4, Z_jm__toString_1, [v_l__selectedInput])
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_send(mut rt, jt3, Z_jm__append_1, [jt5])
+                if rt.xp {
+                    return JNULL
+                }
+                jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt8 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt9 = jr_getf(mut rt, jt8, Q_f__UPDATE)
+                if rt.xp {
+                    return JNULL
+                }
+                jt10 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt9])
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_aget(mut rt, v_l__inputBasicColorArray, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__selectedBasicColor)
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt1, v_l__indexOfSelectedInput, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        } else {
+            jt1 = jr_getf(mut rt, jthis, Q_f__basicColor)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__actionBasicColor, v_l__index, jt1)
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__gameInputMapping, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__keyInfo, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__keyMappingArray, v_l__index, v_l__list)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__keyMappingArray, v_l__keyMappingArray)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__actionBasicColor, v_l__actionBasicColor)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__inputBasicColorArray, v_l__inputBasicColorArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcHelpPaintable, Z_jm__setInputInfoP_1, [v_l__keyInfo])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__updateMyFontProcessor)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__myFontProcessor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcInputMappingHelpPaintable_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__keyList: JV = a1
+    let (v_l__stringBuffer, v_l__key, v_l__size, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    v_l__key = JNULL
+    jt1 = jr_send(mut rt, v_l__keyList, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__keyList, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__key = jt2
+        jt1 = jr_send(mut rt, v_l__key, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_op_add_i(mut rt, v_l__index, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__keyList, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_send(mut rt, v_l__keyList, Z_jm__size_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt1, jI(2)) {
+                jt1 = rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_AND]
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    return JNULL
+                }
+            } else {
+                jt1 = jr_op_add_i(mut rt, v_l__index, jI(2))
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_send(mut rt, v_l__keyList, Z_jm__size_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                if jr_jeq(mut rt, jt1, jt2) {
+                    jt1 = rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND]
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                    if rt.xp {
+                        return JNULL
+                    }
+                } else {
+                    jt1 = rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_SEP]
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                    if rt.xp {
+                        return JNULL
+                    }
+                }
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcInputMappingHelpPaintable_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (v_l__halfWidth, v_l__inputInfo, v_l__size, v_l__y, v_l__deltaX, v_l__size2, v_l__actionString, v_l__input, v_l__list, v_l__sep, v_l__beginWidth, v_l__index, v_l__index2, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcHelpPaintable, Z_jm__paint_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__myFontProcessor)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__process_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__displayInfo)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getLastHalfWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__halfWidth = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__basicColor)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__graphics, Z_jm__setColor_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__title)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__titleBeginWidth)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, v_l__halfWidth, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__updateMyFontProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__charHeight)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_getf(mut rt, jthis, Q_f__anchor)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, v_l__graphics, Z_jm__drawString_4, [jt1, jt3, jt5, jt6])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__inputInfo)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inputInfo = jt1
+    jt1 = jr_alen(mut rt, v_l__inputInfo)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__y = jI(0)
+    v_l__deltaX = jI(0)
+    v_l__size2 = jI(0)
+    v_l__actionString = JNULL
+    v_l__input = JNULL
+    v_l__list = JNULL
+    v_l__sep = JNULL
+    v_l__beginWidth = jI(0)
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_op_add_i(mut rt, v_l__index, jI(3))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__updateMyFontProperties)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__charHeight)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_mul_i(mut rt, jt1, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__y = jt4
+        v_l__deltaX = jI(0)
+        jt1 = jr_getf(mut rt, jthis, Q_f__keyMappingArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__list = jt2
+        jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__size2 = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__updateMyFontProperties)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__keymappingBeginWidthArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt2, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__beginWidth = jt3
+        jt1 = jr_getf(mut rt, jthis, Q_f__actionBasicColor)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__intValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__graphics, Z_jm__setColor_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__updateMyFontProperties)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__actionStringArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt2, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__actionString = jt3
+        jt1 = jr_op_sub_i(mut rt, v_l__halfWidth, v_l__beginWidth)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, jt1, v_l__deltaX)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__anchor)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__graphics, Z_jm__drawString_4, [v_l__actionString, jt2, v_l__y, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__updateMyFontProperties)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__actionStringDeltaXArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt2, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_add_i(mut rt, v_l__deltaX, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__deltaX = jt4
+        v_l__index2 = jI(0)
+        while true {
+            jt1 = v_l__index2
+            jb1 = jr_lt(mut rt, jt1, v_l__size2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_getf(mut rt, v_l__list, Q_f__objectArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__input = jt2
+            jt1 = jr_getf(mut rt, jthis, Q_f__inputBasicColorArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt2, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt3, Z_jm__intValue_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, v_l__graphics, Z_jm__setColor_1, [jt4])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__input, Z_jm__getName_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_sub_i(mut rt, v_l__halfWidth, v_l__beginWidth)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_op_add_i(mut rt, jt2, v_l__deltaX)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__anchor)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, v_l__graphics, Z_jm__drawString_4, [jt1, jt3, v_l__y, jt4])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__updateMyFontProperties)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__inputDeltaXArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt2, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_aget(mut rt, jt3, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_op_add_i(mut rt, v_l__deltaX, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__deltaX = jt5
+            jt1 = jr_getf(mut rt, jthis, Q_f__updateMyFontProperties)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__sepArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt2, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_aget(mut rt, jt3, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__sep = jt4
+            jt1 = jr_getf(mut rt, jthis, Q_f__basicColor)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__graphics, Z_jm__setColor_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_op_sub_i(mut rt, v_l__halfWidth, v_l__beginWidth)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_add_i(mut rt, jt1, v_l__deltaX)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jthis, Q_f__anchor)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__graphics, Z_jm__drawString_4, [v_l__sep, jt2, v_l__y, jt3])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__updateMyFontProperties)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__sepWidthArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt2, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_aget(mut rt, jt3, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_op_add_i(mut rt, v_l__deltaX, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__deltaX = jt5
+            v_l__index2 = jr_inc(mut rt, v_l__index2, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

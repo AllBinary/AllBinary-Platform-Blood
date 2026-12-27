@@ -1,0 +1,376 @@
+// Generated Code Do Not Modify
+
+//@class JcHudTimer class
+//@sel Z_jinit__JcHudTimer_1
+//@sel Z_jm__start_0
+//@sel Z_jm__get_0
+//@sel Z_jm__update_0
+//@sel Z_jm__reduce_1
+//@sel Z_jm__add_1
+//@sel Z_jm__getTimeChars_0
+//@sel Z_jm__getCurrentTotalDigits_0
+//@fld Q_f__startTime
+//@fld Q_f__hundredthTime
+//@fld Q_f__maxTime
+//@fld Q_f__modifier
+//@fld Q_f__hundrethsString
+//@fld Q_f__totalDigits
+//@fld Q_f__primitiveLongUtil
+//@fld Q_f__MAX
+//@fld Q_f__gameTickTimeDelayHelper
+fn jsd_JcHudTimer(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcHudTimer] = jsv
+}
+fn jdesc_JcHudTimer(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcHudTimer] {
+        return K_JcHudTimer
+    }
+    jr_desc_new(mut rt, K_JcHudTimer, "JcHudTimer", "org.allbinary.game.ag.layer.hud.basic.time", "class", jhas_JcHudTimer, jdisp_JcHudTimer, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcHudTimer, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcHudTimer, Q_f__startTime, jI(0))
+    jr_add_slot(mut rt, K_JcHudTimer, Q_f__hundredthTime, jI(0))
+    jr_add_slot(mut rt, K_JcHudTimer, Q_f__maxTime, jI(0))
+    jr_add_slot(mut rt, K_JcHudTimer, Q_f__modifier, jI(0))
+    jr_add_slot(mut rt, K_JcHudTimer, Q_f__hundrethsString, JNULL)
+    jr_add_slot(mut rt, K_JcHudTimer, Q_f__totalDigits, jI(0))
+    jr_add_slot(mut rt, K_JcHudTimer, Q_f__primitiveLongUtil, JNULL)
+    jr_add_slot(mut rt, K_JcHudTimer, Q_f__MAX, JNULL)
+    jr_add_slot(mut rt, K_JcHudTimer, Q_f__gameTickTimeDelayHelper, JNULL)
+    jr_link(mut rt, K_JcHudTimer)
+    K_JcHudTimer
+}
+fn jss_JcHudTimer(mut rt: Rt) {
+    let _ = s_JcHudTimer_m_jclinit_0(mut rt)
+}
+fn jhas_JcHudTimer(s: i64) -> bool {
+    match s {
+        Z_jinit__JcHudTimer_1 => true
+        Z_jm__start_0 => true
+        Z_jm__get_0 => true
+        Z_jm__update_0 => true
+        Z_jm__reduce_1 => true
+        Z_jm__add_1 => true
+        Z_jm__getTimeChars_0 => true
+        Z_jm__getCurrentTotalDigits_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcHudTimer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcHudTimer_1 => i_JcHudTimer_m_jinit__JcHudTimer_1(mut rt, jthis, a[0])
+        Z_jm__start_0 => i_JcHudTimer_m_jm__start_0(mut rt, jthis)
+        Z_jm__get_0 => i_JcHudTimer_m_jm__get_0(mut rt, jthis)
+        Z_jm__update_0 => i_JcHudTimer_m_jm__update_0(mut rt, jthis)
+        Z_jm__reduce_1 => i_JcHudTimer_m_jm__reduce_1(mut rt, jthis, a[0])
+        Z_jm__add_1 => i_JcHudTimer_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__getTimeChars_0 => i_JcHudTimer_m_jm__getTimeChars_0(mut rt, jthis)
+        Z_jm__getCurrentTotalDigits_0 => i_JcHudTimer_m_jm__getCurrentTotalDigits_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcHudTimer_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcHudTimer] {
+        rt.ci[K_JcHudTimer] = true
+    }
+    JNULL
+}
+fn s_JcHudTimer_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__maxTime: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHudTimer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcHudTimer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcHudTimer, false)
+    jdz = i_JcHudTimer_m_jinit__JcHudTimer_1(mut rt, jt1, v_l__maxTime)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHudTimer_m_jinit__JcHudTimer_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__maxTime: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__startTime, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPrimitiveLongSingleton_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__ZERO)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__hundrethsString, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__totalDigits, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_arr(mut rt, [jI(76), jI(79), jI(76)])
+    jdz = jr_setf(mut rt, jthis, Q_f__MAX, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameTickTimeDelayHelperFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameTickTimeDelayHelper, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPrimitiveLongUtil_m_jm__createPowerOfTen_1(mut rt, v_l__maxTime)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__primitiveLongUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_conv(mut rt, v_l__maxTime, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__maxTime, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHudTimer_m_jm__start_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__hundredthTime, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameTickTimeDelayHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__startTime)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__startTime, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHudTimer_m_jm__get_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__hundredthTime)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHudTimer_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__lastLowerTime, v_l__currentTime, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__hundredthTime)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__lastLowerTime = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__modifier)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__gameTickTimeDelayHelper)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__startTime)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_l(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jthis, Q_f__startTime)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_sub_l(mut rt, jt4, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__currentTime = jt6
+    jb1 = jr_lt(mut rt, v_l__currentTime, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        v_l__currentTime = jI(0)
+    }
+    jt1 = jr_op_div_l(mut rt, v_l__currentTime, jI(100))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__hundredthTime, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__hundredthTime)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__maxTime)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__startTime)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__hundrethsString, jt1)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    } else {
+        jt1 = jr_getf(mut rt, jthis, Q_f__hundredthTime)
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, v_l__lastLowerTime, jt1) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__primitiveLongUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__hundredthTime)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_conv(mut rt, jt2, 'i')
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__getCharArray_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__hundrethsString, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__primitiveLongUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getCurrentTotalDigits_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__totalDigits, jt2)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcHudTimer_m_jm__reduce_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__modifier)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, v_l__value, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__modifier, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHudTimer_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__modifier)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, v_l__value, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__modifier, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHudTimer_m_jm__getTimeChars_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__hundrethsString)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHudTimer_m_jm__getCurrentTotalDigits_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__totalDigits)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

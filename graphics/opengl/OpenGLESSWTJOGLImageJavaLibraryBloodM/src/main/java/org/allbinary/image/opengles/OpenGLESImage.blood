@@ -1,0 +1,540 @@
+// Generated Code Do Not Modify
+
+//@class JcOpenGLESImage class
+//@sel Z_jinit__JcOpenGLESImage_3
+//@sel Z_jm__getHeight_0
+//@sel Z_jm__getWidth_0
+//@sel Z_jm__set_1
+//@sel Z_jm__initTexture_1
+//@sel Z_jm__drawRegion_9
+//@sel Z_jm__draw_4
+//@sel Z_jm__getType_0
+//@sel Z_jm__toString_0
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__textureFactory
+//@fld Q_f__openGLBitmap
+//@fld Q_f__imageProcessor
+//@fld Q_f__openGLESImageTranslate
+//@fld Q_f__openGLESImageProperties
+const X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE: u64 = 0
+const X_JcOpenGLESImage_f_texture2dList: u64 = 1
+const X_JcOpenGLESImage_f_TYPE: u64 = 2
+fn jsd_JcOpenGLESImage(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(jI(0))
+    rt.sv[K_JcOpenGLESImage] = jsv
+}
+fn jdesc_JcOpenGLESImage(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcOpenGLESImage] {
+        return K_JcOpenGLESImage
+    }
+    jr_desc_new(mut rt, K_JcOpenGLESImage, "JcOpenGLESImage", "org.allbinary.image.opengles", "class", jhas_JcOpenGLESImage, jdisp_JcOpenGLESImage, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcImage(mut rt)
+    jr_set_super(mut rt, K_JcOpenGLESImage, jsup)
+    jr_add_interface_name(mut rt, K_JcOpenGLESImage, "JcOpenGLSurfaceChangedInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcOpenGLESImage, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcOpenGLESImage, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcOpenGLESImage, Q_f__textureFactory, JNULL)
+    jr_add_slot(mut rt, K_JcOpenGLESImage, Q_f__openGLBitmap, JNULL)
+    jr_add_slot(mut rt, K_JcOpenGLESImage, Q_f__imageProcessor, JNULL)
+    jr_add_slot(mut rt, K_JcOpenGLESImage, Q_f__openGLESImageTranslate, JNULL)
+    jr_add_slot(mut rt, K_JcOpenGLESImage, Q_f__openGLESImageProperties, JNULL)
+    jr_link(mut rt, K_JcOpenGLESImage)
+    K_JcOpenGLESImage
+}
+fn jss_JcOpenGLESImage(mut rt: Rt) {
+    let _ = s_JcOpenGLESImage_m_jclinit_0(mut rt)
+}
+fn jhas_JcOpenGLESImage(s: i64) -> bool {
+    match s {
+        Z_jinit__JcOpenGLESImage_3 => true
+        Z_jm__getHeight_0 => true
+        Z_jm__getWidth_0 => true
+        Z_jm__set_1 => true
+        Z_jm__initTexture_1 => true
+        Z_jm__drawRegion_9 => true
+        Z_jm__draw_4 => true
+        Z_jm__getType_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcOpenGLESImage(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcOpenGLESImage_3 => i_JcOpenGLESImage_m_jinit__JcOpenGLESImage_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getHeight_0 => i_JcOpenGLESImage_m_jm__getHeight_0(mut rt, jthis)
+        Z_jm__getWidth_0 => i_JcOpenGLESImage_m_jm__getWidth_0(mut rt, jthis)
+        Z_jm__set_1 => i_JcOpenGLESImage_m_jm__set_1(mut rt, jthis, a[0])
+        Z_jm__initTexture_1 => i_JcOpenGLESImage_m_jm__initTexture_1(mut rt, jthis, a[0])
+        Z_jm__drawRegion_9 => i_JcOpenGLESImage_m_jm__drawRegion_9(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8])
+        Z_jm__draw_4 => i_JcOpenGLESImage_m_jm__draw_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__getType_0 => i_JcOpenGLESImage_m_jm__getType_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcOpenGLESImage_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcOpenGLESImage_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcOpenGLESImage] {
+        rt.ci[K_JcOpenGLESImage] = true
+        jt1 = s_JcImage_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
+        jss_JcPlatformBitmapBaseFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcPlatformBitmapBaseFactory][X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY]
+        jss_JcPlatformTextureBaseFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = rt.sv[K_JcPlatformTextureBaseFactory][X_JcPlatformTextureBaseFactory_f_NULL__PLATFORM__TEXTURE__BASE__FACTORY]
+        jt4 = s_JcOpenGLESImage_m_jnew_3(mut rt, jt1, jt2, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE] = jt4
+        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_texture2dList] = jt1
+        rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_TYPE] = jI(4)
+    }
+    JNULL
+}
+fn s_JcOpenGLESImage_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__image: JV = a1
+    let v_l__bitmapFactory: JV = a2
+    let v_l__textureFactory: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcOpenGLESImage_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcOpenGLESImage_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcOpenGLESImage, false)
+    jdz = i_JcOpenGLESImage_m_jinit__JcOpenGLESImage_3(mut rt, jt1, v_l__image, v_l__bitmapFactory, v_l__textureFactory)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcOpenGLESImage_m_jinit__JcOpenGLESImage_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__image: JV = a1
+    let v_l__bitmapFactory: JV = a2
+    let v_l__textureFactory: JV = a3
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__image, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcPostLoadImageProcessor(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcPostLoadImageProcessor][X_JcPostLoadImageProcessor_f_NULL__POST__LOAD__IMAGE__PROCESSOR]
+    jt3 = i_JcImage_m_jinit__JcImage_2(mut rt, jthis, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcOpenGLESImageProcessor_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageProcessor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcOpenGLESImageTranslate_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__openGLESImageTranslate, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcOpenGLESImageProperties_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__openGLESImageProperties, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__bitmapFactory, Z_jm__createBitmap_1, [v_l__image])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__openGLBitmap, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__textureFactory, v_l__textureFactory)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcOpenGLImageCacheFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__init_1, [jthis])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcOpenGLESPostLoadPlatformImage_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__platformImage, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOpenGLESImage_m_jm__getHeight_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__openGLBitmap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__openGLESImageProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__scaleY2)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_mul_d(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_conv(mut rt, jt5, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    return jt6
+    JNULL
+}
+fn i_JcOpenGLESImage_m_jm__getWidth_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__openGLBitmap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__openGLESImageProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__scaleX2)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_mul_d(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_conv(mut rt, jt5, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    return jt6
+    JNULL
+}
+fn i_JcOpenGLESImage_m_jm__set_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gl: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NOT__IMPLEMENTED)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcException_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOpenGLESImage_m_jm__initTexture_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gl: JV = a1
+    let (v_l__textures, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_texture2dList]
+    jt2 = jr_send(mut rt, jt1, Z_jm__contains_1, [jthis])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt2)) {
+        jt1 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_texture2dList]
+        jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [jthis])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_newarr(mut rt, [jI(1)], jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__textures = jt1
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
+        jt2 = jr_send(mut rt, v_l__gl, Z_jm__glEnable_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__openGLESImageProperties)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__textureID)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, jt2, jt3) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__openGLESImageProperties)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__textureID)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, v_l__textures, jI(0), jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__gl, Z_jm__glDeleteTextures_3, [jI(1), v_l__textures, jI(0)])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__gl, Z_jm__glGenTextures_3, [jI(1), v_l__textures, jI(0)])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__openGLESImageProperties)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, v_l__textures, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jt1, Q_f__textureID, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
+        jt2 = jr_getf(mut rt, jthis, Q_f__openGLESImageProperties)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__textureID)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__gl, Z_jm__glBindTexture_2, [jt1, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__MIN__FILTER]
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = rt.sv[K_JcGL10][X_JcGL10_f_GL__NEAREST]
+        jt4 = jr_send(mut rt, v_l__gl, Z_jm__glTexParameterf_3, [jt1, jt2, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__WRAP__S]
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = rt.sv[K_JcGL10][X_JcGL10_f_GL__CLAMP__TO__EDGE]
+        jt4 = jr_send(mut rt, v_l__gl, Z_jm__glTexParameterf_3, [jt1, jt2, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__WRAP__T]
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = rt.sv[K_JcGL10][X_JcGL10_f_GL__CLAMP__TO__EDGE]
+        jt4 = jr_send(mut rt, v_l__gl, Z_jm__glTexParameterf_3, [jt1, jt2, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        return jB(true)
+    }
+    return jB(false)
+    JNULL
+}
+fn i_JcOpenGLESImage_m_jm__drawRegion_9(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV, a8: JV, a9: JV) -> JV {
+    let v_l__gl: JV = a1
+    let v_l__viewHeight: JV = a2
+    let v_l__x__src: JV = a3
+    let v_l__y__src: JV = a4
+    let v_l__width: JV = a5
+    let v_l__height: JV = a6
+    let v_l__x: JV = a7
+    let v_l__y: JV = a8
+    let v_l__z: JV = a9
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcOpenGLESImage_m_jm__draw_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__gl: JV = a1
+    let v_l__x: JV = a2
+    let v_l__y: JV = a3
+    let v_l__z: JV = a4
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcOpenGLESImage_m_jm__getType_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_TYPE]
+    return jt1
+    JNULL
+}
+fn i_JcOpenGLESImage_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__graphicsStrings, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcGraphicsStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__graphicsStrings = jt1
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_supsend(mut rt, jthis, jdesc_JcImage, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt3, Z_jm__append_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_getf(mut rt, v_l__graphicsStrings, Q_f__OPACITY)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt5, Z_jm__append_1, [jt6])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_getf(mut rt, jthis, Q_f__openGLESImageProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_getf(mut rt, jt8, Q_f__alphaf)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_send(mut rt, jt7, Z_jm__appendfloat_1, [jt9])
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_send(mut rt, jt10, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt11
+    JNULL
+}
+

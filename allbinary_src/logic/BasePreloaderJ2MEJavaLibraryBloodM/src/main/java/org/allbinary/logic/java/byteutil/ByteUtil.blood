@@ -1,0 +1,378 @@
+// Generated Code Do Not Modify
+
+//@class JcByteUtil class
+//@sel Z_jinit__JcByteUtil_0
+//@sel Z_jm__xor_2
+//@sel Z_jm__not_1
+//@sel Z_jm__xorByte_2
+//@sel Z_jm__compare_2
+//@sel Z_jm__compareWithStats_4
+const X_JcByteUtil_f_instance: u64 = 0
+fn jsd_JcByteUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcByteUtil] = jsv
+}
+fn jdesc_JcByteUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcByteUtil] {
+        return K_JcByteUtil
+    }
+    jr_desc_new(mut rt, K_JcByteUtil, "JcByteUtil", "org.allbinary.logic.java.byteutil", "class", jhas_JcByteUtil, jdisp_JcByteUtil, jnewi_JcByteUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcByteUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcByteUtil)
+    K_JcByteUtil
+}
+fn jss_JcByteUtil(mut rt: Rt) {
+    let _ = s_JcByteUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcByteUtil(mut rt: Rt) -> JV {
+    s_JcByteUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcByteUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcByteUtil_0 => true
+        Z_jm__xor_2 => true
+        Z_jm__not_1 => true
+        Z_jm__xorByte_2 => true
+        Z_jm__compare_2 => true
+        Z_jm__compareWithStats_4 => true
+        _ => false
+    }
+}
+fn jdisp_JcByteUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcByteUtil_0 => i_JcByteUtil_m_jinit__JcByteUtil_0(mut rt, jthis)
+        Z_jm__xor_2 => i_JcByteUtil_m_jm__xor_2(mut rt, jthis, a[0], a[1])
+        Z_jm__not_1 => i_JcByteUtil_m_jm__not_1(mut rt, jthis, a[0])
+        Z_jm__xorByte_2 => i_JcByteUtil_m_jm__xorByte_2(mut rt, jthis, a[0], a[1])
+        Z_jm__compare_2 => i_JcByteUtil_m_jm__compare_2(mut rt, jthis, a[0], a[1])
+        Z_jm__compareWithStats_4 => i_JcByteUtil_m_jm__compareWithStats_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcByteUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcByteUtil] {
+        rt.ci[K_JcByteUtil] = true
+        jt1 = s_JcByteUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcByteUtil][X_JcByteUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcByteUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcByteUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcByteUtil][X_JcByteUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcByteUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcByteUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcByteUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcByteUtil, false)
+    jdz = i_JcByteUtil_m_jinit__JcByteUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcByteUtil_m_jinit__JcByteUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcByteUtil_m_jm__xor_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__array: JV = a1
+    let v_l__mask: JV = a2
+    let (v_l__bytes, v_l__size, v_l__index, v_l__currentByte, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_alen(mut rt, v_l__array)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__bytes = jt2
+    jt1 = jr_alen(mut rt, v_l__array)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    v_l__currentByte = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__array, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__currentByte = jt1
+        jt1 = jr_op_xor_i(mut rt, v_l__currentByte, v_l__mask)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'b')
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__bytes, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__bytes
+    JNULL
+}
+fn i_JcByteUtil_m_jm__not_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__array: JV = a1
+    let (v_l__bytes, v_l__size, v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_alen(mut rt, v_l__array)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__bytes = jt2
+    jt1 = jr_alen(mut rt, v_l__array)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__array, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_bnot(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_conv(mut rt, jt2, 'b')
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__bytes, v_l__index, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__bytes
+    JNULL
+}
+fn i_JcByteUtil_m_jm__xorByte_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__array: JV = a1
+    let v_l__index: JV = a2
+    let (v_l__mask, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__mask = jI(0)
+    if jr_jeq(mut rt, v_l__index, jI(0)) {
+        v_l__mask = jI(1)
+    }
+    if jr_jeq(mut rt, v_l__index, jI(1)) {
+        v_l__mask = jI(2)
+    }
+    if jr_jeq(mut rt, v_l__index, jI(2)) {
+        v_l__mask = jI(4)
+    }
+    if jr_jeq(mut rt, v_l__index, jI(3)) {
+        v_l__mask = jI(8)
+    }
+    if jr_jeq(mut rt, v_l__index, jI(4)) {
+        v_l__mask = jI(16)
+    }
+    if jr_jeq(mut rt, v_l__index, jI(5)) {
+        v_l__mask = jI(32)
+    }
+    if jr_jeq(mut rt, v_l__index, jI(6)) {
+        v_l__mask = jI(64)
+    }
+    if jr_jeq(mut rt, v_l__index, jI(7)) {
+        jt1 = jr_neg(mut rt, jI(127), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'b')
+        if rt.xp {
+            return JNULL
+        }
+        v_l__mask = jt2
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__xor_2, [v_l__array, v_l__mask])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcByteUtil_m_jm__compare_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__newByteArray: JV = a1
+    let v_l__oldByteArray: JV = a2
+    let (v_l__size, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_alen(mut rt, v_l__newByteArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_alen(mut rt, v_l__oldByteArray)
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, jt1, jt2) {
+        return jB(false)
+    }
+    jt1 = jr_alen(mut rt, v_l__newByteArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__newByteArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, v_l__oldByteArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, jt1, jt2) {
+            return jB(false)
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return jB(true)
+    JNULL
+}
+fn i_JcByteUtil_m_jm__compareWithStats_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__newByteArray: JV = a1
+    let v_l__newSize: JV = a2
+    let v_l__oldByteArray: JV = a3
+    let v_l__stats: JV = a4
+    let (v_l__size, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_alen(mut rt, v_l__oldByteArray)
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, v_l__newSize, jt1) {
+        jt1 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__stats, jI(0), jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__stats, jI(2), v_l__newSize)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_alen(mut rt, v_l__oldByteArray)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__stats, jI(3), jt1)
+        if rt.xp {
+            return JNULL
+        }
+        return jB(false)
+    } else {
+        jdz = jr_aset(mut rt, v_l__stats, jI(0), v_l__newSize)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jdz = jr_aset(mut rt, v_l__stats, jI(1), jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = v_l__newSize
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__newByteArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, v_l__oldByteArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, jt1, jt2) {
+            return jB(false)
+        }
+        jt1 = jr_ainc(mut rt, v_l__stats, jI(1), 'i', jI(1), false)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return jB(true)
+    JNULL
+}
+

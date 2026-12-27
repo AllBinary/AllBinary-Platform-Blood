@@ -1,0 +1,270 @@
+// Generated Code Do Not Modify
+
+//@class JcPrimaryThreadPool class
+//@sel Z_jinit__JcPrimaryThreadPool_3
+//@sel Z_jm__runTask_1
+//@sel Z_jm__startTask_1
+//@sel Z_jm__completedTask_1
+const X_JcPrimaryThreadPool_f_THREAD__POOL: u64 = 0
+fn jsd_JcPrimaryThreadPool(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcPrimaryThreadPool] = jsv
+}
+fn jdesc_JcPrimaryThreadPool(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPrimaryThreadPool] {
+        return K_JcPrimaryThreadPool
+    }
+    jr_desc_new(mut rt, K_JcPrimaryThreadPool, "JcPrimaryThreadPool", "org.allbinary.thread", "class", jhas_JcPrimaryThreadPool, jdisp_JcPrimaryThreadPool, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcThreadPool(mut rt)
+    jr_set_super(mut rt, K_JcPrimaryThreadPool, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcPrimaryThreadPool)
+    K_JcPrimaryThreadPool
+}
+fn jss_JcPrimaryThreadPool(mut rt: Rt) {
+    let _ = s_JcPrimaryThreadPool_m_jclinit_0(mut rt)
+}
+fn jhas_JcPrimaryThreadPool(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPrimaryThreadPool_3 => true
+        Z_jm__runTask_1 => true
+        Z_jm__startTask_1 => true
+        Z_jm__completedTask_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcPrimaryThreadPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPrimaryThreadPool_3 => i_JcPrimaryThreadPool_m_jinit__JcPrimaryThreadPool_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__runTask_1 => i_JcPrimaryThreadPool_m_jm__runTask_1(mut rt, jthis, a[0])
+        Z_jm__startTask_1 => i_JcPrimaryThreadPool_m_jm__startTask_1(mut rt, jthis, a[0])
+        Z_jm__completedTask_1 => i_JcPrimaryThreadPool_m_jm__completedTask_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPrimaryThreadPool_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcPrimaryThreadPool] {
+        rt.ci[K_JcPrimaryThreadPool] = true
+        jt1 = s_JcThreadPool_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "Primary")
+        jss_JcThreadPool(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcThreadPool][X_JcThreadPool_f_NORMAL__PRIORITY]
+        jt3 = s_JcThreadPool_m_jnew_3(mut rt, jt1, jI(1), jt2)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPrimaryThreadPool][X_JcPrimaryThreadPool_f_THREAD__POOL] = jt3
+    }
+    JNULL
+}
+fn s_JcPrimaryThreadPool_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPrimaryThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPrimaryThreadPool][X_JcPrimaryThreadPool_f_THREAD__POOL]
+    return jt1
+    JNULL
+}
+fn s_JcPrimaryThreadPool_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__poolName: JV = a1
+    let v_l__numThreads: JV = a2
+    let v_l__priority: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPrimaryThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPrimaryThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPrimaryThreadPool, false)
+    jdz = i_JcPrimaryThreadPool_m_jinit__JcPrimaryThreadPool_3(mut rt, jt1, v_l__poolName, v_l__numThreads, v_l__priority)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPrimaryThreadPool_m_jinit__JcPrimaryThreadPool_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__poolName: JV = a1
+    let v_l__numThreads: JV = a2
+    let v_l__priority: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcThreadPool_m_jinit__JcThreadPool_3(mut rt, jthis, v_l__poolName, v_l__numThreads, v_l__priority)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPrimaryThreadPool_m_jm__runTask_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__toString_1, [v_l__task])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt2, Z_jm__append_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_rt_currentTimeMillis_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt5, Z_jm__appendlong_1, [jt6])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt7, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_getf(mut rt, jthis, Q_f__threadPoolStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_getf(mut rt, jt9, Q_f__ADD__TASK)
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt8, jthis, jt10])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcThreadPool, Z_jm__runTask_1, [v_l__task])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPrimaryThreadPool_m_jm__startTask_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__threadPoolStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__START__TASK)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt2, Z_jm__append_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_1, [v_l__task])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt5, Z_jm__append_1, [jt7])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_getf(mut rt, jt10, Q_f__RUN)
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt9, jthis, jt11])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPrimaryThreadPool_m_jm__completedTask_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__threadPoolStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__COMPLETE__TASK)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt2, Z_jm__append_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_1, [v_l__task])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt5, Z_jm__append_1, [jt7])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_getf(mut rt, jt10, Q_f__RUN)
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt9, jthis, jt11])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

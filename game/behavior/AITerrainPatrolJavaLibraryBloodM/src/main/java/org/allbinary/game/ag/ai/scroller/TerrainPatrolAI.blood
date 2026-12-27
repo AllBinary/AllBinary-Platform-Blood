@@ -1,0 +1,245 @@
+// Generated Code Do Not Modify
+
+//@class JcTerrainPatrolAI class
+//@sel Z_jinit__JcTerrainPatrolAI_3
+//@sel Z_jm__update_0
+//@sel Z_jm__changeDirectionIfCliffReached_0
+//@fld Q_f__terrainEventListener
+//@fld Q_f__DOWN
+//@fld Q_f__CLIFF
+fn jsd_JcTerrainPatrolAI(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcTerrainPatrolAI] = jsv
+}
+fn jdesc_JcTerrainPatrolAI(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTerrainPatrolAI] {
+        return K_JcTerrainPatrolAI
+    }
+    jr_desc_new(mut rt, K_JcTerrainPatrolAI, "JcTerrainPatrolAI", "org.allbinary.game.ag.ai.scroller", "class", jhas_JcTerrainPatrolAI, jdisp_JcTerrainPatrolAI, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcPacePatrolAI(mut rt)
+    jr_set_super(mut rt, K_JcTerrainPatrolAI, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcTerrainPatrolAI, Q_f__terrainEventListener, JNULL)
+    jr_add_slot(mut rt, K_JcTerrainPatrolAI, Q_f__DOWN, JNULL)
+    jr_add_slot(mut rt, K_JcTerrainPatrolAI, Q_f__CLIFF, JNULL)
+    jr_link(mut rt, K_JcTerrainPatrolAI)
+    K_JcTerrainPatrolAI
+}
+fn jss_JcTerrainPatrolAI(mut rt: Rt) {
+    let _ = s_JcTerrainPatrolAI_m_jclinit_0(mut rt)
+}
+fn jhas_JcTerrainPatrolAI(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTerrainPatrolAI_3 => true
+        Z_jm__update_0 => true
+        Z_jm__changeDirectionIfCliffReached_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcTerrainPatrolAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTerrainPatrolAI_3 => i_JcTerrainPatrolAI_m_jinit__JcTerrainPatrolAI_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__update_0 => i_JcTerrainPatrolAI_m_jm__update_0(mut rt, jthis)
+        Z_jm__changeDirectionIfCliffReached_0 => i_JcTerrainPatrolAI_m_jm__changeDirectionIfCliffReached_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTerrainPatrolAI_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcTerrainPatrolAI] {
+        rt.ci[K_JcTerrainPatrolAI] = true
+        jt1 = s_JcPacePatrolAI_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcTerrainPatrolAI_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__hashtable: JV = a1
+    let v_l__ownerLayerInterface: JV = a2
+    let v_l__gameInput: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTerrainPatrolAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTerrainPatrolAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTerrainPatrolAI, false)
+    jdz = i_JcTerrainPatrolAI_m_jinit__JcTerrainPatrolAI_3(mut rt, jt1, v_l__hashtable, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTerrainPatrolAI_m_jinit__JcTerrainPatrolAI_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__hashtable: JV = a1
+    let v_l__ownerLayerInterface: JV = a2
+    let v_l__gameInput: JV = a3
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcPacePatrolAI_m_jinit__JcPacePatrolAI_3(mut rt, jthis, v_l__hashtable, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTerrainEventListener_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__terrainEventListener, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAngleFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__DOWN, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcBasicTerrainInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__CLIFF, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTerrainEventHandler_m_jm__getInstance_1(mut rt, v_l__ownerLayerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__terrainEventListener)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__addListener_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__terrainEventListener)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcTerrainEventCircularStaticPool_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__CLIFF)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__getNext_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt1, Z_jm__onTerrainEvent_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTerrainPatrolAI_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcPacePatrolAI, Z_jm__update_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__changeDirectionIfCliffReached_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTerrainPatrolAI_m_jm__changeDirectionIfCliffReached_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__list, v_l__size, v_l__index, v_l__terrainEvent, v_l__basicTerrainInfo, v_l__angle, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__terrainEventListener)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getList_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__list = jt2
+    jt1 = jr_send(mut rt, v_l__list, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__list, Z_jm__removeAt_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__terrainEvent = jt1
+        jt1 = jr_send(mut rt, v_l__terrainEvent, Z_jm__getBasicTerrainInfo_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__basicTerrainInfo = jt1
+        jt1 = jr_send(mut rt, v_l__basicTerrainInfo, Z_jm__getAngle_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__angle = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__DOWN)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__angle, jt1) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__nextDirection_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__isFollowLimitedByTerrain)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jr_tb(mut rt, jt1)) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_s(mut rt, "Following Limited")
+                jt3 = jr_s(mut rt, "onTerrainEvent")
+                jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__isFollowLimitedByTerrain, jB(true))
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

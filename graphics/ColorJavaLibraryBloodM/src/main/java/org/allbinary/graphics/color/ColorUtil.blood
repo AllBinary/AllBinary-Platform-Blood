@@ -1,0 +1,213 @@
+// Generated Code Do Not Modify
+
+//@class JcColorUtil class
+//@sel Z_jinit__JcColorUtil_0
+//@sel Z_jm__isGreyishOrWhiteLike_1
+//@sel Z_jm__isDark_1
+const X_JcColorUtil_f_instance: u64 = 0
+fn jsd_JcColorUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcColorUtil] = jsv
+}
+fn jdesc_JcColorUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcColorUtil] {
+        return K_JcColorUtil
+    }
+    jr_desc_new(mut rt, K_JcColorUtil, "JcColorUtil", "org.allbinary.graphics.color", "class", jhas_JcColorUtil, jdisp_JcColorUtil, jnewi_JcColorUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcColorUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcColorUtil)
+    K_JcColorUtil
+}
+fn jss_JcColorUtil(mut rt: Rt) {
+    let _ = s_JcColorUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcColorUtil(mut rt: Rt) -> JV {
+    s_JcColorUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcColorUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcColorUtil_0 => true
+        Z_jm__isGreyishOrWhiteLike_1 => true
+        Z_jm__isDark_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcColorUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcColorUtil_0 => i_JcColorUtil_m_jinit__JcColorUtil_0(mut rt, jthis)
+        Z_jm__isGreyishOrWhiteLike_1 => i_JcColorUtil_m_jm__isGreyishOrWhiteLike_1(mut rt, jthis, a[0])
+        Z_jm__isDark_1 => i_JcColorUtil_m_jm__isDark_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcColorUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcColorUtil] {
+        rt.ci[K_JcColorUtil] = true
+        jt1 = s_JcColorUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcColorUtil][X_JcColorUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcColorUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcColorUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcColorUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcColorUtil, false)
+    jdz = i_JcColorUtil_m_jinit__JcColorUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcColorUtil_m_jinit__JcColorUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcColorUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcColorUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcColorUtil][X_JcColorUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcColorUtil_m_jm__isGreyishOrWhiteLike_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__color: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jb1, jb2, jb3, jb4, jb5, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, false, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__color, Z_jm__getGreen_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_rt_math__abs_1(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt4, jI(20))
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if !jb3 {
+        jt5 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, v_l__color, Z_jm__getBlue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_op_sub_i(mut rt, jt5, jt6)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_rt_math__abs_1(mut rt, jt7)
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_gt(mut rt, jt8, jI(20))
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    jb5 = jb3
+    if !jb5 {
+        jt9 = jr_send(mut rt, v_l__color, Z_jm__getGreen_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt10 = jr_send(mut rt, v_l__color, Z_jm__getBlue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt11 = jr_op_sub_i(mut rt, jt9, jt10)
+        if rt.xp {
+            return JNULL
+        }
+        jt12 = jr_rt_math__abs_1(mut rt, jt11)
+        if rt.xp {
+            return JNULL
+        }
+        jb4 = jr_gt(mut rt, jt12, jI(20))
+        if rt.xp {
+            return JNULL
+        }
+        jb5 = jb4
+    }
+    if jb5 {
+        return jB(false)
+    }
+    return jB(true)
+    JNULL
+}
+fn i_JcColorUtil_m_jm__isDark_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__color: JV = a1
+    let (jt1, jt2, jt3, jb1, jb2, jb3, jb4, jb5, jbk, jdz): (JV, JV, JV, bool, bool, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, false, false, false, false, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jI(119))
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if jb3 {
+        jt2 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_lt(mut rt, jt2, jI(119))
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    jb5 = jb3
+    if jb5 {
+        jt3 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb4 = jr_lt(mut rt, jt3, jI(119))
+        if rt.xp {
+            return JNULL
+        }
+        jb5 = jb4
+    }
+    if jb5 {
+        return jB(true)
+    }
+    return jB(false)
+    JNULL
+}
+

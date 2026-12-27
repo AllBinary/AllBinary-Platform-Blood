@@ -1,0 +1,614 @@
+// Generated Code Do Not Modify
+
+//@class JcUniqueTokens class
+//@sel Z_jinit__JcUniqueTokens_0
+//@sel Z_jm__getWhithoutDashesAndSkipNumberOnlyTokens_1
+//@sel Z_jm__numberOnly_1
+//@sel Z_jm__isSpecialCharacter_1
+//@fld Q_f__specialCharacters
+fn jsd_JcUniqueTokens(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcUniqueTokens] = jsv
+}
+fn jdesc_JcUniqueTokens(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcUniqueTokens] {
+        return K_JcUniqueTokens
+    }
+    jr_desc_new(mut rt, K_JcUniqueTokens, "JcUniqueTokens", "org.allbinary.logic.string.tokens", "class", jhas_JcUniqueTokens, jdisp_JcUniqueTokens, jnewi_JcUniqueTokens)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcUniqueTokens, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcUniqueTokens, Q_f__specialCharacters, JNULL)
+    jr_link(mut rt, K_JcUniqueTokens)
+    K_JcUniqueTokens
+}
+fn jss_JcUniqueTokens(mut rt: Rt) {
+    let _ = s_JcUniqueTokens_m_jclinit_0(mut rt)
+}
+fn jnewi_JcUniqueTokens(mut rt: Rt) -> JV {
+    s_JcUniqueTokens_m_jnew_0(mut rt)
+}
+fn jhas_JcUniqueTokens(s: i64) -> bool {
+    match s {
+        Z_jinit__JcUniqueTokens_0 => true
+        Z_jm__getWhithoutDashesAndSkipNumberOnlyTokens_1 => true
+        Z_jm__numberOnly_1 => true
+        Z_jm__isSpecialCharacter_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcUniqueTokens(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcUniqueTokens_0 => i_JcUniqueTokens_m_jinit__JcUniqueTokens_0(mut rt, jthis)
+        Z_jm__getWhithoutDashesAndSkipNumberOnlyTokens_1 => i_JcUniqueTokens_m_jm__getWhithoutDashesAndSkipNumberOnlyTokens_1(mut rt, jthis, a[0])
+        Z_jm__numberOnly_1 => i_JcUniqueTokens_m_jm__numberOnly_1(mut rt, jthis, a[0])
+        Z_jm__isSpecialCharacter_1 => i_JcUniqueTokens_m_jm__isSpecialCharacter_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcUniqueTokens_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcUniqueTokens] {
+        rt.ci[K_JcUniqueTokens] = true
+    }
+    JNULL
+}
+fn s_JcUniqueTokens_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcUniqueTokens_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcUniqueTokens_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcUniqueTokens, false)
+    jdz = i_JcUniqueTokens_m_jinit__JcUniqueTokens_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcUniqueTokens_m_jinit__JcUniqueTokens_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__specialCharacters, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "!")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "@")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__POUND)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__add_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "$$")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "%")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "^")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__AMPERSAND)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__add_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__STAR)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__add_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "(")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, ")")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "-")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "_")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "+")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "=")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "\\")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "|")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EXTENSION__SEP)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__add_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, ",")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "<")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, ">")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "?")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "/")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "~")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "`")
+    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUniqueTokens_m_jm__getWhithoutDashesAndSkipNumberOnlyTokens_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__stringVector: JV = a1
+    let (v_l__hashSet, v_l__index, v_l__commonSeps, v_l__keywords, v_l__tokenizer, v_l__keywordVector, v_l__forIndex, v_l__cleanString, v_l__spaceTokenizer, v_l__subKeywordVector, v_l__spaceIndex, v_l__subCleanString, v_l__e, jt1, jt2, jt3, jt4, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcHashSet_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__hashSet = jt1
+        v_l__index = jI(0)
+        jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__commonSeps = jt1
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_send(mut rt, v_l__stringVector, Z_jm__size_0, [])
+            if rt.xp {
+                break
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__stringVector, Z_jm__get_1, [v_l__index])
+            if rt.xp {
+                break
+            }
+            v_l__keywords = jt1
+            jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__COMMA)
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcTokenizer_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            v_l__tokenizer = jt2
+            jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__tokenizer, Z_jm__getTokensFromString_2, [v_l__keywords, jt1])
+            if rt.xp {
+                break
+            }
+            v_l__keywordVector = jt2
+            v_l__forIndex = jI(0)
+            while true {
+                jt1 = v_l__forIndex
+                jt2 = jr_send(mut rt, v_l__keywordVector, Z_jm__size_0, [])
+                if rt.xp {
+                    break
+                }
+                jb1 = jr_lt(mut rt, jt1, jt2)
+                if rt.xp {
+                    break
+                }
+                if !(jb1) {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__keywordVector, Z_jm__get_1, [v_l__forIndex])
+                if rt.xp {
+                    break
+                }
+                v_l__cleanString = jt1
+                jt1 = jr_send(mut rt, v_l__cleanString, Z_jm__trim_0, [])
+                if rt.xp {
+                    break
+                }
+                v_l__cleanString = jt1
+                jt1 = jr_sendh(mut rt, "jm_indexOf", "C", v_l__cleanString, Z_jm__indexOf_1, [jI(45)])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_neg(mut rt, jI(1), 'i')
+                if rt.xp {
+                    break
+                }
+                if !jr_jeq(mut rt, jt1, jt2) {
+                    jt1 = jr_s(mut rt, "-")
+                    jt2 = jr_getf(mut rt, v_l__commonSeps, Q_f__SPACE)
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = s_JcReplace_m_jnew_2(mut rt, jt1, jt2)
+                    if rt.xp {
+                        break
+                    }
+                    jt4 = jr_send(mut rt, jt3, Z_jm__all_1, [v_l__cleanString])
+                    if rt.xp {
+                        break
+                    }
+                    v_l__cleanString = jt4
+                }
+                jt1 = jr_send(mut rt, v_l__hashSet, Z_jm__add_1, [v_l__cleanString])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_sendh(mut rt, "jm_indexOf", "C", v_l__cleanString, Z_jm__indexOf_1, [jI(32)])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_neg(mut rt, jI(1), 'i')
+                if rt.xp {
+                    break
+                }
+                if !jr_jeq(mut rt, jt1, jt2) {
+                    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__SPACE)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = s_JcTokenizer_m_jnew_1(mut rt, jt1)
+                    if rt.xp {
+                        break
+                    }
+                    v_l__spaceTokenizer = jt2
+                    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, v_l__spaceTokenizer, Z_jm__getTokensFromString_2, [v_l__cleanString, jt1])
+                    if rt.xp {
+                        break
+                    }
+                    v_l__subKeywordVector = jt2
+                    v_l__spaceIndex = jI(0)
+                    while true {
+                        jt1 = v_l__spaceIndex
+                        jt2 = jr_send(mut rt, v_l__subKeywordVector, Z_jm__size_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jb1 = jr_lt(mut rt, jt1, jt2)
+                        if rt.xp {
+                            break
+                        }
+                        if !(jb1) {
+                            break
+                        }
+                        jt1 = jr_send(mut rt, v_l__subKeywordVector, Z_jm__get_1, [v_l__spaceIndex])
+                        if rt.xp {
+                            break
+                        }
+                        v_l__subCleanString = jt1
+                        jt1 = jr_send(mut rt, jthis, Z_jm__isSpecialCharacter_1, [v_l__subCleanString])
+                        if rt.xp {
+                            break
+                        }
+                        jb1 = !(jr_tb(mut rt, jt1))
+                        if jb1 {
+                            jt2 = jr_send(mut rt, jthis, Z_jm__numberOnly_1, [v_l__subCleanString])
+                            if rt.xp {
+                                break
+                            }
+                            jb1 = !(jr_tb(mut rt, jt2))
+                        }
+                        if jb1 {
+                            jt1 = jr_send(mut rt, v_l__hashSet, Z_jm__add_1, [v_l__subCleanString])
+                            if rt.xp {
+                                break
+                            }
+                        }
+                        v_l__spaceIndex = jr_inc(mut rt, v_l__spaceIndex, 'i', jI(1))
+                        if rt.xp {
+                            break
+                        }
+                    }
+                    if rt.xp {
+                        break
+                    }
+                }
+                v_l__forIndex = jr_inc(mut rt, v_l__forIndex, 'i', jI(1))
+                if rt.xp {
+                    break
+                }
+            }
+            if rt.xp {
+                break
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        return v_l__hashSet
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUniqueTokens_m_jm__numberOnly_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__subCleaningString: JV = a1
+    let (v_l__e, jt1, jbk, jdz, jex1): (JV, JV, i64, JV, JV) = (JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcInteger_m_jm__parseInt_1(mut rt, v_l__subCleaningString)
+        if rt.xp {
+            break
+        }
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcNumberFormatException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUniqueTokens_m_jm__isSpecialCharacter_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__subCleaningString: JV = a1
+    let (v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jt2 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__size_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__specialCharacters)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__subCleaningString, Z_jm__compareTo_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt3, jI(0)) {
+            return jB(true)
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return jB(false)
+    JNULL
+}
+

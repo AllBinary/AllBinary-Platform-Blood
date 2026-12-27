@@ -1,0 +1,578 @@
+// Generated Code Do Not Modify
+
+//@class JcPickupBehavior class
+//@sel Z_jinit__JcPickupBehavior_2
+//@sel Z_jm__doPickup_1
+//@sel Z_jm__doPickupLayer_1
+//@sel Z_jm__add_1
+//@sel Z_jm__addAt_2
+//@sel Z_jm__getFirstAvailableCountedLayerInterfaceFactory_1
+//@sel Z_jm__getCountedLayerInterfaceFactoryForSlot_1
+//@sel Z_jm__getCountedIndex_0
+//@fld Q_f__logUtil
+//@fld Q_f__countedIndex
+//@fld Q_f__ownerLayerInterface
+const X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR: u64 = 0
+fn jsd_JcPickupBehavior(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcPickupBehavior] = jsv
+}
+fn jdesc_JcPickupBehavior(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPickupBehavior] {
+        return K_JcPickupBehavior
+    }
+    jr_desc_new(mut rt, K_JcPickupBehavior, "JcPickupBehavior", "org.allbinary.game.layer.pickup", "class", jhas_JcPickupBehavior, jdisp_JcPickupBehavior, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPickupBehavior, jsup)
+    jr_add_interface_name(mut rt, K_JcPickupBehavior, "JcPickupBehaviorInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPickupBehavior, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcPickupBehavior, Q_f__countedIndex, jI(0))
+    jr_add_slot(mut rt, K_JcPickupBehavior, Q_f__ownerLayerInterface, JNULL)
+    jr_link(mut rt, K_JcPickupBehavior)
+    K_JcPickupBehavior
+}
+fn jss_JcPickupBehavior(mut rt: Rt) {
+    let _ = s_JcPickupBehavior_m_jclinit_0(mut rt)
+}
+fn jhas_JcPickupBehavior(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPickupBehavior_2 => true
+        Z_jm__doPickup_1 => true
+        Z_jm__doPickupLayer_1 => true
+        Z_jm__add_1 => true
+        Z_jm__addAt_2 => true
+        Z_jm__getFirstAvailableCountedLayerInterfaceFactory_1 => true
+        Z_jm__getCountedLayerInterfaceFactoryForSlot_1 => true
+        Z_jm__getCountedIndex_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcPickupBehavior(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPickupBehavior_2 => i_JcPickupBehavior_m_jinit__JcPickupBehavior_2(mut rt, jthis, a[0], a[1])
+        Z_jm__doPickup_1 => i_JcPickupBehavior_m_jm__doPickup_1(mut rt, jthis, a[0])
+        Z_jm__doPickupLayer_1 => i_JcPickupBehavior_m_jm__doPickupLayer_1(mut rt, jthis, a[0])
+        Z_jm__add_1 => i_JcPickupBehavior_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__addAt_2 => i_JcPickupBehavior_m_jm__addAt_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getFirstAvailableCountedLayerInterfaceFactory_1 => i_JcPickupBehavior_m_jm__getFirstAvailableCountedLayerInterfaceFactory_1(mut rt, jthis, a[0])
+        Z_jm__getCountedLayerInterfaceFactoryForSlot_1 => i_JcPickupBehavior_m_jm__getCountedLayerInterfaceFactoryForSlot_1(mut rt, jthis, a[0])
+        Z_jm__getCountedIndex_0 => i_JcPickupBehavior_m_jm__getCountedIndex_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPickupBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcPickupBehavior] {
+        rt.ci[K_JcPickupBehavior] = true
+        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPickupBehavior][X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR] = jt2
+    }
+    JNULL
+}
+fn s_JcPickupBehavior_m_jm__getNullInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcPickupBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPickupBehavior][X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR]
+    jt2 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jt3) {
+        jt1 = s_JcCollidableCompositeLayer_m_jm__getNullInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcPickupBehavior_m_jnew_2(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPickupBehavior][X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR] = jt2
+    }
+    jt1 = rt.sv[K_JcPickupBehavior][X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR]
+    return jt1
+    JNULL
+}
+fn s_JcPickupBehavior_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayerInterface: JV = a1
+    let v_l__countedIndex: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPickupBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPickupBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPickupBehavior, false)
+    jdz = i_JcPickupBehavior_m_jinit__JcPickupBehavior_2(mut rt, jt1, v_l__ownerLayerInterface, v_l__countedIndex)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPickupBehavior_m_jinit__JcPickupBehavior_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayerInterface: JV = a1
+    let v_l__countedIndex: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__ownerLayerInterface, v_l__ownerLayerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__countedIndex, v_l__countedIndex)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPickupBehavior_m_jm__doPickup_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__pickupProcessorInterface: JV = a1
+    let (v_l__healthInterfaceCompositeInterface, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__ownerLayerInterface)
+        if rt.xp {
+            break
+        }
+        v_l__healthInterfaceCompositeInterface = jt1
+        jt1 = jr_send(mut rt, v_l__healthInterfaceCompositeInterface, Z_jm__getHealthInterface_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__isAlive_0, [])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt2) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__ownerLayerInterface)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__pickupProcessorInterface, Z_jm__process_1, [jt1])
+            if rt.xp {
+                break
+            }
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_s(mut rt, "doPickup")
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPickupBehavior_m_jm__doPickupLayer_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__pickupLayerInterface: JV = a1
+    let (v_l__pickedUpLayerInterfaceFactoryInterface, v_l__pickedUpLayerType, v_l__pickedUpLayerTypeFactory, v_l__collidableDestroyableDamageableLayer, v_l__pickupProcessorInterface, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jb1, jb2, jb3, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, v_l__pickupLayerInterface, Z_jm__getPickedUpLayerInterfaceFactoryInterface_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__pickedUpLayerInterfaceFactoryInterface = jt1
+        jt1 = jr_send(mut rt, v_l__pickedUpLayerInterfaceFactoryInterface, Z_jm__getPickedUpLayerType_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__pickedUpLayerType = jt1
+        jt1 = s_JcPickedUpLayerTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__pickedUpLayerTypeFactory = jt1
+        jt1 = jr_getf(mut rt, v_l__pickedUpLayerTypeFactory, Q_f__BEAM)
+        if rt.xp {
+            break
+        }
+        jb1 = jr_jeq(mut rt, v_l__pickedUpLayerType, jt1)
+        if !jb1 {
+            jt2 = jr_getf(mut rt, v_l__pickedUpLayerTypeFactory, Q_f__MINE)
+            if rt.xp {
+                break
+            }
+            jb1 = jr_jeq(mut rt, v_l__pickedUpLayerType, jt2)
+        }
+        jb2 = jb1
+        if !jb2 {
+            jt3 = jr_getf(mut rt, v_l__pickedUpLayerTypeFactory, Q_f__PROJECTILE)
+            if rt.xp {
+                break
+            }
+            jb2 = jr_jeq(mut rt, v_l__pickedUpLayerType, jt3)
+        }
+        jb3 = jb2
+        if !jb3 {
+            jt4 = jr_getf(mut rt, v_l__pickedUpLayerTypeFactory, Q_f__ENHANCEMENT)
+            if rt.xp {
+                break
+            }
+            jb3 = jr_jeq(mut rt, v_l__pickedUpLayerType, jt4)
+        }
+        if jb3 {
+            jt1 = jr_send(mut rt, jthis, Z_jm__add_1, [v_l__pickedUpLayerInterfaceFactoryInterface])
+            if rt.xp {
+                break
+            }
+        } else {
+            jt1 = jr_send(mut rt, v_l__pickedUpLayerInterfaceFactoryInterface, Z_jm__getPickedUpLayerType_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, v_l__pickedUpLayerTypeFactory, Q_f__PART)
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, jt1, jt2) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__ownerLayerInterface)
+                if rt.xp {
+                    break
+                }
+                v_l__collidableDestroyableDamageableLayer = jt1
+                jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__addPart_1, [v_l__pickedUpLayerInterfaceFactoryInterface])
+                if rt.xp {
+                    break
+                }
+            } else {
+                jt1 = jr_getf(mut rt, v_l__pickedUpLayerTypeFactory, Q_f__NONE)
+                if rt.xp {
+                    break
+                }
+                if jr_jeq(mut rt, v_l__pickedUpLayerType, jt1) {
+                } else {
+                    v_l__pickupProcessorInterface = v_l__pickedUpLayerInterfaceFactoryInterface
+                    jt1 = jr_send(mut rt, jthis, Z_jm__doPickup_1, [v_l__pickupProcessorInterface])
+                    if rt.xp {
+                        break
+                    }
+                }
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__pickupLayerInterface, Z_jm__setPickedUp_0, [])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "doPickup")
+            jt3 = s_JcPreLogUtil_m_jm__putOE_4(mut rt, jt1, jthis, jt2, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPickupBehavior_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__countedPickedUpLayerInterfaceFactoryInterface: JV = a1
+    let (v_l__partIndex, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__countedPickedUpLayerInterfaceFactoryInterface, Z_jm__getId_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__countedIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__partIndex = jt3
+    jt1 = jr_send(mut rt, jthis, Z_jm__addAt_2, [v_l__countedPickedUpLayerInterfaceFactoryInterface, v_l__partIndex])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPickupBehavior_m_jm__addAt_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__countedPickedUpLayerInterfaceFactoryInterface: JV = a1
+    let v_l__partIndex: JV = a2
+    let (v_l__collidableDestroyableDamageableLayer, v_l__countedLayerInterfaceFactory, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__ownerLayerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__collidableDestroyableDamageableLayer = jt1
+    jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__getPartInterfaceArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_aget(mut rt, jt1, v_l__partIndex)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__countedLayerInterfaceFactory = jt2
+    jt1 = jr_send(mut rt, v_l__countedLayerInterfaceFactory, Z_jm__getTotal_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__countedPickedUpLayerInterfaceFactoryInterface, Z_jm__getTotal_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__countedLayerInterfaceFactory, Z_jm__setTotal_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPickupBehavior_m_jm__getFirstAvailableCountedLayerInterfaceFactory_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__pickedUpLayerTypeArray: JV = a1
+    let (v_l__collidableDestroyableDamageableLayer, v_l__partInterfaceArray, v_l__size, v_l__nextCountedLayerInterfaceFactory, v_l__countedPickedUpLayerInterfaceFactory, v_l__index, v_l__index2, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__ownerLayerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__collidableDestroyableDamageableLayer = jt1
+    jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__getPartInterfaceArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__partInterfaceArray = jt1
+    jt1 = jr_alen(mut rt, v_l__partInterfaceArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__nextCountedLayerInterfaceFactory = JNULL
+    v_l__countedPickedUpLayerInterfaceFactory = JNULL
+    jt1 = jr_getf(mut rt, jthis, Q_f__countedIndex)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt1
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__getPartInterfaceArray_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__nextCountedLayerInterfaceFactory = jt2
+        jt1 = jr_send(mut rt, v_l__nextCountedLayerInterfaceFactory, Z_jm__getCountedPickedUpLayerInterfaceFactory_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__countedPickedUpLayerInterfaceFactory = jt1
+        jt1 = jr_alen(mut rt, v_l__pickedUpLayerTypeArray)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index2 = jt1
+        while true {
+            v_l__index2 = jr_inc(mut rt, v_l__index2, 'i', jI(-1))
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = v_l__index2
+            jb1 = jr_ge(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__countedPickedUpLayerInterfaceFactory, Z_jm__getPickedUpLayerType_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__pickedUpLayerTypeArray, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt1, jt2) {
+                jt1 = jr_send(mut rt, v_l__nextCountedLayerInterfaceFactory, Z_jm__getTotal_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_gt(mut rt, jt1, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    return v_l__nextCountedLayerInterfaceFactory
+                }
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jss_JcCountedLayerInterfaceFactoryPart(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCountedLayerInterfaceFactoryPart][X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY]
+    return jt1
+    JNULL
+}
+fn i_JcPickupBehavior_m_jm__getCountedLayerInterfaceFactoryForSlot_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__slotIndex: JV = a1
+    let (v_l__currentSlot, v_l__collidableDestroyableDamageableLayer, v_l__partInterfaceArray, v_l__size, v_l__nextCountedLayerInterfaceFactory, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__currentSlot = jI(0)
+    jt1 = jr_getf(mut rt, jthis, Q_f__ownerLayerInterface)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__collidableDestroyableDamageableLayer = jt1
+    jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__getPartInterfaceArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__partInterfaceArray = jt1
+    jt1 = jr_alen(mut rt, v_l__partInterfaceArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__nextCountedLayerInterfaceFactory = JNULL
+    jt1 = jr_getf(mut rt, jthis, Q_f__countedIndex)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__index = jt1
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__collidableDestroyableDamageableLayer, Z_jm__getPartInterfaceArray_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__nextCountedLayerInterfaceFactory = jt2
+        jt1 = jr_send(mut rt, v_l__nextCountedLayerInterfaceFactory, Z_jm__getTotal_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = v_l__currentSlot
+            if jr_jeq(mut rt, jt1, v_l__slotIndex) {
+                return v_l__nextCountedLayerInterfaceFactory
+            } else {
+                v_l__currentSlot = jr_inc(mut rt, v_l__currentSlot, 'i', jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jss_JcCountedLayerInterfaceFactoryPart(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCountedLayerInterfaceFactoryPart][X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY]
+    return jt1
+    JNULL
+}
+fn i_JcPickupBehavior_m_jm__getCountedIndex_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__countedIndex)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

@@ -1,0 +1,372 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicConstantVelocityMovement class
+//@sel Z_jinit__JcBasicConstantVelocityMovement_2
+//@sel Z_jm__init_3
+//@sel Z_jm__moveOutsideRadius_4
+//@sel Z_jm__process_1
+//@sel Z_jm__toString_0
+//@sel Z_jm__stop_0
+//@sel Z_jm__getVelocityProperties_0
+//@sel Z_jm__setVelocityProperties_1
+//@sel Z_jm__setSpeedBasicDecimal_1
+//@sel Z_jm__getSpeedBasicDecimal_0
+//@fld Q_f__velocityProperties
+//@fld Q_f__speedBasicDecimal
+//@fld Q_f__axisMathVectorUtil
+fn jsd_JcBasicConstantVelocityMovement(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBasicConstantVelocityMovement] = jsv
+}
+fn jdesc_JcBasicConstantVelocityMovement(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicConstantVelocityMovement] {
+        return K_JcBasicConstantVelocityMovement
+    }
+    jr_desc_new(mut rt, K_JcBasicConstantVelocityMovement, "JcBasicConstantVelocityMovement", "org.allbinary.physics.movement", "class", jhas_JcBasicConstantVelocityMovement, jdisp_JcBasicConstantVelocityMovement, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcMovement(mut rt)
+    jr_set_super(mut rt, K_JcBasicConstantVelocityMovement, jsup)
+    jr_add_interface_name(mut rt, K_JcBasicConstantVelocityMovement, "JcVelocityInterfaceCompositeInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicConstantVelocityMovement, Q_f__velocityProperties, JNULL)
+    jr_add_slot(mut rt, K_JcBasicConstantVelocityMovement, Q_f__speedBasicDecimal, JNULL)
+    jr_add_slot(mut rt, K_JcBasicConstantVelocityMovement, Q_f__axisMathVectorUtil, JNULL)
+    jr_link(mut rt, K_JcBasicConstantVelocityMovement)
+    K_JcBasicConstantVelocityMovement
+}
+fn jss_JcBasicConstantVelocityMovement(mut rt: Rt) {
+    let _ = s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasicConstantVelocityMovement(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicConstantVelocityMovement_2 => true
+        Z_jm__init_3 => true
+        Z_jm__moveOutsideRadius_4 => true
+        Z_jm__process_1 => true
+        Z_jm__toString_0 => true
+        Z_jm__stop_0 => true
+        Z_jm__getVelocityProperties_0 => true
+        Z_jm__setVelocityProperties_1 => true
+        Z_jm__setSpeedBasicDecimal_1 => true
+        Z_jm__getSpeedBasicDecimal_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicConstantVelocityMovement(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicConstantVelocityMovement_2 => i_JcBasicConstantVelocityMovement_m_jinit__JcBasicConstantVelocityMovement_2(mut rt, jthis, a[0], a[1])
+        Z_jm__init_3 => i_JcBasicConstantVelocityMovement_m_jm__init_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__moveOutsideRadius_4 => i_JcBasicConstantVelocityMovement_m_jm__moveOutsideRadius_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__process_1 => i_JcBasicConstantVelocityMovement_m_jm__process_1(mut rt, jthis, a[0])
+        Z_jm__toString_0 => i_JcBasicConstantVelocityMovement_m_jm__toString_0(mut rt, jthis)
+        Z_jm__stop_0 => i_JcBasicConstantVelocityMovement_m_jm__stop_0(mut rt, jthis)
+        Z_jm__getVelocityProperties_0 => i_JcBasicConstantVelocityMovement_m_jm__getVelocityProperties_0(mut rt, jthis)
+        Z_jm__setVelocityProperties_1 => i_JcBasicConstantVelocityMovement_m_jm__setVelocityProperties_1(mut rt, jthis, a[0])
+        Z_jm__setSpeedBasicDecimal_1 => i_JcBasicConstantVelocityMovement_m_jm__setSpeedBasicDecimal_1(mut rt, jthis, a[0])
+        Z_jm__getSpeedBasicDecimal_0 => i_JcBasicConstantVelocityMovement_m_jm__getSpeedBasicDecimal_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicConstantVelocityMovement] {
+        rt.ci[K_JcBasicConstantVelocityMovement] = true
+        jt1 = s_JcMovement_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBasicConstantVelocityMovement_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__basicDecimal: JV = a1
+    let v_l__velocityProperties: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicConstantVelocityMovement, false)
+    jdz = i_JcBasicConstantVelocityMovement_m_jinit__JcBasicConstantVelocityMovement_2(mut rt, jt1, v_l__basicDecimal, v_l__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jinit__JcBasicConstantVelocityMovement_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__basicDecimal: JV = a1
+    let v_l__velocityProperties: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcMovement_m_jinit__JcMovement_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcBasicDecimal(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBasicDecimal][X_JcBasicDecimal_f_ZERO__BIGDECIMAL]
+    jdz = jr_setf(mut rt, jthis, Q_f__speedBasicDecimal, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAxisMathVectorUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__axisMathVectorUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setSpeedBasicDecimal_1, [v_l__basicDecimal])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__velocityProperties, v_l__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jm__init_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__speedBasicDecimal: JV = a1
+    let v_l__angle: JV = a2
+    let v_l__otherAngle: JV = a3
+    let (v_l__angleFactory, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__speedBasicDecimal, JNULL) && !(jr_inst(mut rt, v_l__speedBasicDecimal, "JcBasicDecimal"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcMovement, Z_jm__init_3, [v_l__speedBasicDecimal, v_l__angle, v_l__otherAngle])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__speedBasicDecimal, v_l__speedBasicDecimal)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAngleFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__angleFactory = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__angleFactory, Z_jm__getAt_1, [v_l__angle])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__angleFactory, Z_jm__getAt_1, [v_l__otherAngle])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__setVelocityWithBigDecimal_3, [v_l__speedBasicDecimal, jt2, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jm__moveOutsideRadius_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__layer: JV = a1
+    let v_l__radius: JV = a2
+    let v_l__angle: JV = a3
+    let v_l__otherAngle: JV = a4
+    let (v_l__scaleFactorValue, v_l__xVector, v_l__yVector, v_l__zVector, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__speedBasicDecimal)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getScaledFactorValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__scaleFactorValue = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__axisMathVectorUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__calculateX_2, [v_l__radius, v_l__angle])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, v_l__scaleFactorValue, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_div_l(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_conv(mut rt, jt4, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    v_l__xVector = jt5
+    jt1 = jr_getf(mut rt, jthis, Q_f__axisMathVectorUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__calculateY_2, [v_l__radius, v_l__angle])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, v_l__scaleFactorValue, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_div_l(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_conv(mut rt, jt4, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    v_l__yVector = jt5
+    jt1 = jr_getf(mut rt, jthis, Q_f__axisMathVectorUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__calculateZ_2, [v_l__radius, v_l__otherAngle])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, v_l__scaleFactorValue, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_div_l(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_conv(mut rt, jt4, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    v_l__zVector = jt5
+    jt1 = jr_send(mut rt, v_l__layer, Z_jm__moveDXYZ_3, [v_l__xVector, v_l__yVector, v_l__zVector])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__layer: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__layer, JNULL) && !(jr_inst(mut rt, v_l__layer, "JcAllBinaryGameLayer"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcMovement, Z_jm__process_1, [v_l__layer])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getVelocityXBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt4, Z_jm__getVelocityYBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__getScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_getf(mut rt, jthis, Q_f__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt7, Z_jm__getVelocityZBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, jt8, Z_jm__getScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_send(mut rt, v_l__layer, Z_jm__moveDXYZ_3, [jt3, jt6, jt9])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jm__stop_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__zero_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jm__getVelocityProperties_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jm__setVelocityProperties_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__velocityProperties: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__velocityProperties, v_l__velocityProperties)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jm__setSpeedBasicDecimal_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__speedBasicDecimal: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__speedBasicDecimal, v_l__speedBasicDecimal)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicConstantVelocityMovement_m_jm__getSpeedBasicDecimal_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__speedBasicDecimal)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

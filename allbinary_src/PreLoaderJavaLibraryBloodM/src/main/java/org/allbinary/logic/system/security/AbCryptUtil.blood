@@ -1,0 +1,184 @@
+// Generated Code Do Not Modify
+
+//@class JcAbCryptUtil class
+//@sel Z_jinit__JcAbCryptUtil_0
+//@sel Z_jm__decrypt_2
+//@fld Q_f__streamUtil
+const X_JcAbCryptUtil_f_instance: u64 = 0
+fn jsd_JcAbCryptUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcAbCryptUtil] = jsv
+}
+fn jdesc_JcAbCryptUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAbCryptUtil] {
+        return K_JcAbCryptUtil
+    }
+    jr_desc_new(mut rt, K_JcAbCryptUtil, "JcAbCryptUtil", "org.allbinary.logic.system.security", "class", jhas_JcAbCryptUtil, jdisp_JcAbCryptUtil, jnewi_JcAbCryptUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcAbCryptUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAbCryptUtil, Q_f__streamUtil, JNULL)
+    jr_link(mut rt, K_JcAbCryptUtil)
+    K_JcAbCryptUtil
+}
+fn jss_JcAbCryptUtil(mut rt: Rt) {
+    let _ = s_JcAbCryptUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcAbCryptUtil(mut rt: Rt) -> JV {
+    s_JcAbCryptUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcAbCryptUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAbCryptUtil_0 => true
+        Z_jm__decrypt_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAbCryptUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAbCryptUtil_0 => i_JcAbCryptUtil_m_jinit__JcAbCryptUtil_0(mut rt, jthis)
+        Z_jm__decrypt_2 => i_JcAbCryptUtil_m_jm__decrypt_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAbCryptUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAbCryptUtil] {
+        rt.ci[K_JcAbCryptUtil] = true
+        jt1 = s_JcAbCryptUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcAbCryptUtil][X_JcAbCryptUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcAbCryptUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbCryptUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcAbCryptUtil][X_JcAbCryptUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcAbCryptUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbCryptUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAbCryptUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAbCryptUtil, false)
+    jdz = i_JcAbCryptUtil_m_jinit__JcAbCryptUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAbCryptUtil_m_jinit__JcAbCryptUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStreamUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__streamUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAbCryptUtil_m_jm__decrypt_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__inputStream: JV = a1
+    let v_l__key: JV = a2
+    let (v_l__outputStream, v_l__abCrypt, jt1, jt2, jt3, jt4, jbk, jdz, jfs1, jfr1, jfe1, jfv1): (JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL)
+    v_l__outputStream = JNULL
+    jfs1 = 0
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__streamUtil)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcByteArrayOutputStream_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_newarr(mut rt, [jI(16384)], jI(0))
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__get_3, [v_l__inputStream, jt2, jt3])
+        if rt.xp {
+            break
+        }
+        v_l__outputStream = jt4
+        jt1 = s_JcKeySpecFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__DESEDE)
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcAbCrypt_m_jnew_1(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        v_l__abCrypt = jt3
+        jt1 = jr_send(mut rt, v_l__abCrypt, Z_jm__init_1, [v_l__key])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__outputStream, Z_jm__toByteArray_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__abCrypt, Z_jm__decrypt_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jfr1 = jt2
+        jfs1 = 1
+        break
+        break
+    }
+    jfe1 = rt.xp
+    jfv1 = rt.xv
+    jr_clear(mut rt)
+    jt1 = jr_getf(mut rt, jthis, Q_f__streamUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__close_1, [v_l__outputStream])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__streamUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__close_1, [v_l__inputStream])
+    if rt.xp {
+        return JNULL
+    }
+    if jfe1 {
+        jr_rethrow(mut rt, jfv1)
+        return JNULL
+    }
+    if jfs1 == 1 {
+        return jfr1
+    }
+    JNULL
+}
+

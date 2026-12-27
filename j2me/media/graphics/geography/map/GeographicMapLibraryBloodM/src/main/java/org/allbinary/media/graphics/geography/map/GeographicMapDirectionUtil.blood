@@ -1,0 +1,699 @@
+// Generated Code Do Not Modify
+
+//@class JcGeographicMapDirectionUtil class
+//@sel Z_jinit__JcGeographicMapDirectionUtil_0
+//@sel Z_jm__getDirectionFromCellPositionToAdjacentCellPosition_2
+//@sel Z_jm__getEightDirectionFromCellPositionToAdjacentCellPosition_2
+//@sel Z_jm__getDirectionFromCellPositionToCellPosition_2
+//@sel Z_jm__getEightDirectionFromCellPositionToCellPosition_2
+//@fld Q_f__MESSAGE
+//@fld Q_f__ERROR
+//@fld Q_f__EQUAL
+const X_JcGeographicMapDirectionUtil_f_instance: u64 = 0
+fn jsd_JcGeographicMapDirectionUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcGeographicMapDirectionUtil] = jsv
+}
+fn jdesc_JcGeographicMapDirectionUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcGeographicMapDirectionUtil] {
+        return K_JcGeographicMapDirectionUtil
+    }
+    jr_desc_new(mut rt, K_JcGeographicMapDirectionUtil, "JcGeographicMapDirectionUtil", "org.allbinary.media.graphics.geography.map", "class", jhas_JcGeographicMapDirectionUtil, jdisp_JcGeographicMapDirectionUtil, jnewi_JcGeographicMapDirectionUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcGeographicMapDirectionUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcGeographicMapDirectionUtil, Q_f__MESSAGE, JNULL)
+    jr_add_slot(mut rt, K_JcGeographicMapDirectionUtil, Q_f__ERROR, JNULL)
+    jr_add_slot(mut rt, K_JcGeographicMapDirectionUtil, Q_f__EQUAL, JNULL)
+    jr_link(mut rt, K_JcGeographicMapDirectionUtil)
+    K_JcGeographicMapDirectionUtil
+}
+fn jss_JcGeographicMapDirectionUtil(mut rt: Rt) {
+    let _ = s_JcGeographicMapDirectionUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcGeographicMapDirectionUtil(mut rt: Rt) -> JV {
+    s_JcGeographicMapDirectionUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcGeographicMapDirectionUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcGeographicMapDirectionUtil_0 => true
+        Z_jm__getDirectionFromCellPositionToAdjacentCellPosition_2 => true
+        Z_jm__getEightDirectionFromCellPositionToAdjacentCellPosition_2 => true
+        Z_jm__getDirectionFromCellPositionToCellPosition_2 => true
+        Z_jm__getEightDirectionFromCellPositionToCellPosition_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcGeographicMapDirectionUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcGeographicMapDirectionUtil_0 => i_JcGeographicMapDirectionUtil_m_jinit__JcGeographicMapDirectionUtil_0(mut rt, jthis)
+        Z_jm__getDirectionFromCellPositionToAdjacentCellPosition_2 => i_JcGeographicMapDirectionUtil_m_jm__getDirectionFromCellPositionToAdjacentCellPosition_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getEightDirectionFromCellPositionToAdjacentCellPosition_2 => i_JcGeographicMapDirectionUtil_m_jm__getEightDirectionFromCellPositionToAdjacentCellPosition_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getDirectionFromCellPositionToCellPosition_2 => i_JcGeographicMapDirectionUtil_m_jm__getDirectionFromCellPositionToCellPosition_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getEightDirectionFromCellPositionToCellPosition_2 => i_JcGeographicMapDirectionUtil_m_jm__getEightDirectionFromCellPositionToCellPosition_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcGeographicMapDirectionUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcGeographicMapDirectionUtil] {
+        rt.ci[K_JcGeographicMapDirectionUtil] = true
+        jt1 = s_JcGeographicMapDirectionUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcGeographicMapDirectionUtil][X_JcGeographicMapDirectionUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcGeographicMapDirectionUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGeographicMapDirectionUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcGeographicMapDirectionUtil][X_JcGeographicMapDirectionUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcGeographicMapDirectionUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcGeographicMapDirectionUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcGeographicMapDirectionUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcGeographicMapDirectionUtil, false)
+    jdz = i_JcGeographicMapDirectionUtil_m_jinit__JcGeographicMapDirectionUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGeographicMapDirectionUtil_m_jinit__JcGeographicMapDirectionUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Cell Position should have been cached!!!")
+    jdz = jr_setf(mut rt, jthis, Q_f__MESSAGE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Error: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__ERROR, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " == ")
+    jdz = jr_setf(mut rt, jthis, Q_f__EQUAL, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGeographicMapDirectionUtil_m_jm__getDirectionFromCellPositionToAdjacentCellPosition_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__fromGeographicMapCellPosition: JV = a1
+    let v_l__toGeographicMapCellPosition: JV = a2
+    let (v_l__fromColumn, v_l__fromRow, v_l__goColumn, v_l__goRow, v_l__directionFactory, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__fromGeographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fromColumn = jt1
+    jt1 = jr_send(mut rt, v_l__fromGeographicMapCellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fromRow = jt1
+    jt1 = jr_send(mut rt, v_l__toGeographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__goColumn = jt1
+    jt1 = jr_send(mut rt, v_l__toGeographicMapCellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__goRow = jt1
+    jt1 = s_JcDirectionFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__directionFactory = jt1
+    jt1 = jr_op_sub_i(mut rt, v_l__fromColumn, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, v_l__goColumn) {
+        jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__LEFT)
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    } else {
+        jt1 = jr_op_add_i(mut rt, v_l__fromColumn, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt1, v_l__goColumn) {
+            jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__RIGHT)
+            if rt.xp {
+                return JNULL
+            }
+            return jt1
+        } else {
+            jt1 = jr_op_sub_i(mut rt, v_l__fromRow, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt1, v_l__goRow) {
+                jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__UP)
+                if rt.xp {
+                    return JNULL
+                }
+                return jt1
+            } else {
+                jt1 = jr_op_add_i(mut rt, v_l__fromRow, jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                if jr_jeq(mut rt, jt1, v_l__goRow) {
+                    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__DOWN)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    return jt1
+                } else if jr_jeq(mut rt, v_l__fromGeographicMapCellPosition, v_l__toGeographicMapCellPosition) {
+                    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__NO__DIRECTION)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    return jt1
+                } else if (jr_jeq(mut rt, v_l__fromRow, v_l__goRow) && jr_jeq(mut rt, v_l__fromColumn, v_l__goColumn)) {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__MESSAGE)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jr_throw(mut rt, jt2)
+                    if rt.xp {
+                        return JNULL
+                    }
+                }
+            }
+        }
+    }
+    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__NOT__BORDERED__WITH)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGeographicMapDirectionUtil_m_jm__getEightDirectionFromCellPositionToAdjacentCellPosition_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__fromGeographicMapCellPosition: JV = a1
+    let v_l__toGeographicMapCellPosition: JV = a2
+    let (v_l__fromColumn, v_l__fromRow, v_l__goColumn, v_l__goRow, v_l__directionFactory, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__fromGeographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fromColumn = jt1
+    jt1 = jr_send(mut rt, v_l__fromGeographicMapCellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fromRow = jt1
+    jt1 = jr_send(mut rt, v_l__toGeographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__goColumn = jt1
+    jt1 = jr_send(mut rt, v_l__toGeographicMapCellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__goRow = jt1
+    jt1 = s_JcDirectionFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__directionFactory = jt1
+    if jr_jeq(mut rt, v_l__fromRow, v_l__goRow) {
+        jt1 = jr_op_sub_i(mut rt, v_l__fromColumn, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt1, v_l__goColumn) {
+            jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__LEFT)
+            if rt.xp {
+                return JNULL
+            }
+            return jt1
+        } else {
+            jt1 = jr_op_add_i(mut rt, v_l__fromColumn, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt1, v_l__goColumn) {
+                jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__RIGHT)
+                if rt.xp {
+                    return JNULL
+                }
+                return jt1
+            }
+        }
+    } else {
+        jt1 = jr_op_sub_i(mut rt, v_l__fromRow, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt1, v_l__goRow) {
+            if jr_jeq(mut rt, v_l__fromColumn, v_l__goColumn) {
+                jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__UP)
+                if rt.xp {
+                    return JNULL
+                }
+                return jt1
+            }
+            jt1 = jr_op_sub_i(mut rt, v_l__fromColumn, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt1, v_l__goColumn) {
+                jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__UP__LEFT)
+                if rt.xp {
+                    return JNULL
+                }
+                return jt1
+            } else {
+                jt1 = jr_op_add_i(mut rt, v_l__fromColumn, jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                if jr_jeq(mut rt, jt1, v_l__goColumn) {
+                    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__UP__RIGHT)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    return jt1
+                }
+            }
+        } else {
+            jt1 = jr_op_add_i(mut rt, v_l__fromRow, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt1, v_l__goRow) {
+                if jr_jeq(mut rt, v_l__fromColumn, v_l__goColumn) {
+                    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__DOWN)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    return jt1
+                }
+                jt1 = jr_op_sub_i(mut rt, v_l__fromColumn, jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                if jr_jeq(mut rt, jt1, v_l__goColumn) {
+                    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__DOWN__LEFT)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    return jt1
+                } else {
+                    jt1 = jr_op_add_i(mut rt, v_l__fromColumn, jI(1))
+                    if rt.xp {
+                        return JNULL
+                    }
+                    if jr_jeq(mut rt, jt1, v_l__goColumn) {
+                        jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__DOWN__RIGHT)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        return jt1
+                    }
+                }
+            } else if jr_jeq(mut rt, v_l__fromGeographicMapCellPosition, v_l__toGeographicMapCellPosition) {
+                jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__NO__DIRECTION)
+                if rt.xp {
+                    return JNULL
+                }
+                return jt1
+            } else if (jr_jeq(mut rt, v_l__fromRow, v_l__goRow) && jr_jeq(mut rt, v_l__fromColumn, v_l__goColumn)) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__MESSAGE)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+                if rt.xp {
+                    return JNULL
+                }
+                jr_throw(mut rt, jt2)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__NOT__BORDERED__WITH)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGeographicMapDirectionUtil_m_jm__getDirectionFromCellPositionToCellPosition_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__fromGeographicMapCellPosition: JV = a1
+    let v_l__toGeographicMapCellPosition: JV = a2
+    let (v_l__fromColumn, v_l__fromRow, v_l__goColumn, v_l__goRow, v_l__directionFactory, v_l__stringMaker, v_l__string, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__fromGeographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fromColumn = jt1
+    jt1 = jr_send(mut rt, v_l__fromGeographicMapCellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fromRow = jt1
+    jt1 = jr_send(mut rt, v_l__toGeographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__goColumn = jt1
+    jt1 = jr_send(mut rt, v_l__toGeographicMapCellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__goRow = jt1
+    jt1 = s_JcDirectionFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__directionFactory = jt1
+    jb1 = jr_gt(mut rt, v_l__fromColumn, v_l__goColumn)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__LEFT)
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    } else {
+        jb1 = jr_lt(mut rt, v_l__fromColumn, v_l__goColumn)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__RIGHT)
+            if rt.xp {
+                return JNULL
+            }
+            return jt1
+        } else {
+            jb1 = jr_gt(mut rt, v_l__fromRow, v_l__goRow)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__UP)
+                if rt.xp {
+                    return JNULL
+                }
+                return jt1
+            } else {
+                jb1 = jr_lt(mut rt, v_l__fromRow, v_l__goRow)
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__DOWN)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    return jt1
+                }
+            }
+        }
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringMaker = jt1
+    jt1 = s_JcCellPosition_m_jm__toStringCellPosition_1(mut rt, v_l__fromGeographicMapCellPosition)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, " == ")
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcCellPosition_m_jm__toStringCellPosition_1(mut rt, v_l__toGeographicMapCellPosition)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt4, Z_jm__append_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__string = jt7
+    jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Error: ")
+    jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__append_1, [v_l__string])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcException_m_jnew_1(mut rt, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcGeographicMapDirectionUtil_m_jm__getEightDirectionFromCellPositionToCellPosition_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__fromGeographicMapCellPosition: JV = a1
+    let v_l__toGeographicMapCellPosition: JV = a2
+    let (v_l__fromColumn, v_l__fromRow, v_l__goColumn, v_l__goRow, v_l__directionFactory, v_l__stringBuffer, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__fromGeographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fromColumn = jt1
+    jt1 = jr_send(mut rt, v_l__fromGeographicMapCellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fromRow = jt1
+    jt1 = jr_send(mut rt, v_l__toGeographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__goColumn = jt1
+    jt1 = jr_send(mut rt, v_l__toGeographicMapCellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__goRow = jt1
+    jt1 = s_JcDirectionFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__directionFactory = jt1
+    if jr_jeq(mut rt, v_l__fromGeographicMapCellPosition, v_l__toGeographicMapCellPosition) {
+        jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__NO__DIRECTION)
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    } else if jr_jeq(mut rt, v_l__fromRow, v_l__goRow) {
+        jb1 = jr_gt(mut rt, v_l__fromColumn, v_l__goColumn)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__LEFT)
+            if rt.xp {
+                return JNULL
+            }
+            return jt1
+        } else {
+            jb1 = jr_lt(mut rt, v_l__fromColumn, v_l__goColumn)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__RIGHT)
+                if rt.xp {
+                    return JNULL
+                }
+                return jt1
+            }
+        }
+    } else {
+        jb1 = jr_gt(mut rt, v_l__fromRow, v_l__goRow)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jb1 = jr_gt(mut rt, v_l__fromColumn, v_l__goColumn)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__UP__LEFT)
+                if rt.xp {
+                    return JNULL
+                }
+                return jt1
+            } else {
+                jb1 = jr_lt(mut rt, v_l__fromColumn, v_l__goColumn)
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__UP__RIGHT)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    return jt1
+                } else if jr_jeq(mut rt, v_l__fromColumn, v_l__goColumn) {
+                    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__UP)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    return jt1
+                }
+            }
+        } else {
+            jb1 = jr_lt(mut rt, v_l__fromRow, v_l__goRow)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jb1 = jr_gt(mut rt, v_l__fromColumn, v_l__goColumn)
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__DOWN__LEFT)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    return jt1
+                } else {
+                    jb1 = jr_lt(mut rt, v_l__fromColumn, v_l__goColumn)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    if jb1 {
+                        jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__DOWN__RIGHT)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        return jt1
+                    } else if jr_jeq(mut rt, v_l__fromColumn, v_l__goColumn) {
+                        jt1 = jr_getf(mut rt, v_l__directionFactory, Q_f__DOWN)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        return jt1
+                    }
+                }
+            }
+        }
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__ERROR)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCellPosition_m_jm__toStringCellPosition_1(mut rt, v_l__fromGeographicMapCellPosition)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__EQUAL)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCellPosition_m_jm__toStringCellPosition_1(mut rt, v_l__toGeographicMapCellPosition)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

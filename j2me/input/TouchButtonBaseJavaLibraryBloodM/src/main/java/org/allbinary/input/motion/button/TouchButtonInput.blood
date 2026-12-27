@@ -1,0 +1,223 @@
+// Generated Code Do Not Modify
+
+//@class JcTouchButtonInput class
+//@sel Z_jinit__JcTouchButtonInput_2
+//@sel Z_jm__update_1
+//@sel Z_jm__getSourceId_0
+//@sel Z_jm__getGameKeyEvent_0
+//@fld Q_f__logUtil
+//@fld Q_f__gameKeyEventFactory
+//@fld Q_f__TOUCH__BUTTON__SOURCE__ID
+//@fld Q_f__gameKeyEvent
+fn jsd_JcTouchButtonInput(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcTouchButtonInput] = jsv
+}
+fn jdesc_JcTouchButtonInput(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTouchButtonInput] {
+        return K_JcTouchButtonInput
+    }
+    jr_desc_new(mut rt, K_JcTouchButtonInput, "JcTouchButtonInput", "org.allbinary.input.motion.button", "class", jhas_JcTouchButtonInput, jdisp_JcTouchButtonInput, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcInput(mut rt)
+    jr_set_super(mut rt, K_JcTouchButtonInput, jsup)
+    jr_add_interface_name(mut rt, K_JcTouchButtonInput, "JcGameKeyEventSourceInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcTouchButtonInput, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcTouchButtonInput, Q_f__gameKeyEventFactory, JNULL)
+    jr_add_slot(mut rt, K_JcTouchButtonInput, Q_f__TOUCH__BUTTON__SOURCE__ID, jI(0))
+    jr_add_slot(mut rt, K_JcTouchButtonInput, Q_f__gameKeyEvent, JNULL)
+    jr_link(mut rt, K_JcTouchButtonInput)
+    K_JcTouchButtonInput
+}
+fn jss_JcTouchButtonInput(mut rt: Rt) {
+    let _ = s_JcTouchButtonInput_m_jclinit_0(mut rt)
+}
+fn jhas_JcTouchButtonInput(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTouchButtonInput_2 => true
+        Z_jm__update_1 => true
+        Z_jm__getSourceId_0 => true
+        Z_jm__getGameKeyEvent_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcTouchButtonInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTouchButtonInput_2 => i_JcTouchButtonInput_m_jinit__JcTouchButtonInput_2(mut rt, jthis, a[0], a[1])
+        Z_jm__update_1 => i_JcTouchButtonInput_m_jm__update_1(mut rt, jthis, a[0])
+        Z_jm__getSourceId_0 => i_JcTouchButtonInput_m_jm__getSourceId_0(mut rt, jthis)
+        Z_jm__getGameKeyEvent_0 => i_JcTouchButtonInput_m_jm__getGameKeyEvent_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTouchButtonInput_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcTouchButtonInput] {
+        rt.ci[K_JcTouchButtonInput] = true
+        jt1 = s_JcInput_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcTouchButtonInput_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__id: JV = a1
+    let v_l__name: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTouchButtonInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTouchButtonInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTouchButtonInput, false)
+    jdz = i_JcTouchButtonInput_m_jinit__JcTouchButtonInput_2(mut rt, jt1, v_l__id, v_l__name)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTouchButtonInput_m_jinit__JcTouchButtonInput_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__id: JV = a1
+    let v_l__name: JV = a2
+    let (v_l__inputFactory, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcInput_m_jinit__JcInput_2(mut rt, jthis, v_l__id, v_l__name)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameKeyEventFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameKeyEventFactory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameKeyEventFactory)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__TOUCH__BUTTON__SOURCE__ID)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__TOUCH__BUTTON__SOURCE__ID, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcGameKeyEvent(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcGameKeyEvent][X_JcGameKeyEvent_f_NONE]
+    jdz = jr_setf(mut rt, jthis, Q_f__gameKeyEvent, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcInputFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inputFactory = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__getId_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__inputFactory, Z_jm__add_2, [jt1, jthis])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTouchButtonInput_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__inputToGameKeyMapping: JV = a1
+    let (v_l__gameKey, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getId_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__inputToGameKeyMapping, Z_jm__getInstance_1, [jt1])
+        if rt.xp {
+            break
+        }
+        v_l__gameKey = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__gameKeyEventFactory)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getInstanceForInput_2, [jthis, v_l__gameKey])
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__gameKeyEvent, jt2)
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__UPDATE)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTouchButtonInput_m_jm__getSourceId_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__TOUCH__BUTTON__SOURCE__ID)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTouchButtonInput_m_jm__getGameKeyEvent_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameKeyEvent)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

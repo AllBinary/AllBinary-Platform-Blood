@@ -1,0 +1,1241 @@
+// Generated Code Do Not Modify
+
+//@class JcInitDbCrypted class
+//@sel Z_jinit__JcInitDbCrypted_1
+//@sel Z_jm__addUsers_0
+//@sel Z_jm__addDatabases_0
+//@sel Z_jm__addTables_0
+//@fld Q_f__logUtil__InitDbCrypted
+//@fld Q_f__userDbInitInfo
+//@fld Q_f__inventoryDbInitInfo
+//@fld Q_f__historyDbInitInfo
+//@fld Q_f__staticpagesDbInitInfo
+//@fld Q_f__logDbInitInfo
+//@fld Q_f__SQL__FILE
+fn jsd_JcInitDbCrypted(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcInitDbCrypted] = jsv
+}
+fn jdesc_JcInitDbCrypted(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcInitDbCrypted] {
+        return K_JcInitDbCrypted
+    }
+    jr_desc_new(mut rt, K_JcInitDbCrypted, "JcInitDbCrypted", "org.allbinary.business.installer", "class", jhas_JcInitDbCrypted, jdisp_JcInitDbCrypted, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcAbDatabaseManagement(mut rt)
+    jr_set_super(mut rt, K_JcInitDbCrypted, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcInitDbCrypted, Q_f__logUtil__InitDbCrypted, JNULL)
+    jr_add_slot(mut rt, K_JcInitDbCrypted, Q_f__userDbInitInfo, JNULL)
+    jr_add_slot(mut rt, K_JcInitDbCrypted, Q_f__inventoryDbInitInfo, JNULL)
+    jr_add_slot(mut rt, K_JcInitDbCrypted, Q_f__historyDbInitInfo, JNULL)
+    jr_add_slot(mut rt, K_JcInitDbCrypted, Q_f__staticpagesDbInitInfo, JNULL)
+    jr_add_slot(mut rt, K_JcInitDbCrypted, Q_f__logDbInitInfo, JNULL)
+    jr_add_slot(mut rt, K_JcInitDbCrypted, Q_f__SQL__FILE, JNULL)
+    jr_link(mut rt, K_JcInitDbCrypted)
+    K_JcInitDbCrypted
+}
+fn jss_JcInitDbCrypted(mut rt: Rt) {
+    let _ = s_JcInitDbCrypted_m_jclinit_0(mut rt)
+}
+fn jhas_JcInitDbCrypted(s: i64) -> bool {
+    match s {
+        Z_jinit__JcInitDbCrypted_1 => true
+        Z_jm__addUsers_0 => true
+        Z_jm__addDatabases_0 => true
+        Z_jm__addTables_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcInitDbCrypted(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcInitDbCrypted_1 => i_JcInitDbCrypted_m_jinit__JcInitDbCrypted_1(mut rt, jthis, a[0])
+        Z_jm__addUsers_0 => i_JcInitDbCrypted_m_jm__addUsers_0(mut rt, jthis)
+        Z_jm__addDatabases_0 => i_JcInitDbCrypted_m_jm__addDatabases_0(mut rt, jthis)
+        Z_jm__addTables_0 => i_JcInitDbCrypted_m_jm__addTables_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcInitDbCrypted_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcInitDbCrypted] {
+        rt.ci[K_JcInitDbCrypted] = true
+        jt1 = s_JcAbDatabaseManagement_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcInitDbCrypted_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__databaseConnectionInfoInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcInitDbCrypted_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcInitDbCrypted_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcInitDbCrypted, false)
+    jdz = i_JcInitDbCrypted_m_jinit__JcInitDbCrypted_1(mut rt, jt1, v_l__databaseConnectionInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcInitDbCrypted_m_jinit__JcInitDbCrypted_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__databaseConnectionInfoInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcAbDatabaseManagement_m_jinit__JcAbDatabaseManagement_1(mut rt, jthis, v_l__databaseConnectionInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__InitDbCrypted, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "initWeblisket.sql")
+    jdz = jr_setf(mut rt, jthis, Q_f__SQL__FILE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcInitDbCrypted_m_jm__addUsers_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__CUSTOMERDB, v_l__CUSTOMERDBUSER, v_l__CUSTOMERDBPASSWORD, v_l__INVENTORYDB, v_l__INVENTORYDBUSER, v_l__INVENTORYDBPASSWORD, v_l__HISTORYDB, v_l__HISTORYDBUSER, v_l__HISTORYDBPASSWORD, v_l__STATICPAGESDB, v_l__STATICPAGESDBUSER, v_l__STATICPAGESDBPASSWORD, v_l__LOGDB, v_l__LOGDBUSER, v_l__LOGDBPASSWORD, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__USERS)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt4])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcUserDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__userDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcInventoryDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__inventoryDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcHistoryDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__historyDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcStaticPagesDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__staticpagesDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcLogDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__logDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__userDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__CUSTOMERDB = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__userDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getUserName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__CUSTOMERDBUSER = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__userDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getPassword_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__CUSTOMERDBPASSWORD = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDbUser_3, [v_l__CUSTOMERDB, v_l__CUSTOMERDBUSER, v_l__CUSTOMERDBPASSWORD])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__USER)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__CUSTOMERDBUSER)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__USERS)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__inventoryDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__INVENTORYDB = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__inventoryDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getUserName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__INVENTORYDBUSER = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__inventoryDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getPassword_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__INVENTORYDBPASSWORD = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDbUser_3, [v_l__INVENTORYDB, v_l__INVENTORYDBUSER, v_l__INVENTORYDBPASSWORD])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__USER)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__INVENTORYDBUSER)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__USERS)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__historyDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__HISTORYDB = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__historyDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getUserName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__HISTORYDBUSER = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__historyDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getPassword_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__HISTORYDBPASSWORD = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDbUser_3, [v_l__HISTORYDB, v_l__HISTORYDBUSER, v_l__HISTORYDBPASSWORD])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__USER)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__HISTORYDBUSER)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__USERS)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__staticpagesDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__STATICPAGESDB = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__staticpagesDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getUserName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__STATICPAGESDBUSER = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__staticpagesDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getPassword_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__STATICPAGESDBPASSWORD = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDbUser_3, [v_l__STATICPAGESDB, v_l__STATICPAGESDBUSER, v_l__STATICPAGESDBPASSWORD])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__USER)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__STATICPAGESDBUSER)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__USERS)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__LOGDB = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__logDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getUserName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__LOGDBUSER = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__logDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getPassword_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__LOGDBPASSWORD = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDbUser_3, [v_l__LOGDB, v_l__LOGDBUSER, v_l__LOGDBPASSWORD])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__USER)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__LOGDBUSER)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__USERS)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__END)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__USERS)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt4])
+        if rt.xp {
+            break
+        }
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__USERS)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            return jB(true)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcInitDbCrypted_m_jm__addDatabases_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__CUSTOMERDB, v_l__INVENTORYDB, v_l__HISTORYDB, v_l__STATICPAGESDB, v_l__LOGDB, v_l__file, v_l__idOutData, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__DATABASES)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt4])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcUserDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__userDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcInventoryDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__inventoryDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcHistoryDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__historyDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcStaticPagesDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__staticpagesDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcLogDbInitInfo_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__logDbInitInfo, jt1)
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__userDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__CUSTOMERDB = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDb_1, [v_l__CUSTOMERDB])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__DATABASE)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__CUSTOMERDB)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__DATABASES)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__inventoryDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__INVENTORYDB = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDb_1, [v_l__INVENTORYDB])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__DATABASE)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__INVENTORYDB)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__DATABASES)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__historyDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__HISTORYDB = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDb_1, [v_l__HISTORYDB])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__DATABASE)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__HISTORYDB)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__DATABASES)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__staticpagesDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__STATICPAGESDB = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDb_1, [v_l__STATICPAGESDB])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__DATABASE)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__STATICPAGESDB)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__DATABASES)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logDbInitInfo)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__LOGDB = jt2
+        jt1 = jr_send(mut rt, jthis, Z_jm__addDb_1, [v_l__LOGDB])
+        if rt.xp {
+            break
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__UNABLE__TO__CREATE__DATABASE)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__LOGDB)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__DATABASES)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+            return jB(false)
+        }
+        jt1 = s_JcFileFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__SQL__FILE)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [jt2])
+        if rt.xp {
+            break
+        }
+        v_l__file = jt3
+        jt1 = jr_send(mut rt, v_l__file, Z_jm__createNewFile_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcDataOutputStreamFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getInstanceForAbFile_1, [v_l__file])
+        if rt.xp {
+            break
+        }
+        v_l__idOutData = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__sqlCommandLog)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__idOutData, Z_jm__writeBytes_1, [jt2])
+        if rt.xp {
+            break
+        }
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__DATABASES)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            return jB(true)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcInitDbCrypted_m_jm__addTables_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__stringBuffer = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__TABLES)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt4])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcUserEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcStoreFrontsEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getStoreFrontsEntityInstance_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcBillingAddressesEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt6 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt5])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcShippingAddressesEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt6 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt5])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcPaymentEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getPaymentEntityInstance_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcQuoteRequestEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getQuoteRequestEntityInstance_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcOrderHistoryEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcOrderItemsEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcTransactionEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getTransactionEntityInstance_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcTransactionResultEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getTransactionResultEntityInstance_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcPaymentGatewayEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcInventoryEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getInventoryEntityInstance_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcInitInfoEntity_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcLogTableEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getLogTableEntityInstance_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcStaticPagesEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getStaticPagesEntityInstance_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcTransformInfoEntityBuilder_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createTable_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__ADD__TABLES__RESULTS__LABEL)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            break
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            break
+        }
+        jt7 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__TABLES)
+        if rt.xp {
+            break
+        }
+        jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+        if rt.xp {
+            break
+        }
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__InitDbCrypted)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__METHOD__ADD__TABLES)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

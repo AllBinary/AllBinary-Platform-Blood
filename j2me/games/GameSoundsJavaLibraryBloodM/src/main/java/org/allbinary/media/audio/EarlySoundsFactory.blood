@@ -1,0 +1,133 @@
+// Generated Code Do Not Modify
+
+//@class JcEarlySoundsFactory class
+//@sel Z_jinit__JcEarlySoundsFactory_0
+//@sel Z_jm__getSoundInterfaceArray_0
+const X_JcEarlySoundsFactory_f_instance: u64 = 0
+fn jsd_JcEarlySoundsFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcEarlySoundsFactory] = jsv
+}
+fn jdesc_JcEarlySoundsFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcEarlySoundsFactory] {
+        return K_JcEarlySoundsFactory
+    }
+    jr_desc_new(mut rt, K_JcEarlySoundsFactory, "JcEarlySoundsFactory", "org.allbinary.media.audio", "class", jhas_JcEarlySoundsFactory, jdisp_JcEarlySoundsFactory, jnewi_JcEarlySoundsFactory)
+    let jsup: u64 = jdesc_JcBaseSoundsFactory(mut rt)
+    jr_set_super(mut rt, K_JcEarlySoundsFactory, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcEarlySoundsFactory)
+    K_JcEarlySoundsFactory
+}
+fn jss_JcEarlySoundsFactory(mut rt: Rt) {
+    let _ = s_JcEarlySoundsFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcEarlySoundsFactory(mut rt: Rt) -> JV {
+    s_JcEarlySoundsFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcEarlySoundsFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcEarlySoundsFactory_0 => true
+        Z_jm__getSoundInterfaceArray_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcEarlySoundsFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcEarlySoundsFactory_0 => i_JcEarlySoundsFactory_m_jinit__JcEarlySoundsFactory_0(mut rt, jthis)
+        Z_jm__getSoundInterfaceArray_0 => i_JcEarlySoundsFactory_m_jm__getSoundInterfaceArray_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcEarlySoundsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcEarlySoundsFactory] {
+        rt.ci[K_JcEarlySoundsFactory] = true
+        jt1 = s_JcBaseSoundsFactory_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcEarlySoundsFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcEarlySoundsFactory][X_JcEarlySoundsFactory_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcEarlySoundsFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcEarlySoundsFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcEarlySoundsFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcEarlySoundsFactory, false)
+    jdz = i_JcEarlySoundsFactory_m_jinit__JcEarlySoundsFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcEarlySoundsFactory_m_jinit__JcEarlySoundsFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcBaseSoundsFactory_m_jinit__JcBaseSoundsFactory_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcEarlySoundsFactory_m_jm__getSoundInterfaceArray_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__soundInterfaceArray, v_l__index, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_newarr(mut rt, [jI(2)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__soundInterfaceArray = jt1
+    v_l__index = jI(0)
+    jt1 = v_l__index
+    v_l__index = jr_inc(mut rt, jt1, 'i', jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcSelectSound_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__soundInterfaceArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = v_l__index
+    v_l__index = jr_inc(mut rt, jt1, 'i', jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcErrorSound_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__soundInterfaceArray, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__soundInterfaceArray
+    JNULL
+}
+fn s_JcEarlySoundsFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcEarlySoundsFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcEarlySoundsFactory][X_JcEarlySoundsFactory_f_instance]
+    return jt1
+    JNULL
+}
+

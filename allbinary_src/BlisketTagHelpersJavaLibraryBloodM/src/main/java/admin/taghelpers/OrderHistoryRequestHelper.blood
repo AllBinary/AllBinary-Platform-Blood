@@ -1,0 +1,495 @@
+// Generated Code Do Not Modify
+
+//@class JcOrderHistoryRequestHelper class
+//@sel Z_jinit__JcOrderHistoryRequestHelper_2
+//@sel Z_jm__getFormData_0
+//@sel Z_jm__setOrderStatus_0
+//@sel Z_jm__setOrderStatus_1
+//@fld Q_f__logUtil
+//@fld Q_f__abeClientInformation
+//@fld Q_f__request
+//@fld Q_f__id
+//@fld Q_f__groupId
+//@fld Q_f__status
+fn jsd_JcOrderHistoryRequestHelper(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcOrderHistoryRequestHelper] = jsv
+}
+fn jdesc_JcOrderHistoryRequestHelper(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcOrderHistoryRequestHelper] {
+        return K_JcOrderHistoryRequestHelper
+    }
+    jr_desc_new(mut rt, K_JcOrderHistoryRequestHelper, "JcOrderHistoryRequestHelper", "admin.taghelpers", "class", jhas_JcOrderHistoryRequestHelper, jdisp_JcOrderHistoryRequestHelper, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcTagHelper(mut rt)
+    jr_set_super(mut rt, K_JcOrderHistoryRequestHelper, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcOrderHistoryRequestHelper, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcOrderHistoryRequestHelper, Q_f__abeClientInformation, JNULL)
+    jr_add_slot(mut rt, K_JcOrderHistoryRequestHelper, Q_f__request, JNULL)
+    jr_add_slot(mut rt, K_JcOrderHistoryRequestHelper, Q_f__id, JNULL)
+    jr_add_slot(mut rt, K_JcOrderHistoryRequestHelper, Q_f__groupId, JNULL)
+    jr_add_slot(mut rt, K_JcOrderHistoryRequestHelper, Q_f__status, JNULL)
+    jr_link(mut rt, K_JcOrderHistoryRequestHelper)
+    K_JcOrderHistoryRequestHelper
+}
+fn jss_JcOrderHistoryRequestHelper(mut rt: Rt) {
+    let _ = s_JcOrderHistoryRequestHelper_m_jclinit_0(mut rt)
+}
+fn jhas_JcOrderHistoryRequestHelper(s: i64) -> bool {
+    match s {
+        Z_jinit__JcOrderHistoryRequestHelper_2 => true
+        Z_jm__getFormData_0 => true
+        Z_jm__setOrderStatus_0 => true
+        Z_jm__setOrderStatus_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcOrderHistoryRequestHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcOrderHistoryRequestHelper_2 => i_JcOrderHistoryRequestHelper_m_jinit__JcOrderHistoryRequestHelper_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getFormData_0 => i_JcOrderHistoryRequestHelper_m_jm__getFormData_0(mut rt, jthis)
+        Z_jm__setOrderStatus_0 => i_JcOrderHistoryRequestHelper_m_jm__setOrderStatus_0(mut rt, jthis)
+        Z_jm__setOrderStatus_1 => i_JcOrderHistoryRequestHelper_m_jm__setOrderStatus_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcOrderHistoryRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcOrderHistoryRequestHelper] {
+        rt.ci[K_JcOrderHistoryRequestHelper] = true
+        jt1 = s_JcTagHelper_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcOrderHistoryRequestHelper_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let v_l__pageContext: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcOrderHistoryRequestHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcOrderHistoryRequestHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcOrderHistoryRequestHelper, false)
+    jdz = i_JcOrderHistoryRequestHelper_m_jinit__JcOrderHistoryRequestHelper_2(mut rt, jt1, v_l__hashMap, v_l__pageContext)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcOrderHistoryRequestHelper_m_jinit__JcOrderHistoryRequestHelper_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let v_l__pageContext: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcTagHelper_m_jinit__JcTagHelper_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcServiceClientInformationInterfaceFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__abeClientInformation, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__pageContext, Z_jm__getRequest_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__request, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getFormData_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOrderHistoryRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__request)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcOrderData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcOrderData][X_JcOrderData_f_ID]
+    jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__id, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__request)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcShippingMethodData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_GROUP]
+    jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__groupId, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__request)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcOrderHistoryData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_STATUS]
+    jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__status, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOrderHistoryRequestHelper_m_jm__setOrderStatus_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__success, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__groupId)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__ZERO)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if !jr_jeq(mut rt, jt4, jI(0)) {
+            jt1 = s_JcOrderItemsEntityFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__id)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, jt1, Z_jm__isEverythingShipped_1, [jt2])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt3) {
+                jss_JcOrderHistoryData(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPED]
+                jdz = jr_setf(mut rt, jthis, Q_f__status, jt1)
+                if rt.xp {
+                    break
+                }
+            } else {
+                jss_JcOrderHistoryData(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PARTIALLYSHIPPED]
+                jdz = jr_setf(mut rt, jthis, Q_f__status, jt1)
+                if rt.xp {
+                    break
+                }
+            }
+        }
+        jt1 = jr_s(mut rt, "Status successfully set to: ")
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__status)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_str(mut rt, jt3)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_cat(mut rt, jt2, jt4)
+        if rt.xp {
+            break
+        }
+        v_l__success = jt5
+        jt1 = s_JcOrderHistoryEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__id)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__status)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__setStatus_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGS)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "Success")
+            jt3 = jr_s(mut rt, "setOrderStatus()")
+            jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+            if rt.xp {
+                break
+            }
+        }
+        return v_l__success
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to set order status")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "setOrderStatus()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcOrderHistoryRequestHelper_m_jm__setOrderStatus_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__newStatus: JV = a1
+    let (v_l__success, v_l__orderHistory, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        if jr_jeq(mut rt, v_l__newStatus, JNULL) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__status)
+            if rt.xp {
+                break
+            }
+            v_l__newStatus = jt1
+        }
+        jt1 = jr_s(mut rt, "Status successfully set to: ")
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_str(mut rt, v_l__newStatus)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_cat(mut rt, jt2, jt3)
+        if rt.xp {
+            break
+        }
+        v_l__success = jt4
+        jt1 = s_JcOrderHistoryEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__id)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__setStatus_2, [jt2, v_l__newStatus])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcOrderHistoryEntityFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__id)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__getOrder_1, [jt2])
+        if rt.xp {
+            break
+        }
+        v_l__orderHistory = jt3
+        jt1 = jr_getf(mut rt, jthis, Q_f__abeClientInformation)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcOrderStatusEmail_m_jnew_2(mut rt, jt1, v_l__orderHistory)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__process_0, [])
+        if rt.xp {
+            break
+        }
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGS)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "Success")
+            jt3 = jr_s(mut rt, "setOrderStatus()")
+            jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+            if rt.xp {
+                break
+            }
+        }
+        return v_l__success
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to view order table")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "setOrderStatus(newStatus)")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

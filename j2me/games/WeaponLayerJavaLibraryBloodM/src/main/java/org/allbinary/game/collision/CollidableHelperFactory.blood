@@ -1,0 +1,119 @@
+// Generated Code Do Not Modify
+
+//@class JcCollidableHelperFactory class
+//@sel Z_jinit__JcCollidableHelperFactory_0
+fn jsd_JcCollidableHelperFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCollidableHelperFactory] = jsv
+}
+fn jdesc_JcCollidableHelperFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCollidableHelperFactory] {
+        return K_JcCollidableHelperFactory
+    }
+    jr_desc_new(mut rt, K_JcCollidableHelperFactory, "JcCollidableHelperFactory", "org.allbinary.game.collision", "class", jhas_JcCollidableHelperFactory, jdisp_JcCollidableHelperFactory, jnewi_JcCollidableHelperFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcCollidableHelperFactory, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcCollidableHelperFactory)
+    K_JcCollidableHelperFactory
+}
+fn jss_JcCollidableHelperFactory(mut rt: Rt) {
+    let _ = s_JcCollidableHelperFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcCollidableHelperFactory(mut rt: Rt) -> JV {
+    s_JcCollidableHelperFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcCollidableHelperFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCollidableHelperFactory_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcCollidableHelperFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCollidableHelperFactory_0 => i_JcCollidableHelperFactory_m_jinit__JcCollidableHelperFactory_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCollidableHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcCollidableHelperFactory] {
+        rt.ci[K_JcCollidableHelperFactory] = true
+    }
+    JNULL
+}
+fn s_JcCollidableHelperFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCollidableHelperFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCollidableHelperFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCollidableHelperFactory, false)
+    jdz = i_JcCollidableHelperFactory_m_jinit__JcCollidableHelperFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCollidableHelperFactory_m_jinit__JcCollidableHelperFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcCollidableHelperFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcCollidableHelperFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFeatures_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcGameFeatureFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__COLLISIONS__WITH__SOURCE)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__isFeature_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jss_JcAllBinaryLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
+        jt2 = s_JcCollisionHelper_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        return jt2
+    } else {
+        jss_JcAllBinaryLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
+        jt2 = s_JcSourceCollisionHelper_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        return jt2
+    }
+    JNULL
+}
+

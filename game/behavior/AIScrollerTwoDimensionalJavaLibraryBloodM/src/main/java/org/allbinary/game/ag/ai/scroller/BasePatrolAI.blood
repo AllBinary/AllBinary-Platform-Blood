@@ -1,0 +1,338 @@
+// Generated Code Do Not Modify
+
+//@class JcBasePatrolAI class
+//@sel Z_jinit__JcBasePatrolAI_3
+//@sel Z_jm__update_0
+//@sel Z_jm__updateTotalDistance_0
+//@sel Z_jm__changeDirectionIfReachedPacingAreaMax_0
+//@sel Z_jm__nextDirection_0
+//@sel Z_jm__disable_0
+//@fld Q_f__maxDistance
+//@fld Q_f__currentDistance
+//@fld Q_f__xTotalDistance
+//@fld Q_f__lastKeyDirection
+//@fld Q_f__keyDirection
+const X_JcBasePatrolAI_f_MAX__DISTANCE: u64 = 0
+const X_JcBasePatrolAI_f_DIRECTION__ARRAY: u64 = 1
+const X_JcBasePatrolAI_f_FIRING__DISTANCE: u64 = 2
+const X_JcBasePatrolAI_f_SPEED: u64 = 3
+fn jsd_JcBasePatrolAI(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcBasePatrolAI] = jsv
+}
+fn jdesc_JcBasePatrolAI(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasePatrolAI] {
+        return K_JcBasePatrolAI
+    }
+    jr_desc_new(mut rt, K_JcBasePatrolAI, "JcBasePatrolAI", "org.allbinary.game.ag.ai.scroller", "class", jhas_JcBasePatrolAI, jdisp_JcBasePatrolAI, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBasicAI(mut rt)
+    jr_set_super(mut rt, K_JcBasePatrolAI, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasePatrolAI, Q_f__maxDistance, JNULL)
+    jr_add_slot(mut rt, K_JcBasePatrolAI, Q_f__currentDistance, jI(0))
+    jr_add_slot(mut rt, K_JcBasePatrolAI, Q_f__xTotalDistance, jI(0))
+    jr_add_slot(mut rt, K_JcBasePatrolAI, Q_f__lastKeyDirection, jI(0))
+    jr_add_slot(mut rt, K_JcBasePatrolAI, Q_f__keyDirection, jI(0))
+    jr_link(mut rt, K_JcBasePatrolAI)
+    K_JcBasePatrolAI
+}
+fn jss_JcBasePatrolAI(mut rt: Rt) {
+    let _ = s_JcBasePatrolAI_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasePatrolAI(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasePatrolAI_3 => true
+        Z_jm__update_0 => true
+        Z_jm__updateTotalDistance_0 => true
+        Z_jm__changeDirectionIfReachedPacingAreaMax_0 => true
+        Z_jm__nextDirection_0 => true
+        Z_jm__disable_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasePatrolAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasePatrolAI_3 => i_JcBasePatrolAI_m_jinit__JcBasePatrolAI_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__update_0 => i_JcBasePatrolAI_m_jm__update_0(mut rt, jthis)
+        Z_jm__updateTotalDistance_0 => i_JcBasePatrolAI_m_jm__updateTotalDistance_0(mut rt, jthis)
+        Z_jm__changeDirectionIfReachedPacingAreaMax_0 => i_JcBasePatrolAI_m_jm__changeDirectionIfReachedPacingAreaMax_0(mut rt, jthis)
+        Z_jm__nextDirection_0 => i_JcBasePatrolAI_m_jm__nextDirection_0(mut rt, jthis)
+        Z_jm__disable_0 => i_JcBasePatrolAI_m_jm__disable_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasePatrolAI_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasePatrolAI] {
+        rt.ci[K_JcBasePatrolAI] = true
+        jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(2)])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasePatrolAI][X_JcBasePatrolAI_f_MAX__DISTANCE] = jt2
+        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(3)])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasePatrolAI][X_JcBasePatrolAI_f_DIRECTION__ARRAY] = jt2
+        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(4)])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasePatrolAI][X_JcBasePatrolAI_f_FIRING__DISTANCE] = jt2
+        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(5)])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasePatrolAI][X_JcBasePatrolAI_f_SPEED] = jt2
+    }
+    JNULL
+}
+fn s_JcBasePatrolAI_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__hashtable: JV = a1
+    let v_l__ownerLayerInterface: JV = a2
+    let v_l__gameInput: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasePatrolAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasePatrolAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasePatrolAI, false)
+    jdz = i_JcBasePatrolAI_m_jinit__JcBasePatrolAI_3(mut rt, jt1, v_l__hashtable, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasePatrolAI_m_jinit__JcBasePatrolAI_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__hashtable: JV = a1
+    let v_l__ownerLayerInterface: JV = a2
+    let v_l__gameInput: JV = a3
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBasicAI_m_jinit__JcBasicAI_2(mut rt, jthis, v_l__ownerLayerInterface, v_l__gameInput)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+    jdz = jr_setf(mut rt, jthis, Q_f__lastKeyDirection, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+    jdz = jr_setf(mut rt, jthis, Q_f__keyDirection, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBasePatrolAI][X_JcBasePatrolAI_f_MAX__DISTANCE]
+    jt2 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__maxDistance, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__maxDistance)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__currentDistance, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasePatrolAI_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateTotalDistance_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__changeDirectionIfReachedPacingAreaMax_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasePatrolAI_m_jm__updateTotalDistance_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__velocityInterfaceCompositeInterface, v_l__velocityProperties, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getOwnerLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__velocityInterfaceCompositeInterface = jt1
+    jt1 = jr_send(mut rt, v_l__velocityInterfaceCompositeInterface, Z_jm__getVelocityProperties_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__velocityProperties = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__xTotalDistance)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__velocityProperties, Z_jm__getVelocityXBasicDecimalP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__xTotalDistance, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasePatrolAI_m_jm__changeDirectionIfReachedPacingAreaMax_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__mathUtil, v_l__totalDistance, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcMathUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__mathUtil = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__xTotalDistance)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__mathUtil, Z_jm__abs_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__totalDistance = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__currentDistance)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, v_l__totalDistance, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, jthis, Z_jm__nextDirection_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBasePatrolAI_m_jm__nextDirection_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lastKeyDirection)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
+    if jr_jeq(mut rt, jt1, jt2) {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+        jdz = jr_setf(mut rt, jthis, Q_f__keyDirection, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__keyDirection)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__lastKeyDirection, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__xTotalDistance, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_getf(mut rt, jthis, Q_f__lastKeyDirection)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+        if jr_jeq(mut rt, jt1, jt2) {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
+            jdz = jr_setf(mut rt, jthis, Q_f__keyDirection, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__keyDirection)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__lastKeyDirection, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__xTotalDistance, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcBasePatrolAI_m_jm__disable_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+

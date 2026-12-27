@@ -1,0 +1,125 @@
+// Generated Code Do Not Modify
+
+//@class JcYAxisMathVector class
+//@sel Z_jinit__JcYAxisMathVector_2
+//@sel Z_jm__getResult_0
+//@sel Z_jm__calculate_0
+fn jsd_JcYAxisMathVector(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcYAxisMathVector] = jsv
+}
+fn jdesc_JcYAxisMathVector(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcYAxisMathVector] {
+        return K_JcYAxisMathVector
+    }
+    jr_desc_new(mut rt, K_JcYAxisMathVector, "JcYAxisMathVector", "org.allbinary.logic.math.vector", "class", jhas_JcYAxisMathVector, jdisp_JcYAxisMathVector, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcMathVector(mut rt)
+    jr_set_super(mut rt, K_JcYAxisMathVector, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcYAxisMathVector)
+    K_JcYAxisMathVector
+}
+fn jss_JcYAxisMathVector(mut rt: Rt) {
+    let _ = s_JcYAxisMathVector_m_jclinit_0(mut rt)
+}
+fn jhas_JcYAxisMathVector(s: i64) -> bool {
+    match s {
+        Z_jinit__JcYAxisMathVector_2 => true
+        Z_jm__getResult_0 => true
+        Z_jm__calculate_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcYAxisMathVector(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcYAxisMathVector_2 => i_JcYAxisMathVector_m_jinit__JcYAxisMathVector_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getResult_0 => i_JcYAxisMathVector_m_jm__getResult_0(mut rt, jthis)
+        Z_jm__calculate_0 => i_JcYAxisMathVector_m_jm__calculate_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcYAxisMathVector_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcYAxisMathVector] {
+        rt.ci[K_JcYAxisMathVector] = true
+        jt1 = s_JcMathVector_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcYAxisMathVector_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__magnitudeBasicDecimal: JV = a1
+    let v_l__direction: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcYAxisMathVector_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcYAxisMathVector_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcYAxisMathVector, false)
+    jdz = i_JcYAxisMathVector_m_jinit__JcYAxisMathVector_2(mut rt, jt1, v_l__magnitudeBasicDecimal, v_l__direction)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcYAxisMathVector_m_jinit__JcYAxisMathVector_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__magnitudeBasicDecimal: JV = a1
+    let v_l__direction: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcMathVector_m_jinit__JcMathVector_2(mut rt, jthis, v_l__magnitudeBasicDecimal, v_l__direction)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__calculate_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcYAxisMathVector_m_jm__getResult_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__resultBasicDecimal)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcYAxisMathVector_m_jm__calculate_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__result, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getMagnitude_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__getDirection_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcYAxisMathVectorUtil_m_jm__calculate_2(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__result = jt4
+    jt1 = s_JcBasicDecimal_m_jnew_1(mut rt, v_l__result)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__resultBasicDecimal, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

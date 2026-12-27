@@ -1,0 +1,324 @@
+// Generated Code Do Not Modify
+
+//@class JcLoggingInitInfo class
+//@sel Z_jinit__JcLoggingInitInfo_0
+//@sel Z_jm__isValid_0
+//@sel Z_jm__getNumberOfLogConfigs_0
+//@sel Z_jm__toString_0
+const X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT: u64 = 0
+const X_JcLoggingInitInfo_f_logConfigInfoList: u64 = 1
+const X_JcLoggingInitInfo_f_hasRead: u64 = 2
+fn jsd_JcLoggingInitInfo(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(jB(false))
+    rt.sv[K_JcLoggingInitInfo] = jsv
+}
+fn jdesc_JcLoggingInitInfo(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcLoggingInitInfo] {
+        return K_JcLoggingInitInfo
+    }
+    jr_desc_new(mut rt, K_JcLoggingInitInfo, "JcLoggingInitInfo", "org.allbinary.logic.communication.log.config", "class", jhas_JcLoggingInitInfo, jdisp_JcLoggingInitInfo, jnewi_JcLoggingInitInfo)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcLoggingInitInfo, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcLoggingInitInfo)
+    K_JcLoggingInitInfo
+}
+fn jss_JcLoggingInitInfo(mut rt: Rt) {
+    let _ = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+}
+fn jnewi_JcLoggingInitInfo(mut rt: Rt) -> JV {
+    s_JcLoggingInitInfo_m_jnew_0(mut rt)
+}
+fn jhas_JcLoggingInitInfo(s: i64) -> bool {
+    match s {
+        Z_jinit__JcLoggingInitInfo_0 => true
+        Z_jm__isValid_0 => true
+        Z_jm__getNumberOfLogConfigs_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcLoggingInitInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcLoggingInitInfo_0 => i_JcLoggingInitInfo_m_jinit__JcLoggingInitInfo_0(mut rt, jthis)
+        Z_jm__isValid_0 => i_JcLoggingInitInfo_m_jm__isValid_0(mut rt, jthis)
+        Z_jm__getNumberOfLogConfigs_0 => i_JcLoggingInitInfo_m_jm__getNumberOfLogConfigs_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcLoggingInitInfo_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcLoggingInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcLoggingInitInfo] {
+        rt.ci[K_JcLoggingInitInfo] = true
+        jt1 = s_JObject_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT] = jt1
+        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_logConfigInfoList] = JNULL
+        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_hasRead] = jB(false)
+    }
+    JNULL
+}
+fn s_JcLoggingInitInfo_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcLoggingInitInfo, false)
+    jdz = i_JcLoggingInitInfo_m_jinit__JcLoggingInitInfo_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcLoggingInitInfo_m_jinit__JcLoggingInitInfo_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLoggingInitInfo_m_jm__write_0(mut rt: Rt) -> JV {
+    let (v_l__e, jt1, jbk, jdz, jex1): (JV, JV, i64, JV, JV) = (JNULL, JNULL, 0, JNULL, JNULL)
+    jdz = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT]
+    while true {
+        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_hasRead] = jB(false)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLoggingInitInfo_m_jm__read_0(mut rt: Rt) -> JV {
+    let (v_l__e, jt1, jbk, jdz, jex1): (JV, JV, i64, JV, JV) = (JNULL, JNULL, 0, JNULL, JNULL)
+    jdz = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT]
+    while true {
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLoggingInitInfo_m_jm__setHasRead_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT]
+    rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_hasRead] = v_l__value
+    JNULL
+}
+fn s_JcLoggingInitInfo_m_jm__updateIfNeeded_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jdz = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT]
+    jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_hasRead]
+    if !(jr_tb(mut rt, jt1)) {
+        jt1 = s_JcLoggingInitInfo_m_jm__read_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_hasRead] = jB(true)
+        jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_logConfigInfoList]
+        if jr_jeq(mut rt, jt1, JNULL) {
+            jt1 = jr_s(mut rt, "Read Failed")
+            jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt2)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcLoggingInitInfo_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, jbk, jdz, jex1): (JV, i64, JV, JV) = (JNULL, 0, JNULL, JNULL)
+    while true {
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLoggingInitInfo_m_jm__set_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__logConfigInfoList: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT]
+    rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_logConfigInfoList] = v_l__logConfigInfoList
+    JNULL
+}
+fn s_JcLoggingInitInfo_m_jm__get_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLoggingInitInfo_m_jm__updateIfNeeded_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_logConfigInfoList]
+    return jt1
+    JNULL
+}
+fn s_JcLoggingInitInfo_m_jm__getTypeList_0(mut rt: Rt) -> JV {
+    let (v_l__allLogTypeVector, v_l__size, v_l__index, v_l__logConfigInfo, v_l__logTypeVector, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jdz = s_JcLoggingInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLoggingInitInfo_m_jm__updateIfNeeded_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__allLogTypeVector = jt1
+    jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_logConfigInfoList]
+    jt2 = jr_send(mut rt, jt1, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt2
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_logConfigInfoList]
+        jt2 = jr_getf(mut rt, jt1, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt2, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__logConfigInfo = jt3
+        jt1 = jr_send(mut rt, v_l__logConfigInfo, Z_jm__getTypeVector_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__logTypeVector = jt1
+        jt1 = jr_send(mut rt, v_l__logConfigInfo, Z_jm__isEnabled_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt1) {
+            jt1 = jr_send(mut rt, v_l__allLogTypeVector, Z_jm__addAllList_1, [v_l__logTypeVector])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__allLogTypeVector
+    JNULL
+}
+fn i_JcLoggingInitInfo_m_jm__getNumberOfLogConfigs_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_logConfigInfoList]
+    jt2 = jr_send(mut rt, jt1, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcLoggingInitInfo_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, jbk, jdz, jex1): (JV, i64, JV, JV) = (JNULL, 0, JNULL, JNULL)
+    while true {
+        return JNULL
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            return jr_s(mut rt, "Error")
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

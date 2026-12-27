@@ -1,0 +1,607 @@
+// Generated Code Do Not Modify
+
+//@class JcImageAnalysis class
+//@sel Z_jinit__JcImageAnalysis_0
+//@sel Z_jm__process_2
+//@fld Q_f__logUtil
+const X_JcImageAnalysis_f_instance: u64 = 0
+fn jsd_JcImageAnalysis(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcImageAnalysis] = jsv
+}
+fn jdesc_JcImageAnalysis(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImageAnalysis] {
+        return K_JcImageAnalysis
+    }
+    jr_desc_new(mut rt, K_JcImageAnalysis, "JcImageAnalysis", "org.allbinary.media.image.analysis", "class", jhas_JcImageAnalysis, jdisp_JcImageAnalysis, jnewi_JcImageAnalysis)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcImageAnalysis, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcImageAnalysis, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcImageAnalysis)
+    K_JcImageAnalysis
+}
+fn jss_JcImageAnalysis(mut rt: Rt) {
+    let _ = s_JcImageAnalysis_m_jclinit_0(mut rt)
+}
+fn jnewi_JcImageAnalysis(mut rt: Rt) -> JV {
+    s_JcImageAnalysis_m_jnew_0(mut rt)
+}
+fn jhas_JcImageAnalysis(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImageAnalysis_0 => true
+        Z_jm__process_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcImageAnalysis(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImageAnalysis_0 => i_JcImageAnalysis_m_jinit__JcImageAnalysis_0(mut rt, jthis)
+        Z_jm__process_2 => i_JcImageAnalysis_m_jm__process_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImageAnalysis_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcImageAnalysis] {
+        rt.ci[K_JcImageAnalysis] = true
+        jt1 = s_JcImageAnalysis_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcImageAnalysis][X_JcImageAnalysis_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcImageAnalysis_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageAnalysis_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcImageAnalysis][X_JcImageAnalysis_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcImageAnalysis_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageAnalysis_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImageAnalysis_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImageAnalysis, false)
+    jdz = i_JcImageAnalysis_m_jinit__JcImageAnalysis_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageAnalysis_m_jinit__JcImageAnalysis_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImageAnalysis_m_jm__process_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__bufferedImageArray: JV = a1
+    let v_l__colorRangeInterface: JV = a2
+    let (v_l__commonStrings, v_l__imageAnalysisResultsArray, v_l__index, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonStrings = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__START)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__colorRangeInterface, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_str(mut rt, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_cat(mut rt, jt4, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_getf(mut rt, v_l__commonStrings, Q_f__PROCESS)
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alen(mut rt, v_l__bufferedImageArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__imageAnalysisResultsArray = jt2
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jt2 = jr_alen(mut rt, v_l__bufferedImageArray)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__bufferedImageArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcImageAnalysis_m_jm__process_2(mut rt, jt1, v_l__colorRangeInterface)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__imageAnalysisResultsArray, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__imageAnalysisResultsArray
+    JNULL
+}
+fn s_JcImageAnalysis_m_jm__process_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__bufferedImage: JV = a1
+    let v_l__colorRangeInterface: JV = a2
+    let (v_l__imageAnalysisResults, v_l__redTotal, v_l__greenTotal, v_l__blueTotal, v_l__indexY, v_l__indexX, v_l__keyInteger, v_l__colorCacheable, v_l__color, v_l__totalPixels, v_l__colorAverage, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jdz = s_JcImageAnalysis_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcImageAnalysisResults_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__imageAnalysisResults = jt1
+    v_l__redTotal = jI(0)
+    v_l__greenTotal = jI(0)
+    v_l__blueTotal = jI(0)
+    v_l__indexY = jI(0)
+    while true {
+        jt1 = v_l__indexY
+        jt2 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        v_l__indexX = jI(0)
+        while true {
+            jt1 = v_l__indexX
+            jt2 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getRGB_2, [v_l__indexX, v_l__indexY])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__keyInteger = jt1
+            jt1 = s_JcColorCacheFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__keyInteger])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__colorCacheable = jt2
+            jt1 = jr_send(mut rt, v_l__colorCacheable, Z_jm__getColor_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__color = jt1
+            jt1 = s_JcImageAnalysis_m_jm__processColorRangeResults_3(mut rt, v_l__imageAnalysisResults, v_l__colorRangeInterface, v_l__color)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__imageAnalysisResults, Z_jm__getImageColorResults_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcImageAnalysis_m_jm__processImageColorResults_3(mut rt, jt1, v_l__colorRangeInterface, v_l__color)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_conv(mut rt, jt1, 'l')
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_op_add_l(mut rt, v_l__redTotal, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__redTotal = jt3
+            jt1 = jr_send(mut rt, v_l__color, Z_jm__getGreen_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_conv(mut rt, jt1, 'l')
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_op_add_l(mut rt, v_l__greenTotal, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__greenTotal = jt3
+            jt1 = jr_send(mut rt, v_l__color, Z_jm__getBlue_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_conv(mut rt, jt1, 'l')
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_op_add_l(mut rt, v_l__blueTotal, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__blueTotal = jt3
+            v_l__indexX = jr_inc(mut rt, v_l__indexX, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__indexY = jr_inc(mut rt, v_l__indexY, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__imageAnalysisResults, Z_jm__getImageColorRangeResults_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getTotalPixelsChecked_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__totalPixels = jt2
+    jt1 = jr_send(mut rt, v_l__imageAnalysisResults, Z_jm__getImageColorResults_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getColorAverage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__colorAverage = jt2
+    jt1 = jr_conv(mut rt, v_l__redTotal, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, v_l__totalPixels, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_d(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__colorAverage, Z_jm__setAvgRed_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_conv(mut rt, v_l__greenTotal, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, v_l__totalPixels, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_d(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__colorAverage, Z_jm__setAvgGreen_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_conv(mut rt, v_l__blueTotal, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, v_l__totalPixels, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_d(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__colorAverage, Z_jm__setAvgBlue_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__imageAnalysisResults
+    JNULL
+}
+fn s_JcImageAnalysis_m_jm__processColorRangeResults_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__imageAnalysisResults: JV = a1
+    let v_l__colorRangeInterface: JV = a2
+    let v_l__color: JV = a3
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jdz = s_JcImageAnalysis_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__colorRangeInterface, Z_jm__isInRange_1, [v_l__color])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, v_l__imageAnalysisResults, Z_jm__getImageColorRangeResults_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__addMatchingPixelsChecked_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__imageAnalysisResults, Z_jm__getImageColorRangeResults_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__addTotalPixelsChecked_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcImageAnalysis_m_jm__processImageColorResults_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__imageColorResults: JV = a1
+    let v_l__colorRangeInterface: JV = a2
+    let v_l__color: JV = a3
+    let (jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, false, 0, JNULL)
+    jdz = s_JcImageAnalysis_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getMinRed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__setMinRed_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__color, Z_jm__getGreen_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getMinGreen_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__color, Z_jm__getGreen_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__setMinGreen_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__color, Z_jm__getBlue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getMinBlue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__color, Z_jm__getBlue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__setMinBlue_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getMaxRed_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__color, Z_jm__getRed_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__setMaxRed_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__color, Z_jm__getGreen_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getMaxGreen_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__color, Z_jm__getGreen_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__setMaxGreen_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__color, Z_jm__getBlue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getMaxBlue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__imageColorResults, Z_jm__getColorRange_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__color, Z_jm__getBlue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__setMaxBlue_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

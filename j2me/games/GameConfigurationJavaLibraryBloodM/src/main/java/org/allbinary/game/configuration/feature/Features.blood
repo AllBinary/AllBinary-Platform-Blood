@@ -1,0 +1,653 @@
+// Generated Code Do Not Modify
+
+//@class JcFeatures class
+//@sel Z_jinit__JcFeatures_0
+//@sel Z_jm__addDefault_1
+//@sel Z_jm__add_1
+//@sel Z_jm__removeDefault_1
+//@sel Z_jm__remove_1
+//@sel Z_jm__init_0
+//@sel Z_jm__isDefault_1
+//@sel Z_jm__isFeature_1
+//@sel Z_jm__toggle_1
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__list
+//@fld Q_f__defaultList
+const X_JcFeatures_f_SINGLETON: u64 = 0
+fn jsd_JcFeatures(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcFeatures] = jsv
+}
+fn jdesc_JcFeatures(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcFeatures] {
+        return K_JcFeatures
+    }
+    jr_desc_new(mut rt, K_JcFeatures, "JcFeatures", "org.allbinary.game.configuration.feature", "class", jhas_JcFeatures, jdisp_JcFeatures, jnewi_JcFeatures)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcFeatures, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcFeatures, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcFeatures, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcFeatures, Q_f__list, JNULL)
+    jr_add_slot(mut rt, K_JcFeatures, Q_f__defaultList, JNULL)
+    jr_link(mut rt, K_JcFeatures)
+    K_JcFeatures
+}
+fn jss_JcFeatures(mut rt: Rt) {
+    let _ = s_JcFeatures_m_jclinit_0(mut rt)
+}
+fn jnewi_JcFeatures(mut rt: Rt) -> JV {
+    s_JcFeatures_m_jnew_0(mut rt)
+}
+fn jhas_JcFeatures(s: i64) -> bool {
+    match s {
+        Z_jinit__JcFeatures_0 => true
+        Z_jm__addDefault_1 => true
+        Z_jm__add_1 => true
+        Z_jm__removeDefault_1 => true
+        Z_jm__remove_1 => true
+        Z_jm__init_0 => true
+        Z_jm__isDefault_1 => true
+        Z_jm__isFeature_1 => true
+        Z_jm__toggle_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcFeatures(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcFeatures_0 => i_JcFeatures_m_jinit__JcFeatures_0(mut rt, jthis)
+        Z_jm__addDefault_1 => i_JcFeatures_m_jm__addDefault_1(mut rt, jthis, a[0])
+        Z_jm__add_1 => i_JcFeatures_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__removeDefault_1 => i_JcFeatures_m_jm__removeDefault_1(mut rt, jthis, a[0])
+        Z_jm__remove_1 => i_JcFeatures_m_jm__remove_1(mut rt, jthis, a[0])
+        Z_jm__init_0 => i_JcFeatures_m_jm__init_0(mut rt, jthis)
+        Z_jm__isDefault_1 => i_JcFeatures_m_jm__isDefault_1(mut rt, jthis, a[0])
+        Z_jm__isFeature_1 => i_JcFeatures_m_jm__isFeature_1(mut rt, jthis, a[0])
+        Z_jm__toggle_1 => i_JcFeatures_m_jm__toggle_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcFeatures_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcFeatures] {
+        rt.ci[K_JcFeatures] = true
+        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFeatures][X_JcFeatures_f_SINGLETON] = jt2
+    }
+    JNULL
+}
+fn s_JcFeatures_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcFeatures_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFeatures][X_JcFeatures_f_SINGLETON]
+    jt2 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jt3) {
+        jt1 = s_JcFeatures_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFeatures][X_JcFeatures_f_SINGLETON] = jt1
+    }
+    jt1 = rt.sv[K_JcFeatures][X_JcFeatures_f_SINGLETON]
+    return jt1
+    JNULL
+}
+fn s_JcFeatures_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFeatures_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcFeatures_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcFeatures, false)
+    jdz = i_JcFeatures_m_jinit__JcFeatures_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFeatures_m_jinit__JcFeatures_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__list, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__defaultList, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__init_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcFeatures_m_jm__addDefault_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameFeature: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__add_1, [v_l__gameFeature])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__defaultList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__contains_1, [v_l__gameFeature])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt2)) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__defaultList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__gameFeature])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcFeatures_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameFeature: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__list)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__contains_1, [v_l__gameFeature])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt2)) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__START__LABEL)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt2, Z_jm__append_1, [jt4])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, v_l__gameFeature, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_send(mut rt, jt5, Z_jm__append_1, [jt6])
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_send(mut rt, jt7, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt10 = jr_getf(mut rt, jt9, Q_f__ADD)
+        if rt.xp {
+            return JNULL
+        }
+        jt11 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt8, jthis, jt10])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__list)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__gameFeature])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcGameFeatureEventHandler_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__gameFeature, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcGameFeatureEvent_m_jnew_2(mut rt, v_l__gameFeature, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__fireEvent_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcFeatures_m_jm__removeDefault_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameFeature: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__START__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt2, Z_jm__append_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, v_l__gameFeature, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt5, Z_jm__append_1, [jt6])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt7, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_s(mut rt, "removeDefault")
+    jt10 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt8, jthis, jt9])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__remove_1, [v_l__gameFeature])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__defaultList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__remove_1, [v_l__gameFeature])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcFeatures_m_jm__remove_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameFeature: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__list)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__contains_1, [v_l__gameFeature])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__REMOVE)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__list)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__remove_1, [v_l__gameFeature])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcGameFeatureEventHandler_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__gameFeature, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcGameFeatureEvent_m_jnew_2(mut rt, v_l__gameFeature, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__fireEvent_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcFeatures_m_jm__init_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__gameFeatureFactory, v_l__inputFeatureFactory, v_l__sensorFeatureFactory, v_l__touchFeatureFactory, v_l__operatingSystemInterface, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcGameFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__gameFeatureFactory = jt1
+        jt1 = s_JcInputFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__inputFeatureFactory = jt1
+        jt1 = s_JcSensorFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__sensorFeatureFactory = jt1
+        jt1 = s_JcTouchFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__touchFeatureFactory = jt1
+        jt1 = jr_getf(mut rt, v_l__gameFeatureFactory, Q_f__ARTIFICIAL__INTELLEGENCE__PROCESSOR)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__gameFeatureFactory, Q_f__COLLIDABLE__INTERFACE__LAYER__PROCESSOR)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__gameFeatureFactory, Q_f__GAME__INPUT__LAYER__PROCESSOR)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__gameFeatureFactory, Q_f__TICKABLE__LAYER__PROCESSOR)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__inputFeatureFactory, Q_f__MULTI__KEY__PRESS)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__inputFeatureFactory, Q_f__REMOVE__DUPLICATE__KEY__PRESSES)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__gameFeatureFactory, Q_f__SCREEN__SHAKE)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, v_l__gameFeatureFactory, Q_f__POST__IMAGE__LOADING__MODIFICATION)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcOperatingSystemFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getOperatingSystemInstance_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__operatingSystemInterface = jt2
+        jt1 = jr_send(mut rt, v_l__operatingSystemInterface, Z_jm__isOverScan_0, [])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt1) {
+            jt1 = jr_getf(mut rt, v_l__sensorFeatureFactory, Q_f__NO__ORIENTATION)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, v_l__touchFeatureFactory, Q_f__HIDE__SCREEN__BUTTONS)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+            if rt.xp {
+                break
+            }
+        } else {
+            jt1 = jr_getf(mut rt, v_l__sensorFeatureFactory, Q_f__ORIENTATION__SENSORS)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_getf(mut rt, v_l__touchFeatureFactory, Q_f__AUTO__HIDE__SHOW__SCREEN__BUTTONS)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_getf(mut rt, v_l__touchFeatureFactory, Q_f__TOUCH__ENABLED)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcMainFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__FULL__SCREEN)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcMainFeatureFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__LOAD__ONDEMAND)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jthis, Z_jm__addDefault_1, [jt2])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jt3, Q_f__INIT)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = s_JcPreLogUtil_m_jm__putOE_4(mut rt, jt2, jthis, jt4, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcFeatures_m_jm__isDefault_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameFeature: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__defaultList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__contains_1, [v_l__gameFeature])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcFeatures_m_jm__isFeature_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameFeature: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__list)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__contains_1, [v_l__gameFeature])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcFeatures_m_jm__toggle_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gameFeature: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__isFeature_1, [v_l__gameFeature])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__remove_1, [v_l__gameFeature])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_send(mut rt, jthis, Z_jm__add_1, [v_l__gameFeature])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

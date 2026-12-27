@@ -1,0 +1,116 @@
+// Generated Code Do Not Modify
+
+//@class JcSingleSensorGameUpdateProcessor class
+//@sel Z_jinit__JcSingleSensorGameUpdateProcessor_0
+//@sel Z_jm__process_1
+//@sel Z_jm__sendNotifications_1
+//@fld Q_f__accelerometerSensorUpdateProcessor
+//@fld Q_f__gyroSensorUpdateProcessor
+fn jsd_JcSingleSensorGameUpdateProcessor(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcSingleSensorGameUpdateProcessor] = jsv
+}
+fn jdesc_JcSingleSensorGameUpdateProcessor(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcSingleSensorGameUpdateProcessor] {
+        return K_JcSingleSensorGameUpdateProcessor
+    }
+    jr_desc_new(mut rt, K_JcSingleSensorGameUpdateProcessor, "JcSingleSensorGameUpdateProcessor", "org.allbinary.input.gyro", "class", jhas_JcSingleSensorGameUpdateProcessor, jdisp_JcSingleSensorGameUpdateProcessor, jnewi_JcSingleSensorGameUpdateProcessor)
+    let jsup: u64 = jdesc_JcSensorGameUpdateProcessor(mut rt)
+    jr_set_super(mut rt, K_JcSingleSensorGameUpdateProcessor, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcSingleSensorGameUpdateProcessor, Q_f__accelerometerSensorUpdateProcessor, JNULL)
+    jr_add_slot(mut rt, K_JcSingleSensorGameUpdateProcessor, Q_f__gyroSensorUpdateProcessor, JNULL)
+    jr_link(mut rt, K_JcSingleSensorGameUpdateProcessor)
+    K_JcSingleSensorGameUpdateProcessor
+}
+fn jss_JcSingleSensorGameUpdateProcessor(mut rt: Rt) {
+    let _ = s_JcSingleSensorGameUpdateProcessor_m_jclinit_0(mut rt)
+}
+fn jnewi_JcSingleSensorGameUpdateProcessor(mut rt: Rt) -> JV {
+    s_JcSingleSensorGameUpdateProcessor_m_jnew_0(mut rt)
+}
+fn jhas_JcSingleSensorGameUpdateProcessor(s: i64) -> bool {
+    match s {
+        Z_jinit__JcSingleSensorGameUpdateProcessor_0 => true
+        Z_jm__process_1 => true
+        Z_jm__sendNotifications_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcSingleSensorGameUpdateProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcSingleSensorGameUpdateProcessor_0 => i_JcSingleSensorGameUpdateProcessor_m_jinit__JcSingleSensorGameUpdateProcessor_0(mut rt, jthis)
+        Z_jm__process_1 => i_JcSingleSensorGameUpdateProcessor_m_jm__process_1(mut rt, jthis, a[0])
+        Z_jm__sendNotifications_1 => i_JcSingleSensorGameUpdateProcessor_m_jm__sendNotifications_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcSingleSensorGameUpdateProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcSingleSensorGameUpdateProcessor] {
+        rt.ci[K_JcSingleSensorGameUpdateProcessor] = true
+        jt1 = s_JcSensorGameUpdateProcessor_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcSingleSensorGameUpdateProcessor_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSingleSensorGameUpdateProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcSingleSensorGameUpdateProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcSingleSensorGameUpdateProcessor, false)
+    jdz = i_JcSingleSensorGameUpdateProcessor_m_jinit__JcSingleSensorGameUpdateProcessor_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSingleSensorGameUpdateProcessor_m_jinit__JcSingleSensorGameUpdateProcessor_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcSensorGameUpdateProcessor_m_jinit__JcSensorGameUpdateProcessor_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAccelerometerSensorUpdateProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__accelerometerSensorUpdateProcessor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGyroSensorUpdateProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gyroSensorUpdateProcessor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcSingleSensorGameUpdateProcessor_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__anyType: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__setNoSensors_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcSingleSensorGameUpdateProcessor_m_jm__sendNotifications_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__anyType: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+

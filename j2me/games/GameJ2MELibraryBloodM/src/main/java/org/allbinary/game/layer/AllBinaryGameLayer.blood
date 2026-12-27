@@ -1,0 +1,419 @@
+// Generated Code Do Not Modify
+
+//@class JcAllBinaryGameLayer class
+//@sel Z_jinit__JcAllBinaryGameLayer_3
+//@sel Z_jm__set_1
+//@sel Z_jm__move_0
+//@sel Z_jm__getGameKeyEventList_0
+//@sel Z_jm__processInput_1
+//@sel Z_jm__processTick_1
+//@sel Z_jm__onEvent_1
+//@sel Z_jm__onViewPositionChangeEvent_0
+//@sel Z_jm__onChangeEvent_1
+//@sel Z_jm__paintFirst_1
+//@sel Z_jm__paintDebug_1
+//@sel Z_jm__setWidth_1
+//@sel Z_jm__setHeight_1
+//@fld Q_f__commonStrings
+//@fld Q_f__basicSetColorUtil
+//@fld Q_f__RED
+//@fld Q_f__paintable
+//@fld Q_f__gameKeyEventList
+fn jsd_JcAllBinaryGameLayer(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAllBinaryGameLayer] = jsv
+}
+fn jdesc_JcAllBinaryGameLayer(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAllBinaryGameLayer] {
+        return K_JcAllBinaryGameLayer
+    }
+    jr_desc_new(mut rt, K_JcAllBinaryGameLayer, "JcAllBinaryGameLayer", "org.allbinary.game.layer", "class", jhas_JcAllBinaryGameLayer, jdisp_JcAllBinaryGameLayer, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcAllBinaryLayer(mut rt)
+    jr_set_super(mut rt, K_JcAllBinaryGameLayer, jsup)
+    jr_add_interface_name(mut rt, K_JcAllBinaryGameLayer, "JcViewPositionEventListenerInterface")
+    jr_add_interface_name(mut rt, K_JcAllBinaryGameLayer, "JcOpenGLSurfaceChangedInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAllBinaryGameLayer, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryGameLayer, Q_f__basicSetColorUtil, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryGameLayer, Q_f__RED, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryGameLayer, Q_f__paintable, JNULL)
+    jr_add_slot(mut rt, K_JcAllBinaryGameLayer, Q_f__gameKeyEventList, JNULL)
+    jr_link(mut rt, K_JcAllBinaryGameLayer)
+    K_JcAllBinaryGameLayer
+}
+fn jss_JcAllBinaryGameLayer(mut rt: Rt) {
+    let _ = s_JcAllBinaryGameLayer_m_jclinit_0(mut rt)
+}
+fn jhas_JcAllBinaryGameLayer(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAllBinaryGameLayer_3 => true
+        Z_jm__set_1 => true
+        Z_jm__move_0 => true
+        Z_jm__getGameKeyEventList_0 => true
+        Z_jm__processInput_1 => true
+        Z_jm__processTick_1 => true
+        Z_jm__onEvent_1 => true
+        Z_jm__onViewPositionChangeEvent_0 => true
+        Z_jm__onChangeEvent_1 => true
+        Z_jm__paintFirst_1 => true
+        Z_jm__paintDebug_1 => true
+        Z_jm__setWidth_1 => true
+        Z_jm__setHeight_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcAllBinaryGameLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAllBinaryGameLayer_3 => i_JcAllBinaryGameLayer_m_jinit__JcAllBinaryGameLayer_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__set_1 => i_JcAllBinaryGameLayer_m_jm__set_1(mut rt, jthis, a[0])
+        Z_jm__move_0 => i_JcAllBinaryGameLayer_m_jm__move_0(mut rt, jthis)
+        Z_jm__getGameKeyEventList_0 => i_JcAllBinaryGameLayer_m_jm__getGameKeyEventList_0(mut rt, jthis)
+        Z_jm__processInput_1 => i_JcAllBinaryGameLayer_m_jm__processInput_1(mut rt, jthis, a[0])
+        Z_jm__processTick_1 => i_JcAllBinaryGameLayer_m_jm__processTick_1(mut rt, jthis, a[0])
+        Z_jm__onEvent_1 => i_JcAllBinaryGameLayer_m_jm__onEvent_1(mut rt, jthis, a[0])
+        Z_jm__onViewPositionChangeEvent_0 => i_JcAllBinaryGameLayer_m_jm__onViewPositionChangeEvent_0(mut rt, jthis)
+        Z_jm__onChangeEvent_1 => i_JcAllBinaryGameLayer_m_jm__onChangeEvent_1(mut rt, jthis, a[0])
+        Z_jm__paintFirst_1 => i_JcAllBinaryGameLayer_m_jm__paintFirst_1(mut rt, jthis, a[0])
+        Z_jm__paintDebug_1 => i_JcAllBinaryGameLayer_m_jm__paintDebug_1(mut rt, jthis, a[0])
+        Z_jm__setWidth_1 => i_JcAllBinaryGameLayer_m_jm__setWidth_1(mut rt, jthis, a[0])
+        Z_jm__setHeight_1 => i_JcAllBinaryGameLayer_m_jm__setHeight_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAllBinaryGameLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAllBinaryGameLayer] {
+        rt.ci[K_JcAllBinaryGameLayer] = true
+        jt1 = s_JcAllBinaryLayer_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcAllBinaryGameLayer_m_jm__createPaintable_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAllBinaryGameLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcSWTUtil(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_isSWT]
+    if jr_tb(mut rt, jt1) {
+        jt1 = s_JcSWTBlackPaintable_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcNullPaintable_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcAllBinaryGameLayer_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__name: JV = a1
+    let v_l__layerInfo: JV = a2
+    let v_l__viewPosition: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAllBinaryGameLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAllBinaryGameLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAllBinaryGameLayer, false)
+    jdz = i_JcAllBinaryGameLayer_m_jinit__JcAllBinaryGameLayer_3(mut rt, jt1, v_l__name, v_l__layerInfo, v_l__viewPosition)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jinit__JcAllBinaryGameLayer_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__name: JV = a1
+    let v_l__layerInfo: JV = a2
+    let v_l__viewPosition: JV = a3
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcAllBinaryLayer_m_jinit__JcAllBinaryLayer_3(mut rt, jthis, v_l__name, v_l__layerInfo, v_l__viewPosition)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicColorSetUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__basicSetColorUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__RED)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__RED, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAllBinaryGameLayer_m_jm__createPaintable_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__paintable, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__gameKeyEventList, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__set_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__gl: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NOT__IMPLEMENTED)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcException_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__move_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__getGameKeyEventList_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__gameKeyEventList)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__processInput_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryLayerManager: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NOT__IMPLEMENTED)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcException_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__processTick_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryLayerManager: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NOT__IMPLEMENTED)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcException_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__onEvent_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__eventObject: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcEventStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__PERFORMANCE__MESSAGE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcForcedLogUtil_m_jm__log_2(mut rt, jt2, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__onViewPositionChangeEvent_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__viewPositionEvent)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__onChangeEvent_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__onChangeEvent_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__layerManagerEvent: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__layerManagerEvent, JNULL) && !(jr_inst(mut rt, v_l__layerManagerEvent, "JcViewPositionEvent"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcAllBinaryLayer, Z_jm__onChangeEvent_1, [v_l__layerManagerEvent])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcGameLayerUtil_m_jm__isOnScreen_1(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__setVisible_1, [jB(true)])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_send(mut rt, jthis, Z_jm__setVisible_1, [jB(false)])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__paintFirst_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__paintable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paint_1, [v_l__graphics])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__paintDebug_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (v_l__viewPosition, v_l__viewX, v_l__viewY, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getViewPosition_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__viewPosition = jt1
+    jt1 = jr_send(mut rt, v_l__viewPosition, Z_jm__getX_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__viewX = jt1
+    jt1 = jr_send(mut rt, v_l__viewPosition, Z_jm__getY_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__viewY = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__basicSetColorUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__RED)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__setBasicColorP_2, [v_l__graphics, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__graphics, Z_jm__drawRect_4, [v_l__viewX, v_l__viewY, jt1, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__setWidth_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__width: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcAllBinaryLayer, Z_jm__setLayerWidth_1, [v_l__width])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_op_shr_i(mut rt, v_l__width, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setHalfWidth_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllBinaryGameLayer_m_jm__setHeight_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__height: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcAllBinaryLayer, Z_jm__setLayerHeight_1, [v_l__height])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_op_shr_i(mut rt, v_l__height, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setHalfHeight_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

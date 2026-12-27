@@ -1,0 +1,497 @@
+// Generated Code Do Not Modify
+
+//@class JcAllMotionRectangles class
+//@sel Z_jinit__JcAllMotionRectangles_1
+//@sel Z_jm__createMotionRectangles_1
+//@sel Z_jm__addPixelDeltaToExistingMotionRectangle_1
+//@sel Z_jm__addPixelDeltaToAMotionRectangle_1
+//@sel Z_jm__shouldPixelDeltaPartOfMotionRectangle_2
+//@sel Z_jm__isPixelDeltaLikelyPartOfMotionRectangle_2
+const X_JcAllMotionRectangles_f_NAME: u64 = 0
+fn jsd_JcAllMotionRectangles(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcAllMotionRectangles] = jsv
+}
+fn jdesc_JcAllMotionRectangles(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAllMotionRectangles] {
+        return K_JcAllMotionRectangles
+    }
+    jr_desc_new(mut rt, K_JcAllMotionRectangles, "JcAllMotionRectangles", "org.allbinary.media.image.comparison.motion", "class", jhas_JcAllMotionRectangles, jdisp_JcAllMotionRectangles, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcMotionRectangles(mut rt)
+    jr_set_super(mut rt, K_JcAllMotionRectangles, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcAllMotionRectangles)
+    K_JcAllMotionRectangles
+}
+fn jss_JcAllMotionRectangles(mut rt: Rt) {
+    let _ = s_JcAllMotionRectangles_m_jclinit_0(mut rt)
+}
+fn jhas_JcAllMotionRectangles(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAllMotionRectangles_1 => true
+        Z_jm__createMotionRectangles_1 => true
+        Z_jm__addPixelDeltaToExistingMotionRectangle_1 => true
+        Z_jm__addPixelDeltaToAMotionRectangle_1 => true
+        Z_jm__shouldPixelDeltaPartOfMotionRectangle_2 => true
+        Z_jm__isPixelDeltaLikelyPartOfMotionRectangle_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcAllMotionRectangles(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAllMotionRectangles_1 => i_JcAllMotionRectangles_m_jinit__JcAllMotionRectangles_1(mut rt, jthis, a[0])
+        Z_jm__createMotionRectangles_1 => i_JcAllMotionRectangles_m_jm__createMotionRectangles_1(mut rt, jthis, a[0])
+        Z_jm__addPixelDeltaToExistingMotionRectangle_1 => i_JcAllMotionRectangles_m_jm__addPixelDeltaToExistingMotionRectangle_1(mut rt, jthis, a[0])
+        Z_jm__addPixelDeltaToAMotionRectangle_1 => i_JcAllMotionRectangles_m_jm__addPixelDeltaToAMotionRectangle_1(mut rt, jthis, a[0])
+        Z_jm__shouldPixelDeltaPartOfMotionRectangle_2 => i_JcAllMotionRectangles_m_jm__shouldPixelDeltaPartOfMotionRectangle_2(mut rt, jthis, a[0], a[1])
+        Z_jm__isPixelDeltaLikelyPartOfMotionRectangle_2 => i_JcAllMotionRectangles_m_jm__isPixelDeltaLikelyPartOfMotionRectangle_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAllMotionRectangles_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAllMotionRectangles] {
+        rt.ci[K_JcAllMotionRectangles] = true
+        jt1 = s_JcMotionRectangles_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "allMotionRectangles_")
+        rt.sv[K_JcAllMotionRectangles][X_JcAllMotionRectangles_f_NAME] = jt1
+    }
+    JNULL
+}
+fn s_JcAllMotionRectangles_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__imageComparisonResult: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAllMotionRectangles_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAllMotionRectangles_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAllMotionRectangles, false)
+    jdz = i_JcAllMotionRectangles_m_jinit__JcAllMotionRectangles_1(mut rt, jt1, v_l__imageComparisonResult)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAllMotionRectangles_m_jinit__JcAllMotionRectangles_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__imageComparisonResult: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcAllMotionRectangles][X_JcAllMotionRectangles_f_NAME]
+    jt2 = i_JcMotionRectangles_m_jinit__JcMotionRectangles_2(mut rt, jthis, jt1, v_l__imageComparisonResult)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__createMotionRectangles_1, [v_l__imageComparisonResult])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAllMotionRectangles_m_jm__createMotionRectangles_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__imageComparisonInfo: JV = a1
+    let (v_l__vector, v_l__size, v_l__index, v_l__pixelDelta, jt1, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__imageComparisonInfo, Z_jm__getNonMatchingPixelVector_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__vector = jt1
+    jt1 = jr_send(mut rt, v_l__vector, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__vector, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__pixelDelta = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__addPixelDeltaToAMotionRectangle_1, [v_l__pixelDelta])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAllMotionRectangles_m_jm__addPixelDeltaToExistingMotionRectangle_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__pixelDelta: JV = a1
+    let (v_l__vector, v_l__size, v_l__index, v_l__motionRectangle, v_l__newWidth, v_l__newHeight, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getVector_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__vector = jt1
+    jt1 = jr_send(mut rt, v_l__vector, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__vector, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__motionRectangle = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__shouldPixelDeltaPartOfMotionRectangle_2, [v_l__motionRectangle, v_l__pixelDelta])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_tb(mut rt, jt1) {
+            jt1 = jr_send(mut rt, v_l__pixelDelta, Z_jm__getPoint_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getX_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jt3, Q_f__x)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_op_sub_i(mut rt, jt2, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__newWidth = jt5
+            jt1 = jr_send(mut rt, v_l__pixelDelta, Z_jm__getPoint_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getY_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jt3, Q_f__y)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_op_sub_i(mut rt, jt2, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__newHeight = jt5
+            jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__width)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, v_l__newWidth, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__width)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__newWidth = jt2
+            }
+            jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__height)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, v_l__newHeight, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__height)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__newHeight = jt2
+            }
+            jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__setSize_2, [v_l__newWidth, v_l__newHeight])
+            if rt.xp {
+                return JNULL
+            }
+            return jB(true)
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return jB(false)
+    JNULL
+}
+fn i_JcAllMotionRectangles_m_jm__addPixelDeltaToAMotionRectangle_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__pixelDelta: JV = a1
+    let (v_l__newRectangle, v_l__motionRectangle, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__addPixelDeltaToExistingMotionRectangle_1, [v_l__pixelDelta])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt1)) {
+        jt1 = jr_send(mut rt, v_l__pixelDelta, Z_jm__getPoint_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__pixelDelta, Z_jm__getPoint_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__getY_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = s_JcRectangle_m_jnew_4(mut rt, jt2, jt4, jI(1), jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__newRectangle = jt5
+        jt1 = s_JcMotionRectangle_m_jnew_1(mut rt, v_l__newRectangle)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__motionRectangle = jt1
+        jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getPixelDeltaVector_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__pixelDelta])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getVector_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__motionRectangle])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcAllMotionRectangles_m_jm__shouldPixelDeltaPartOfMotionRectangle_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__motionRectangle: JV = a1
+    let v_l__pixelDelta: JV = a2
+    let (v_l__isPixelLeftOfTheRectangle, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__isPixelLeftOfTheRectangle = jB(false)
+    jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__y)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__pixelDelta, Z_jm__getPoint_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getY_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_s(mut rt, "PixelAboveTheRectangle")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__x)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__pixelDelta, Z_jm__getPoint_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getX_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        v_l__isPixelLeftOfTheRectangle = jB(true)
+    }
+    if !(jr_tb(mut rt, v_l__isPixelLeftOfTheRectangle)) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__isPixelDeltaLikelyPartOfMotionRectangle_2, [v_l__motionRectangle, v_l__pixelDelta])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    return jB(false)
+    JNULL
+}
+fn i_JcAllMotionRectangles_m_jm__isPixelDeltaLikelyPartOfMotionRectangle_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__motionRectangle: JV = a1
+    let v_l__pixelDelta: JV = a2
+    let (v_l__maxX, v_l__maxY, v_l__horizontalDistance, v_l__verticalDistance, jt1, jt2, jt3, jt4, jt5, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__x)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__width)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_add_i(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__maxX = jt5
+    jt1 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__y)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__motionRectangle, Z_jm__getRectangle_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__height)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_add_i(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__maxY = jt5
+    jt1 = jr_send(mut rt, v_l__pixelDelta, Z_jm__getPoint_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getX_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, v_l__maxX)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__horizontalDistance = jt3
+    jt1 = jr_send(mut rt, v_l__pixelDelta, Z_jm__getPoint_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getY_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt2, v_l__maxY)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__verticalDistance = jt3
+    jt1 = jr_getf(mut rt, jthis, Q_f__MAX__PIXEL__DISTANCE__THRESHOLD)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, v_l__horizontalDistance, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if jb3 {
+        jt2 = jr_getf(mut rt, jthis, Q_f__MAX__PIXEL__DISTANCE__THRESHOLD)
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_lt(mut rt, v_l__verticalDistance, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    if jb3 {
+        return jB(true)
+    }
+    return jB(false)
+    JNULL
+}
+

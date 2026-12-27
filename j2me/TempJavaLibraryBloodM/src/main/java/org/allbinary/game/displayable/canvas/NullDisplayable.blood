@@ -1,0 +1,108 @@
+// Generated Code Do Not Modify
+
+//@class JcNullDisplayable class
+//@sel Z_jinit__JcNullDisplayable_0
+//@sel Z_jm__paint_1
+const X_JcNullDisplayable_f_SINGLETON: u64 = 0
+fn jsd_JcNullDisplayable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcNullDisplayable] = jsv
+}
+fn jdesc_JcNullDisplayable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcNullDisplayable] {
+        return K_JcNullDisplayable
+    }
+    jr_desc_new(mut rt, K_JcNullDisplayable, "JcNullDisplayable", "org.allbinary.game.displayable.canvas", "class", jhas_JcNullDisplayable, jdisp_JcNullDisplayable, jnewi_JcNullDisplayable)
+    let jsup: u64 = jdesc_JcCanvas(mut rt)
+    jr_set_super(mut rt, K_JcNullDisplayable, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcNullDisplayable)
+    K_JcNullDisplayable
+}
+fn jss_JcNullDisplayable(mut rt: Rt) {
+    let _ = s_JcNullDisplayable_m_jclinit_0(mut rt)
+}
+fn jnewi_JcNullDisplayable(mut rt: Rt) -> JV {
+    s_JcNullDisplayable_m_jnew_0(mut rt)
+}
+fn jhas_JcNullDisplayable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcNullDisplayable_0 => true
+        Z_jm__paint_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcNullDisplayable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcNullDisplayable_0 => i_JcNullDisplayable_m_jinit__JcNullDisplayable_0(mut rt, jthis)
+        Z_jm__paint_1 => i_JcNullDisplayable_m_jm__paint_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcNullDisplayable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcNullDisplayable] {
+        rt.ci[K_JcNullDisplayable] = true
+        jt1 = s_JcCanvas_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcNullDisplayable_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcNullDisplayable][X_JcNullDisplayable_f_SINGLETON] = jt1
+    }
+    JNULL
+}
+fn s_JcNullDisplayable_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNullDisplayable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNullDisplayable][X_JcNullDisplayable_f_SINGLETON]
+    return jt1
+    JNULL
+}
+fn s_JcNullDisplayable_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNullDisplayable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcNullDisplayable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcNullDisplayable, false)
+    jdz = i_JcNullDisplayable_m_jinit__JcNullDisplayable_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNullDisplayable_m_jinit__JcNullDisplayable_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcCanvas_m_jinit__JcCanvas_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcNullDisplayable_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__graphics, JNULL) && !(jr_inst(mut rt, v_l__graphics, "JcGraphics"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCanvas, Z_jm__paint_1, [v_l__graphics])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    JNULL
+}
+

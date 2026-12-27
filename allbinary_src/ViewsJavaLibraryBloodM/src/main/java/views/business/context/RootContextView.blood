@@ -1,0 +1,474 @@
+// Generated Code Do Not Modify
+
+//@class JcRootContextView class
+//@sel Z_jinit__JcRootContextView_1
+//@sel Z_jm__view_0
+//@sel Z_jm__getName_0
+//@fld Q_f__logUtil__RootContextView
+fn jsd_JcRootContextView(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcRootContextView] = jsv
+}
+fn jdesc_JcRootContextView(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcRootContextView] {
+        return K_JcRootContextView
+    }
+    jr_desc_new(mut rt, K_JcRootContextView, "JcRootContextView", "views.business.context", "class", jhas_JcRootContextView, jdisp_JcRootContextView, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcHttpStoreComponentView(mut rt)
+    jr_set_super(mut rt, K_JcRootContextView, jsup)
+    jr_add_interface_name(mut rt, K_JcRootContextView, "JcTransformTemplateInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcRootContextView, Q_f__logUtil__RootContextView, JNULL)
+    jr_link(mut rt, K_JcRootContextView)
+    K_JcRootContextView
+}
+fn jss_JcRootContextView(mut rt: Rt) {
+    let _ = s_JcRootContextView_m_jclinit_0(mut rt)
+}
+fn jhas_JcRootContextView(s: i64) -> bool {
+    match s {
+        Z_jinit__JcRootContextView_1 => true
+        Z_jm__view_0 => true
+        Z_jm__getName_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcRootContextView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcRootContextView_1 => i_JcRootContextView_m_jinit__JcRootContextView_1(mut rt, jthis, a[0])
+        Z_jm__view_0 => i_JcRootContextView_m_jm__view_0(mut rt, jthis)
+        Z_jm__getName_0 => i_JcRootContextView_m_jm__getName_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcRootContextView_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcRootContextView] {
+        rt.ci[K_JcRootContextView] = true
+        jt1 = s_JcHttpStoreComponentView_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcRootContextView_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__transformInfoInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcRootContextView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcRootContextView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcRootContextView, false)
+    jdz = i_JcRootContextView_m_jinit__JcRootContextView_1(mut rt, jt1, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRootContextView_m_jinit__JcRootContextView_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__transformInfoInterface: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcHttpStoreComponentView_m_jinit__JcHttpStoreComponentView_1(mut rt, jthis, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__RootContextView, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__RootContextView)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "View Name: ")
+        jt3 = jr_str(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__transformInfoInterface, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt3, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_s(mut rt, "RootContextView()")
+        jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcRootContextView_m_jm__view_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__viewName, v_l__componentInterface, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__RootContextView)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "View Name: ")
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jthis, Z_jm__getTransformInfoInterface_0, [])
+            if rt.xp {
+                break
+            }
+            jt5 = jr_send(mut rt, jt4, Z_jm__getName_0, [])
+            if rt.xp {
+                break
+            }
+            jt6 = jr_str(mut rt, jt5)
+            if rt.xp {
+                break
+            }
+            jt7 = jr_cat(mut rt, jt3, jt6)
+            if rt.xp {
+                break
+            }
+            jt8 = jr_s(mut rt, "view()")
+            jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__viewName = jt1
+        jt1 = s_JcTransformFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__abeClientInformation)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jthis, Z_jm__getTransformInfoInterface_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_3, [jt2, v_l__viewName, jt3])
+        if rt.xp {
+            break
+        }
+        v_l__componentInterface = jt4
+        jt1 = jr_send(mut rt, v_l__componentInterface, Z_jm__view_0, [])
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__TAGHELPERERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__RootContextView)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "view()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRootContextView_m_jm__getName_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__objectConfig, v_l__componentsVector, v_l__transformInfoInterface, v_l__viewName, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getTransformInfoInterface_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__getTransformInfoInterface_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getObjectConfigInterface_0, [])
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__toXmlDoc_0, [])
+        if rt.xp {
+            break
+        }
+        jt5 = s_JcNoTemplateTransformInfoObjectConfig_m_jnew_2(mut rt, jt1, jt4)
+        if rt.xp {
+            break
+        }
+        v_l__objectConfig = jt5
+        jt1 = jr_send(mut rt, v_l__objectConfig, Z_jm__getTransforms_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__componentsVector = jt1
+        jt1 = jr_send(mut rt, v_l__componentsVector, Z_jm__size_0, [])
+        if rt.xp {
+            break
+        }
+        if jr_jeq(mut rt, jt1, jI(0)) {
+            jt1 = jr_s(mut rt, "Template View Not Set - No Components")
+            jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            jr_throw(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__componentsVector, Z_jm__size_0, [])
+        if rt.xp {
+            break
+        }
+        jb1 = jr_gt(mut rt, jt1, jI(1))
+        if rt.xp {
+            break
+        }
+        if jb1 {
+            jt1 = jr_s(mut rt, "To Many Root Template Views: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, v_l__componentsVector, Z_jm__size_0, [])
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, jt3)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt2, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = s_JcException_m_jnew_1(mut rt, jt5)
+            if rt.xp {
+                break
+            }
+            jr_throw(mut rt, jt6)
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__componentsVector, Z_jm__get_1, [jI(0)])
+        if rt.xp {
+            break
+        }
+        v_l__transformInfoInterface = jt1
+        jt1 = jr_send(mut rt, v_l__transformInfoInterface, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__viewName = jt1
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__VIEW)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__RootContextView)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_s(mut rt, "Root Template With View Name: ")
+            jt3 = jr_str(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_str(mut rt, v_l__viewName)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_cat(mut rt, jt3, jt4)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_s(mut rt, "getName()")
+            jt7 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt6])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = s_JcStringValidationUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__isEmpty_1, [v_l__viewName])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt2) {
+            jt1 = jr_s(mut rt, "Template View Not Set - No View Name")
+            jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            jr_throw(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+        }
+        return v_l__viewName
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__VIEWERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__RootContextView)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "getName()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

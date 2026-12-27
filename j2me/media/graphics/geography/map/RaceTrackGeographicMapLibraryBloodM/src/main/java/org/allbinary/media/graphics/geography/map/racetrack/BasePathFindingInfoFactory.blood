@@ -1,0 +1,597 @@
+// Generated Code Do Not Modify
+
+//@class JcBasePathFindingInfoFactory class
+//@sel Z_jinit__JcBasePathFindingInfoFactory_0
+//@sel Z_jm__init_3
+//@sel Z_jm__addStartPathFindingNode_2
+//@sel Z_jm__addEndPathFindingNode_2
+//@sel Z_jm__getInstancePathFindingInfo_2
+//@fld Q_f__logUtil
+fn jsd_JcBasePathFindingInfoFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBasePathFindingInfoFactory] = jsv
+}
+fn jdesc_JcBasePathFindingInfoFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasePathFindingInfoFactory] {
+        return K_JcBasePathFindingInfoFactory
+    }
+    jr_desc_new(mut rt, K_JcBasePathFindingInfoFactory, "JcBasePathFindingInfoFactory", "org.allbinary.media.graphics.geography.map.racetrack", "class", jhas_JcBasePathFindingInfoFactory, jdisp_JcBasePathFindingInfoFactory, jnewi_JcBasePathFindingInfoFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasePathFindingInfoFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasePathFindingInfoFactory, Q_f__logUtil, JNULL)
+    jr_link(mut rt, K_JcBasePathFindingInfoFactory)
+    K_JcBasePathFindingInfoFactory
+}
+fn jss_JcBasePathFindingInfoFactory(mut rt: Rt) {
+    let _ = s_JcBasePathFindingInfoFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBasePathFindingInfoFactory(mut rt: Rt) -> JV {
+    s_JcBasePathFindingInfoFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcBasePathFindingInfoFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasePathFindingInfoFactory_0 => true
+        Z_jm__init_3 => true
+        Z_jm__addStartPathFindingNode_2 => true
+        Z_jm__addEndPathFindingNode_2 => true
+        Z_jm__getInstancePathFindingInfo_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasePathFindingInfoFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasePathFindingInfoFactory_0 => i_JcBasePathFindingInfoFactory_m_jinit__JcBasePathFindingInfoFactory_0(mut rt, jthis)
+        Z_jm__init_3 => i_JcBasePathFindingInfoFactory_m_jm__init_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__addStartPathFindingNode_2 => i_JcBasePathFindingInfoFactory_m_jm__addStartPathFindingNode_2(mut rt, jthis, a[0], a[1])
+        Z_jm__addEndPathFindingNode_2 => i_JcBasePathFindingInfoFactory_m_jm__addEndPathFindingNode_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getInstancePathFindingInfo_2 => i_JcBasePathFindingInfoFactory_m_jm__getInstancePathFindingInfo_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasePathFindingInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcBasePathFindingInfoFactory] {
+        rt.ci[K_JcBasePathFindingInfoFactory] = true
+    }
+    JNULL
+}
+fn s_JcBasePathFindingInfoFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasePathFindingInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasePathFindingInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasePathFindingInfoFactory, false)
+    jdz = i_JcBasePathFindingInfoFactory_m_jinit__JcBasePathFindingInfoFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasePathFindingInfoFactory_m_jinit__JcBasePathFindingInfoFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasePathFindingInfoFactory_m_jm__init_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__geographicMapInterface: JV = a1
+    let v_l__pathFindingInfo: JV = a2
+    let v_l__mapArray: JV = a3
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__geographicMapInterface, Z_jm__getGeographicMapCellPositionFactory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jr_set_outer(mut rt, jthis)
+    jt2 = s_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jnew_4(mut rt, jthis, v_l__geographicMapInterface, v_l__pathFindingInfo, v_l__mapArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__visit_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasePathFindingInfoFactory_m_jm__addStartPathFindingNode_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__pathFindingInfo: JV = a1
+    let v_l__startGeographicMapCellPosition: JV = a2
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcPathFindingNode_m_jnew_2(mut rt, jt2, v_l__startGeographicMapCellPosition)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__pathFindingInfo, Z_jm__addStartPathFindingNode_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasePathFindingInfoFactory_m_jm__addEndPathFindingNode_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__pathFindingInfo: JV = a1
+    let v_l__endGeographicMapCellPosition: JV = a2
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcPathFindingNode_m_jnew_2(mut rt, jt2, v_l__endGeographicMapCellPosition)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__pathFindingInfo, Z_jm__addEndPathFindingNode_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasePathFindingInfoFactory_m_jm__getInstancePathFindingInfo_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__geographicMapInterface: JV = a1
+    let v_l__graphArray: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRuntimeException_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+
+//@class JcBasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor class
+//@sel Z_jinit__JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_4
+//@sel Z_jm__visit_2
+//@fld Q_f__startLineId
+//@fld Q_f__finishLineId
+//@fld Q_f__pathFindingInfoFactory
+//@fld Q_f__geographicMapInterface
+//@fld Q_f__pathFindingInfo
+//@fld Q_f__mapArray
+fn jsd_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor] = jsv
+}
+fn jdesc_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor] {
+        return K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor
+    }
+    jr_desc_new(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, "JcBasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor", "org.allbinary.media.graphics.geography.map.racetrack", "class", jhas_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, jdisp_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, jsup)
+    jr_add_interface_name(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, "JcGeographicMapCellPositionFactoryInitVisitorInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, Q_f__startLineId, jI(0))
+    jr_add_slot(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, Q_f__finishLineId, jI(0))
+    jr_add_slot(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, Q_f__pathFindingInfoFactory, JNULL)
+    jr_add_slot(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, Q_f__geographicMapInterface, JNULL)
+    jr_add_slot(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, Q_f__pathFindingInfo, JNULL)
+    jr_add_slot(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, Q_f__mapArray, JNULL)
+    jr_link(mut rt, K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor)
+    K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor
+}
+fn jss_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor(mut rt: Rt) {
+    let _ = s_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_4 => true
+        Z_jm__visit_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_4 => i_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jinit__JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__visit_2 => i_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jm__visit_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor] {
+        rt.ci[K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor] = true
+    }
+    JNULL
+}
+fn s_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jnew_4(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__pathFindingInfoFactory: JV = a1
+    let v_l__geographicMapInterface: JV = a2
+    let v_l__pathFindingInfo: JV = a3
+    let v_l__mapArray: JV = a4
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor, true)
+    jdz = i_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jinit__JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(mut rt, jt1, v_l__pathFindingInfoFactory, v_l__geographicMapInterface, v_l__pathFindingInfo, v_l__mapArray)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jinit__JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__pathFindingInfoFactory: JV = a1
+    let v_l__geographicMapInterface: JV = a2
+    let v_l__pathFindingInfo: JV = a3
+    let v_l__mapArray: JV = a4
+    let (v_l__raceTrackGeographicMapCellTypeFactory, jt1, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pathFindingInfoFactory, v_l__pathFindingInfoFactory)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__geographicMapInterface, v_l__geographicMapInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__pathFindingInfo, v_l__pathFindingInfo)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__mapArray, v_l__mapArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__geographicMapInterface, Z_jm__getGeographicMapCellTypeFactory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__raceTrackGeographicMapCellTypeFactory = jt1
+    jt1 = jr_send(mut rt, v_l__raceTrackGeographicMapCellTypeFactory, Z_jm__getStartType_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__startLineId, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__raceTrackGeographicMapCellTypeFactory, Z_jm__getEndType_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__finishLineId, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jm__visit_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__tiledLayer: JV = a1
+    let v_l__cellPosition: JV = a2
+    let (v_l__row, v_l__column, v_l__cellTypeId, v_l__geographicCellType, v_l__raceTrackGeographicMapCellTypeFactory, v_l__geographicMapCellTypeFactory, v_l__e, v_l__commonSeps, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = jr_send(mut rt, v_l__cellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__row = jt1
+    jt1 = jr_send(mut rt, v_l__cellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__column = jt1
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__mapArray)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__row)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_aget(mut rt, jt2, v_l__column)
+        if rt.xp {
+            break
+        }
+        v_l__cellTypeId = jt3
+        jt1 = jr_getf(mut rt, jthis, Q_f__geographicMapInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getCellTypeFromMapCellTypeInt_1, [v_l__cellTypeId])
+        if rt.xp {
+            break
+        }
+        v_l__geographicCellType = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__startLineId)
+        if rt.xp {
+            break
+        }
+        if jr_jeq(mut rt, v_l__geographicCellType, jt1) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingInfoFactory)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__pathFindingInfo)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_send(mut rt, jt1, Z_jm__addStartPathFindingNode_2, [jt2, v_l__cellPosition])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__finishLineId)
+        if rt.xp {
+            break
+        }
+        if jr_jeq(mut rt, v_l__geographicCellType, jt1) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__startLineId)
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, v_l__geographicCellType, jt1) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingInfoFactory)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__pathFindingInfo)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jthis, Q_f__geographicMapInterface)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_send(mut rt, jt3, Z_jm__getGeographicMapCellPositionFactoryInterface_0, [])
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_getf(mut rt, jthis, Q_f__geographicMapInterface)
+                if rt.xp {
+                    break
+                }
+                jt6 = jr_send(mut rt, v_l__cellPosition, Z_jm__getColumn_0, [])
+                if rt.xp {
+                    break
+                }
+                jt7 = jr_send(mut rt, v_l__cellPosition, Z_jm__getRow_0, [])
+                if rt.xp {
+                    break
+                }
+                jt8 = jr_send(mut rt, v_l__tiledLayer, Z_jm__getColumns_0, [])
+                if rt.xp {
+                    break
+                }
+                jt9 = jr_send(mut rt, v_l__tiledLayer, Z_jm__getRows_0, [])
+                if rt.xp {
+                    break
+                }
+                jt10 = jr_send(mut rt, v_l__tiledLayer, Z_jm__getCellWidth_0, [])
+                if rt.xp {
+                    break
+                }
+                jt11 = jr_send(mut rt, v_l__tiledLayer, Z_jm__getCellHeight_0, [])
+                if rt.xp {
+                    break
+                }
+                jt12 = jr_send(mut rt, jt4, Z_jm__getInstance_7, [jt5, jt6, jt7, jt8, jt9, jt10, jt11])
+                if rt.xp {
+                    break
+                }
+                jt13 = jr_send(mut rt, jt1, Z_jm__addEndPathFindingNode_2, [jt2, jt12])
+                if rt.xp {
+                    break
+                }
+            } else {
+                jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingInfoFactory)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__pathFindingInfo)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, jt1, Z_jm__addEndPathFindingNode_2, [jt2, v_l__cellPosition])
+                if rt.xp {
+                    break
+                }
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__geographicMapInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getGeographicMapCellTypeFactory_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__raceTrackGeographicMapCellTypeFactory = jt2
+        jt1 = s_JcGeographicMapCellTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__geographicMapCellTypeFactory = jt1
+        jt1 = jr_send(mut rt, v_l__geographicMapCellTypeFactory, Z_jm__get_1, [v_l__geographicCellType])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__raceTrackGeographicMapCellTypeFactory, Z_jm__isPath_1, [jt1])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt2) {
+            jt1 = s_JcRaceTrackRoadsGeographicMapCellHistoryFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__track_1, [v_l__cellPosition])
+            if rt.xp {
+                break
+            }
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonSeps = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pathFindingInfoFactory)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcStringMaker_m_jnew_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, v_l__commonSeps, Q_f__BRACKET__OPEN)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt3, Z_jm__append_1, [jt4])
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_send(mut rt, jt5, Z_jm__appendint_1, [v_l__row])
+            if rt.xp {
+                return JNULL
+            }
+            jt7 = jr_getf(mut rt, v_l__commonSeps, Q_f__BRACKET__CLOSE)
+            if rt.xp {
+                return JNULL
+            }
+            jt8 = jr_send(mut rt, jt6, Z_jm__append_1, [jt7])
+            if rt.xp {
+                return JNULL
+            }
+            jt9 = jr_getf(mut rt, v_l__commonSeps, Q_f__BRACKET__OPEN)
+            if rt.xp {
+                return JNULL
+            }
+            jt10 = jr_send(mut rt, jt8, Z_jm__append_1, [jt9])
+            if rt.xp {
+                return JNULL
+            }
+            jt11 = jr_send(mut rt, jt10, Z_jm__appendint_1, [v_l__column])
+            if rt.xp {
+                return JNULL
+            }
+            jt12 = jr_s(mut rt, "] in [")
+            jt13 = jr_send(mut rt, jt11, Z_jm__append_1, [jt12])
+            if rt.xp {
+                return JNULL
+            }
+            jt14 = jr_getf(mut rt, jthis, Q_f__mapArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt15 = jr_alen(mut rt, jt14)
+            if rt.xp {
+                return JNULL
+            }
+            jt16 = jr_send(mut rt, jt13, Z_jm__appendint_1, [jt15])
+            if rt.xp {
+                return JNULL
+            }
+            jt17 = jr_getf(mut rt, v_l__commonSeps, Q_f__BRACKET__CLOSE)
+            if rt.xp {
+                return JNULL
+            }
+            jt18 = jr_send(mut rt, jt16, Z_jm__append_1, [jt17])
+            if rt.xp {
+                return JNULL
+            }
+            jt19 = jr_getf(mut rt, v_l__commonSeps, Q_f__BRACKET__OPEN)
+            if rt.xp {
+                return JNULL
+            }
+            jt20 = jr_send(mut rt, jt18, Z_jm__append_1, [jt19])
+            if rt.xp {
+                return JNULL
+            }
+            jt21 = jr_getf(mut rt, jthis, Q_f__mapArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt22 = jr_aget(mut rt, jt21, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jt23 = jr_alen(mut rt, jt22)
+            if rt.xp {
+                return JNULL
+            }
+            jt24 = jr_send(mut rt, jt20, Z_jm__appendint_1, [jt23])
+            if rt.xp {
+                return JNULL
+            }
+            jt25 = jr_getf(mut rt, v_l__commonSeps, Q_f__BRACKET__CLOSE)
+            if rt.xp {
+                return JNULL
+            }
+            jt26 = jr_send(mut rt, jt24, Z_jm__append_1, [jt25])
+            if rt.xp {
+                return JNULL
+            }
+            jt27 = jr_send(mut rt, jt26, Z_jm__toString_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt28 = jr_s(mut rt, "visit")
+            jt29 = jr_send(mut rt, jt2, Z_jm__put_4, [jt27, jthis, jt28, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

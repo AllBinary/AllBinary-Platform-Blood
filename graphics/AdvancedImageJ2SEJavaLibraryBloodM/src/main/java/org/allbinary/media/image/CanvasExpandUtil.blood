@@ -1,0 +1,205 @@
+// Generated Code Do Not Modify
+
+//@class JcCanvasExpandUtil class
+//@sel Z_jinit__JcCanvasExpandUtil_0
+//@sel Z_jm__process_4
+//@fld Q_f__logUtil
+//@fld Q_f__stringUtil
+const X_JcCanvasExpandUtil_f_instance: u64 = 0
+fn jsd_JcCanvasExpandUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcCanvasExpandUtil] = jsv
+}
+fn jdesc_JcCanvasExpandUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCanvasExpandUtil] {
+        return K_JcCanvasExpandUtil
+    }
+    jr_desc_new(mut rt, K_JcCanvasExpandUtil, "JcCanvasExpandUtil", "org.allbinary.media.image", "class", jhas_JcCanvasExpandUtil, jdisp_JcCanvasExpandUtil, jnewi_JcCanvasExpandUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcCanvasExpandUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCanvasExpandUtil, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcCanvasExpandUtil, Q_f__stringUtil, JNULL)
+    jr_link(mut rt, K_JcCanvasExpandUtil)
+    K_JcCanvasExpandUtil
+}
+fn jss_JcCanvasExpandUtil(mut rt: Rt) {
+    let _ = s_JcCanvasExpandUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcCanvasExpandUtil(mut rt: Rt) -> JV {
+    s_JcCanvasExpandUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcCanvasExpandUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCanvasExpandUtil_0 => true
+        Z_jm__process_4 => true
+        _ => false
+    }
+}
+fn jdisp_JcCanvasExpandUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCanvasExpandUtil_0 => i_JcCanvasExpandUtil_m_jinit__JcCanvasExpandUtil_0(mut rt, jthis)
+        Z_jm__process_4 => i_JcCanvasExpandUtil_m_jm__process_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCanvasExpandUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCanvasExpandUtil] {
+        rt.ci[K_JcCanvasExpandUtil] = true
+        jt1 = s_JcCanvasExpandUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcCanvasExpandUtil][X_JcCanvasExpandUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcCanvasExpandUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCanvasExpandUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCanvasExpandUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCanvasExpandUtil, false)
+    jdz = i_JcCanvasExpandUtil_m_jinit__JcCanvasExpandUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCanvasExpandUtil_m_jinit__JcCanvasExpandUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__stringUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcCanvasExpandUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCanvasExpandUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcCanvasExpandUtil][X_JcCanvasExpandUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcCanvasExpandUtil_m_jm__process_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__imageProcessorInput: JV = a1
+    let v_l__increaseX: JV = a2
+    let v_l__increaseY: JV = a3
+    let v_l__visitor: JV = a4
+    let (v_l__imageUtil, v_l__bufferedImageArray, v_l__subBufferedImageArray, v_l__size, v_l__bufferedImage, v_l__index, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcImageUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__imageUtil = jt1
+    jt1 = jr_send(mut rt, v_l__imageProcessorInput, Z_jm__getBufferedImageArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__bufferedImageArray = jt1
+    jt1 = jr_alen(mut rt, v_l__bufferedImageArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__subBufferedImageArray = jt2
+    jt1 = jr_alen(mut rt, v_l__bufferedImageArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__bufferedImage = JNULL
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__bufferedImageArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__bufferedImage = jt1
+        jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, jt1, v_l__increaseX)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_add_i(mut rt, jt3, v_l__increaseY)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, v_l__imageUtil, Z_jm__createBufferedImage_4, [v_l__bufferedImage, jt2, jt4, jB(false)])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__subBufferedImageArray, v_l__index, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_aget(mut rt, v_l__subBufferedImageArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__visitor, Z_jm__visit_3, [jt1, jt3, v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

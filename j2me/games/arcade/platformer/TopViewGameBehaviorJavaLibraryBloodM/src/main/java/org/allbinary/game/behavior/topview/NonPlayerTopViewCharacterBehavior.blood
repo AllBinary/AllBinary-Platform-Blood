@@ -1,0 +1,281 @@
+// Generated Code Do Not Modify
+
+//@class JcNonPlayerTopViewCharacterBehavior class
+//@sel Z_jinit__JcNonPlayerTopViewCharacterBehavior_0
+//@sel Z_jm__terrainEvent_7
+//@sel Z_jm__terrainMove_4
+//@fld Q_f__geographicMapBehavior
+//@fld Q_f__CLIFF
+fn jsd_JcNonPlayerTopViewCharacterBehavior(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcNonPlayerTopViewCharacterBehavior] = jsv
+}
+fn jdesc_JcNonPlayerTopViewCharacterBehavior(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcNonPlayerTopViewCharacterBehavior] {
+        return K_JcNonPlayerTopViewCharacterBehavior
+    }
+    jr_desc_new(mut rt, K_JcNonPlayerTopViewCharacterBehavior, "JcNonPlayerTopViewCharacterBehavior", "org.allbinary.game.behavior.topview", "class", jhas_JcNonPlayerTopViewCharacterBehavior, jdisp_JcNonPlayerTopViewCharacterBehavior, jnewi_JcNonPlayerTopViewCharacterBehavior)
+    let jsup: u64 = jdesc_JcTopViewCharacterBehavior(mut rt)
+    jr_set_super(mut rt, K_JcNonPlayerTopViewCharacterBehavior, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcNonPlayerTopViewCharacterBehavior, Q_f__geographicMapBehavior, JNULL)
+    jr_add_slot(mut rt, K_JcNonPlayerTopViewCharacterBehavior, Q_f__CLIFF, JNULL)
+    jr_link(mut rt, K_JcNonPlayerTopViewCharacterBehavior)
+    K_JcNonPlayerTopViewCharacterBehavior
+}
+fn jss_JcNonPlayerTopViewCharacterBehavior(mut rt: Rt) {
+    let _ = s_JcNonPlayerTopViewCharacterBehavior_m_jclinit_0(mut rt)
+}
+fn jnewi_JcNonPlayerTopViewCharacterBehavior(mut rt: Rt) -> JV {
+    s_JcNonPlayerTopViewCharacterBehavior_m_jnew_0(mut rt)
+}
+fn jhas_JcNonPlayerTopViewCharacterBehavior(s: i64) -> bool {
+    match s {
+        Z_jinit__JcNonPlayerTopViewCharacterBehavior_0 => true
+        Z_jm__terrainEvent_7 => true
+        Z_jm__terrainMove_4 => true
+        _ => false
+    }
+}
+fn jdisp_JcNonPlayerTopViewCharacterBehavior(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcNonPlayerTopViewCharacterBehavior_0 => i_JcNonPlayerTopViewCharacterBehavior_m_jinit__JcNonPlayerTopViewCharacterBehavior_0(mut rt, jthis)
+        Z_jm__terrainEvent_7 => i_JcNonPlayerTopViewCharacterBehavior_m_jm__terrainEvent_7(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5], a[6])
+        Z_jm__terrainMove_4 => i_JcNonPlayerTopViewCharacterBehavior_m_jm__terrainMove_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcNonPlayerTopViewCharacterBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcNonPlayerTopViewCharacterBehavior] {
+        rt.ci[K_JcNonPlayerTopViewCharacterBehavior] = true
+        jt1 = s_JcTopViewCharacterBehavior_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcNonPlayerTopViewCharacterBehavior_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcNonPlayerTopViewCharacterBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcNonPlayerTopViewCharacterBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcNonPlayerTopViewCharacterBehavior, false)
+    jdz = i_JcNonPlayerTopViewCharacterBehavior_m_jinit__JcNonPlayerTopViewCharacterBehavior_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcNonPlayerTopViewCharacterBehavior_m_jinit__JcNonPlayerTopViewCharacterBehavior_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcTopViewCharacterBehavior_m_jinit__JcTopViewCharacterBehavior_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcMultiGeographicMapBehavior_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__geographicMapBehavior, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAngleFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DOWN)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcBasicTerrainInfo_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__CLIFF, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcNonPlayerTopViewCharacterBehavior_m_jm__terrainEvent_7(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV, a7: JV) -> JV {
+    let v_l__layer: JV = a1
+    let v_l__direction: JV = a2
+    let v_l__x: JV = a3
+    let v_l__y: JV = a4
+    let v_l__geographicMapInterfaceArray: JV = a5
+    let v_l__geographicMapCellTypeArray: JV = a6
+    let v_l__geographicMapCellPosition: JV = a7
+    let (v_l__maxColumns, v_l__nextTerrainGeographicMapCellPosition, v_l__geographicMapCellPositionFactory, v_l__hasSolidBlock, v_l__terrainEvent, jt1, jt2, jt3, jt4, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
+    jt1 = jr_aget(mut rt, v_l__geographicMapInterfaceArray, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAllBinaryTiledLayer_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getColumns_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__maxColumns = jt3
+    jt1 = jr_send(mut rt, v_l__geographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if jb3 {
+        jt2 = jr_send(mut rt, v_l__geographicMapCellPosition, Z_jm__getColumn_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_lt(mut rt, jt2, v_l__maxColumns)
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    if jb3 {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
+        v_l__nextTerrainGeographicMapCellPosition = jt1
+        jt1 = jr_aget(mut rt, v_l__geographicMapInterfaceArray, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getGeographicMapCellPositionFactory_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__geographicMapCellPositionFactory = jt2
+        jt1 = s_JcDirectionFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__LEFT)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__direction, jt2) {
+            jt1 = jr_send(mut rt, v_l__geographicMapCellPosition, Z_jm__getColumn_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_sub_i(mut rt, jt1, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__geographicMapCellPosition, Z_jm__getRow_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, v_l__geographicMapCellPositionFactory, Z_jm__getAt_2, [jt2, jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__nextTerrainGeographicMapCellPosition = jt4
+        } else {
+            jt1 = s_JcDirectionFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__RIGHT)
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, v_l__direction, jt2) {
+                jt1 = jr_send(mut rt, v_l__geographicMapCellPosition, Z_jm__getColumn_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_op_add_i(mut rt, jt1, jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_send(mut rt, v_l__geographicMapCellPosition, Z_jm__getRow_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, v_l__geographicMapCellPositionFactory, Z_jm__getAt_2, [jt2, jt3])
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__nextTerrainGeographicMapCellPosition = jt4
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__geographicMapBehavior)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getCellTypeAt_3, [v_l__geographicMapInterfaceArray, v_l__geographicMapCellTypeArray, v_l__nextTerrainGeographicMapCellPosition])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__hasSolidBlock_2, [v_l__geographicMapInterfaceArray, v_l__geographicMapCellTypeArray])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__hasSolidBlock = jt1
+        if !(jr_tb(mut rt, v_l__hasSolidBlock)) {
+            jt1 = s_JcTerrainEventCircularStaticPool_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__CLIFF)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jt1, Z_jm__getNext_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__terrainEvent = jt3
+            jt1 = s_JcTerrainEventHandler_m_jm__getInstance_1(mut rt, v_l__layer)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__fireEvent_1, [v_l__terrainEvent])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcNonPlayerTopViewCharacterBehavior_m_jm__terrainMove_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__layer: JV = a1
+    let v_l__geographicMapInterfaceArray: JV = a2
+    let v_l__x: JV = a3
+    let v_l__y: JV = a4
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__layer, JNULL) && !(jr_inst(mut rt, v_l__layer, "JcAllBinaryLayer"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcTopViewCharacterBehavior, Z_jm__terrainMove_4, [v_l__layer, v_l__geographicMapInterfaceArray, v_l__x, v_l__y])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_send(mut rt, v_l__layer, Z_jm__moveDXY_2, [v_l__x, v_l__y])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

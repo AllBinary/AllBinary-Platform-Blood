@@ -1,0 +1,577 @@
+// Generated Code Do Not Modify
+
+//@class JcWeaponProperties class
+//@sel Z_jinit__JcWeaponProperties_5
+//@sel Z_jm__setReloadTime_1
+//@sel Z_jm__getReloadTime_0
+//@sel Z_jm__setTargetingTime_1
+//@sel Z_jm__getTargetingTime_0
+//@sel Z_jm__getSpeed_0
+//@sel Z_jm__setSpeed_1
+//@sel Z_jm__getDamageI_1
+//@sel Z_jm__toStringArray_0
+//@sel Z_jm__toString_0
+//@fld Q_f__reloadTime
+//@fld Q_f__targetingTime
+//@fld Q_f__speed
+//@fld Q_f__MAX
+//@fld Q_f__ZERO
+const X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES: u64 = 0
+const X_JcWeaponProperties_f_messageSent: u64 = 1
+const X_JcWeaponProperties_f_DAMAGE: u64 = 2
+const X_JcWeaponProperties_f_RANGE: u64 = 3
+const X_JcWeaponProperties_f_RELOAD: u64 = 4
+fn jsd_JcWeaponProperties(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(jB(false))
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    rt.sv[K_JcWeaponProperties] = jsv
+}
+fn jdesc_JcWeaponProperties(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcWeaponProperties] {
+        return K_JcWeaponProperties
+    }
+    jr_desc_new(mut rt, K_JcWeaponProperties, "JcWeaponProperties", "org.allbinary.game.combat.weapon", "class", jhas_JcWeaponProperties, jdisp_JcWeaponProperties, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcSimpleWeaponProperties(mut rt)
+    jr_set_super(mut rt, K_JcWeaponProperties, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcWeaponProperties, Q_f__reloadTime, jI(0))
+    jr_add_slot(mut rt, K_JcWeaponProperties, Q_f__targetingTime, jI(0))
+    jr_add_slot(mut rt, K_JcWeaponProperties, Q_f__speed, JNULL)
+    jr_add_slot(mut rt, K_JcWeaponProperties, Q_f__MAX, jI(0))
+    jr_add_slot(mut rt, K_JcWeaponProperties, Q_f__ZERO, jI(0))
+    jr_link(mut rt, K_JcWeaponProperties)
+    K_JcWeaponProperties
+}
+fn jss_JcWeaponProperties(mut rt: Rt) {
+    let _ = s_JcWeaponProperties_m_jclinit_0(mut rt)
+}
+fn jhas_JcWeaponProperties(s: i64) -> bool {
+    match s {
+        Z_jinit__JcWeaponProperties_5 => true
+        Z_jm__setReloadTime_1 => true
+        Z_jm__getReloadTime_0 => true
+        Z_jm__setTargetingTime_1 => true
+        Z_jm__getTargetingTime_0 => true
+        Z_jm__getSpeed_0 => true
+        Z_jm__setSpeed_1 => true
+        Z_jm__getDamageI_1 => true
+        Z_jm__toStringArray_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcWeaponProperties(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcWeaponProperties_5 => i_JcWeaponProperties_m_jinit__JcWeaponProperties_5(mut rt, jthis, a[0], a[1], a[2], a[3], a[4])
+        Z_jm__setReloadTime_1 => i_JcWeaponProperties_m_jm__setReloadTime_1(mut rt, jthis, a[0])
+        Z_jm__getReloadTime_0 => i_JcWeaponProperties_m_jm__getReloadTime_0(mut rt, jthis)
+        Z_jm__setTargetingTime_1 => i_JcWeaponProperties_m_jm__setTargetingTime_1(mut rt, jthis, a[0])
+        Z_jm__getTargetingTime_0 => i_JcWeaponProperties_m_jm__getTargetingTime_0(mut rt, jthis)
+        Z_jm__getSpeed_0 => i_JcWeaponProperties_m_jm__getSpeed_0(mut rt, jthis)
+        Z_jm__setSpeed_1 => i_JcWeaponProperties_m_jm__setSpeed_1(mut rt, jthis, a[0])
+        Z_jm__getDamageI_1 => i_JcWeaponProperties_m_jm__getDamageI_1(mut rt, jthis, a[0])
+        Z_jm__toStringArray_0 => i_JcWeaponProperties_m_jm__toStringArray_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcWeaponProperties_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcWeaponProperties_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcWeaponProperties] {
+        rt.ci[K_JcWeaponProperties] = true
+        jt1 = s_JcSimpleWeaponProperties_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_conv(mut rt, jI(0), 's')
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcWeaponProperties_m_jnew_5(mut rt, jI(0), jI(0), jI(0), jI(0), jt1)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES] = jt2
+        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_messageSent] = jB(false)
+        jt1 = jr_s(mut rt, "Damage: ")
+        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_DAMAGE] = jt1
+        jt1 = jr_s(mut rt, "Range: ")
+        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RANGE] = jt1
+        jt1 = jr_s(mut rt, "Reload: ")
+        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RELOAD] = jt1
+    }
+    JNULL
+}
+fn s_JcWeaponProperties_m_jnew_5(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__reloadTime: JV = a1
+    let v_l__targetingTime: JV = a2
+    let v_l__speed: JV = a3
+    let v_l__damage: JV = a4
+    let v_l__dissipation: JV = a5
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcWeaponProperties_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcWeaponProperties_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcWeaponProperties, false)
+    jdz = i_JcWeaponProperties_m_jinit__JcWeaponProperties_5(mut rt, jt1, v_l__reloadTime, v_l__targetingTime, v_l__speed, v_l__damage, v_l__dissipation)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcWeaponProperties_m_jinit__JcWeaponProperties_5(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
+    let v_l__reloadTime: JV = a1
+    let v_l__targetingTime: JV = a2
+    let v_l__speed: JV = a3
+    let v_l__damage: JV = a4
+    let v_l__dissipation: JV = a5
+    let (v_l__MESSAGE, v_l__commonStrings, v_l__unscaledDamage, v_l__scaledDissipation, v_l__value, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
+    jt1 = i_JcSimpleWeaponProperties_m_jinit__JcSimpleWeaponProperties_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcBasicDecimal(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcBasicDecimal][X_JcBasicDecimal_f_ZERO__BIGDECIMAL]
+    jdz = jr_setf(mut rt, jthis, Q_f__speed, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__MAX, jI(10240))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__ZERO, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__MAX)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, v_l__speed, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jb2 = (jb1 && !jr_jeq(mut rt, v_l__speed, jI(0)))
+    if jb2 {
+        jt2 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_messageSent]
+        jb2 = !(jr_tb(mut rt, jt2))
+    }
+    if jb2 {
+        v_l__MESSAGE = jr_s(mut rt, "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: ")
+        jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__commonStrings = jt1
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__MESSAGE])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__appendlong_1, [v_l__speed])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, v_l__commonStrings, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = s_JcPreLogUtil_m_jm__put_3(mut rt, jt4, jthis, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_messageSent] = jB(true)
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setReloadTime_1, [v_l__reloadTime])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setTargetingTime_1, [v_l__targetingTime])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setDamage_1, [v_l__damage])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__setDissipation_1, [v_l__dissipation])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicDecimal_m_jnew_1(mut rt, v_l__speed)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setSpeed_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__ZERO)
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, v_l__dissipation, jt1) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__speed)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getUnscaled_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_conv(mut rt, v_l__damage, 'l')
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_mul_l(mut rt, jt2, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__unscaledDamage = jt4
+        jt1 = jr_conv(mut rt, v_l__dissipation, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__speed)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getScaledFactorValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_mul_i(mut rt, jt1, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__scaledDissipation = jt4
+        jt1 = jr_conv(mut rt, v_l__scaledDissipation, 'l')
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_div_l(mut rt, v_l__unscaledDamage, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__value = jt2
+        jt1 = jr_op_mul_l(mut rt, v_l__value, jI(9))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_div_i(mut rt, jt2, jI(10))
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jthis, Z_jm__setRange_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcWeaponProperties_m_jm__setReloadTime_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__reloadTime: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__reloadTime, v_l__reloadTime)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWeaponProperties_m_jm__getReloadTime_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__reloadTime)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcWeaponProperties_m_jm__setTargetingTime_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__targetingTime: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__targetingTime, v_l__targetingTime)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWeaponProperties_m_jm__getTargetingTime_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__targetingTime)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcWeaponProperties_m_jm__getSpeed_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__speed)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcWeaponProperties_m_jm__setSpeed_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__speed: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__speed, v_l__speed)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWeaponProperties_m_jm__getDamageI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__range: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getDamage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getDissipation_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, jt2, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_mul_i(mut rt, jt3, v_l__range)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jthis, Q_f__speed)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__getScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_op_div_i(mut rt, jt4, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_op_sub_i(mut rt, jt1, jt7)
+    if rt.xp {
+        return JNULL
+    }
+    return jt8
+    JNULL
+}
+fn i_JcWeaponProperties_m_jm__toStringArray_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__index, v_l__stringArray, v_l__stringBuffer, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__index = jI(0)
+    jt1 = jr_newarr(mut rt, [jI(3)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringArray = jt1
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = v_l__index
+    v_l__index = jr_inc(mut rt, jt1, 'i', jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_DAMAGE]
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__getDamage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt3, Z_jm__appendint_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__stringArray, jt1, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = v_l__index
+    v_l__index = jr_inc(mut rt, jt1, 'i', jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RANGE]
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__getRange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt3, Z_jm__appendint_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__stringArray, jt1, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = v_l__index
+    v_l__index = jr_inc(mut rt, jt1, 'i', jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RELOAD]
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__getReloadTime_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt3, Z_jm__appendlong_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_aset(mut rt, v_l__stringArray, jt1, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__stringArray
+    JNULL
+}
+fn i_JcWeaponProperties_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_DAMAGE]
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__getDamage_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__appendint_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RANGE]
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__getRange_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__appendint_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RELOAD]
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__getReloadTime_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__appendlong_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

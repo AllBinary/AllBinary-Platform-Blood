@@ -1,0 +1,280 @@
+// Generated Code Do Not Modify
+
+//@class JcResourceUtil class
+//@sel Z_jinit__JcResourceUtil_0
+//@sel Z_jm__setLoadingPaths_2
+//@sel Z_jm__setClassLoader_1
+//@sel Z_jm__getResourceAsStream_1
+//@sel Z_jm__getResourceAsStreamAtStart_2
+//@sel Z_jm__addResource_2
+//@fld Q_f__logUtil
+//@fld Q_f__path
+//@fld Q_f__ext
+const X_JcResourceUtil_f_instance: u64 = 0
+fn jsd_JcResourceUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcResourceUtil] = jsv
+}
+fn jdesc_JcResourceUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcResourceUtil] {
+        return K_JcResourceUtil
+    }
+    jr_desc_new(mut rt, K_JcResourceUtil, "JcResourceUtil", "org.allbinary.data.resource", "class", jhas_JcResourceUtil, jdisp_JcResourceUtil, jnewi_JcResourceUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcResourceUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcResourceUtil, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcResourceUtil, Q_f__path, JNULL)
+    jr_add_slot(mut rt, K_JcResourceUtil, Q_f__ext, JNULL)
+    jr_link(mut rt, K_JcResourceUtil)
+    K_JcResourceUtil
+}
+fn jss_JcResourceUtil(mut rt: Rt) {
+    let _ = s_JcResourceUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcResourceUtil(mut rt: Rt) -> JV {
+    s_JcResourceUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcResourceUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcResourceUtil_0 => true
+        Z_jm__setLoadingPaths_2 => true
+        Z_jm__setClassLoader_1 => true
+        Z_jm__getResourceAsStream_1 => true
+        Z_jm__getResourceAsStreamAtStart_2 => true
+        Z_jm__addResource_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcResourceUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcResourceUtil_0 => i_JcResourceUtil_m_jinit__JcResourceUtil_0(mut rt, jthis)
+        Z_jm__setLoadingPaths_2 => i_JcResourceUtil_m_jm__setLoadingPaths_2(mut rt, jthis, a[0], a[1])
+        Z_jm__setClassLoader_1 => i_JcResourceUtil_m_jm__setClassLoader_1(mut rt, jthis, a[0])
+        Z_jm__getResourceAsStream_1 => i_JcResourceUtil_m_jm__getResourceAsStream_1(mut rt, jthis, a[0])
+        Z_jm__getResourceAsStreamAtStart_2 => i_JcResourceUtil_m_jm__getResourceAsStreamAtStart_2(mut rt, jthis, a[0], a[1])
+        Z_jm__addResource_2 => i_JcResourceUtil_m_jm__addResource_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcResourceUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcResourceUtil] {
+        rt.ci[K_JcResourceUtil] = true
+        jt1 = s_JcResourceUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcResourceUtil][X_JcResourceUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcResourceUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcResourceUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcResourceUtil][X_JcResourceUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcResourceUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcResourceUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcResourceUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcResourceUtil, false)
+    jdz = i_JcResourceUtil_m_jinit__JcResourceUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcResourceUtil_m_jinit__JcResourceUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__path, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__ext, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcResourceUtil_m_jm__setLoadingPaths_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__path: JV = a1
+    let v_l__ext: JV = a2
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__path, v_l__path)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__ext, v_l__ext)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcResourceUtil_m_jm__setClassLoader_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__classLoader: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcResourceUtil_m_jm__getResourceAsStream_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__resource: JV = a1
+    let (v_l__inputStream, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getResourceAsStreamAtStart_2, [v_l__resource, jI(2)])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inputStream = jt1
+    if jr_jeq(mut rt, v_l__inputStream, JNULL) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getResourceAsStreamAtStart_2, [v_l__resource, jI(1)])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__inputStream = jt1
+        if jr_jeq(mut rt, v_l__inputStream, JNULL) {
+            jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "Unable to obtain: ")
+            jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt3, Z_jm__append_1, [v_l__resource])
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt4, Z_jm__toString_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = s_JcException_m_jnew_1(mut rt, jt5)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt6)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    return v_l__inputStream
+    JNULL
+}
+fn i_JcResourceUtil_m_jm__getResourceAsStreamAtStart_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__resource: JV = a1
+    let v_l__startIndex: JV = a2
+    let (v_l__inputStream, v_l__byteArray, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__path)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__append_1, [v_l__resource])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jthis, Q_f__ext)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt4, Z_jm__append_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = s_JcFileInputStream_m_jnew_1(mut rt, jt7)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inputStream = jt8
+    if !jr_jeq(mut rt, v_l__inputStream, JNULL) {
+        jt1 = jr_send(mut rt, v_l__inputStream, Z_jm__available_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_newarr(mut rt, [jt1], jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__byteArray = jt2
+        jt1 = s_JcStreamUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcByteArrayOutputStream_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__getByteArray_3, [v_l__inputStream, jt2, v_l__byteArray])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcByteArrayInputStream_m_jnew_1(mut rt, v_l__byteArray)
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    return v_l__inputStream
+    JNULL
+}
+fn i_JcResourceUtil_m_jm__addResource_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__resource: JV = a1
+    let v_l__value: JV = a2
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+

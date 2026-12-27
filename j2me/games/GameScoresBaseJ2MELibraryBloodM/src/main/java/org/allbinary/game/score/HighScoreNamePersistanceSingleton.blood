@@ -1,0 +1,879 @@
+// Generated Code Do Not Modify
+
+//@class JcHighScoreNamePersistanceSingleton class
+//@sel Z_jinit__JcHighScoreNamePersistanceSingleton_0
+//@sel Z_jm__clear_0
+//@sel Z_jm__deleteAll_2
+//@sel Z_jm__getRecordId_1
+//@sel Z_jm__delete_3
+//@sel Z_jm__getIds_0
+//@sel Z_jm__load_2
+//@sel Z_jm__save_3
+//@fld Q_f__logUtil
+//@fld Q_f__tsUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__platformRecordIdUtil
+//@fld Q_f__RECORD__ID
+//@fld Q_f__name
+//@fld Q_f__nameBasicArrayList
+const X_JcHighScoreNamePersistanceSingleton_f_SINGLETON: u64 = 0
+fn jsd_JcHighScoreNamePersistanceSingleton(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcHighScoreNamePersistanceSingleton] = jsv
+}
+fn jdesc_JcHighScoreNamePersistanceSingleton(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcHighScoreNamePersistanceSingleton] {
+        return K_JcHighScoreNamePersistanceSingleton
+    }
+    jr_desc_new(mut rt, K_JcHighScoreNamePersistanceSingleton, "JcHighScoreNamePersistanceSingleton", "org.allbinary.game.score", "class", jhas_JcHighScoreNamePersistanceSingleton, jdisp_JcHighScoreNamePersistanceSingleton, jnewi_JcHighScoreNamePersistanceSingleton)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcHighScoreNamePersistanceSingleton, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcHighScoreNamePersistanceSingleton, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreNamePersistanceSingleton, Q_f__tsUtil, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreNamePersistanceSingleton, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreNamePersistanceSingleton, Q_f__platformRecordIdUtil, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreNamePersistanceSingleton, Q_f__RECORD__ID, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreNamePersistanceSingleton, Q_f__name, JNULL)
+    jr_add_slot(mut rt, K_JcHighScoreNamePersistanceSingleton, Q_f__nameBasicArrayList, JNULL)
+    jr_link(mut rt, K_JcHighScoreNamePersistanceSingleton)
+    K_JcHighScoreNamePersistanceSingleton
+}
+fn jss_JcHighScoreNamePersistanceSingleton(mut rt: Rt) {
+    let _ = s_JcHighScoreNamePersistanceSingleton_m_jclinit_0(mut rt)
+}
+fn jnewi_JcHighScoreNamePersistanceSingleton(mut rt: Rt) -> JV {
+    s_JcHighScoreNamePersistanceSingleton_m_jnew_0(mut rt)
+}
+fn jhas_JcHighScoreNamePersistanceSingleton(s: i64) -> bool {
+    match s {
+        Z_jinit__JcHighScoreNamePersistanceSingleton_0 => true
+        Z_jm__clear_0 => true
+        Z_jm__deleteAll_2 => true
+        Z_jm__getRecordId_1 => true
+        Z_jm__delete_3 => true
+        Z_jm__getIds_0 => true
+        Z_jm__load_2 => true
+        Z_jm__save_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcHighScoreNamePersistanceSingleton(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcHighScoreNamePersistanceSingleton_0 => i_JcHighScoreNamePersistanceSingleton_m_jinit__JcHighScoreNamePersistanceSingleton_0(mut rt, jthis)
+        Z_jm__clear_0 => i_JcHighScoreNamePersistanceSingleton_m_jm__clear_0(mut rt, jthis)
+        Z_jm__deleteAll_2 => i_JcHighScoreNamePersistanceSingleton_m_jm__deleteAll_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getRecordId_1 => i_JcHighScoreNamePersistanceSingleton_m_jm__getRecordId_1(mut rt, jthis, a[0])
+        Z_jm__delete_3 => i_JcHighScoreNamePersistanceSingleton_m_jm__delete_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getIds_0 => i_JcHighScoreNamePersistanceSingleton_m_jm__getIds_0(mut rt, jthis)
+        Z_jm__load_2 => i_JcHighScoreNamePersistanceSingleton_m_jm__load_2(mut rt, jthis, a[0], a[1])
+        Z_jm__save_3 => i_JcHighScoreNamePersistanceSingleton_m_jm__save_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcHighScoreNamePersistanceSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcHighScoreNamePersistanceSingleton] {
+        rt.ci[K_JcHighScoreNamePersistanceSingleton] = true
+        jt1 = s_JcHighScoreNamePersistanceSingleton_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcHighScoreNamePersistanceSingleton][X_JcHighScoreNamePersistanceSingleton_f_SINGLETON] = jt1
+    }
+    JNULL
+}
+fn s_JcHighScoreNamePersistanceSingleton_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHighScoreNamePersistanceSingleton_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcHighScoreNamePersistanceSingleton_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcHighScoreNamePersistanceSingleton, false)
+    jdz = i_JcHighScoreNamePersistanceSingleton_m_jinit__JcHighScoreNamePersistanceSingleton_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHighScoreNamePersistanceSingleton_m_jinit__JcHighScoreNamePersistanceSingleton_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTsUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__tsUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPlatformRecordIdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__platformRecordIdUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "_SN")
+    jdz = jr_setf(mut rt, jthis, Q_f__RECORD__ID, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__name, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__nameBasicArrayList, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcHighScoreNamePersistanceSingleton_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcHighScoreNamePersistanceSingleton_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcHighScoreNamePersistanceSingleton][X_JcHighScoreNamePersistanceSingleton_f_SINGLETON]
+    return jt1
+    JNULL
+}
+fn i_JcHighScoreNamePersistanceSingleton_m_jm__clear_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__name, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreNamePersistanceSingleton_m_jm__deleteAll_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__gameInfo: JV = a2
+    let (v_l__size, v_l__index, v_l__integer, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__nameBasicArrayList)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt2
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__nameBasicArrayList)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__objectArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt2, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__integer = jt3
+        jt1 = jr_send(mut rt, v_l__integer, Z_jm__intValue_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__delete_3, [v_l__abeClientInformation, v_l__gameInfo, jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__clear_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreNamePersistanceSingleton_m_jm__getRecordId_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__platformRecordIdUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__RECORD__ID)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__getRecordId_2, [v_l__abeClientInformation, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+fn i_JcHighScoreNamePersistanceSingleton_m_jm__delete_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__gameInfo: JV = a2
+    let v_l__deleteId: JV = a3
+    let (v_l__recordStore, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL, JNULL)
+    jss_JcNullRecordStore(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNullRecordStore][X_JcNullRecordStore_f_NULL__RECORD__STORE]
+    v_l__recordStore = jt1
+    jfs1 = 0
+    while true {
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_s(mut rt, "Deleting: ")
+            jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+            if rt.xp {
+                break
+            }
+            jt5 = jr_send(mut rt, jt4, Z_jm__appendint_1, [v_l__deleteId])
+            if rt.xp {
+                break
+            }
+            jt6 = jr_send(mut rt, jt5, Z_jm__toString_0, [])
+            if rt.xp {
+                break
+            }
+            jt7 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                break
+            }
+            jt8 = jr_getf(mut rt, jt7, Q_f__delete)
+            if rt.xp {
+                break
+            }
+            jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt8])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__getRecordId_1, [v_l__abeClientInformation])
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcRecordStore_m_jm__openRecordStore_2(mut rt, jt1, jB(true))
+            if rt.xp {
+                break
+            }
+            v_l__recordStore = jt2
+            jt1 = jr_send(mut rt, v_l__recordStore, Z_jm__deleteRecord_1, [v_l__deleteId])
+            if rt.xp {
+                break
+            }
+            break
+        }
+        if rt.xp {
+            jex2 = rt.xv
+            if jr_catch_match(mut rt, jex2, ["JcException"]) {
+                jr_clear(mut rt)
+                v_l__e = jex2
+                jr_throw(mut rt, v_l__e)
+                if rt.xp {
+                    break
+                }
+            }
+        }
+        if rt.xp {
+            break
+        }
+        break
+    }
+    jfe1 = rt.xp
+    jfv1 = rt.xv
+    jr_clear(mut rt)
+    if !jr_jeq(mut rt, v_l__recordStore, JNULL) {
+        jt1 = jr_s(mut rt, "Closing RecordStore")
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__delete)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = s_JcPreLogUtil_m_jm__put_3(mut rt, jt1, jthis, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__recordStore, Z_jm__closeRecordStore_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    if jfe1 {
+        jr_rethrow(mut rt, jfv1)
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcHighScoreNamePersistanceSingleton_m_jm__getIds_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__nameBasicArrayList)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHighScoreNamePersistanceSingleton_m_jm__load_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__gameInfo: JV = a2
+    let (v_l__recordStore, v_l__LOADING__ID, v_l__recordEnum, v_l__smallIntegerSingletonFactory, v_l__recordAsBytes, v_l__byteArrayInputStream, v_l__inputStream, v_l__id, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jb1, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2, jex5): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, i64, JV, bool, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, 0, JNULL, false, JNULL, JNULL, JNULL)
+    jss_JcNullRecordStore(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNullRecordStore][X_JcNullRecordStore_f_NULL__RECORD__STORE]
+    v_l__recordStore = jt1
+    jfs1 = 0
+    while true {
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__name)
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, jt1, jt3) {
+                v_l__LOADING__ID = jr_s(mut rt, "Loading id: ")
+                jt1 = jr_send(mut rt, jthis, Z_jm__getRecordId_1, [v_l__abeClientInformation])
+                if rt.xp {
+                    break
+                }
+                jt2 = s_JcRecordStore_m_jm__openRecordStore_2(mut rt, jt1, jB(true))
+                if rt.xp {
+                    break
+                }
+                v_l__recordStore = jt2
+                jss_JcNullRecordFilter(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcNullRecordFilter][X_JcNullRecordFilter_f_NULL__RECORD__FILTER]
+                jss_JcNullRecordComparator(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = rt.sv[K_JcNullRecordComparator][X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR]
+                jt3 = jr_send(mut rt, v_l__recordStore, Z_jm__enumerateRecords_3, [jt1, jt2, jB(true)])
+                if rt.xp {
+                    break
+                }
+                v_l__recordEnum = jt3
+                jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                v_l__smallIntegerSingletonFactory = jt1
+                v_l__recordAsBytes = JNULL
+                v_l__byteArrayInputStream = JNULL
+                v_l__inputStream = JNULL
+                while true {
+                    jt1 = jr_send(mut rt, v_l__recordEnum, Z_jm__hasNextElement_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    if !(jr_tb(mut rt, jt1)) {
+                        break
+                    }
+                    jt1 = jr_send(mut rt, v_l__recordEnum, Z_jm__nextRecordId_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    v_l__id = jt1
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_send(mut rt, jt2, Z_jm__append_1, [v_l__LOADING__ID])
+                    if rt.xp {
+                        break
+                    }
+                    jt4 = jr_send(mut rt, jt3, Z_jm__appendint_1, [v_l__id])
+                    if rt.xp {
+                        break
+                    }
+                    jt5 = jr_send(mut rt, jt4, Z_jm__toString_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt6 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                    if rt.xp {
+                        break
+                    }
+                    jt7 = jr_getf(mut rt, jt6, Q_f__LOAD)
+                    if rt.xp {
+                        break
+                    }
+                    jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt5, jthis, jt7])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_getf(mut rt, jthis, Q_f__tsUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, jt1, Z_jm__getRecord_2, [v_l__recordStore, v_l__id])
+                    if rt.xp {
+                        break
+                    }
+                    v_l__recordAsBytes = jt2
+                    jt1 = s_JcByteArrayInputStream_m_jnew_1(mut rt, v_l__recordAsBytes)
+                    if rt.xp {
+                        break
+                    }
+                    v_l__byteArrayInputStream = jt1
+                    jt1 = s_JcDataInputStream_m_jnew_1(mut rt, v_l__byteArrayInputStream)
+                    if rt.xp {
+                        break
+                    }
+                    v_l__inputStream = jt1
+                    while true {
+                        jt1 = jr_send(mut rt, v_l__inputStream, Z_jm__available_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jb1 = jr_gt(mut rt, jt1, jI(0))
+                        if rt.xp {
+                            break
+                        }
+                        if !(jb1) {
+                            break
+                        }
+                        jt1 = jr_send(mut rt, v_l__inputStream, Z_jm__readUTF_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jdz = jr_setf(mut rt, jthis, Q_f__name, jt1)
+                        if rt.xp {
+                            break
+                        }
+                    }
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_getf(mut rt, jthis, Q_f__nameBasicArrayList)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, [v_l__id])
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
+                    if rt.xp {
+                        break
+                    }
+                }
+                if rt.xp {
+                    break
+                }
+            }
+            break
+        }
+        if rt.xp {
+            jex2 = rt.xv
+            if jr_catch_match(mut rt, jex2, ["JcException"]) {
+                jr_clear(mut rt)
+                v_l__e = jex2
+                jt1 = jr_getf(mut rt, jthis, Q_f__name)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, jthis, Z_jm__save_3, [v_l__abeClientInformation, v_l__gameInfo, jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    break
+                }
+                jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_getf(mut rt, jt3, Q_f__EXCEPTION__LABEL)
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_send(mut rt, jt2, Z_jm__append_1, [jt4])
+                if rt.xp {
+                    break
+                }
+                jt6 = s_JcExceptionUtil_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt7 = jr_send(mut rt, jt6, Z_jm__getStackTrace_1, [v_l__e])
+                if rt.xp {
+                    break
+                }
+                jt8 = jr_send(mut rt, jt5, Z_jm__append_1, [jt7])
+                if rt.xp {
+                    break
+                }
+                jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
+                if rt.xp {
+                    break
+                }
+                jt10 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    break
+                }
+                jt11 = jr_getf(mut rt, jt10, Q_f__LOAD)
+                if rt.xp {
+                    break
+                }
+                jt12 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt9, jthis, jt11])
+                if rt.xp {
+                    break
+                }
+            }
+        }
+        if rt.xp {
+            break
+        }
+        break
+    }
+    jfe1 = rt.xp
+    jfv1 = rt.xv
+    jr_clear(mut rt)
+    while true {
+        if !jr_jeq(mut rt, v_l__recordStore, JNULL) {
+            jt1 = jr_s(mut rt, "Closing RecordStore")
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__LOAD)
+            if rt.xp {
+                break
+            }
+            jt4 = s_JcPreLogUtil_m_jm__put_3(mut rt, jt1, jthis, jt3)
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__recordStore, Z_jm__closeRecordStore_0, [])
+            if rt.xp {
+                break
+            }
+        }
+        break
+    }
+    if rt.xp {
+        jex5 = rt.xv
+        if jr_catch_match(mut rt, jex5, ["JcRecordStoreException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex5
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_getf(mut rt, jt4, Q_f__LOAD)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt5, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    if jfe1 {
+        jr_rethrow(mut rt, jfv1)
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__name)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcHighScoreNamePersistanceSingleton_m_jm__save_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__abeClientInformation: JV = a1
+    let v_l__gameInfo: JV = a2
+    let v_l__name: JV = a3
+    let (v_l__recordStore, v_l__byteArrayOutputStream, v_l__outputStream, v_l__savedGameBytes, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2, jex3): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL, JNULL, JNULL)
+    jss_JcNullRecordStore(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNullRecordStore][X_JcNullRecordStore_f_NULL__RECORD__STORE]
+    v_l__recordStore = jt1
+    jfs1 = 0
+    while true {
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_s(mut rt, "Saving: ")
+            jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+            if rt.xp {
+                break
+            }
+            jt5 = jr_send(mut rt, jt4, Z_jm__append_1, [v_l__name])
+            if rt.xp {
+                break
+            }
+            jt6 = jr_send(mut rt, jt5, Z_jm__toString_0, [])
+            if rt.xp {
+                break
+            }
+            jt7 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                break
+            }
+            jt8 = jr_getf(mut rt, jt7, Q_f__SAVE)
+            if rt.xp {
+                break
+            }
+            jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt8])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, jthis, Z_jm__getRecordId_1, [v_l__abeClientInformation])
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcRecordStore_m_jm__openRecordStore_2(mut rt, jt1, jB(true))
+            if rt.xp {
+                break
+            }
+            v_l__recordStore = jt2
+            jt1 = s_JcByteArrayOutputStream_m_jnew_0(mut rt)
+            if rt.xp {
+                break
+            }
+            v_l__byteArrayOutputStream = jt1
+            jt1 = s_JcDataOutputStream_m_jnew_1(mut rt, v_l__byteArrayOutputStream)
+            if rt.xp {
+                break
+            }
+            v_l__outputStream = jt1
+            jt1 = jr_send(mut rt, v_l__outputStream, Z_jm__writeUTF_1, [v_l__name])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__byteArrayOutputStream, Z_jm__toByteArray_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__savedGameBytes = jt1
+            jt1 = jr_alen(mut rt, v_l__savedGameBytes)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__recordStore, Z_jm__addRecord_3, [v_l__savedGameBytes, jI(0), jt1])
+            if rt.xp {
+                break
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__name, v_l__name)
+            if rt.xp {
+                break
+            }
+            break
+        }
+        if rt.xp {
+            jex2 = rt.xv
+            if jr_catch_match(mut rt, jex2, ["JcException"]) {
+                jr_clear(mut rt)
+                v_l__e = jex2
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_getf(mut rt, jt4, Q_f__SAVE)
+                if rt.xp {
+                    break
+                }
+                jt6 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt5, v_l__e])
+                if rt.xp {
+                    break
+                }
+            }
+        }
+        if rt.xp {
+            break
+        }
+        break
+    }
+    jfe1 = rt.xp
+    jfv1 = rt.xv
+    jr_clear(mut rt)
+    while true {
+        if !jr_jeq(mut rt, v_l__recordStore, JNULL) {
+            jt1 = jr_s(mut rt, "Closing RecordStore")
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SAVE)
+            if rt.xp {
+                break
+            }
+            jt4 = s_JcPreLogUtil_m_jm__put_3(mut rt, jt1, jthis, jt3)
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__recordStore, Z_jm__closeRecordStore_0, [])
+            if rt.xp {
+                break
+            }
+        }
+        break
+    }
+    if rt.xp {
+        jex3 = rt.xv
+        if jr_catch_match(mut rt, jex3, ["JcRecordStoreException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex3
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_getf(mut rt, jt4, Q_f__SAVE)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt5, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    if jfe1 {
+        jr_rethrow(mut rt, jfv1)
+        return JNULL
+    }
+    JNULL
+}
+

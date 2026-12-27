@@ -1,0 +1,121 @@
+// Generated Code Do Not Modify
+
+//@class JcImageOutputData class
+//@sel Z_jinit__JcImageOutputData_0
+const X_JcImageOutputData_f_SAVE__PATH: u64 = 0
+fn jsd_JcImageOutputData(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcImageOutputData] = jsv
+}
+fn jdesc_JcImageOutputData(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImageOutputData] {
+        return K_JcImageOutputData
+    }
+    jr_desc_new(mut rt, K_JcImageOutputData, "JcImageOutputData", "org.allbinary.input.automation", "class", jhas_JcImageOutputData, jdisp_JcImageOutputData, jnewi_JcImageOutputData)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcImageOutputData, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcImageOutputData)
+    K_JcImageOutputData
+}
+fn jss_JcImageOutputData(mut rt: Rt) {
+    let _ = s_JcImageOutputData_m_jclinit_0(mut rt)
+}
+fn jnewi_JcImageOutputData(mut rt: Rt) -> JV {
+    s_JcImageOutputData_m_jnew_0(mut rt)
+}
+fn jhas_JcImageOutputData(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImageOutputData_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcImageOutputData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImageOutputData_0 => i_JcImageOutputData_m_jinit__JcImageOutputData_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImageOutputData_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcImageOutputData] {
+        rt.ci[K_JcImageOutputData] = true
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "user.dir")
+        jt3 = s_JcSystem_m_jm__getProperty_1(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__append_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = s_JcFilePathData_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_getf(mut rt, jt5, Q_f__SEPARATORCHAR)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_sendh(mut rt, "jm_appendchar", "C", jt4, Z_jm__appendchar_1, [jt6])
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_s(mut rt, "saves")
+        jt9 = jr_send(mut rt, jt7, Z_jm__append_1, [jt8])
+        if rt.xp {
+            return JNULL
+        }
+        jt10 = s_JcFilePathData_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt11 = jr_getf(mut rt, jt10, Q_f__SEPARATORCHAR)
+        if rt.xp {
+            return JNULL
+        }
+        jt12 = jr_sendh(mut rt, "jm_appendchar", "C", jt9, Z_jm__appendchar_1, [jt11])
+        if rt.xp {
+            return JNULL
+        }
+        jt13 = jr_send(mut rt, jt12, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcImageOutputData][X_JcImageOutputData_f_SAVE__PATH] = jt13
+    }
+    JNULL
+}
+fn s_JcImageOutputData_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImageOutputData_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImageOutputData_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImageOutputData, false)
+    jdz = i_JcImageOutputData_m_jinit__JcImageOutputData_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImageOutputData_m_jinit__JcImageOutputData_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

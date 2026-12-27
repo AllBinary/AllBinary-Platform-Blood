@@ -1,0 +1,331 @@
+// Generated Code Do Not Modify
+
+//@class JcScoreComparator class
+//@sel Z_jinit__JcScoreComparator_1
+//@sel Z_jm__getBestScore_0
+//@sel Z_jm__compare_2
+//@sel Z_jm__getHighTooLow_2
+//@sel Z_jm__getLowTooHigh_2
+//@fld Q_f__logUtil
+//@fld Q_f__isHighestBest
+fn jsd_JcScoreComparator(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcScoreComparator] = jsv
+}
+fn jdesc_JcScoreComparator(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcScoreComparator] {
+        return K_JcScoreComparator
+    }
+    jr_desc_new(mut rt, K_JcScoreComparator, "JcScoreComparator", "org.allbinary.game.score", "class", jhas_JcScoreComparator, jdisp_JcScoreComparator, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcScoreComparator, jsup)
+    jr_add_interface_name(mut rt, K_JcScoreComparator, "JcRecordComparator")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcScoreComparator, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcScoreComparator, Q_f__isHighestBest, jB(false))
+    jr_link(mut rt, K_JcScoreComparator)
+    K_JcScoreComparator
+}
+fn jss_JcScoreComparator(mut rt: Rt) {
+    let _ = s_JcScoreComparator_m_jclinit_0(mut rt)
+}
+fn jhas_JcScoreComparator(s: i64) -> bool {
+    match s {
+        Z_jinit__JcScoreComparator_1 => true
+        Z_jm__getBestScore_0 => true
+        Z_jm__compare_2 => true
+        Z_jm__getHighTooLow_2 => true
+        Z_jm__getLowTooHigh_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcScoreComparator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcScoreComparator_1 => i_JcScoreComparator_m_jinit__JcScoreComparator_1(mut rt, jthis, a[0])
+        Z_jm__getBestScore_0 => i_JcScoreComparator_m_jm__getBestScore_0(mut rt, jthis)
+        Z_jm__compare_2 => i_JcScoreComparator_m_jm__compare_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getHighTooLow_2 => i_JcScoreComparator_m_jm__getHighTooLow_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getLowTooHigh_2 => i_JcScoreComparator_m_jm__getLowTooHigh_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcScoreComparator_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcScoreComparator] {
+        rt.ci[K_JcScoreComparator] = true
+    }
+    JNULL
+}
+fn s_JcScoreComparator_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__isHighestBest: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcScoreComparator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcScoreComparator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcScoreComparator, false)
+    jdz = i_JcScoreComparator_m_jinit__JcScoreComparator_1(mut rt, jt1, v_l__isHighestBest)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcScoreComparator_m_jinit__JcScoreComparator_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__isHighestBest: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__isHighestBest, v_l__isHighestBest)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcScoreComparator_m_jm__getBestScore_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__isHighestBest)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jss_JcLong(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = rt.sv[K_JcLong][X_JcLong_f_MAX__VALUE]
+        jt2 = jt3
+    } else {
+        jt2 = jI(0)
+    }
+    return jt2
+    JNULL
+}
+fn i_JcScoreComparator_m_jm__compare_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__recordOne: JV = a1
+    let v_l__recordTwo: JV = a2
+    let (v_l__byteArrayInputStreamOne, v_l__inputStreamOne, v_l__byteArrayInputStreamTwo, v_l__inputStreamTwo, v_l__scoreOne, v_l__scoreTwo, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = s_JcByteArrayInputStream_m_jnew_1(mut rt, v_l__recordOne)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__byteArrayInputStreamOne = jt1
+    jt1 = s_JcDataInputStream_m_jnew_1(mut rt, v_l__byteArrayInputStreamOne)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inputStreamOne = jt1
+    jt1 = s_JcByteArrayInputStream_m_jnew_1(mut rt, v_l__recordTwo)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__byteArrayInputStreamTwo = jt1
+    jt1 = s_JcDataInputStream_m_jnew_1(mut rt, v_l__byteArrayInputStreamTwo)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__inputStreamTwo = jt1
+    v_l__scoreOne = jI(0)
+    v_l__scoreTwo = jI(0)
+    while true {
+        jt1 = jr_send(mut rt, v_l__inputStreamOne, Z_jm__readUTF_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__inputStreamTwo, Z_jm__readUTF_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__inputStreamOne, Z_jm__readLong_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__scoreOne = jt1
+        jt1 = jr_send(mut rt, v_l__inputStreamTwo, Z_jm__readLong_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__scoreTwo = jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcEOFException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_s(mut rt, "compare")
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcIOException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_s(mut rt, "compare")
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_s(mut rt, "compare")
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__isHighestBest)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getHighTooLow_2, [v_l__scoreOne, v_l__scoreTwo])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    } else {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getLowTooHigh_2, [v_l__scoreOne, v_l__scoreTwo])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    JNULL
+}
+fn i_JcScoreComparator_m_jm__getHighTooLow_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__scoreOne: JV = a1
+    let v_l__scoreTwo: JV = a2
+    let (jt1, jb1, jbk, jdz): (JV, bool, i64, JV) = (JNULL, false, 0, JNULL)
+    jb1 = jr_gt(mut rt, v_l__scoreOne, v_l__scoreTwo)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jss_JcRecordComparator(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_PRECEDES]
+        return jt1
+    } else {
+        jb1 = jr_lt(mut rt, v_l__scoreOne, v_l__scoreTwo)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jss_JcRecordComparator(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_FOLLOWS]
+            return jt1
+        } else {
+            jss_JcRecordComparator(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_EQUIVALENT]
+            return jt1
+        }
+    }
+    JNULL
+}
+fn i_JcScoreComparator_m_jm__getLowTooHigh_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__scoreOne: JV = a1
+    let v_l__scoreTwo: JV = a2
+    let (jt1, jb1, jbk, jdz): (JV, bool, i64, JV) = (JNULL, false, 0, JNULL)
+    jb1 = jr_lt(mut rt, v_l__scoreOne, v_l__scoreTwo)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jss_JcRecordComparator(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_PRECEDES]
+        return jt1
+    } else {
+        jb1 = jr_gt(mut rt, v_l__scoreOne, v_l__scoreTwo)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jss_JcRecordComparator(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_FOLLOWS]
+            return jt1
+        } else {
+            jss_JcRecordComparator(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_EQUIVALENT]
+            return jt1
+        }
+    }
+    JNULL
+}
+

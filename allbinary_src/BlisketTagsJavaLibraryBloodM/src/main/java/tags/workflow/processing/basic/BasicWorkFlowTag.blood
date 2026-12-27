@@ -1,0 +1,225 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicWorkFlowTag class
+//@sel Z_jinit__JcBasicWorkFlowTag_0
+//@sel Z_jm__doStartTag_0
+//@fld Q_f__logUtil__BasicWorkFlowTag
+fn jsd_JcBasicWorkFlowTag(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBasicWorkFlowTag] = jsv
+}
+fn jdesc_JcBasicWorkFlowTag(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicWorkFlowTag] {
+        return K_JcBasicWorkFlowTag
+    }
+    jr_desc_new(mut rt, K_JcBasicWorkFlowTag, "JcBasicWorkFlowTag", "tags.workflow.processing.basic", "class", jhas_JcBasicWorkFlowTag, jdisp_JcBasicWorkFlowTag, jnewi_JcBasicWorkFlowTag)
+    let jsup: u64 = jdesc_JcStoreWorkFlowTag(mut rt)
+    jr_set_super(mut rt, K_JcBasicWorkFlowTag, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicWorkFlowTag, Q_f__logUtil__BasicWorkFlowTag, JNULL)
+    jr_link(mut rt, K_JcBasicWorkFlowTag)
+    K_JcBasicWorkFlowTag
+}
+fn jss_JcBasicWorkFlowTag(mut rt: Rt) {
+    let _ = s_JcBasicWorkFlowTag_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBasicWorkFlowTag(mut rt: Rt) -> JV {
+    s_JcBasicWorkFlowTag_m_jnew_0(mut rt)
+}
+fn jhas_JcBasicWorkFlowTag(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicWorkFlowTag_0 => true
+        Z_jm__doStartTag_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicWorkFlowTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicWorkFlowTag_0 => i_JcBasicWorkFlowTag_m_jinit__JcBasicWorkFlowTag_0(mut rt, jthis)
+        Z_jm__doStartTag_0 => i_JcBasicWorkFlowTag_m_jm__doStartTag_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicWorkFlowTag_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicWorkFlowTag] {
+        rt.ci[K_JcBasicWorkFlowTag] = true
+        jt1 = s_JcStoreWorkFlowTag_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBasicWorkFlowTag_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicWorkFlowTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicWorkFlowTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicWorkFlowTag, false)
+    jdz = i_JcBasicWorkFlowTag_m_jinit__JcBasicWorkFlowTag_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicWorkFlowTag_m_jinit__JcBasicWorkFlowTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcStoreWorkFlowTag_m_jinit__JcStoreWorkFlowTag_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__BasicWorkFlowTag, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__JSPTAG)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__BasicWorkFlowTag)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBasicWorkFlowTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__JSPTAG)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__BasicWorkFlowTag)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__START)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__tagStrings)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_getf(mut rt, jt4, Q_f__DO__START__TAG)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__getPropertiesHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jss_JcDynamicObjectData(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = rt.sv[K_JcDynamicObjectData][X_JcDynamicObjectData_f_NAME]
+        jt3 = jr_s(mut rt, "workflows.template.data.BasicStoreWorkFlow")
+        jt4 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcStoreWorkFlowTag, Z_jm__doStartTag_0, [])
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcStoreWorkFlowTag(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcStoreWorkFlowTag][X_JcStoreWorkFlowTag_f_SKIP__BODY]
+            return jt1
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

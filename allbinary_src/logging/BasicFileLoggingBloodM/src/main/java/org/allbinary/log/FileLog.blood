@@ -1,0 +1,949 @@
+// Generated Code Do Not Modify
+
+//@class JcFileLog class
+//@sel Z_jinit__JcFileLog_0
+const X_JcFileLog_f_CLASS__LOCK__OBJECT: u64 = 0
+const X_JcFileLog_f_stringUtil: u64 = 1
+const X_JcFileLog_f_logLength: u64 = 2
+const X_JcFileLog_f_logPath: u64 = 3
+const X_JcFileLog_f_extension: u64 = 4
+const X_JcFileLog_f_fileName: u64 = 5
+const X_JcFileLog_f_backupFileName: u64 = 6
+const X_JcFileLog_f_ORG__ALLBINARY: u64 = 7
+const X_JcFileLog_f_firstTime: u64 = 8
+const X_JcFileLog_f_logFile: u64 = 9
+const X_JcFileLog_f_logFileBak: u64 = 10
+const X_JcFileLog_f_fileOut: u64 = 11
+const X_JcFileLog_f_backupIndex: u64 = 12
+fn jsd_JcFileLog(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(jI(0))
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(jB(false))
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(JNULL)
+    jsv.push(jI(0))
+    rt.sv[K_JcFileLog] = jsv
+}
+fn jdesc_JcFileLog(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcFileLog] {
+        return K_JcFileLog
+    }
+    jr_desc_new(mut rt, K_JcFileLog, "JcFileLog", "org.allbinary.log", "class", jhas_JcFileLog, jdisp_JcFileLog, jnewi_JcFileLog)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcFileLog, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcFileLog)
+    K_JcFileLog
+}
+fn jss_JcFileLog(mut rt: Rt) {
+    let _ = s_JcFileLog_m_jclinit_0(mut rt)
+}
+fn jnewi_JcFileLog(mut rt: Rt) -> JV {
+    s_JcFileLog_m_jnew_0(mut rt)
+}
+fn jhas_JcFileLog(s: i64) -> bool {
+    match s {
+        Z_jinit__JcFileLog_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcFileLog(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcFileLog_0 => i_JcFileLog_m_jinit__JcFileLog_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcFileLog_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcFileLog] {
+        rt.ci[K_JcFileLog] = true
+        jt1 = s_JObject_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFileLog][X_JcFileLog_f_CLASS__LOCK__OBJECT] = jt1
+        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFileLog][X_JcFileLog_f_stringUtil] = jt1
+        rt.sv[K_JcFileLog][X_JcFileLog_f_logLength] = jI(33000000)
+        jt1 = jr_s(mut rt, "g:\\log\\")
+        rt.sv[K_JcFileLog][X_JcFileLog_f_logPath] = jt1
+        jt1 = jr_s(mut rt, "dat")
+        jt2 = jr_rt_newString_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFileLog][X_JcFileLog_f_extension] = jt2
+        jt1 = jr_s(mut rt, "log.")
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = rt.sv[K_JcFileLog][X_JcFileLog_f_extension]
+        jt4 = jr_str(mut rt, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_cat(mut rt, jt2, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_rt_newString_1(mut rt, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFileLog][X_JcFileLog_f_fileName] = jt6
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileName]
+        jt2 = jr_s(mut rt, ".bak")
+        jt3 = jr_send(mut rt, jt1, Z_jm__concat_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFileLog][X_JcFileLog_f_backupFileName] = jt3
+        jt1 = jr_s(mut rt, "org.allbinary: ")
+        rt.sv[K_JcFileLog][X_JcFileLog_f_ORG__ALLBINARY] = jt1
+        rt.sv[K_JcFileLog][X_JcFileLog_f_firstTime] = jB(true)
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logPath]
+        jt2 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileName]
+        jt3 = s_JcFile_m_jnew_2(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcFileLog][X_JcFileLog_f_logFile] = jt3
+    }
+    JNULL
+}
+fn s_JcFileLog_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcFileLog, false)
+    jdz = i_JcFileLog_m_jinit__JcFileLog_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFileLog_m_jinit__JcFileLog_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFileLog_m_jm__createLogFile_0(mut rt: Rt) -> JV {
+    let (v_l__raFile, v_l__canWrite, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_CLASS__LOCK__OBJECT]
+    while true {
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logPath]
+        jt2 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileName]
+        jt3 = s_JcFile_m_jnew_2(mut rt, jt1, jt2)
+        if rt.xp {
+            break
+        }
+        rt.sv[K_JcFileLog][X_JcFileLog_f_logFile] = jt3
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_firstTime]
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logFile]
+            jt2 = s_JcFileWriter_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            jt3 = s_JcBufferedWriter_m_jnew_1(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            rt.sv[K_JcFileLog][X_JcFileLog_f_fileOut] = jt3
+        } else {
+            rt.sv[K_JcFileLog][X_JcFileLog_f_firstTime] = jB(false)
+            jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logFile]
+            jt2 = jr_s(mut rt, "rw")
+            jt3 = s_JcRandomAccessFile_m_jnew_2(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__raFile = jt3
+            jt1 = jr_send(mut rt, v_l__raFile, Z_jm__length_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__raFile, Z_jm__seek_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__raFile, Z_jm__getFD_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = s_JcFileWriter_m_jnew_1(mut rt, jt1)
+            if rt.xp {
+                break
+            }
+            jt3 = s_JcBufferedWriter_m_jnew_1(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            rt.sv[K_JcFileLog][X_JcFileLog_f_fileOut] = jt3
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logFile]
+        jt2 = jr_send(mut rt, jt1, Z_jm__canWrite_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__canWrite = jt2
+        return v_l__canWrite
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_s(mut rt, "Error Creating Log: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_rt_println_1(mut rt, jt5)
+            if rt.xp {
+                return JNULL
+            }
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFileLog_m_jm__createLogFileBackup_0(mut rt: Rt) -> JV {
+    let (v_l__stringMaker, v_l__line, v_l__tmpOut, v_l__tmpIn, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_CLASS__LOCK__OBJECT]
+    while true {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__stringMaker = jt1
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logPath]
+        jt2 = rt.sv[K_JcFileLog][X_JcFileLog_f_backupFileName]
+        jt3 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt2])
+        if rt.xp {
+            break
+        }
+        jt4 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__PERIOD)
+        if rt.xp {
+            break
+        }
+        jt6 = jr_send(mut rt, jt3, Z_jm__append_1, [jt5])
+        if rt.xp {
+            break
+        }
+        jt7 = rt.sv[K_JcFileLog][X_JcFileLog_f_backupIndex]
+        jt8 = jr_send(mut rt, jt6, Z_jm__appendint_1, [jt7])
+        if rt.xp {
+            break
+        }
+        jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
+        if rt.xp {
+            break
+        }
+        jt10 = s_JcFile_m_jnew_2(mut rt, jt1, jt9)
+        if rt.xp {
+            break
+        }
+        rt.sv[K_JcFileLog][X_JcFileLog_f_logFileBak] = jt10
+        while true {
+            jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logFileBak]
+            jt2 = jr_send(mut rt, jt1, Z_jm__isFile_0, [])
+            if rt.xp {
+                break
+            }
+            if !(jr_tb(mut rt, jt2)) {
+                break
+            }
+            jt1 = jr_sinc(mut rt, K_JcFileLog, X_JcFileLog_f_backupIndex, 'i', jI(1), false)
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__stringMaker, Z_jm__length_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__stringMaker, Z_jm__delete_2, [jI(0), jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logPath]
+            jt2 = rt.sv[K_JcFileLog][X_JcFileLog_f_backupFileName]
+            jt3 = jr_send(mut rt, v_l__stringMaker, Z_jm__append_1, [jt2])
+            if rt.xp {
+                break
+            }
+            jt4 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_getf(mut rt, jt4, Q_f__PERIOD)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_send(mut rt, jt3, Z_jm__append_1, [jt5])
+            if rt.xp {
+                break
+            }
+            jt7 = rt.sv[K_JcFileLog][X_JcFileLog_f_backupIndex]
+            jt8 = jr_send(mut rt, jt6, Z_jm__appendint_1, [jt7])
+            if rt.xp {
+                break
+            }
+            jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
+            if rt.xp {
+                break
+            }
+            jt10 = s_JcFile_m_jnew_2(mut rt, jt1, jt9)
+            if rt.xp {
+                break
+            }
+            rt.sv[K_JcFileLog][X_JcFileLog_f_logFileBak] = jt10
+        }
+        if rt.xp {
+            break
+        }
+        v_l__line = jr_s(mut rt, "")
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logFileBak]
+        jt2 = s_JcFileWriter_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcBufferedWriter_m_jnew_1(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        v_l__tmpOut = jt3
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logFile]
+        jt2 = s_JcFileReader_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        jt3 = s_JcBufferedReader_m_jnew_1(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        v_l__tmpIn = jt3
+        while true {
+            jt1 = jr_send(mut rt, v_l__tmpIn, Z_jm__ready_0, [])
+            if rt.xp {
+                break
+            }
+            if !(jr_tb(mut rt, jt1)) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__tmpIn, Z_jm__readLine_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__line = jt1
+            jt1 = jr_send(mut rt, v_l__line, Z_jm__length_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__tmpOut, Z_jm__write_3, [v_l__line, jI(0), jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__tmpOut, Z_jm__newLine_0, [])
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__tmpOut, Z_jm__flush_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__tmpOut, Z_jm__close_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__tmpIn, Z_jm__close_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logFile]
+        jt2 = jr_send(mut rt, jt1, Z_jm__delete_0, [])
+        if rt.xp {
+            break
+        }
+        return jB(true)
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_s(mut rt, "Error Creating Backup: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_str(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_rt_println_1(mut rt, jt5)
+            if rt.xp {
+                return JNULL
+            }
+            return jB(false)
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFileLog_m_jm__put_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__specialMessage: JV = a1
+    let v_l__anyType: JV = a2
+    let v_l__functionName: JV = a3
+    let (jt1, ji1, jbk, jdz): (JV, i64, i64, JV) = (JNULL, 0, 0, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    ji1 = jr_overload_pick(mut rt, ["jm_put__1", "jm_put__2"], ["T,?,T", "T,T,T"], [v_l__specialMessage, v_l__anyType, v_l__functionName])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = JNULL
+    match ji1 {
+        1 => {
+            jt1 = s_JcFileLog_m_jm__put____1_3(mut rt, v_l__specialMessage, v_l__anyType, v_l__functionName)
+        }
+        2 => {
+            jt1 = s_JcFileLog_m_jm__put____2_3(mut rt, v_l__specialMessage, v_l__anyType, v_l__functionName)
+        }
+        _ => {}
+    }
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcFileLog_m_jm__put____1_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__specialMessage: JV = a1
+    let v_l__anyType: JV = a2
+    let v_l__functionName: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_CLASS__LOCK__OBJECT]
+    jt1 = s_JcFileLog_m_jm__put_4(mut rt, v_l__specialMessage, v_l__anyType, v_l__functionName, JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcFileLog_m_jm__put_4(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__specialMessage: JV = a1
+    let v_l__anyType: JV = a2
+    let v_l__functionName: JV = a3
+    let v_l__exception: JV = a4
+    let (jt1, ji1, jbk, jdz): (JV, i64, i64, JV) = (JNULL, 0, 0, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    ji1 = jr_overload_pick(mut rt, ["jm_put__1", "jm_put__2"], ["T,?,T,L:JcThrowable", "T,T,T,L:JcException"], [v_l__specialMessage, v_l__anyType, v_l__functionName, v_l__exception])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = JNULL
+    match ji1 {
+        1 => {
+            jt1 = s_JcFileLog_m_jm__put____1_4(mut rt, v_l__specialMessage, v_l__anyType, v_l__functionName, v_l__exception)
+        }
+        2 => {
+            jt1 = s_JcFileLog_m_jm__put____2_4(mut rt, v_l__specialMessage, v_l__anyType, v_l__functionName, v_l__exception)
+        }
+        _ => {}
+    }
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcFileLog_m_jm__put____1_4(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__specialMessage: JV = a1
+    let v_l__anyType: JV = a2
+    let v_l__functionName: JV = a3
+    let v_l__exception: JV = a4
+    let (v_l__length, v_l__className, v_l__message, v_l__e, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_CLASS__LOCK__OBJECT]
+    while true {
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_firstTime]
+        if jr_jeq(mut rt, jt1, jB(true)) {
+            jt1 = s_JcFileLog_m_jm__createLogFileBackup_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = s_JcFileLog_m_jm__createLogFile_0(mut rt)
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, jt1, jB(false)) {
+                jt1 = jr_s(mut rt, "Log File Creation Error")
+                jt2 = jr_rt_newString_1(mut rt, jt1)
+                if rt.xp {
+                    break
+                }
+                return jt2
+            }
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logFile]
+        jt2 = jr_send(mut rt, jt1, Z_jm__length_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_conv(mut rt, jt2, 'l')
+        if rt.xp {
+            break
+        }
+        v_l__length = jt3
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logLength]
+        jb1 = jr_gt(mut rt, v_l__length, jt1)
+        if rt.xp {
+            break
+        }
+        if jb1 {
+            jt1 = s_JcFileLog_m_jm__createLogFileBackup_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jb1 = !(jr_tb(mut rt, jt1))
+            if !jb1 {
+                jt2 = s_JcFileLog_m_jm__createLogFile_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jb1 = jr_jeq(mut rt, jt2, jB(false))
+            }
+            if jb1 {
+                jt1 = jr_s(mut rt, "Couldn't Create a Backup file")
+                jt2 = jr_rt_newString_1(mut rt, jt1)
+                if rt.xp {
+                    break
+                }
+                return jt2
+            }
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_stringUtil]
+        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__STRING)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_rt_newString_1(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        v_l__className = jt3
+        if jr_jeq(mut rt, v_l__functionName, JNULL) {
+            jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_stringUtil]
+            jt2 = jr_getf(mut rt, jt1, Q_f__NULL__STRING)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_rt_newString_1(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__functionName = jt3
+        }
+        if jr_jeq(mut rt, v_l__specialMessage, JNULL) {
+            jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_stringUtil]
+            jt2 = jr_getf(mut rt, jt1, Q_f__NULL__STRING)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_rt_newString_1(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__specialMessage = jt3
+        }
+        jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            break
+        }
+        if !jr_jeq(mut rt, jt2, JNULL) {
+            jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+            if rt.xp {
+                break
+            }
+            jt3 = jr_rt_newString_1(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__className = jt3
+        }
+        jt1 = s_JcLogFormatUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__get_4, [v_l__className, v_l__functionName, v_l__specialMessage, v_l__exception])
+        if rt.xp {
+            break
+        }
+        v_l__message = jt2
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileOut]
+        jt2 = jr_send(mut rt, v_l__message, Z_jm__length_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__write_3, [v_l__message, jI(0), jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileOut]
+        jt2 = jr_send(mut rt, jt1, Z_jm__newLine_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileOut]
+        jt2 = jr_send(mut rt, jt1, Z_jm__flush_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_ORG__ALLBINARY]
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_str(mut rt, v_l__message)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_cat(mut rt, jt2, jt3)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_rt_newString_1(mut rt, jt4)
+        if rt.xp {
+            break
+        }
+        return jt5
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_s(mut rt, "Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_rt_newString_1(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            return jt5
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFileLog_m_jm__put____2_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__specialMessage: JV = a1
+    let v_l__className: JV = a2
+    let v_l__functionName: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_CLASS__LOCK__OBJECT]
+    jt1 = s_JcFileLog_m_jm__put_4(mut rt, v_l__specialMessage, v_l__className, v_l__functionName, JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcFileLog_m_jm__put____2_4(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__specialMessage: JV = a1
+    let v_l__className: JV = a2
+    let v_l__functionName: JV = a3
+    let v_l__exception: JV = a4
+    let (v_l__length, v_l__message, v_l__e, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_CLASS__LOCK__OBJECT]
+    while true {
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_firstTime]
+        if jr_jeq(mut rt, jt1, jB(true)) {
+            jt1 = s_JcFileLog_m_jm__createLogFileBackup_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt1 = s_JcFileLog_m_jm__createLogFile_0(mut rt)
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, jt1, jB(false)) {
+                jt1 = jr_s(mut rt, "Log File Creation Error")
+                jt2 = jr_rt_newString_1(mut rt, jt1)
+                if rt.xp {
+                    break
+                }
+                return jt2
+            }
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logFile]
+        jt2 = jr_send(mut rt, jt1, Z_jm__length_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_conv(mut rt, jt2, 'l')
+        if rt.xp {
+            break
+        }
+        v_l__length = jt3
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logLength]
+        jb1 = jr_gt(mut rt, v_l__length, jt1)
+        if rt.xp {
+            break
+        }
+        if jb1 {
+            jt1 = s_JcFileLog_m_jm__createLogFileBackup_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jb1 = !(jr_tb(mut rt, jt1))
+            if !jb1 {
+                jt2 = s_JcFileLog_m_jm__createLogFile_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jb1 = jr_jeq(mut rt, jt2, jB(false))
+            }
+            if jb1 {
+                jt1 = jr_s(mut rt, "Couldn't Create a Backup file")
+                jt2 = jr_rt_newString_1(mut rt, jt1)
+                if rt.xp {
+                    break
+                }
+                return jt2
+            }
+        }
+        if jr_jeq(mut rt, v_l__functionName, JNULL) {
+            jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_stringUtil]
+            jt2 = jr_getf(mut rt, jt1, Q_f__NULL__STRING)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_rt_newString_1(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__functionName = jt3
+        }
+        if jr_jeq(mut rt, v_l__specialMessage, JNULL) {
+            jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_stringUtil]
+            jt2 = jr_getf(mut rt, jt1, Q_f__NULL__STRING)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_rt_newString_1(mut rt, jt2)
+            if rt.xp {
+                break
+            }
+            v_l__specialMessage = jt3
+        }
+        jt1 = s_JcLogFormatUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__get_4, [v_l__className, v_l__functionName, v_l__specialMessage, v_l__exception])
+        if rt.xp {
+            break
+        }
+        v_l__message = jt2
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileOut]
+        jt2 = jr_send(mut rt, v_l__message, Z_jm__length_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__write_3, [v_l__message, jI(0), jt2])
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileOut]
+        jt2 = jr_send(mut rt, jt1, Z_jm__newLine_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileOut]
+        jt2 = jr_send(mut rt, jt1, Z_jm__flush_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_ORG__ALLBINARY]
+        jt2 = jr_str(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_str(mut rt, v_l__message)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_cat(mut rt, jt2, jt3)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_rt_newString_1(mut rt, jt4)
+        if rt.xp {
+            break
+        }
+        return jt5
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_s(mut rt, "Error: ")
+            jt2 = jr_str(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_str(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_cat(mut rt, jt2, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_rt_newString_1(mut rt, jt4)
+            if rt.xp {
+                return JNULL
+            }
+            return jt5
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFileLog_m_jm__getFilePath_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcFileLog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logPath]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileName]
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    return jt5
+    JNULL
+}
+

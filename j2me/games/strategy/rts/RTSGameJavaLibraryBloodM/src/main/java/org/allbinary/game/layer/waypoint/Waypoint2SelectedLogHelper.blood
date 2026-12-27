@@ -1,0 +1,1657 @@
+// Generated Code Do Not Modify
+
+//@class JcWaypoint2SelectedLogHelper class
+//@sel Z_jinit__JcWaypoint2SelectedLogHelper_0
+//@sel Z_jm__initRange_3
+//@sel Z_jm__processPossibleTarget_6
+//@sel Z_jm__processSetTarget_4
+//@sel Z_jm__processPossibleTargetCloser_4
+//@sel Z_jm__setTarget_4
+//@sel Z_jm__setTargetPath_1
+//@sel Z_jm__setTargetPathIgnoreNewPath_2
+//@sel Z_jm__processWaypoint_4
+//@sel Z_jm__processWaypointTracked_2
+//@sel Z_jm__processWaypointTrackedVisit_2
+//@sel Z_jm__processWaypointTrackedWithoutProgress_2
+//@sel Z_jm__wander_1
+//@sel Z_jm__targetDestroyed_1
+//@sel Z_jm__processTargeting_3
+//@sel Z_jm__processTargetingNonWayPoint_3
+//@sel Z_jm__removeWaypoint_4
+//@sel Z_jm__removeWaypointList_3
+//@sel Z_jm__removeWaypointClear_1
+//@sel Z_jm__clearTarget_1
+//@sel Z_jm__addWaypointFromUser_2
+//@sel Z_jm__targetMovedSoRetarget_1
+//@fld Q_f__logUtil
+//@fld Q_f__commonSeps
+//@fld Q_f__positionStrings
+//@fld Q_f__stringUtil
+//@fld Q_f__ENEMY__POSSIBLE__TARGET
+//@fld Q_f__CLOSE__RANGE
+//@fld Q_f__SENSOR__RANGE
+//@fld Q_f__ONLY__TARGETS
+//@fld Q_f__SHORTER__THAN__CURRENT__TARGET__DISTANCE
+//@fld Q_f__CURRENT__TARGET__DESTROYED
+//@fld Q_f__CURRENT__TARGET__NOT__AVAILABLE
+//@fld Q_f__PROCESS__POSSIBLE__TARGET
+const X_JcWaypoint2SelectedLogHelper_f_instanceC: u64 = 0
+fn jsd_JcWaypoint2SelectedLogHelper(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcWaypoint2SelectedLogHelper] = jsv
+}
+fn jdesc_JcWaypoint2SelectedLogHelper(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcWaypoint2SelectedLogHelper] {
+        return K_JcWaypoint2SelectedLogHelper
+    }
+    jr_desc_new(mut rt, K_JcWaypoint2SelectedLogHelper, "JcWaypoint2SelectedLogHelper", "org.allbinary.game.layer.waypoint", "class", jhas_JcWaypoint2SelectedLogHelper, jdisp_JcWaypoint2SelectedLogHelper, jnewi_JcWaypoint2SelectedLogHelper)
+    let jsup: u64 = jdesc_JcWaypoint2LogHelper(mut rt)
+    jr_set_super(mut rt, K_JcWaypoint2SelectedLogHelper, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__commonSeps, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__positionStrings, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__stringUtil, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__ENEMY__POSSIBLE__TARGET, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__CLOSE__RANGE, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__SENSOR__RANGE, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__ONLY__TARGETS, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__SHORTER__THAN__CURRENT__TARGET__DISTANCE, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__CURRENT__TARGET__DESTROYED, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__CURRENT__TARGET__NOT__AVAILABLE, JNULL)
+    jr_add_slot(mut rt, K_JcWaypoint2SelectedLogHelper, Q_f__PROCESS__POSSIBLE__TARGET, JNULL)
+    jr_link(mut rt, K_JcWaypoint2SelectedLogHelper)
+    K_JcWaypoint2SelectedLogHelper
+}
+fn jss_JcWaypoint2SelectedLogHelper(mut rt: Rt) {
+    let _ = s_JcWaypoint2SelectedLogHelper_m_jclinit_0(mut rt)
+}
+fn jnewi_JcWaypoint2SelectedLogHelper(mut rt: Rt) -> JV {
+    s_JcWaypoint2SelectedLogHelper_m_jnew_0(mut rt)
+}
+fn jhas_JcWaypoint2SelectedLogHelper(s: i64) -> bool {
+    match s {
+        Z_jinit__JcWaypoint2SelectedLogHelper_0 => true
+        Z_jm__initRange_3 => true
+        Z_jm__processPossibleTarget_6 => true
+        Z_jm__processSetTarget_4 => true
+        Z_jm__processPossibleTargetCloser_4 => true
+        Z_jm__setTarget_4 => true
+        Z_jm__setTargetPath_1 => true
+        Z_jm__setTargetPathIgnoreNewPath_2 => true
+        Z_jm__processWaypoint_4 => true
+        Z_jm__processWaypointTracked_2 => true
+        Z_jm__processWaypointTrackedVisit_2 => true
+        Z_jm__processWaypointTrackedWithoutProgress_2 => true
+        Z_jm__wander_1 => true
+        Z_jm__targetDestroyed_1 => true
+        Z_jm__processTargeting_3 => true
+        Z_jm__processTargetingNonWayPoint_3 => true
+        Z_jm__removeWaypoint_4 => true
+        Z_jm__removeWaypointList_3 => true
+        Z_jm__removeWaypointClear_1 => true
+        Z_jm__clearTarget_1 => true
+        Z_jm__addWaypointFromUser_2 => true
+        Z_jm__targetMovedSoRetarget_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcWaypoint2SelectedLogHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcWaypoint2SelectedLogHelper_0 => i_JcWaypoint2SelectedLogHelper_m_jinit__JcWaypoint2SelectedLogHelper_0(mut rt, jthis)
+        Z_jm__initRange_3 => i_JcWaypoint2SelectedLogHelper_m_jm__initRange_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__processPossibleTarget_6 => i_JcWaypoint2SelectedLogHelper_m_jm__processPossibleTarget_6(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5])
+        Z_jm__processSetTarget_4 => i_JcWaypoint2SelectedLogHelper_m_jm__processSetTarget_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__processPossibleTargetCloser_4 => i_JcWaypoint2SelectedLogHelper_m_jm__processPossibleTargetCloser_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__setTarget_4 => i_JcWaypoint2SelectedLogHelper_m_jm__setTarget_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__setTargetPath_1 => i_JcWaypoint2SelectedLogHelper_m_jm__setTargetPath_1(mut rt, jthis, a[0])
+        Z_jm__setTargetPathIgnoreNewPath_2 => i_JcWaypoint2SelectedLogHelper_m_jm__setTargetPathIgnoreNewPath_2(mut rt, jthis, a[0], a[1])
+        Z_jm__processWaypoint_4 => i_JcWaypoint2SelectedLogHelper_m_jm__processWaypoint_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__processWaypointTracked_2 => i_JcWaypoint2SelectedLogHelper_m_jm__processWaypointTracked_2(mut rt, jthis, a[0], a[1])
+        Z_jm__processWaypointTrackedVisit_2 => i_JcWaypoint2SelectedLogHelper_m_jm__processWaypointTrackedVisit_2(mut rt, jthis, a[0], a[1])
+        Z_jm__processWaypointTrackedWithoutProgress_2 => i_JcWaypoint2SelectedLogHelper_m_jm__processWaypointTrackedWithoutProgress_2(mut rt, jthis, a[0], a[1])
+        Z_jm__wander_1 => i_JcWaypoint2SelectedLogHelper_m_jm__wander_1(mut rt, jthis, a[0])
+        Z_jm__targetDestroyed_1 => i_JcWaypoint2SelectedLogHelper_m_jm__targetDestroyed_1(mut rt, jthis, a[0])
+        Z_jm__processTargeting_3 => i_JcWaypoint2SelectedLogHelper_m_jm__processTargeting_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__processTargetingNonWayPoint_3 => i_JcWaypoint2SelectedLogHelper_m_jm__processTargetingNonWayPoint_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__removeWaypoint_4 => i_JcWaypoint2SelectedLogHelper_m_jm__removeWaypoint_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__removeWaypointList_3 => i_JcWaypoint2SelectedLogHelper_m_jm__removeWaypointList_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__removeWaypointClear_1 => i_JcWaypoint2SelectedLogHelper_m_jm__removeWaypointClear_1(mut rt, jthis, a[0])
+        Z_jm__clearTarget_1 => i_JcWaypoint2SelectedLogHelper_m_jm__clearTarget_1(mut rt, jthis, a[0])
+        Z_jm__addWaypointFromUser_2 => i_JcWaypoint2SelectedLogHelper_m_jm__addWaypointFromUser_2(mut rt, jthis, a[0], a[1])
+        Z_jm__targetMovedSoRetarget_1 => i_JcWaypoint2SelectedLogHelper_m_jm__targetMovedSoRetarget_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcWaypoint2SelectedLogHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcWaypoint2SelectedLogHelper] {
+        rt.ci[K_JcWaypoint2SelectedLogHelper] = true
+        jt1 = s_JcWaypoint2LogHelper_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcWaypoint2SelectedLogHelper_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcWaypoint2SelectedLogHelper][X_JcWaypoint2SelectedLogHelper_f_instanceC] = jt1
+    }
+    JNULL
+}
+fn s_JcWaypoint2SelectedLogHelper_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcWaypoint2SelectedLogHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcWaypoint2SelectedLogHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcWaypoint2SelectedLogHelper, false)
+    jdz = i_JcWaypoint2SelectedLogHelper_m_jinit__JcWaypoint2SelectedLogHelper_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jinit__JcWaypoint2SelectedLogHelper_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcWaypoint2LogHelper_m_jinit__JcWaypoint2LogHelper_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonSeps, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPositionStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__positionStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__stringUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Enemy Possible Target: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__ENEMY__POSSIBLE__TARGET, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "closeRange: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__CLOSE__RANGE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " sensorRange: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__SENSOR__RANGE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Only Targets: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__ONLY__TARGETS, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " isShorterThanCurrentTargetDistance: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__SHORTER__THAN__CURRENT__TARGET__DISTANCE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " isCurrentTargetDestroyed: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__CURRENT__TARGET__DESTROYED, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " isCurrentTargetNotAvailable: ")
+    jdz = jr_setf(mut rt, jthis, Q_f__CURRENT__TARGET__NOT__AVAILABLE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "selected: processPossibleTarget1")
+    jdz = jr_setf(mut rt, jthis, Q_f__PROCESS__POSSIBLE__TARGET, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcWaypoint2SelectedLogHelper_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcWaypoint2SelectedLogHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcWaypoint2SelectedLogHelper][X_JcWaypoint2SelectedLogHelper_f_instanceC]
+    return jt1
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__initRange_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__closeRange: JV = a2
+    let v_l__sensorRange: JV = a3
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__CLOSE__RANGE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__closeRange])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__SENSOR__RANGE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__sensorRange])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: initRange")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__processPossibleTarget_6(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__waypointBehaviorBase: JV = a2
+    let v_l__layerInterface: JV = a3
+    let v_l__anotherTargetDistance: JV = a4
+    let v_l__isShorterThanCurrentTargetDistance: JV = a5
+    let v_l__isCurrentTargetDestroyed: JV = a6
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__waypointBehaviorBase, JNULL) && !(jr_inst(mut rt, v_l__waypointBehaviorBase, "JcWaypointBehaviorBase"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__processPossibleTarget_6, [v_l__associatedAdvancedRTSGameLayer, v_l__waypointBehaviorBase, v_l__layerInterface, v_l__anotherTargetDistance, v_l__isShorterThanCurrentTargetDistance, v_l__isCurrentTargetDestroyed])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__isWaypointListEmptyOrOnlyTargets_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_tb(mut rt, jt1)
+    if jb1 {
+        jt2 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__isInSensorRange_2, [v_l__layerInterface, v_l__anotherTargetDistance])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_tb(mut rt, jt2)
+    }
+    if jb1 {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__stringBuffer = jt1
+        jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__ONLY__TARGETS)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__isWaypointListEmptyOrOnlyTargets_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendboolean_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__SHORTER__THAN__CURRENT__TARGET__DISTANCE)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendboolean_1, [v_l__isShorterThanCurrentTargetDistance])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__CURRENT__TARGET__DESTROYED)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendboolean_1, [v_l__isCurrentTargetDestroyed])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__CURRENT__TARGET__NOT__AVAILABLE)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getCurrentTargetLayerInterface_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jB(jr_jeq(mut rt, jt1, JNULL))
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendboolean_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__PROCESS__POSSIBLE__TARGET)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__processSetTarget_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__waypointBehaviorBase: JV = a2
+    let v_l__layerInterface: JV = a3
+    let v_l__anotherTargetDistance: JV = a4
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__waypointBehaviorBase, JNULL) && !(jr_inst(mut rt, v_l__waypointBehaviorBase, "JcWaypointBehaviorBase"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__processSetTarget_4, [v_l__associatedAdvancedRTSGameLayer, v_l__waypointBehaviorBase, v_l__layerInterface, v_l__anotherTargetDistance])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getCurrentTargetingStateString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__ENEMY__POSSIBLE__TARGET)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__layerInterface, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " anotherTargetDistance: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__anotherTargetDistance])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: processPossibleTarget2")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__processPossibleTargetCloser_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__waypointBehaviorBase: JV = a2
+    let v_l__layerInterface: JV = a3
+    let v_l__anotherTargetDistance: JV = a4
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__waypointBehaviorBase, JNULL) && !(jr_inst(mut rt, v_l__waypointBehaviorBase, "JcWaypointBehaviorBase"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__processPossibleTargetCloser_4, [v_l__associatedAdvancedRTSGameLayer, v_l__waypointBehaviorBase, v_l__layerInterface, v_l__anotherTargetDistance])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getCurrentTargetingStateString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__ENEMY__POSSIBLE__TARGET)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__layerInterface, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " anotherTargetDistance: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__anotherTargetDistance])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: processPossibleTarget3")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__setTarget_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__waypointBehaviorBase: JV = a2
+    let v_l__layerInterface: JV = a3
+    let v_l__anotherTargetDistance: JV = a4
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__waypointBehaviorBase, JNULL) && !(jr_inst(mut rt, v_l__waypointBehaviorBase, "JcWaypointBehaviorBase"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__setTarget_4, [v_l__associatedAdvancedRTSGameLayer, v_l__waypointBehaviorBase, v_l__layerInterface, v_l__anotherTargetDistance])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " targeting: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__layerInterface, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " at: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__anotherTargetDistance])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " instead of: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getCurrentTargetingStateString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: setTarget")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__setTargetPath_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "Target Destroyed")
+    jt3 = jr_s(mut rt, "selected: setTargetPath")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__setTargetPathIgnoreNewPath_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__waypointBehaviorBase: JV = a2
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__waypointBehaviorBase, JNULL) && !(jr_inst(mut rt, v_l__waypointBehaviorBase, "JcWaypointBehaviorBase"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__setTargetPathIgnoreNewPath_2, [v_l__associatedAdvancedRTSGameLayer, v_l__waypointBehaviorBase])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Set Path To Target: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getCurrentTargetLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getCurrentTargetLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__toString_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: setTargetPath")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__processWaypoint_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__waypointBehaviorBase: JV = a2
+    let v_l__targetLayer: JV = a3
+    let v_l__size: JV = a4
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__waypointBehaviorBase, JNULL) && !(jr_inst(mut rt, v_l__waypointBehaviorBase, "JcWaypointBehaviorBase"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__processWaypoint_4, [v_l__associatedAdvancedRTSGameLayer, v_l__waypointBehaviorBase, v_l__targetLayer, v_l__size])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Size: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__size])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Waypoint: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__targetLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Target: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getCurrentTargetLayerInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__toString_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " isTrackingWaypoint: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__isTrackingWaypoint_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendboolean_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " WaypointOverridesAttacking: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__isWaypointOverridesAttacking_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendboolean_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: processWaypoint")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__processWaypointTracked_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__waypointBehaviorBase: JV = a2
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__waypointBehaviorBase, JNULL) && !(jr_inst(mut rt, v_l__waypointBehaviorBase, "JcWaypointBehaviorBase"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__processWaypointTracked_2, [v_l__associatedAdvancedRTSGameLayer, v_l__waypointBehaviorBase])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " currentPathGeographicMapCellPosition: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getCurrentPathGeographicMapCellPosition_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__toString_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " nextUnvisitedPathGeographicMapCellPosition: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getNextUnvisitedPathGeographicMapCellPosition_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__toString_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Tracked: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__waypointBehaviorBase, Z_jm__getCurrentGeographicMapCellHistory_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getTracked_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__toString_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: processWaypoint")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__processWaypointTrackedVisit_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__geographicMapCellPosition: JV = a2
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__geographicMapCellPosition, JNULL) && !(jr_inst(mut rt, v_l__geographicMapCellPosition, "JcGeographicMapCellPosition"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__processWaypointTrackedVisit_2, [v_l__associatedAdvancedRTSGameLayer, v_l__geographicMapCellPosition])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Visited: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_1, [v_l__geographicMapCellPosition])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: processWaypoint")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__processWaypointTrackedWithoutProgress_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__reason: JV = a2
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt4, Z_jm__append_1, [v_l__reason])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_s(mut rt, "turnTo")
+    jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__wander_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "wander")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__targetDestroyed_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_s(mut rt, " Target Destroyed")
+    jt6 = jr_send(mut rt, jt4, Z_jm__append_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_s(mut rt, "selected: processTargeting")
+    jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__processTargeting_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__dx: JV = a2
+    let v_l__dy: JV = a3
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__positionStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DX__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__dx])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__positionStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DY__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__dy])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: processTargeting")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__processTargetingNonWayPoint_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__dx: JV = a2
+    let v_l__dy: JV = a3
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Targeting Non Waypoint ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__positionStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DX__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__dx])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__positionStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DY__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__dy])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: processTargeting")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__removeWaypoint_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__unitWaypointBehavior2: JV = a2
+    let v_l__waypointLayer: JV = a3
+    let v_l__reason: JV = a4
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__unitWaypointBehavior2, JNULL) && !(jr_inst(mut rt, v_l__unitWaypointBehavior2, "JcWaypointBehaviorBase"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__removeWaypoint_4, [v_l__associatedAdvancedRTSGameLayer, v_l__unitWaypointBehavior2, v_l__waypointLayer, v_l__reason])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__unitWaypointBehavior2, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " remove: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__waypointLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " because: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__reason])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: removeWaypoint")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__removeWaypointList_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__unitWaypointBehavior2: JV = a2
+    let v_l__list: JV = a3
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if ((!jr_jeq(mut rt, v_l__unitWaypointBehavior2, JNULL) && !(jr_inst(mut rt, v_l__unitWaypointBehavior2, "JcWaypointBehaviorBase"))) || (!jr_jeq(mut rt, v_l__list, JNULL) && !(jr_inst(mut rt, v_l__list, "JcBasicArrayList")))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcWaypoint2LogHelper, Z_jm__removeWaypointList_3, [v_l__associatedAdvancedRTSGameLayer, v_l__unitWaypointBehavior2, v_l__list])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commonSeps)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__SPACE)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__unitWaypointBehavior2, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Waypoints: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__stringUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_1, [v_l__list])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: removeWaypoint")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__removeWaypointClear_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_s(mut rt, " Clearing removed waypoint")
+    jt6 = jr_send(mut rt, jt4, Z_jm__append_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_s(mut rt, "selected: removeWaypoint")
+    jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__clearTarget_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_s(mut rt, " Cleared Target")
+    jt6 = jr_send(mut rt, jt4, Z_jm__append_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_s(mut rt, "selected: clearTarget")
+    jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__addWaypointFromUser_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let v_l__advancedRTSGameLayer: JV = a2
+    let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Adding Waypoint to Selected: ")
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__advancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__advancedRTSGameLayer, Z_jm__getParentLayer_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, jt1, JNULL) {
+        jt1 = jr_s(mut rt, " With Parent: ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__advancedRTSGameLayer, Z_jm__getParentLayer_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "selected: onWaypointEvent")
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWaypoint2SelectedLogHelper_m_jm__targetMovedSoRetarget_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__associatedAdvancedRTSGameLayer: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__associatedAdvancedRTSGameLayer, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_s(mut rt, " - target moved so retargeting")
+    jt6 = jr_send(mut rt, jt4, Z_jm__append_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt6, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_s(mut rt, "turnTo")
+    jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt7, jthis, jt8])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

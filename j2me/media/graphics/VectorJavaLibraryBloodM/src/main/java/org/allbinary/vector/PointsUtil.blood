@@ -1,0 +1,372 @@
+// Generated Code Do Not Modify
+
+//@class JcPointsUtil class
+//@sel Z_jinit__JcPointsUtil_0
+//@sel Z_jm__adjustXY_3
+//@sel Z_jm__adjust_2
+//@sel Z_jm__adjust_3
+const X_JcPointsUtil_f_instance: u64 = 0
+fn jsd_JcPointsUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcPointsUtil] = jsv
+}
+fn jdesc_JcPointsUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPointsUtil] {
+        return K_JcPointsUtil
+    }
+    jr_desc_new(mut rt, K_JcPointsUtil, "JcPointsUtil", "org.allbinary.vector", "class", jhas_JcPointsUtil, jdisp_JcPointsUtil, jnewi_JcPointsUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPointsUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcPointsUtil)
+    K_JcPointsUtil
+}
+fn jss_JcPointsUtil(mut rt: Rt) {
+    let _ = s_JcPointsUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPointsUtil(mut rt: Rt) -> JV {
+    s_JcPointsUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcPointsUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPointsUtil_0 => true
+        Z_jm__adjustXY_3 => true
+        Z_jm__adjust_2 => true
+        Z_jm__adjust_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcPointsUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPointsUtil_0 => i_JcPointsUtil_m_jinit__JcPointsUtil_0(mut rt, jthis)
+        Z_jm__adjustXY_3 => i_JcPointsUtil_m_jm__adjustXY_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__adjust_2 => i_JcPointsUtil_m_jm__adjust_2(mut rt, jthis, a[0], a[1])
+        Z_jm__adjust_3 => i_JcPointsUtil_m_jm__adjust_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPointsUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcPointsUtil] {
+        rt.ci[K_JcPointsUtil] = true
+        jt1 = s_JcPointsUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPointsUtil][X_JcPointsUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcPointsUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPointsUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPointsUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPointsUtil, false)
+    jdz = i_JcPointsUtil_m_jinit__JcPointsUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPointsUtil_m_jinit__JcPointsUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPointsUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPointsUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPointsUtil][X_JcPointsUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcPointsUtil_m_jm__adjustXY_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__points: JV = a1
+    let v_l__x: JV = a2
+    let v_l__y: JV = a3
+    let (v_l__size, v_l__newPoints, v_l__index, v_l__size2, v_l__index2, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_alen(mut rt, v_l__points)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    jt1 = jr_newarr(mut rt, [v_l__size, jI(0), jI(0)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__newPoints = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__points, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_alen(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__size2 = jt2
+        jt1 = jr_newarr(mut rt, [v_l__size2, jI(2)], jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__newPoints, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index2 = jI(0)
+        while true {
+            jt1 = v_l__index2
+            jb1 = jr_lt(mut rt, jt1, v_l__size2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__points, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt2, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if !jr_jeq(mut rt, jt3, jI(1000)) {
+                jt1 = jr_aget(mut rt, v_l__newPoints, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_aget(mut rt, v_l__points, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_aget(mut rt, jt3, v_l__index2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_aget(mut rt, jt4, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_op_add_i(mut rt, jt5, v_l__x)
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt2, jI(0), jt6)
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_aget(mut rt, v_l__newPoints, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_aget(mut rt, v_l__points, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_aget(mut rt, jt3, v_l__index2)
+                if rt.xp {
+                    return JNULL
+                }
+                jt5 = jr_aget(mut rt, jt4, jI(1))
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_op_add_i(mut rt, jt5, v_l__y)
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt2, jI(1), jt6)
+                if rt.xp {
+                    return JNULL
+                }
+            } else {
+                jt1 = jr_aget(mut rt, v_l__newPoints, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index2)
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt2, jI(0), jI(1000))
+                if rt.xp {
+                    return JNULL
+                }
+                jt1 = jr_aget(mut rt, v_l__newPoints, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index2)
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt2, jI(1), jI(1000))
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            v_l__index2 = jr_inc(mut rt, v_l__index2, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__newPoints
+    JNULL
+}
+fn i_JcPointsUtil_m_jm__adjust_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__points: JV = a1
+    let v_l__both: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__adjust_3, [v_l__points, v_l__both, v_l__both])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPointsUtil_m_jm__adjust_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__points: JV = a1
+    let v_l__x: JV = a2
+    let v_l__y: JV = a3
+    let (v_l__newPoints, v_l__index2, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_alen(mut rt, v_l__points)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1, jI(2)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__newPoints = jt2
+    v_l__index2 = jI(0)
+    while true {
+        jt1 = v_l__index2
+        jt2 = jr_alen(mut rt, v_l__points)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__points, v_l__index2)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, jt2, jI(1000)) {
+            jt1 = jr_aget(mut rt, v_l__newPoints, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__points, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt2, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_op_add_i(mut rt, jt3, v_l__x)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, jt1, jI(0), jt4)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_aget(mut rt, v_l__newPoints, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, v_l__points, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt2, jI(1))
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_op_add_i(mut rt, jt3, v_l__y)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, jt1, jI(1), jt4)
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_aget(mut rt, v_l__newPoints, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, jt1, jI(0), jI(1000))
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_aget(mut rt, v_l__newPoints, v_l__index2)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, jt1, jI(1), jI(1000))
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__index2 = jr_inc(mut rt, v_l__index2, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__newPoints
+    JNULL
+}
+

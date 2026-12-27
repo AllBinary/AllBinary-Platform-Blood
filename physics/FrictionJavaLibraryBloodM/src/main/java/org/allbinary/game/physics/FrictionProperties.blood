@@ -1,0 +1,94 @@
+// Generated Code Do Not Modify
+
+//@class JcFrictionProperties class
+//@sel Z_jinit__JcFrictionProperties_0
+//@sel Z_jm__friction_2
+fn jsd_JcFrictionProperties(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcFrictionProperties] = jsv
+}
+fn jdesc_JcFrictionProperties(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcFrictionProperties] {
+        return K_JcFrictionProperties
+    }
+    jr_desc_new(mut rt, K_JcFrictionProperties, "JcFrictionProperties", "org.allbinary.game.physics", "class", jhas_JcFrictionProperties, jdisp_JcFrictionProperties, jnewi_JcFrictionProperties)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcFrictionProperties, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcFrictionProperties)
+    K_JcFrictionProperties
+}
+fn jss_JcFrictionProperties(mut rt: Rt) {
+    let _ = s_JcFrictionProperties_m_jclinit_0(mut rt)
+}
+fn jnewi_JcFrictionProperties(mut rt: Rt) -> JV {
+    s_JcFrictionProperties_m_jnew_0(mut rt)
+}
+fn jhas_JcFrictionProperties(s: i64) -> bool {
+    match s {
+        Z_jinit__JcFrictionProperties_0 => true
+        Z_jm__friction_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcFrictionProperties(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcFrictionProperties_0 => i_JcFrictionProperties_m_jinit__JcFrictionProperties_0(mut rt, jthis)
+        Z_jm__friction_2 => i_JcFrictionProperties_m_jm__friction_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcFrictionProperties_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcFrictionProperties] {
+        rt.ci[K_JcFrictionProperties] = true
+    }
+    JNULL
+}
+fn s_JcFrictionProperties_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcFrictionProperties_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcFrictionProperties_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcFrictionProperties, false)
+    jdz = i_JcFrictionProperties_m_jinit__JcFrictionProperties_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcFrictionProperties_m_jinit__JcFrictionProperties_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcFrictionProperties_m_jm__friction_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__velocityProperties: JV = a1
+    let v_l__nominator: JV = a2
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jss_JcDragVelocityBehavior(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcDragVelocityBehavior][X_JcDragVelocityBehavior_f_instance]
+    jt2 = s_JcFrictionData_m_jm__getFrictionDenominator_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__reduce_3, [v_l__velocityProperties, v_l__nominator, jt2])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

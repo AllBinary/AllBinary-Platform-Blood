@@ -1,0 +1,251 @@
+// Generated Code Do Not Modify
+
+//@class JcCollidableRTSBehavior class
+//@sel Z_jinit__JcCollidableRTSBehavior_1
+//@sel Z_jm__isCollision_2
+//@sel Z_jm__collide_2
+//@sel Z_jm__collideNone_2
+fn jsd_JcCollidableRTSBehavior(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCollidableRTSBehavior] = jsv
+}
+fn jdesc_JcCollidableRTSBehavior(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCollidableRTSBehavior] {
+        return K_JcCollidableRTSBehavior
+    }
+    jr_desc_new(mut rt, K_JcCollidableRTSBehavior, "JcCollidableRTSBehavior", "org.allbinary.game.layer", "class", jhas_JcCollidableRTSBehavior, jdisp_JcCollidableRTSBehavior, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcCollidableDestroyableDamageableBehavior(mut rt)
+    jr_set_super(mut rt, K_JcCollidableRTSBehavior, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcCollidableRTSBehavior)
+    K_JcCollidableRTSBehavior
+}
+fn jss_JcCollidableRTSBehavior(mut rt: Rt) {
+    let _ = s_JcCollidableRTSBehavior_m_jclinit_0(mut rt)
+}
+fn jhas_JcCollidableRTSBehavior(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCollidableRTSBehavior_1 => true
+        Z_jm__isCollision_2 => true
+        Z_jm__collide_2 => true
+        Z_jm__collideNone_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcCollidableRTSBehavior(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCollidableRTSBehavior_1 => i_JcCollidableRTSBehavior_m_jinit__JcCollidableRTSBehavior_1(mut rt, jthis, a[0])
+        Z_jm__isCollision_2 => i_JcCollidableRTSBehavior_m_jm__isCollision_2(mut rt, jthis, a[0], a[1])
+        Z_jm__collide_2 => i_JcCollidableRTSBehavior_m_jm__collide_2(mut rt, jthis, a[0], a[1])
+        Z_jm__collideNone_2 => i_JcCollidableRTSBehavior_m_jm__collideNone_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCollidableRTSBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCollidableRTSBehavior] {
+        rt.ci[K_JcCollidableRTSBehavior] = true
+        jt1 = s_JcCollidableDestroyableDamageableBehavior_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcCollidableRTSBehavior_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__collidable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCollidableRTSBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCollidableRTSBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCollidableRTSBehavior, false)
+    jdz = i_JcCollidableRTSBehavior_m_jinit__JcCollidableRTSBehavior_1(mut rt, jt1, v_l__collidable)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCollidableRTSBehavior_m_jinit__JcCollidableRTSBehavior_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__collidable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcCollidableDestroyableDamageableBehavior_m_jinit__JcCollidableDestroyableDamageableBehavior_1(mut rt, jthis, v_l__collidable)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCollidableRTSBehavior_m_jm__isCollision_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__collidableInterfaceCompositeInterface: JV = a2
+    let (v_l__collisionTypeFactory, v_l__collisionType, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jb1, jb2, jb3, jb4, jb5, jb6, jb7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, bool, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, false, false, false, false, 0, JNULL)
+    if ((!jr_jeq(mut rt, v_l__ownerLayer, JNULL) && !(jr_inst(mut rt, v_l__ownerLayer, "JcCollidableCompositeLayer"))) || (!jr_jeq(mut rt, v_l__collidableInterfaceCompositeInterface, JNULL) && !(jr_inst(mut rt, v_l__collidableInterfaceCompositeInterface, "JcCollidableCompositeLayer")))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCollidableDestroyableDamageableBehavior, Z_jm__isCollision_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcCollisionTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__collisionTypeFactory = jt1
+    jt1 = jr_send(mut rt, v_l__collidableInterfaceCompositeInterface, Z_jm__getCollidableInferface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getCollisionTypeWith_1, [v_l__ownerLayer])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__collisionType = jt2
+    jt1 = jr_getf(mut rt, v_l__collisionTypeFactory, Q_f__PICKUP)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, v_l__collisionType, jt1) {
+    } else {
+        jt1 = jr_getf(mut rt, v_l__collisionTypeFactory, Q_f__COLLISION)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__collisionType, jt1) {
+            jt1 = jr_supsend(mut rt, jthis, jdesc_JcCollidableDestroyableDamageableBehavior, Z_jm__isCollision_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+            if rt.xp {
+                return JNULL
+            }
+            return jt1
+        } else {
+            jt1 = jr_send(mut rt, v_l__collidableInterfaceCompositeInterface, Z_jm__getX2_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getXP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_le(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            jb3 = jb1
+            if !jb3 {
+                jt3 = jr_send(mut rt, v_l__collidableInterfaceCompositeInterface, Z_jm__getY2_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getYP_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jb2 = jr_le(mut rt, jt3, jt4)
+                if rt.xp {
+                    return JNULL
+                }
+                jb3 = jb2
+            }
+            jb5 = jb3
+            if !jb5 {
+                jt5 = jr_send(mut rt, v_l__collidableInterfaceCompositeInterface, Z_jm__getYP_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt6 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getY2_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jb4 = jr_ge(mut rt, jt5, jt6)
+                if rt.xp {
+                    return JNULL
+                }
+                jb5 = jb4
+            }
+            jb7 = jb5
+            if !jb7 {
+                jt7 = jr_send(mut rt, v_l__collidableInterfaceCompositeInterface, Z_jm__getXP_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jt8 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getX2_0, [])
+                if rt.xp {
+                    return JNULL
+                }
+                jb6 = jr_ge(mut rt, jt7, jt8)
+                if rt.xp {
+                    return JNULL
+                }
+                jb7 = jb6
+            }
+            if jb7 {
+                return jB(false)
+            } else {
+                return jB(true)
+            }
+        }
+    }
+    return jB(false)
+    JNULL
+}
+fn i_JcCollidableRTSBehavior_m_jm__collide_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__collidableInterfaceCompositeInterface: JV = a2
+    let (v_l__collisionTypeFactory, v_l__collisionType, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if ((!jr_jeq(mut rt, v_l__ownerLayer, JNULL) && !(jr_inst(mut rt, v_l__ownerLayer, "JcCollidableCompositeLayer"))) || (!jr_jeq(mut rt, v_l__collidableInterfaceCompositeInterface, JNULL) && !(jr_inst(mut rt, v_l__collidableInterfaceCompositeInterface, "JcCollidableCompositeLayer")))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCollidableDestroyableDamageableBehavior, Z_jm__collide_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = s_JcCollisionTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__collisionTypeFactory = jt1
+    jt1 = jr_send(mut rt, v_l__collidableInterfaceCompositeInterface, Z_jm__getCollidableInferface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getCollisionTypeWith_1, [v_l__ownerLayer])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__collisionType = jt2
+    jt1 = jr_getf(mut rt, v_l__collisionTypeFactory, Q_f__PICKUP)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, v_l__collisionType, jt1) {
+    } else {
+        jt1 = jr_getf(mut rt, v_l__collisionTypeFactory, Q_f__COLLISION)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__collisionType, jt1) {
+            jt1 = jr_supsend(mut rt, jthis, jdesc_JcCollidableDestroyableDamageableBehavior, Z_jm__collide_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_send(mut rt, jthis, Z_jm__collideNone_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcCollidableRTSBehavior_m_jm__collideNone_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__collidableInterface: JV = a2
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+

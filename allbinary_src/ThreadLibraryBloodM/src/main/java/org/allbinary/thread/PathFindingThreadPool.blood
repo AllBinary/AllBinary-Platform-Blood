@@ -1,0 +1,142 @@
+// Generated Code Do Not Modify
+
+//@class JcPathFindingThreadPool class
+//@sel Z_jinit__JcPathFindingThreadPool_3
+//@sel Z_jm__runTaskWithPriority_1
+//@sel Z_jm__runTask_1
+//@sel Z_jm__startTask_1
+//@sel Z_jm__completedTask_1
+const X_JcPathFindingThreadPool_f_instance: u64 = 0
+fn jsd_JcPathFindingThreadPool(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcPathFindingThreadPool] = jsv
+}
+fn jdesc_JcPathFindingThreadPool(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPathFindingThreadPool] {
+        return K_JcPathFindingThreadPool
+    }
+    jr_desc_new(mut rt, K_JcPathFindingThreadPool, "JcPathFindingThreadPool", "org.allbinary.thread", "class", jhas_JcPathFindingThreadPool, jdisp_JcPathFindingThreadPool, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcThreadPool(mut rt)
+    jr_set_super(mut rt, K_JcPathFindingThreadPool, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcPathFindingThreadPool)
+    K_JcPathFindingThreadPool
+}
+fn jss_JcPathFindingThreadPool(mut rt: Rt) {
+    let _ = s_JcPathFindingThreadPool_m_jclinit_0(mut rt)
+}
+fn jhas_JcPathFindingThreadPool(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPathFindingThreadPool_3 => true
+        Z_jm__runTaskWithPriority_1 => true
+        Z_jm__runTask_1 => true
+        Z_jm__startTask_1 => true
+        Z_jm__completedTask_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcPathFindingThreadPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPathFindingThreadPool_3 => i_JcPathFindingThreadPool_m_jinit__JcPathFindingThreadPool_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__runTaskWithPriority_1 => i_JcPathFindingThreadPool_m_jm__runTaskWithPriority_1(mut rt, jthis, a[0])
+        Z_jm__runTask_1 => i_JcPathFindingThreadPool_m_jm__runTask_1(mut rt, jthis, a[0])
+        Z_jm__startTask_1 => i_JcPathFindingThreadPool_m_jm__startTask_1(mut rt, jthis, a[0])
+        Z_jm__completedTask_1 => i_JcPathFindingThreadPool_m_jm__completedTask_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPathFindingThreadPool_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcPathFindingThreadPool] {
+        rt.ci[K_JcPathFindingThreadPool] = true
+        jt1 = s_JcThreadPool_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "PathFinding")
+        jt2 = s_JcPathFindingThreadPool_m_jnew_3(mut rt, jt1, jI(1), jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPathFindingThreadPool][X_JcPathFindingThreadPool_f_instance] = jt2
+    }
+    JNULL
+}
+fn s_JcPathFindingThreadPool_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPathFindingThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPathFindingThreadPool][X_JcPathFindingThreadPool_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcPathFindingThreadPool_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__poolName: JV = a1
+    let v_l__numThreads: JV = a2
+    let v_l__priority: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPathFindingThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPathFindingThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPathFindingThreadPool, false)
+    jdz = i_JcPathFindingThreadPool_m_jinit__JcPathFindingThreadPool_3(mut rt, jt1, v_l__poolName, v_l__numThreads, v_l__priority)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPathFindingThreadPool_m_jinit__JcPathFindingThreadPool_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__poolName: JV = a1
+    let v_l__numThreads: JV = a2
+    let v_l__priority: JV = a3
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jss_JcThreadPool(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcThreadPool][X_JcThreadPool_f_NORMAL__PRIORITY]
+    jt2 = i_JcThreadPool_m_jinit__JcThreadPool_3(mut rt, jthis, v_l__poolName, v_l__numThreads, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPathFindingThreadPool_m_jm__runTaskWithPriority_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcThreadPool, Z_jm__runTaskWithPriority_1, [v_l__task])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPathFindingThreadPool_m_jm__runTask_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcThreadPool, Z_jm__runTask_1, [v_l__task])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPathFindingThreadPool_m_jm__startTask_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcPathFindingThreadPool_m_jm__completedTask_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__task: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+

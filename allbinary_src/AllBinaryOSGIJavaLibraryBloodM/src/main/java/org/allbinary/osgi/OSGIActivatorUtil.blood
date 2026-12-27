@@ -1,0 +1,141 @@
+// Generated Code Do Not Modify
+
+//@class JcOSGIActivatorUtil class
+//@sel Z_jinit__JcOSGIActivatorUtil_0
+fn jsd_JcOSGIActivatorUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcOSGIActivatorUtil] = jsv
+}
+fn jdesc_JcOSGIActivatorUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcOSGIActivatorUtil] {
+        return K_JcOSGIActivatorUtil
+    }
+    jr_desc_new(mut rt, K_JcOSGIActivatorUtil, "JcOSGIActivatorUtil", "org.allbinary.osgi", "class", jhas_JcOSGIActivatorUtil, jdisp_JcOSGIActivatorUtil, jnewi_JcOSGIActivatorUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcOSGIActivatorUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcOSGIActivatorUtil)
+    K_JcOSGIActivatorUtil
+}
+fn jss_JcOSGIActivatorUtil(mut rt: Rt) {
+    let _ = s_JcOSGIActivatorUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcOSGIActivatorUtil(mut rt: Rt) -> JV {
+    s_JcOSGIActivatorUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcOSGIActivatorUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcOSGIActivatorUtil_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcOSGIActivatorUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcOSGIActivatorUtil_0 => i_JcOSGIActivatorUtil_m_jinit__JcOSGIActivatorUtil_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcOSGIActivatorUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcOSGIActivatorUtil] {
+        rt.ci[K_JcOSGIActivatorUtil] = true
+    }
+    JNULL
+}
+fn s_JcOSGIActivatorUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcOSGIActivatorUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcOSGIActivatorUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcOSGIActivatorUtil, false)
+    jdz = i_JcOSGIActivatorUtil_m_jinit__JcOSGIActivatorUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcOSGIActivatorUtil_m_jinit__JcOSGIActivatorUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcOSGIActivatorUtil_m_jm__registerAsService_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__bundleContext: JV = a1
+    let v_l__anyType: JV = a2
+    let v_l__serviceName: JV = a3
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcOSGIActivatorUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashtable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcOSGIActivatorUtil_m_jm__registerAsService_4(mut rt, v_l__bundleContext, v_l__anyType, v_l__serviceName, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcOSGIActivatorUtil_m_jm__registerAsService_4(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__bundleContext: JV = a1
+    let v_l__anyType: JV = a2
+    let v_l__serviceName: JV = a3
+    let v_l__properties: JV = a4
+    let (v_l__serviceRegistration, v_l__serviceReference, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcOSGIActivatorUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__bundleContext, Z_jm__registerService_3, [v_l__serviceName, v_l__anyType, v_l__properties])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__serviceRegistration = jt1
+    jt1 = jr_send(mut rt, v_l__serviceRegistration, Z_jm__getReference_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__serviceReference = jt1
+    jt1 = jr_send(mut rt, v_l__bundleContext, Z_jm__getServiceReference_1, [v_l__serviceName])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__serviceReference = jt1
+    jt1 = s_JcNullServiceReferenceFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__SERVICE__REFERENCE)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, v_l__serviceReference, jt2) {
+        jt1 = jr_s(mut rt, "No Such Service Reference")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

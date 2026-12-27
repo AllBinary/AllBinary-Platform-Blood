@@ -1,0 +1,137 @@
+// Generated Code Do Not Modify
+
+//@class JcAbFilePath class
+//@sel Z_jinit__JcAbFilePath_1
+fn jsd_JcAbFilePath(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAbFilePath] = jsv
+}
+fn jdesc_JcAbFilePath(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAbFilePath] {
+        return K_JcAbFilePath
+    }
+    jr_desc_new(mut rt, K_JcAbFilePath, "JcAbFilePath", "org.allbinary.logic.io.path", "class", jhas_JcAbFilePath, jdisp_JcAbFilePath, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcAbPath(mut rt)
+    jr_set_super(mut rt, K_JcAbFilePath, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcAbFilePath)
+    K_JcAbFilePath
+}
+fn jss_JcAbFilePath(mut rt: Rt) {
+    let _ = s_JcAbFilePath_m_jclinit_0(mut rt)
+}
+fn jhas_JcAbFilePath(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAbFilePath_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcAbFilePath(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAbFilePath_1 => i_JcAbFilePath_m_jinit__JcAbFilePath_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAbFilePath_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAbFilePath] {
+        rt.ci[K_JcAbFilePath] = true
+        jt1 = s_JcAbPath_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcAbFilePath_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__aPath: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAbFilePath_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAbFilePath_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAbFilePath, false)
+    jdz = i_JcAbFilePath_m_jinit__JcAbFilePath_1(mut rt, jt1, v_l__aPath)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAbFilePath_m_jinit__JcAbFilePath_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__aPath: JV = a1
+    let (v_l__pathData, v_l__abPathUtil, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = i_JcAbPath_m_jinit__JcAbPath_2(mut rt, jthis, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pathData = jt1
+    jt1 = s_JcPathUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__abPathUtil = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__getSchema_1, [v_l__aPath])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__schema, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__pathData, Z_jm__getNameFromPath_1, [v_l__aPath])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__abPathUtil, Z_jm__removeNameFromPath_1, [v_l__aPath])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__getPathFromPath_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__abPathUtil, Z_jm__adjust_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jthis, Z_jm__setPath_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

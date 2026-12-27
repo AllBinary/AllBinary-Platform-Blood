@@ -1,0 +1,134 @@
+// Generated Code Do Not Modify
+
+//@class JcPickUpShippingModule class
+//@sel Z_jinit__JcPickUpShippingModule_0
+//@sel Z_jm__getCost_1
+//@sel Z_jm__getDescription_0
+//@sel Z_jm__getName_0
+//@fld Q_f__commonStrings
+//@fld Q_f__name
+//@fld Q_f__description
+fn jsd_JcPickUpShippingModule(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcPickUpShippingModule] = jsv
+}
+fn jdesc_JcPickUpShippingModule(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPickUpShippingModule] {
+        return K_JcPickUpShippingModule
+    }
+    jr_desc_new(mut rt, K_JcPickUpShippingModule, "JcPickUpShippingModule", "org.allbinary.business.user.commerce.shipping.modules", "class", jhas_JcPickUpShippingModule, jdisp_JcPickUpShippingModule, jnewi_JcPickUpShippingModule)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPickUpShippingModule, jsup)
+    jr_add_interface_name(mut rt, K_JcPickUpShippingModule, "JcShippingInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPickUpShippingModule, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcPickUpShippingModule, Q_f__name, JNULL)
+    jr_add_slot(mut rt, K_JcPickUpShippingModule, Q_f__description, JNULL)
+    jr_link(mut rt, K_JcPickUpShippingModule)
+    K_JcPickUpShippingModule
+}
+fn jss_JcPickUpShippingModule(mut rt: Rt) {
+    let _ = s_JcPickUpShippingModule_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPickUpShippingModule(mut rt: Rt) -> JV {
+    s_JcPickUpShippingModule_m_jnew_0(mut rt)
+}
+fn jhas_JcPickUpShippingModule(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPickUpShippingModule_0 => true
+        Z_jm__getCost_1 => true
+        Z_jm__getDescription_0 => true
+        Z_jm__getName_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcPickUpShippingModule(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPickUpShippingModule_0 => i_JcPickUpShippingModule_m_jinit__JcPickUpShippingModule_0(mut rt, jthis)
+        Z_jm__getCost_1 => i_JcPickUpShippingModule_m_jm__getCost_1(mut rt, jthis, a[0])
+        Z_jm__getDescription_0 => i_JcPickUpShippingModule_m_jm__getDescription_0(mut rt, jthis)
+        Z_jm__getName_0 => i_JcPickUpShippingModule_m_jm__getName_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPickUpShippingModule_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcPickUpShippingModule] {
+        rt.ci[K_JcPickUpShippingModule] = true
+    }
+    JNULL
+}
+fn s_JcPickUpShippingModule_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPickUpShippingModule_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPickUpShippingModule_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPickUpShippingModule, false)
+    jdz = i_JcPickUpShippingModule_m_jinit__JcPickUpShippingModule_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPickUpShippingModule_m_jinit__JcPickUpShippingModule_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "No Shipping (For Pickup Orders Only)")
+    jdz = jr_setf(mut rt, jthis, Q_f__name, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "This shipping method is for pickup orders only.")
+    jdz = jr_setf(mut rt, jthis, Q_f__description, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPickUpShippingModule_m_jm__getCost_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__order: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMoney_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPickUpShippingModule_m_jm__getDescription_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__description)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPickUpShippingModule_m_jm__getName_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__name)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

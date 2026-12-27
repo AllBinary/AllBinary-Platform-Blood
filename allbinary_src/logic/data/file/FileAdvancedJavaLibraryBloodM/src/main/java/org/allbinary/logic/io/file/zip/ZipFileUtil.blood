@@ -1,0 +1,532 @@
+// Generated Code Do Not Modify
+
+//@class JcZipFileUtil class
+//@sel Z_jinit__JcZipFileUtil_0
+//@sel Z_jm__create_2
+//@sel Z_jm__unzip_3
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+const X_JcZipFileUtil_f_instance: u64 = 0
+fn jsd_JcZipFileUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcZipFileUtil] = jsv
+}
+fn jdesc_JcZipFileUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcZipFileUtil] {
+        return K_JcZipFileUtil
+    }
+    jr_desc_new(mut rt, K_JcZipFileUtil, "JcZipFileUtil", "org.allbinary.logic.io.file.zip", "class", jhas_JcZipFileUtil, jdisp_JcZipFileUtil, jnewi_JcZipFileUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcZipFileUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcZipFileUtil, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcZipFileUtil, Q_f__commonStrings, JNULL)
+    jr_link(mut rt, K_JcZipFileUtil)
+    K_JcZipFileUtil
+}
+fn jss_JcZipFileUtil(mut rt: Rt) {
+    let _ = s_JcZipFileUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcZipFileUtil(mut rt: Rt) -> JV {
+    s_JcZipFileUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcZipFileUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcZipFileUtil_0 => true
+        Z_jm__create_2 => true
+        Z_jm__unzip_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcZipFileUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcZipFileUtil_0 => i_JcZipFileUtil_m_jinit__JcZipFileUtil_0(mut rt, jthis)
+        Z_jm__create_2 => i_JcZipFileUtil_m_jm__create_2(mut rt, jthis, a[0], a[1])
+        Z_jm__unzip_3 => i_JcZipFileUtil_m_jm__unzip_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcZipFileUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcZipFileUtil] {
+        rt.ci[K_JcZipFileUtil] = true
+        jt1 = s_JcZipFileUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcZipFileUtil][X_JcZipFileUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcZipFileUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcZipFileUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcZipFileUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcZipFileUtil, false)
+    jdz = i_JcZipFileUtil_m_jinit__JcZipFileUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcZipFileUtil_m_jinit__JcZipFileUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcZipFileUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcZipFileUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcZipFileUtil][X_JcZipFileUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcZipFileUtil_m_jm__create_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__outFilename: JV = a1
+    let v_l__fileBasicArrayList: JV = a2
+    let (v_l__zipFile, v_l__outputStream, v_l__streamUtil, v_l__stringBuffer, v_l__byteArray, v_l__fileInputStream, v_l__size, v_l__current, v_l__i, v_l__file, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jb1, jbk, jdz, jex1, jex3): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL, JNULL)
+    while true {
+        jt1 = s_JcAbFile_m_jm__createAbFile_1(mut rt, v_l__outFilename)
+        if rt.xp {
+            break
+        }
+        v_l__zipFile = jt1
+        jt1 = jr_send(mut rt, v_l__zipFile, Z_jm__exists_0, [])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt1) {
+            jt1 = jr_send(mut rt, v_l__zipFile, Z_jm__delete_0, [])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_send(mut rt, v_l__zipFile, Z_jm__createNewFile_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcAbFileOutputStream_m_jm__createFromAbFile_1(mut rt, v_l__zipFile)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcZipOutputStream_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__outputStream = jt2
+        jt1 = s_JcStreamUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__streamUtil = jt1
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__stringBuffer = jt1
+        jt1 = jr_newarr(mut rt, [jI(16384)], jI(0))
+        if rt.xp {
+            break
+        }
+        v_l__byteArray = jt1
+        v_l__fileInputStream = JNULL
+        jt1 = jr_send(mut rt, v_l__fileBasicArrayList, Z_jm__size_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__size = jt1
+        v_l__current = jI(0)
+        v_l__i = jI(0)
+        while true {
+            jt1 = v_l__i
+            jb1 = jr_lt(mut rt, jt1, v_l__size)
+            if rt.xp {
+                break
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__fileBasicArrayList, Z_jm__get_1, [v_l__i])
+            if rt.xp {
+                break
+            }
+            v_l__file = jt1
+            jt1 = jr_send(mut rt, v_l__file, Z_jm__isDirectory_0, [])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt1) {
+            } else {
+                jt1 = jr_send(mut rt, v_l__file, Z_jm__isFile_0, [])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt1) {
+                    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__current])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_s(mut rt, " Creating Zip File Entry: ")
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_send(mut rt, v_l__file, Z_jm__getPath_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_s(mut rt, "create()")
+                    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                    if rt.xp {
+                        break
+                    }
+                    while true {
+                        jt1 = s_JcAbFileInputStream_m_jm__createFromAbFile_1(mut rt, v_l__file)
+                        if rt.xp {
+                            break
+                        }
+                        v_l__fileInputStream = jt1
+                        jt1 = jr_send(mut rt, v_l__file, Z_jm__getPath_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt2 = s_JcZipEntry_m_jnew_1(mut rt, jt1)
+                        if rt.xp {
+                            break
+                        }
+                        jt3 = jr_send(mut rt, v_l__outputStream, Z_jm__putNextEntry_1, [jt2])
+                        if rt.xp {
+                            break
+                        }
+                        jt1 = jr_send(mut rt, v_l__streamUtil, Z_jm__get_3, [v_l__fileInputStream, v_l__outputStream, v_l__byteArray])
+                        if rt.xp {
+                            break
+                        }
+                        jt1 = jr_send(mut rt, v_l__outputStream, Z_jm__closeEntry_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt1 = jr_send(mut rt, v_l__streamUtil, Z_jm__close_1, [v_l__fileInputStream])
+                        if rt.xp {
+                            break
+                        }
+                        break
+                    }
+                    if rt.xp {
+                        jex3 = rt.xv
+                        if jr_catch_match(mut rt, jex3, ["JcException"]) {
+                            jr_clear(mut rt)
+                            v_l__e = jex3
+                            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                            if rt.xp {
+                                break
+                            }
+                            jt2 = jr_s(mut rt, "Skipping File (Probably Local): ")
+                            jt3 = jr_str(mut rt, jt2)
+                            if rt.xp {
+                                break
+                            }
+                            jt4 = jr_send(mut rt, v_l__file, Z_jm__getPath_0, [])
+                            if rt.xp {
+                                break
+                            }
+                            jt5 = jr_str(mut rt, jt4)
+                            if rt.xp {
+                                break
+                            }
+                            jt6 = jr_cat(mut rt, jt3, jt5)
+                            if rt.xp {
+                                break
+                            }
+                            jt7 = jr_s(mut rt, "create()")
+                            jt8 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt7])
+                            if rt.xp {
+                                break
+                            }
+                        }
+                    }
+                    if rt.xp {
+                        break
+                    }
+                }
+            }
+            v_l__current = jr_inc(mut rt, v_l__current, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+            v_l__i = jr_inc(mut rt, v_l__i, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__streamUtil, Z_jm__close_1, [v_l__outputStream])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_s(mut rt, "create")
+            jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcZipFileUtil_m_jm__unzip_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__path: JV = a1
+    let v_l__zipFile: JV = a2
+    let v_l__fileName: JV = a3
+    let (v_l__buffer, v_l__inputStream, v_l__zipEntry, v_l__stringBuffer, v_l__fileUtil, v_l__entryName, v_l__entryFile, v_l__dataOutputStream, jt1, jt2, jt3, jt4, jbk, jdz, jfs1, jfr1, jfe1, jfv1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL)
+    jt1 = jr_newarr(mut rt, [jI(16384)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__buffer = jt1
+    v_l__inputStream = JNULL
+    jfs1 = 0
+    while true {
+        jt1 = s_JcAbFileInputStream_m_jm__createFromAbFile_1(mut rt, v_l__zipFile)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcZipInputStream_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__inputStream = jt2
+        v_l__zipEntry = JNULL
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__stringBuffer = jt1
+        jt1 = s_JcFileUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__fileUtil = jt1
+        while true {
+            jt1 = jr_send(mut rt, v_l__inputStream, Z_jm__getNextEntry_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__zipEntry = jt1
+            jt2 = v_l__zipEntry
+            if !(!jr_jeq(mut rt, jt2, JNULL)) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__zipEntry, Z_jm__getName_0, [])
+            if rt.xp {
+                break
+            }
+            v_l__entryName = jt1
+            jt1 = jr_send(mut rt, v_l__zipEntry, Z_jm__isDirectory_0, [])
+            if rt.xp {
+                break
+            }
+            if jr_tb(mut rt, jt1) {
+            } else {
+                jt1 = jr_str(mut rt, v_l__path)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_str(mut rt, v_l__entryName)
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_cat(mut rt, jt1, jt2)
+                if rt.xp {
+                    break
+                }
+                jt4 = s_JcAbFile_m_jm__createAbFile_1(mut rt, jt3)
+                if rt.xp {
+                    break
+                }
+                v_l__entryFile = jt4
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__length_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__delete_2, [jI(0), jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_s(mut rt, "ZipEntry Name: ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [v_l__entryName])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_s(mut rt, " isFile: ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__entryFile, Z_jm__isFile_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendboolean_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_s(mut rt, " isDirectory: ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__entryFile, Z_jm__isDirectory_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendboolean_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_s(mut rt, " getParent: ")
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__entryFile, Z_jm__getParent_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_s(mut rt, "unzip")
+                jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+                if rt.xp {
+                    break
+                }
+                jt1 = s_JcDataOutputStreamFactory_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, jt1, Z_jm__getInstanceForAbFile_1, [v_l__entryFile])
+                if rt.xp {
+                    break
+                }
+                v_l__dataOutputStream = jt2
+                jt1 = jr_send(mut rt, v_l__fileUtil, Z_jm__write_3, [v_l__inputStream, v_l__dataOutputStream, v_l__buffer])
+                if rt.xp {
+                    break
+                }
+            }
+            jt1 = jr_send(mut rt, v_l__inputStream, Z_jm__closeEntry_0, [])
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        break
+    }
+    jfe1 = rt.xp
+    jfv1 = rt.xv
+    jr_clear(mut rt)
+    jt1 = s_JcStreamUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__close_1, [v_l__inputStream])
+    if rt.xp {
+        return JNULL
+    }
+    if jfe1 {
+        jr_rethrow(mut rt, jfv1)
+        return JNULL
+    }
+    JNULL
+}
+

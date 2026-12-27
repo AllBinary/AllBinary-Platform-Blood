@@ -1,0 +1,161 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicLayerProcessor class
+//@sel Z_jinit__JcBasicLayerProcessor_0
+//@sel Z_jm__add_1
+//@sel Z_jm__process_1
+//@sel Z_jm__getList_0
+//@fld Q_f__logUtil
+//@fld Q_f__list
+const X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR: u64 = 0
+fn jsd_JcBasicLayerProcessor(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBasicLayerProcessor] = jsv
+}
+fn jdesc_JcBasicLayerProcessor(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicLayerProcessor] {
+        return K_JcBasicLayerProcessor
+    }
+    jr_desc_new(mut rt, K_JcBasicLayerProcessor, "JcBasicLayerProcessor", "org.allbinary.layer", "class", jhas_JcBasicLayerProcessor, jdisp_JcBasicLayerProcessor, jnewi_JcBasicLayerProcessor)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasicLayerProcessor, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicLayerProcessor, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcBasicLayerProcessor, Q_f__list, JNULL)
+    jr_link(mut rt, K_JcBasicLayerProcessor)
+    K_JcBasicLayerProcessor
+}
+fn jss_JcBasicLayerProcessor(mut rt: Rt) {
+    let _ = s_JcBasicLayerProcessor_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBasicLayerProcessor(mut rt: Rt) -> JV {
+    s_JcBasicLayerProcessor_m_jnew_0(mut rt)
+}
+fn jhas_JcBasicLayerProcessor(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicLayerProcessor_0 => true
+        Z_jm__add_1 => true
+        Z_jm__process_1 => true
+        Z_jm__getList_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicLayerProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicLayerProcessor_0 => i_JcBasicLayerProcessor_m_jinit__JcBasicLayerProcessor_0(mut rt, jthis)
+        Z_jm__add_1 => i_JcBasicLayerProcessor_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__process_1 => i_JcBasicLayerProcessor_m_jm__process_1(mut rt, jthis, a[0])
+        Z_jm__getList_0 => i_JcBasicLayerProcessor_m_jm__getList_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicLayerProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicLayerProcessor] {
+        rt.ci[K_JcBasicLayerProcessor] = true
+        jt1 = s_JcBasicLayerProcessor_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasicLayerProcessor][X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR] = jt1
+    }
+    JNULL
+}
+fn s_JcBasicLayerProcessor_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicLayerProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicLayerProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicLayerProcessor, false)
+    jdz = i_JcBasicLayerProcessor_m_jinit__JcBasicLayerProcessor_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicLayerProcessor_m_jinit__JcBasicLayerProcessor_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__list, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicLayerProcessor_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__layerInterface: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__list)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__contains_1, [v_l__layerInterface])
+    if rt.xp {
+        return JNULL
+    }
+    if !(jr_tb(mut rt, jt2)) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__list)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__add_1, [v_l__layerInterface])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBasicLayerProcessor_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__allBinaryLayerManager: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NOT__IMPLEMENTED)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcException_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicLayerProcessor_m_jm__getList_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__list)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

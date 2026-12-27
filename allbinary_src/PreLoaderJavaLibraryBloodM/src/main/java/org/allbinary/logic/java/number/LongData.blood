@@ -1,0 +1,88 @@
+// Generated Code Do Not Modify
+
+//@class JcLongData class
+//@sel Z_jinit__JcLongData_0
+const X_JcLongData_f_MAX__LONG__LENGTH: u64 = 0
+fn jsd_JcLongData(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(jI(0))
+    rt.sv[K_JcLongData] = jsv
+}
+fn jdesc_JcLongData(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcLongData] {
+        return K_JcLongData
+    }
+    jr_desc_new(mut rt, K_JcLongData, "JcLongData", "org.allbinary.logic.java.number", "class", jhas_JcLongData, jdisp_JcLongData, jnewi_JcLongData)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcLongData, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcLongData)
+    K_JcLongData
+}
+fn jss_JcLongData(mut rt: Rt) {
+    let _ = s_JcLongData_m_jclinit_0(mut rt)
+}
+fn jnewi_JcLongData(mut rt: Rt) -> JV {
+    s_JcLongData_m_jnew_0(mut rt)
+}
+fn jhas_JcLongData(s: i64) -> bool {
+    match s {
+        Z_jinit__JcLongData_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcLongData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcLongData_0 => i_JcLongData_m_jinit__JcLongData_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcLongData_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcLongData] {
+        rt.ci[K_JcLongData] = true
+        jss_JcLong(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcLong][X_JcLong_f_MAX__VALUE]
+        jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__length_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcLongData][X_JcLongData_f_MAX__LONG__LENGTH] = jt3
+    }
+    JNULL
+}
+fn s_JcLongData_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcLongData_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcLongData_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcLongData, false)
+    jdz = i_JcLongData_m_jinit__JcLongData_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcLongData_m_jinit__JcLongData_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,845 @@
+// Generated Code Do Not Modify
+
+//@class JcCollidableUnitBehavior class
+//@sel Z_jinit__JcCollidableUnitBehavior_1
+//@sel Z_jm__collideNone_2
+//@sel Z_jm__steer_2
+//@sel Z_jm__chase_2
+//@sel Z_jm__collideUnit_2
+//@fld Q_f__layerPartialCellPositionsUtil
+//@fld Q_f__simpleSteeringVisitor
+fn jsd_JcCollidableUnitBehavior(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCollidableUnitBehavior] = jsv
+}
+fn jdesc_JcCollidableUnitBehavior(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCollidableUnitBehavior] {
+        return K_JcCollidableUnitBehavior
+    }
+    jr_desc_new(mut rt, K_JcCollidableUnitBehavior, "JcCollidableUnitBehavior", "org.allbinary.game.layer.unit", "class", jhas_JcCollidableUnitBehavior, jdisp_JcCollidableUnitBehavior, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcCollidableRTSBehavior(mut rt)
+    jr_set_super(mut rt, K_JcCollidableUnitBehavior, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCollidableUnitBehavior, Q_f__layerPartialCellPositionsUtil, JNULL)
+    jr_add_slot(mut rt, K_JcCollidableUnitBehavior, Q_f__simpleSteeringVisitor, JNULL)
+    jr_link(mut rt, K_JcCollidableUnitBehavior)
+    K_JcCollidableUnitBehavior
+}
+fn jss_JcCollidableUnitBehavior(mut rt: Rt) {
+    let _ = s_JcCollidableUnitBehavior_m_jclinit_0(mut rt)
+}
+fn jhas_JcCollidableUnitBehavior(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCollidableUnitBehavior_1 => true
+        Z_jm__collideNone_2 => true
+        Z_jm__steer_2 => true
+        Z_jm__chase_2 => true
+        Z_jm__collideUnit_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcCollidableUnitBehavior(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCollidableUnitBehavior_1 => i_JcCollidableUnitBehavior_m_jinit__JcCollidableUnitBehavior_1(mut rt, jthis, a[0])
+        Z_jm__collideNone_2 => i_JcCollidableUnitBehavior_m_jm__collideNone_2(mut rt, jthis, a[0], a[1])
+        Z_jm__steer_2 => i_JcCollidableUnitBehavior_m_jm__steer_2(mut rt, jthis, a[0], a[1])
+        Z_jm__chase_2 => i_JcCollidableUnitBehavior_m_jm__chase_2(mut rt, jthis, a[0], a[1])
+        Z_jm__collideUnit_2 => i_JcCollidableUnitBehavior_m_jm__collideUnit_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCollidableUnitBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCollidableUnitBehavior] {
+        rt.ci[K_JcCollidableUnitBehavior] = true
+        jt1 = s_JcCollidableRTSBehavior_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcCollidableUnitBehavior_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__collidable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCollidableUnitBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCollidableUnitBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCollidableUnitBehavior, false)
+    jdz = i_JcCollidableUnitBehavior_m_jinit__JcCollidableUnitBehavior_1(mut rt, jt1, v_l__collidable)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCollidableUnitBehavior_m_jinit__JcCollidableUnitBehavior_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__collidable: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcCollidableRTSBehavior_m_jinit__JcCollidableRTSBehavior_1(mut rt, jthis, v_l__collidable)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLayerPartialCellPositionsUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__layerPartialCellPositionsUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jr_set_outer(mut rt, jthis)
+    jt1 = s_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__simpleSteeringVisitor, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCollidableUnitBehavior_m_jm__collideNone_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__collidableInterfaceCompositeInterface: JV = a2
+    let (v_l__rtsLayer, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if ((!jr_jeq(mut rt, v_l__ownerLayer, JNULL) && !(jr_inst(mut rt, v_l__ownerLayer, "JcCollidableCompositeLayer"))) || (!jr_jeq(mut rt, v_l__collidableInterfaceCompositeInterface, JNULL) && !(jr_inst(mut rt, v_l__collidableInterfaceCompositeInterface, "JcCollidableCompositeLayer")))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCollidableRTSBehavior, Z_jm__collideNone_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__chase_2, [v_l__ownerLayer, v_l__collidableInterfaceCompositeInterface])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__rtsLayer = v_l__collidableInterfaceCompositeInterface
+    jt1 = jr_send(mut rt, v_l__rtsLayer, Z_jm__getType_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcUnitLayer_m_jm__getStaticType_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jt2) {
+        jt1 = jr_send(mut rt, jthis, Z_jm__collideUnit_2, [v_l__ownerLayer, v_l__rtsLayer])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcCollidableUnitBehavior_m_jm__steer_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__collidableInterfaceCompositeInterface: JV = a2
+    let (v_l__ownerUnitLayer, v_l__unitLayer, v_l__angleInfo2, v_l__angleInfo, v_l__angle, jt1, jt2, jt3, jt4, jt5, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
+    v_l__ownerUnitLayer = v_l__ownerLayer
+    v_l__unitLayer = v_l__collidableInterfaceCompositeInterface
+    jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getRotationAnimationInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAngleInfoP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__angleInfo2 = jt2
+    jt1 = jr_send(mut rt, v_l__ownerUnitLayer, Z_jm__getRotationAnimationInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAngleInfoP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__angleInfo = jt2
+    jt1 = jr_send(mut rt, v_l__angleInfo, Z_jm__getAngle_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__angleInfo2, Z_jm__getAngle_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__angle = jt3
+    jb1 = jr_lt(mut rt, v_l__angle, jI(90))
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if !jb3 {
+        jb2 = jr_gt(mut rt, v_l__angle, jI(270))
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    if jb3 {
+        return jB(true)
+    } else {
+        jb1 = jr_ge(mut rt, v_l__angle, jI(90))
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb1
+        if !jb3 {
+            jb2 = jr_le(mut rt, v_l__angle, jI(270))
+            if rt.xp {
+                return JNULL
+            }
+            jb3 = jb2
+        }
+        if jb3 {
+            jt1 = jr_send(mut rt, v_l__ownerUnitLayer, Z_jm__getGameKeyEventList_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcGameKeyEventFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
+            jt4 = jr_send(mut rt, jt2, Z_jm__getInstanceForKey_2, [v_l__ownerUnitLayer, jt3])
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt1, Z_jm__add_1, [jt4])
+            if rt.xp {
+                return JNULL
+            }
+            return jB(false)
+        }
+    }
+    jt1 = jr_s(mut rt, "Error")
+    jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jr_throw(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCollidableUnitBehavior_m_jm__chase_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__collidableInterfaceCompositeInterface: JV = a2
+    let (v_l__rtsLayer, v_l__ownerUnitLayer, v_l__list, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__rtsLayer = v_l__collidableInterfaceCompositeInterface
+    jt1 = jr_send(mut rt, v_l__rtsLayer, Z_jm__getType_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcUnitLayer_m_jm__getStaticType_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jt2) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__simpleSteeringVisitor)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getList_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__contains_1, [v_l__collidableInterfaceCompositeInterface])
+        if rt.xp {
+            return JNULL
+        }
+        if !(jr_tb(mut rt, jt3)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__simpleSteeringVisitor)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getList_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jt2, Z_jm__add_1, [v_l__collidableInterfaceCompositeInterface])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__ownerUnitLayer = v_l__ownerLayer
+        jt1 = jr_send(mut rt, v_l__ownerUnitLayer, Z_jm__getUnitWaypointBehavior_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getSteeringVisitorList_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__list = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__simpleSteeringVisitor)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__list, Z_jm__contains_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        if !(jr_tb(mut rt, jt2)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__simpleSteeringVisitor)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__list, Z_jm__add_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcCollidableUnitBehavior_m_jm__collideUnit_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__ownerLayer: JV = a1
+    let v_l__unitLayer: JV = a2
+    let (v_l__ownerUnitLayer, v_l__partialPositionList, v_l__geographicMapCompositeInterface, v_l__geographicMapInterface, v_l__basicGeographicMap, v_l__dropCellPositionHistory, v_l__tiledLayerUtil, v_l__tiledLayer, v_l__diff, v_l__x, v_l__y, jt1, jt2, jt3, jt4, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
+    v_l__ownerUnitLayer = v_l__ownerLayer
+    jt1 = s_JcUnitLayer_m_jm__getPartialpositionlist_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__partialPositionList = jt1
+    jt1 = jr_getf(mut rt, v_l__ownerUnitLayer, Q_f__allBinaryGameLayerManagerP)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__geographicMapCompositeInterface = jt1
+    jt1 = jr_send(mut rt, v_l__geographicMapCompositeInterface, Z_jm__getGeographicMapInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_aget(mut rt, jt1, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__geographicMapInterface = jt2
+    v_l__basicGeographicMap = v_l__geographicMapInterface
+    jt1 = s_JcDropCellPositionHistory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__dropCellPositionHistory = jt1
+    jt1 = s_JcTiledLayerUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__tiledLayerUtil = jt1
+    jt1 = jr_send(mut rt, v_l__basicGeographicMap, Z_jm__getAllBinaryTiledLayer_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__tiledLayer = jt1
+    jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getXP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__unitLayer, Z_jm__getXP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if jb3 {
+        jt3 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getX2_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__unitLayer, Z_jm__getXP_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_gt(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    if jb3 {
+        jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, jt1, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__diff = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__layerPartialCellPositionsUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_neg(mut rt, v_l__diff, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__getAllDXY_5, [v_l__basicGeographicMap, v_l__ownerLayer, jt2, jI(0), v_l__partialPositionList])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__dropCellPositionHistory, Z_jm__anyCellPositionWithDrop_1, [v_l__partialPositionList])
+        if rt.xp {
+            return JNULL
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getXP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_sub_i(mut rt, jt1, v_l__diff)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt2
+            jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getYP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+            jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getWidth_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__tiledLayerUtil, Z_jm__keepOnMapX_3, [v_l__tiledLayer, v_l__x, jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt2
+            jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getHeight_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__tiledLayerUtil, Z_jm__keepOnMapY_3, [v_l__tiledLayer, v_l__y, jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt2
+            jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getZP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__ownerLayer, Z_jm__setPosition_3, [v_l__x, v_l__y, jt1])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__layerPartialCellPositionsUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getAllDXY_5, [v_l__basicGeographicMap, v_l__unitLayer, v_l__diff, jI(0), v_l__partialPositionList])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__dropCellPositionHistory, Z_jm__anyCellPositionWithDrop_1, [v_l__partialPositionList])
+        if rt.xp {
+            return JNULL
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getXP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_add_i(mut rt, jt1, v_l__diff)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt2
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getYP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getWidth_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__tiledLayerUtil, Z_jm__keepOnMapX_3, [v_l__tiledLayer, v_l__x, jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt2
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getHeight_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__tiledLayerUtil, Z_jm__keepOnMapY_3, [v_l__tiledLayer, v_l__y, jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt2
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getZP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__unitLayer, Z_jm__setPosition_3, [v_l__x, v_l__y, jt1])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getYP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__unitLayer, Z_jm__getYP_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jb3 = jb1
+    if jb3 {
+        jt3 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getY2_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__unitLayer, Z_jm__getYP_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jr_gt(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jb3 = jb2
+    }
+    if jb3 {
+        jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, jt1, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        v_l__diff = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__layerPartialCellPositionsUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_neg(mut rt, v_l__diff, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__getAllDXY_5, [v_l__basicGeographicMap, v_l__ownerLayer, jI(0), jt2, v_l__partialPositionList])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__dropCellPositionHistory, Z_jm__anyCellPositionWithDrop_1, [v_l__partialPositionList])
+        if rt.xp {
+            return JNULL
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getXP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt1
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getYP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_sub_i(mut rt, jt1, v_l__diff)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt2
+            jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getWidth_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__tiledLayerUtil, Z_jm__keepOnMapX_3, [v_l__tiledLayer, v_l__x, jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt2
+            jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getHeight_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__tiledLayerUtil, Z_jm__keepOnMapY_3, [v_l__tiledLayer, v_l__y, jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt2
+            jt1 = jr_send(mut rt, v_l__ownerLayer, Z_jm__getZP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__ownerLayer, Z_jm__setPosition_3, [v_l__x, v_l__y, jt1])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__layerPartialCellPositionsUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getAllDXY_5, [v_l__basicGeographicMap, v_l__unitLayer, jI(0), v_l__diff, v_l__partialPositionList])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__dropCellPositionHistory, Z_jm__anyCellPositionWithDrop_1, [v_l__partialPositionList])
+        if rt.xp {
+            return JNULL
+        }
+        if !(jr_tb(mut rt, jt1)) {
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getXP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt1
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getYP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_add_i(mut rt, jt1, v_l__diff)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt2
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getWidth_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__tiledLayerUtil, Z_jm__keepOnMapX_3, [v_l__tiledLayer, v_l__x, jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__x = jt2
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getHeight_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__tiledLayerUtil, Z_jm__keepOnMapY_3, [v_l__tiledLayer, v_l__y, jt1])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt2
+            jt1 = jr_send(mut rt, v_l__unitLayer, Z_jm__getZP_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__unitLayer, Z_jm__setPosition_3, [v_l__x, v_l__y, jt1])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+
+//@class JcCollidableUnitBehavior_SimpleSteeringVisitor class
+//@sel Z_jinit__JcCollidableUnitBehavior__SimpleSteeringVisitor_0
+//@sel Z_jm__visit_1
+fn jsd_JcCollidableUnitBehavior__SimpleSteeringVisitor(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCollidableUnitBehavior__SimpleSteeringVisitor] = jsv
+}
+fn jdesc_JcCollidableUnitBehavior__SimpleSteeringVisitor(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCollidableUnitBehavior__SimpleSteeringVisitor] {
+        return K_JcCollidableUnitBehavior__SimpleSteeringVisitor
+    }
+    jr_desc_new(mut rt, K_JcCollidableUnitBehavior__SimpleSteeringVisitor, "JcCollidableUnitBehavior_SimpleSteeringVisitor", "org.allbinary.game.layer.unit", "class", jhas_JcCollidableUnitBehavior__SimpleSteeringVisitor, jdisp_JcCollidableUnitBehavior__SimpleSteeringVisitor, jnewi_JcCollidableUnitBehavior__SimpleSteeringVisitor)
+    let jsup: u64 = jdesc_JcSteeringVisitor(mut rt)
+    jr_set_super(mut rt, K_JcCollidableUnitBehavior__SimpleSteeringVisitor, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcCollidableUnitBehavior__SimpleSteeringVisitor)
+    K_JcCollidableUnitBehavior__SimpleSteeringVisitor
+}
+fn jss_JcCollidableUnitBehavior__SimpleSteeringVisitor(mut rt: Rt) {
+    let _ = s_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jclinit_0(mut rt)
+}
+fn jnewi_JcCollidableUnitBehavior__SimpleSteeringVisitor(mut rt: Rt) -> JV {
+    s_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jnew_0(mut rt)
+}
+fn jhas_JcCollidableUnitBehavior__SimpleSteeringVisitor(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCollidableUnitBehavior__SimpleSteeringVisitor_0 => true
+        Z_jm__visit_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcCollidableUnitBehavior__SimpleSteeringVisitor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCollidableUnitBehavior__SimpleSteeringVisitor_0 => i_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jinit__JcCollidableUnitBehavior__SimpleSteeringVisitor_0(mut rt, jthis)
+        Z_jm__visit_1 => i_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jm__visit_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCollidableUnitBehavior__SimpleSteeringVisitor] {
+        rt.ci[K_JcCollidableUnitBehavior__SimpleSteeringVisitor] = true
+        jt1 = s_JcSteeringVisitor_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCollidableUnitBehavior__SimpleSteeringVisitor, true)
+    jdz = i_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jinit__JcCollidableUnitBehavior__SimpleSteeringVisitor_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jinit__JcCollidableUnitBehavior__SimpleSteeringVisitor_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcSteeringVisitor_m_jinit__JcSteeringVisitor_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCollidableUnitBehavior__SimpleSteeringVisitor_m_jm__visit_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__anyType: JV = a1
+    let (v_l__logUtil, v_l__ownerLayer, v_l__allbinaryLayer, v_l__clear, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__logUtil = jt1
+    while true {
+        v_l__ownerLayer = v_l__anyType
+        jt1 = jr_send(mut rt, jthis, Z_jm__getList_0, [])
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__size_0, [])
+        if rt.xp {
+            break
+        }
+        jb1 = jr_gt(mut rt, jt2, jI(0))
+        if rt.xp {
+            break
+        }
+        if jb1 {
+            jt1 = jr_send(mut rt, jthis, Z_jm__getList_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [jI(0)])
+            if rt.xp {
+                break
+            }
+            v_l__allbinaryLayer = jt2
+            jt1 = jr_enc(mut rt, jthis, "JcCollidableUnitBehavior")
+            jt2 = jr_send(mut rt, jt1, Z_jm__steer_2, [v_l__ownerLayer, v_l__allbinaryLayer])
+            if rt.xp {
+                break
+            }
+            v_l__clear = jt2
+            if jr_tb(mut rt, v_l__clear) {
+                jt1 = jr_send(mut rt, jthis, Z_jm__getList_0, [])
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, jt1, Z_jm__clear_0, [])
+                if rt.xp {
+                    break
+                }
+                jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+                if rt.xp {
+                    break
+                }
+                return jt2
+            }
+            jt1 = s_JcBooleanFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__TRUE)
+            if rt.xp {
+                break
+            }
+            return jt2
+        }
+        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+        if rt.xp {
+            break
+        }
+        return jt2
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_s(mut rt, "visit")
+            jt3 = jr_send(mut rt, v_l__logUtil, Z_jm__put_4, [jt1, jthis, jt2, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+            if rt.xp {
+                return JNULL
+            }
+            return jt2
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

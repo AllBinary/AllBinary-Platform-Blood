@@ -1,0 +1,1265 @@
+// Generated Code Do Not Modify
+
+//@class JcTrueTypeFontUtil class
+//@sel Z_jinit__JcTrueTypeFontUtil_0
+//@sel Z_jm__getFontBitmapGL_4
+//@sel Z_jm__saveFontAtlasAsFile_0
+//@sel Z_jm__getFontBitmap_3
+//@sel Z_jm__getFontWidths_2
+//@fld Q_f__preResourceImageUtil
+//@fld Q_f__widthFloatArray
+//@fld Q_f__fontImage
+//@fld Q_f__widthScale
+const X_JcTrueTypeFontUtil_f_instance: u64 = 0
+fn jsd_JcTrueTypeFontUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcTrueTypeFontUtil] = jsv
+}
+fn jdesc_JcTrueTypeFontUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTrueTypeFontUtil] {
+        return K_JcTrueTypeFontUtil
+    }
+    jr_desc_new(mut rt, K_JcTrueTypeFontUtil, "JcTrueTypeFontUtil", "org.allbinary.emulator.device", "class", jhas_JcTrueTypeFontUtil, jdisp_JcTrueTypeFontUtil, jnewi_JcTrueTypeFontUtil)
+    let jsup: u64 = jdesc_JcTrueTypeFontUtilBase(mut rt)
+    jr_set_super(mut rt, K_JcTrueTypeFontUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcTrueTypeFontUtil, Q_f__preResourceImageUtil, JNULL)
+    jr_add_slot(mut rt, K_JcTrueTypeFontUtil, Q_f__widthFloatArray, JNULL)
+    jr_add_slot(mut rt, K_JcTrueTypeFontUtil, Q_f__fontImage, JNULL)
+    jr_add_slot(mut rt, K_JcTrueTypeFontUtil, Q_f__widthScale, jD(0.0))
+    jr_link(mut rt, K_JcTrueTypeFontUtil)
+    K_JcTrueTypeFontUtil
+}
+fn jss_JcTrueTypeFontUtil(mut rt: Rt) {
+    let _ = s_JcTrueTypeFontUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcTrueTypeFontUtil(mut rt: Rt) -> JV {
+    s_JcTrueTypeFontUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcTrueTypeFontUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTrueTypeFontUtil_0 => true
+        Z_jm__getFontBitmapGL_4 => true
+        Z_jm__saveFontAtlasAsFile_0 => true
+        Z_jm__getFontBitmap_3 => true
+        Z_jm__getFontWidths_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcTrueTypeFontUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTrueTypeFontUtil_0 => i_JcTrueTypeFontUtil_m_jinit__JcTrueTypeFontUtil_0(mut rt, jthis)
+        Z_jm__getFontBitmapGL_4 => i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__saveFontAtlasAsFile_0 => i_JcTrueTypeFontUtil_m_jm__saveFontAtlasAsFile_0(mut rt, jthis)
+        Z_jm__getFontBitmap_3 => i_JcTrueTypeFontUtil_m_jm__getFontBitmap_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__getFontWidths_2 => i_JcTrueTypeFontUtil_m_jm__getFontWidths_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTrueTypeFontUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcTrueTypeFontUtil] {
+        rt.ci[K_JcTrueTypeFontUtil] = true
+        jt1 = s_JcTrueTypeFontUtilBase_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = s_JcTrueTypeFontUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcTrueTypeFontUtil][X_JcTrueTypeFontUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcTrueTypeFontUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTrueTypeFontUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcTrueTypeFontUtil][X_JcTrueTypeFontUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcTrueTypeFontUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTrueTypeFontUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTrueTypeFontUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTrueTypeFontUtil, false)
+    jdz = i_JcTrueTypeFontUtil_m_jinit__JcTrueTypeFontUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTrueTypeFontUtil_m_jinit__JcTrueTypeFontUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcTrueTypeFontUtilBase_m_jinit__JcTrueTypeFontUtilBase_1(mut rt, jthis, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPreResourceImageUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__preResourceImageUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcOpenGLESImage(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE]
+    jdz = jr_setf(mut rt, jthis, Q_f__fontImage, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAvianUtil_m_jm__isAvian_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt1) {
+        jt1 = jr_arr(mut rt, [jD(1504.0), jD(967.0), jD(527.0), jD(961.0), jD(957.0), jD(1087.0), jD(920.0), jD(954.0), jD(973.0), jD(961.0), jD(955.0), jD(1296.0), jD(1013.0), jD(1106.0), jD(1167.0), jD(815.0), jD(815.0), jD(1216.0), jD(1110.0), jD(170.0), jD(520.0), jD(1056.0), jD(815.0), jD(1448.0), jD(1142.0), jD(1345.0), jD(927.0), jD(1345.0), jD(1030.0), jD(920.0), jD(1096.0), jD(1119.0), jD(1219.0), jD(1841.0), jD(1166.0), jD(1147.0), jD(1005.0), jD(879.0), jD(965.0), jD(792.0), jD(964.0), jD(927.0), jD(753.0), jD(1034.0), jD(916.0), jD(196.0), jD(469.0), jD(877.0), jD(166.0), jD(1563.0), jD(916.0), jD(1007.0), jD(965.0), jD(964.0), jD(631.0), jD(777.0), jD(649.0), jD(917.0), jD(1026.0), jD(1548.0), jD(993.0), jD(1028.0), jD(795.0), jD(241.0), jD(798.0), jD(241.0), jD(905.0), jD(1477.0), jD(393.0), jD(961.0), jD(961.0), jD(961.0), jD(961.0), jD(555.0), jD(1029.0), jD(1010.0), jD(1378.0), jD(952.0), jD(952.0), jD(952.0), jD(952.0), jD(463.0), jD(463.0), jD(926.0), jD(961.0), jD(491.0), jD(930.0), jD(457.0), jD(457.0), jD(644.0), jD(643.0), jD(326.0), jD(186.0), jD(1219.0), jD(241.0), jD(1599.0), jD(961.0), jD(302.0), jD(711.0), jD(961.0), jD(961.0), jD(710.0), jD(141.0), jD(1504.0), jD(1504.0), jD(1504.0), jD(1504.0), jD(1504.0), jD(1504.0), jD(1504.0), jD(1504.0)])
+        jdz = jr_setf(mut rt, jthis, Q_f__widthFloatArray, jt1)
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_arr(mut rt, [jD(1504.0), jD(967.0), jD(527.0), jD(961.0), jD(957.0), jD(1087.0), jD(920.0), jD(954.0), jD(973.0), jD(961.0), jD(955.0), jD(1296.0), jD(1013.0), jD(1106.0), jD(1167.0), jD(815.0), jD(815.0), jD(1216.0), jD(1110.0), jD(170.0), jD(520.0), jD(1056.0), jD(815.0), jD(1448.0), jD(1142.0), jD(1345.0), jD(927.0), jD(1345.0), jD(1030.0), jD(920.0), jD(1096.0), jD(1119.0), jD(1219.0), jD(1841.0), jD(1166.0), jD(1147.0), jD(1005.0), jD(879.0), jD(965.0), jD(792.0), jD(964.0), jD(927.0), jD(753.0), jD(1034.0), jD(916.0), jD(196.0), jD(469.0), jD(877.0), jD(166.0), jD(1563.0), jD(916.0), jD(1007.0), jD(965.0), jD(964.0), jD(631.0), jD(777.0), jD(649.0), jD(917.0), jD(1026.0), jD(1548.0), jD(993.0), jD(1028.0), jD(795.0), jD(241.0), jD(798.0), jD(241.0), jD(905.0), jD(1477.0), jD(393.0), jD(961.0), jD(555.0), jD(1029.0), jD(1010.0), jD(1378.0), jD(952.0), jD(463.0), jD(463.0), jD(926.0), jD(961.0), jD(491.0), jD(930.0), jD(457.0), jD(457.0), jD(644.0), jD(643.0), jD(326.0), jD(186.0), jD(1219.0), jD(241.0), jD(1599.0), jD(961.0), jD(302.0), jD(711.0), jD(961.0), jD(961.0), jD(710.0), jD(141.0), jD(1504.0), jD(1504.0)])
+        jdz = jr_setf(mut rt, jthis, Q_f__widthFloatArray, jt1)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__scale)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt1, jI(2)) {
+        jt2 = jD(jr_dbl_bits(0x3ff3333333333333))
+    } else {
+        jt2 = jD(1.0)
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__widthScale, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__gl: JV = a1
+    let v_l__filename: JV = a2
+    let v_l__cellSize: JV = a3
+    let v_l__basicColor: JV = a4
+    let (v_l__canvasStrings, v_l__openGLCapabilities, v_l__FONT__ATLAS__1024, v_l__image, v_l__FONT__ATLAS__512, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__fontImage)
+        if rt.xp {
+            break
+        }
+        jss_JcOpenGLESImage(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE]
+        if jr_jeq(mut rt, jt1, jt2) {
+            jt1 = s_JcCanvasStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            v_l__canvasStrings = jt1
+            jt1 = s_JcOpenGLCapabilities_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            v_l__openGLCapabilities = jt1
+            jt1 = jr_send(mut rt, v_l__openGLCapabilities, Z_jm__isTextureSizeValid_1, [jI(1024)])
+            if rt.xp {
+                break
+            }
+            jb1 = jr_tb(mut rt, jt1)
+            if jb1 {
+                jt2 = jr_getf(mut rt, jthis, Q_f__scale)
+                if rt.xp {
+                    break
+                }
+                jb1 = jr_jeq(mut rt, jt2, jI(2))
+            }
+            if jb1 {
+                v_l__FONT__ATLAS__1024 = jr_s(mut rt, "/font_1024.png")
+                jt1 = s_JcResourceUtil_m_jm__getInstance_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, jt1, Z_jm__getResourceAsStream_1, [v_l__FONT__ATLAS__1024])
+                if rt.xp {
+                    break
+                }
+                jt3 = s_JcImage_m_jm__createImageFromInputStream_1(mut rt, jt2)
+                if rt.xp {
+                    break
+                }
+                v_l__image = jt3
+                jt1 = jr_getf(mut rt, v_l__canvasStrings, Q_f__FONT__ATLAS)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, v_l__image, Z_jm__setName_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_getf(mut rt, jthis, Q_f__preResourceImageUtil)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, jt1, Z_jm__encapsulate_1, [v_l__image])
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__fontImage, jt2)
+                if rt.xp {
+                    break
+                }
+            } else {
+                jt1 = jr_send(mut rt, v_l__openGLCapabilities, Z_jm__isTextureSizeValid_1, [jI(512)])
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt1) {
+                    v_l__FONT__ATLAS__512 = jr_s(mut rt, "/font_512.png")
+                    jt1 = s_JcResourceUtil_m_jm__getInstance_0(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, jt1, Z_jm__getResourceAsStream_1, [v_l__FONT__ATLAS__512])
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = s_JcImage_m_jm__createImageFromInputStream_1(mut rt, jt2)
+                    if rt.xp {
+                        break
+                    }
+                    v_l__image = jt3
+                    jt1 = jr_getf(mut rt, v_l__canvasStrings, Q_f__FONT__ATLAS)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, v_l__image, Z_jm__setName_1, [jt1])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_getf(mut rt, jthis, Q_f__preResourceImageUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, jt1, Z_jm__encapsulate_1, [v_l__image])
+                    if rt.xp {
+                        break
+                    }
+                    jdz = jr_setf(mut rt, jthis, Q_f__fontImage, jt2)
+                    if rt.xp {
+                        break
+                    }
+                } else {
+                    v_l__FONT__ATLAS__512 = jr_s(mut rt, "/font_512.png")
+                    jt1 = s_JcResourceUtil_m_jm__getInstance_0(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, jt1, Z_jm__getResourceAsStream_1, [v_l__FONT__ATLAS__512])
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = s_JcImage_m_jm__createImageFromInputStream_1(mut rt, jt2)
+                    if rt.xp {
+                        break
+                    }
+                    v_l__image = jt3
+                    jt1 = jr_getf(mut rt, v_l__canvasStrings, Q_f__FONT__ATLAS)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, v_l__image, Z_jm__setName_1, [jt1])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_getf(mut rt, jthis, Q_f__preResourceImageUtil)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = jr_send(mut rt, jt1, Z_jm__encapsulate_1, [v_l__image])
+                    if rt.xp {
+                        break
+                    }
+                    jdz = jr_setf(mut rt, jthis, Q_f__fontImage, jt2)
+                    if rt.xp {
+                        break
+                    }
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__fontImage)
+            if rt.xp {
+                break
+            }
+            return jt1
+        } else {
+            jt1 = jr_getf(mut rt, jthis, Q_f__fontImage)
+            if rt.xp {
+                break
+            }
+            return jt1
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = s_JcPreLogUtil_m_jm__putOE_4(mut rt, jt1, jthis, jt2, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcRuntimeException_m_jnew_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, jt1)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTrueTypeFontUtil_m_jm__saveFontAtlasAsFile_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__image, v_l__imageLoader, v_l__width, v_l__height, v_l__pixels, v_l__imageData, v_l__index, v_l__row, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__cellSize)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__WHITE)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__getFontBitmap_3, [JNULL, jt1, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__image = jt4
+    jt1 = s_JcImageLoader_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__imageLoader = jt1
+    jt1 = jr_send(mut rt, v_l__image, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__width = jt1
+    jt1 = jr_send(mut rt, v_l__image, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__height = jt1
+    jt1 = jr_op_mul_i(mut rt, v_l__width, v_l__height)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__pixels = jt2
+    jt1 = jr_send(mut rt, v_l__image, Z_jm__getRGB_7, [v_l__pixels, jI(0), v_l__width, jI(0), jI(0), v_l__width, v_l__height])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPaletteData_m_jnew_3(mut rt, jI(16711680), jI(65280), jI(255))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcEclipseImageData_m_jnew_4(mut rt, v_l__width, v_l__height, jI(32), jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__imageData = jt2
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jt2 = jr_alen(mut rt, v_l__pixels)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__pixels, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_and_i(mut rt, jt1, jI(16777215))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__pixels, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    v_l__row = jI(0)
+    while true {
+        jt1 = v_l__row
+        jb1 = jr_lt(mut rt, jt1, v_l__height)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_op_mul_i(mut rt, v_l__row, v_l__width)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__imageData, Z_jm__setPixels_5, [jI(0), v_l__row, v_l__width, v_l__pixels, jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__row = jr_inc(mut rt, v_l__row, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__imageData, Z_jm__getPixel_2, [jI(0), jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, v_l__imageData, Q_f__transparentPixel, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_arr(mut rt, [v_l__imageData])
+    jdz = jr_setf(mut rt, v_l__imageLoader, Q_f__data, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__PERIOD)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_str(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcCanvasStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__FONT__ATLAS)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_str(mut rt, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_cat(mut rt, jt3, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcSWT(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = rt.sv[K_JcSWT][X_JcSWT_f_IMAGE__PNG]
+    jt9 = jr_send(mut rt, v_l__imageLoader, Z_jm__save_2, [jt7, jt8])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTrueTypeFontUtil_m_jm__getFontBitmap_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__filename: JV = a1
+    let v_l__cellSize: JV = a2
+    let v_l__basicColor: JV = a3
+    let (v_l__cellsPerRow2, v_l__cellsPerRow3, v_l__cellsPerRow4, v_l__cellsPerRow5, v_l__cellsPerRow6, v_l__cellsPerRow7, v_l__image, v_l__graphics, v_l__biggestHeight, v_l__bounds, v_l__x, v_l__y, v_l__index, jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__CELLS__PER__ROW)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_mul_i(mut rt, jt1, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__cellsPerRow2 = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__CELLS__PER__ROW)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_mul_i(mut rt, jt1, jI(3))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__cellsPerRow3 = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__CELLS__PER__ROW)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_mul_i(mut rt, jt1, jI(4))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__cellsPerRow4 = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__CELLS__PER__ROW)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_mul_i(mut rt, jt1, jI(5))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__cellsPerRow5 = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__CELLS__PER__ROW)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_mul_i(mut rt, jt1, jI(6))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__cellsPerRow6 = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__CELLS__PER__ROW)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_mul_i(mut rt, jt1, jI(7))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__cellsPerRow7 = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__textureSize)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__textureSize)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcImage_m_jm__createImageWH_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__image = jt3
+    jt1 = jr_send(mut rt, v_l__image, Z_jm__getGraphics_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__graphics = jt1
+    jt1 = jr_send(mut rt, v_l__basicColor, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__graphics, Z_jm__setColor_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__biggestHeight = jI(0)
+    jt1 = s_JcPointFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createXY_2, [jI(0), jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcRectangle_m_jnew_3(mut rt, jt2, v_l__cellSize, v_l__cellSize)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__bounds = jt3
+    v_l__x = jI(0)
+    v_l__y = jI(0)
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jt2 = jr_getf(mut rt, jthis, Q_f__size)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__pattern)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__charAt_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, jI(0), jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__bounds, Z_jm__getMaxX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__bounds, Z_jm__getMaxY_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__bounds, Z_jm__getPoint_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__getX_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_sub_i(mut rt, jt1, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt4, v_l__biggestHeight)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_send(mut rt, v_l__bounds, Z_jm__getMaxY_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__bounds, Z_jm__getPoint_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jt2, Z_jm__getX_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_op_sub_i(mut rt, jt1, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__biggestHeight = jt4
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__CELLS__PER__ROW)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_rem_i(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_mul_i(mut rt, jt2, v_l__cellSize)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__x = jt3
+        jt1 = jr_op_shr_i(mut rt, v_l__cellSize, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_add_i(mut rt, v_l__x, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__x = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_shr_i(mut rt, jt2, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_op_sub_i(mut rt, v_l__x, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__x = jt4
+        jt1 = jr_op_shr_i(mut rt, v_l__cellSize, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_neg(mut rt, jt1, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        v_l__y = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__CELLS__PER__ROW)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_ge(mut rt, v_l__index, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_op_add_i(mut rt, v_l__y, v_l__cellSize)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+        }
+        jb1 = jr_ge(mut rt, v_l__index, v_l__cellsPerRow2)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_op_add_i(mut rt, v_l__y, v_l__cellSize)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+        }
+        jb1 = jr_ge(mut rt, v_l__index, v_l__cellsPerRow3)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_op_add_i(mut rt, v_l__y, v_l__cellSize)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+        }
+        jb1 = jr_ge(mut rt, v_l__index, v_l__cellsPerRow4)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_op_add_i(mut rt, v_l__y, v_l__cellSize)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+        }
+        jb1 = jr_ge(mut rt, v_l__index, v_l__cellsPerRow5)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_op_add_i(mut rt, v_l__y, v_l__cellSize)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+        }
+        jb1 = jr_ge(mut rt, v_l__index, v_l__cellsPerRow6)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_op_add_i(mut rt, v_l__y, v_l__cellSize)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+        }
+        jb1 = jr_ge(mut rt, v_l__index, v_l__cellsPerRow7)
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_op_add_i(mut rt, v_l__y, v_l__cellSize)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__y = jt1
+        }
+        jt1 = jr_op_add_i(mut rt, v_l__y, v_l__cellSize)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__y = jt1
+        jt1 = jr_op_shr_i(mut rt, v_l__cellSize, jI(2))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_sub_i(mut rt, v_l__y, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__y = jt2
+        jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__graphics, Z_jm__drawChar_4, [jt2, v_l__x, v_l__y, jI(0)])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__image
+    JNULL
+}
+fn i_JcTrueTypeFontUtil_m_jm__getFontWidths_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__filename: JV = a1
+    let v_l__fontSize: JV = a2
+    let (v_l__commonStrings, v_l__index, v_l__shortPatternIndex, v_l__w, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonStrings = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jt2 = jr_getf(mut rt, jthis, Q_f__size)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_lt(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__pattern)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__charAt_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, jI(0), jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_aget(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt2, jI(32)) {
+            jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_op_div_i(mut rt, v_l__fontSize, jI(4))
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, jt1, v_l__index, jt2)
+            if rt.xp {
+                return JNULL
+            }
+        } else {
+            jt1 = jr_getf(mut rt, jthis, Q_f__shortPattern)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__characterArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_aget(mut rt, jt2, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__indexOf_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__shortPatternIndex = jt4
+            jt1 = jr_getf(mut rt, jthis, Q_f__widthFloatArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, v_l__shortPatternIndex)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_op_div_d(mut rt, jt2, jD(75.0))
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_conv(mut rt, jt3, 'i')
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_op_add_i(mut rt, jt4, jI(19))
+            if rt.xp {
+                return JNULL
+            }
+            v_l__w = jt5
+            jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_aset(mut rt, jt1, v_l__index, v_l__w)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_jeq(mut rt, jt2, jI(46))
+            if !jb1 {
+                jt3 = jr_getf(mut rt, jthis, Q_f__characterArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_aget(mut rt, jt3, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jb1 = jr_jeq(mut rt, jt4, jI(49))
+            }
+            if jb1 {
+                jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_op_add_i(mut rt, jt2, jI(4))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt1, v_l__index, jt3)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_ge(mut rt, jt2, jI(97))
+            if rt.xp {
+                return JNULL
+            }
+            jb3 = jb1
+            if jb3 {
+                jt3 = jr_getf(mut rt, jthis, Q_f__characterArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_aget(mut rt, jt3, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jb2 = jr_lt(mut rt, jt4, jI(107))
+                if rt.xp {
+                    return JNULL
+                }
+                jb3 = jb2
+            }
+            if jb3 {
+                jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_op_sub_i(mut rt, jt2, jI(2))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt1, v_l__index, jt3)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_ge(mut rt, jt2, jI(107))
+            if rt.xp {
+                return JNULL
+            }
+            jb3 = jb1
+            if jb3 {
+                jt3 = jr_getf(mut rt, jthis, Q_f__characterArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_aget(mut rt, jt3, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jb2 = jr_lt(mut rt, jt4, jI(118))
+                if rt.xp {
+                    return JNULL
+                }
+                jb3 = jb2
+            }
+            if jb3 {
+                jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_op_sub_i(mut rt, jt2, jI(4))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt1, v_l__index, jt3)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_ge(mut rt, jt2, jI(118))
+            if rt.xp {
+                return JNULL
+            }
+            jb3 = jb1
+            if jb3 {
+                jt3 = jr_getf(mut rt, jthis, Q_f__characterArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_aget(mut rt, jt3, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jb2 = jr_lt(mut rt, jt4, jI(122))
+                if rt.xp {
+                    return JNULL
+                }
+                jb3 = jb2
+            }
+            if jb3 {
+                jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_op_sub_i(mut rt, jt2, jI(8))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt1, v_l__index, jt3)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt2, jI(68)) {
+                jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_op_sub_i(mut rt, jt2, jI(4))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt1, v_l__index, jt3)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__characterArray)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_aget(mut rt, jt1, jI(0))
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_ge(mut rt, jt2, jI(65))
+            if rt.xp {
+                return JNULL
+            }
+            jb3 = jb1
+            if jb3 {
+                jt3 = jr_getf(mut rt, jthis, Q_f__characterArray)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_aget(mut rt, jt3, jI(0))
+                if rt.xp {
+                    return JNULL
+                }
+                jb2 = jr_le(mut rt, jt4, jI(90))
+                if rt.xp {
+                    return JNULL
+                }
+                jb3 = jb2
+            }
+            if jb3 {
+                jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_aget(mut rt, jt1, v_l__index)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_op_sub_i(mut rt, jt2, jI(2))
+                if rt.xp {
+                    return JNULL
+                }
+                jdz = jr_aset(mut rt, jt1, v_l__index, jt3)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt2, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__widthScale)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_op_mul_d(mut rt, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_conv(mut rt, jt5, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt6)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

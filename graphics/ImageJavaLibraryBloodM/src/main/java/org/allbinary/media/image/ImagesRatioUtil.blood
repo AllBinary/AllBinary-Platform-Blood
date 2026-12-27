@@ -1,0 +1,812 @@
+// Generated Code Do Not Modify
+
+//@class JcImagesRatioUtil class
+//@sel Z_jinit__JcImagesRatioUtil_0
+//@sel Z_jm__isEqual_2
+//@sel Z_jm__getAverage_2
+//@sel Z_jm__fudge_2
+//@sel Z_jm__fudge_3
+//@fld Q_f__logUtil
+//@fld Q_f__imageUtil
+const X_JcImagesRatioUtil_f_instance: u64 = 0
+fn jsd_JcImagesRatioUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcImagesRatioUtil] = jsv
+}
+fn jdesc_JcImagesRatioUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcImagesRatioUtil] {
+        return K_JcImagesRatioUtil
+    }
+    jr_desc_new(mut rt, K_JcImagesRatioUtil, "JcImagesRatioUtil", "org.allbinary.media.image", "class", jhas_JcImagesRatioUtil, jdisp_JcImagesRatioUtil, jnewi_JcImagesRatioUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcImagesRatioUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcImagesRatioUtil, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcImagesRatioUtil, Q_f__imageUtil, JNULL)
+    jr_link(mut rt, K_JcImagesRatioUtil)
+    K_JcImagesRatioUtil
+}
+fn jss_JcImagesRatioUtil(mut rt: Rt) {
+    let _ = s_JcImagesRatioUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcImagesRatioUtil(mut rt: Rt) -> JV {
+    s_JcImagesRatioUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcImagesRatioUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcImagesRatioUtil_0 => true
+        Z_jm__isEqual_2 => true
+        Z_jm__getAverage_2 => true
+        Z_jm__fudge_2 => true
+        Z_jm__fudge_3 => true
+        _ => false
+    }
+}
+fn jdisp_JcImagesRatioUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcImagesRatioUtil_0 => i_JcImagesRatioUtil_m_jinit__JcImagesRatioUtil_0(mut rt, jthis)
+        Z_jm__isEqual_2 => i_JcImagesRatioUtil_m_jm__isEqual_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getAverage_2 => i_JcImagesRatioUtil_m_jm__getAverage_2(mut rt, jthis, a[0], a[1])
+        Z_jm__fudge_2 => i_JcImagesRatioUtil_m_jm__fudge_2(mut rt, jthis, a[0], a[1])
+        Z_jm__fudge_3 => i_JcImagesRatioUtil_m_jm__fudge_3(mut rt, jthis, a[0], a[1], a[2])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcImagesRatioUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcImagesRatioUtil] {
+        rt.ci[K_JcImagesRatioUtil] = true
+        jt1 = s_JcImagesRatioUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcImagesRatioUtil][X_JcImagesRatioUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcImagesRatioUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImagesRatioUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcImagesRatioUtil][X_JcImagesRatioUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcImagesRatioUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcImagesRatioUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcImagesRatioUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcImagesRatioUtil, false)
+    jdz = i_JcImagesRatioUtil_m_jinit__JcImagesRatioUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcImagesRatioUtil_m_jinit__JcImagesRatioUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcImageUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__imageUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcImagesRatioUtil_m_jm__isEqual_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__bufferedImageArray: JV = a1
+    let v_l__totalImages: JV = a2
+    let (v_l__end, v_l__ratio, v_l__index, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__end = v_l__totalImages
+    jt1 = jr_alen(mut rt, v_l__bufferedImageArray)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, v_l__totalImages)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_alen(mut rt, v_l__bufferedImageArray)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__end = jt1
+    }
+    jt1 = jr_aget(mut rt, v_l__bufferedImageArray, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, jt2, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_aget(mut rt, v_l__bufferedImageArray, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt4, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_conv(mut rt, jt5, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_op_div_d(mut rt, jt3, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__ratio = jt7
+    v_l__index = jI(1)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__end)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__bufferedImageArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_conv(mut rt, jt2, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_aget(mut rt, v_l__bufferedImageArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_conv(mut rt, jt5, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_op_div_d(mut rt, jt3, jt6)
+        if rt.xp {
+            return JNULL
+        }
+        if !jr_jeq(mut rt, v_l__ratio, jt7) {
+            return jB(false)
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return jB(true)
+    JNULL
+}
+fn i_JcImagesRatioUtil_m_jm__getAverage_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__bufferedImageArray: JV = a1
+    let v_l__totalImages: JV = a2
+    let (v_l__ratio, v_l__end, v_l__index, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__ratio = jD(0.0)
+    v_l__end = v_l__totalImages
+    jt1 = jr_alen(mut rt, v_l__bufferedImageArray)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, v_l__totalImages)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_alen(mut rt, v_l__bufferedImageArray)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__end = jt1
+    }
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__end)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__bufferedImageArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_conv(mut rt, jt2, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_aget(mut rt, v_l__bufferedImageArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_send(mut rt, jt4, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_conv(mut rt, jt5, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_op_div_d(mut rt, jt3, jt6)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_op_add_d(mut rt, v_l__ratio, jt7)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__ratio = jt8
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_conv(mut rt, v_l__end, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_div_d(mut rt, v_l__ratio, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcImagesRatioUtil_m_jm__fudge_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__bufferedImage: JV = a1
+    let v_l__ratio: JV = a2
+    let (v_l__imageRatio, v_l__point, v_l__newHeight, v_l__newWidth, v_l__commonLabels, v_l__newBufferedImage, v_l__g, v_l__firstColumnBufferedImage, v_l__lastColumnBufferedImage, v_l__index, v_l__firstRowBufferedImage, v_l__lastRowBufferedImage, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jt34, jt35, jt36, jt37, jt38, jt39, jt40, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, jt1, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_conv(mut rt, jt3, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_div_d(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__imageRatio = jt5
+    jt1 = s_JcPoint_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__point = jt1
+    jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__newHeight = jt1
+    jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__newWidth = jt1
+    jb1 = jr_gt(mut rt, v_l__ratio, v_l__imageRatio)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_mul_d(mut rt, jt2, v_l__ratio)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_conv(mut rt, jt3, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        v_l__newWidth = jt4
+        jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_sub_i(mut rt, v_l__newWidth, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_div_i(mut rt, jt2, jI(2))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, v_l__point, Q_f__x, jt3)
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_conv(mut rt, jt1, 'd')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_div_d(mut rt, jt2, v_l__ratio)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_conv(mut rt, jt3, 'i')
+        if rt.xp {
+            return JNULL
+        }
+        v_l__newHeight = jt4
+        jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_sub_i(mut rt, v_l__newHeight, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_div_i(mut rt, jt2, jI(2))
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, v_l__point, Q_f__y, jt3)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonLabels = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__commonLabels, Q_f__WIDTH__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_str(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_str(mut rt, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_cat(mut rt, jt3, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_str(mut rt, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_s(mut rt, " newWidth: ")
+    jt9 = jr_str(mut rt, jt8)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_cat(mut rt, jt7, jt9)
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_str(mut rt, jt10)
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_str(mut rt, v_l__newWidth)
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = jr_cat(mut rt, jt11, jt12)
+    if rt.xp {
+        return JNULL
+    }
+    jt14 = jr_str(mut rt, jt13)
+    if rt.xp {
+        return JNULL
+    }
+    jt15 = jr_getf(mut rt, v_l__commonLabels, Q_f__HEIGHT__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt16 = jr_str(mut rt, jt15)
+    if rt.xp {
+        return JNULL
+    }
+    jt17 = jr_cat(mut rt, jt14, jt16)
+    if rt.xp {
+        return JNULL
+    }
+    jt18 = jr_str(mut rt, jt17)
+    if rt.xp {
+        return JNULL
+    }
+    jt19 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt20 = jr_str(mut rt, jt19)
+    if rt.xp {
+        return JNULL
+    }
+    jt21 = jr_cat(mut rt, jt18, jt20)
+    if rt.xp {
+        return JNULL
+    }
+    jt22 = jr_str(mut rt, jt21)
+    if rt.xp {
+        return JNULL
+    }
+    jt23 = jr_s(mut rt, " newHeight: ")
+    jt24 = jr_str(mut rt, jt23)
+    if rt.xp {
+        return JNULL
+    }
+    jt25 = jr_cat(mut rt, jt22, jt24)
+    if rt.xp {
+        return JNULL
+    }
+    jt26 = jr_str(mut rt, jt25)
+    if rt.xp {
+        return JNULL
+    }
+    jt27 = jr_str(mut rt, v_l__newHeight)
+    if rt.xp {
+        return JNULL
+    }
+    jt28 = jr_cat(mut rt, jt26, jt27)
+    if rt.xp {
+        return JNULL
+    }
+    jt29 = jr_str(mut rt, jt28)
+    if rt.xp {
+        return JNULL
+    }
+    jt30 = jr_s(mut rt, " needed ratio: ")
+    jt31 = jr_str(mut rt, jt30)
+    if rt.xp {
+        return JNULL
+    }
+    jt32 = jr_cat(mut rt, jt29, jt31)
+    if rt.xp {
+        return JNULL
+    }
+    jt33 = jr_str(mut rt, jt32)
+    if rt.xp {
+        return JNULL
+    }
+    jt34 = jr_conv(mut rt, v_l__newWidth, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt35 = jr_conv(mut rt, v_l__newHeight, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt36 = jr_op_div_d(mut rt, jt34, jt35)
+    if rt.xp {
+        return JNULL
+    }
+    jt37 = jr_str(mut rt, jt36)
+    if rt.xp {
+        return JNULL
+    }
+    jt38 = jr_cat(mut rt, jt33, jt37)
+    if rt.xp {
+        return JNULL
+    }
+    jt39 = jr_s(mut rt, "fudge")
+    jt40 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt38, jthis, jt39])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__imageUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__create_2, [v_l__newWidth, v_l__newHeight])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__newBufferedImage = jt2
+    jt1 = jr_send(mut rt, v_l__newBufferedImage, Z_jm__createGraphics_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__g = jt1
+    jt1 = jr_getf(mut rt, v_l__point, Q_f__x)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getSubimage_4, [jI(0), jI(0), jI(1), jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__firstColumnBufferedImage = jt2
+        jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_sub_i(mut rt, jt1, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getSubimage_4, [jt2, jI(0), jI(1), jt3])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__lastColumnBufferedImage = jt4
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Draw some columns to fill in gap")
+        jt3 = jr_s(mut rt, "fudge")
+        jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_getf(mut rt, v_l__point, Q_f__x)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__g, Z_jm__drawImage_4, [v_l__firstColumnBufferedImage, v_l__index, jI(0), JNULL])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_op_sub_i(mut rt, v_l__newWidth, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__g, Z_jm__drawImage_4, [v_l__lastColumnBufferedImage, jt1, jI(0), JNULL])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    jt1 = jr_getf(mut rt, v_l__point, Q_f__y)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getSubimage_4, [jI(0), jI(0), jt1, jI(1)])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__firstRowBufferedImage = jt2
+        jt1 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_op_sub_i(mut rt, jt1, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getSubimage_4, [jI(0), jt2, jt3, jI(1)])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__lastRowBufferedImage = jt4
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_s(mut rt, "Draw some rows to fill in gap")
+        jt3 = jr_s(mut rt, "fudge")
+        jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_getf(mut rt, v_l__point, Q_f__y)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__g, Z_jm__drawImage_4, [v_l__firstRowBufferedImage, jI(0), v_l__index, JNULL])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_op_sub_i(mut rt, v_l__newHeight, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, v_l__g, Z_jm__drawImage_4, [v_l__lastRowBufferedImage, jI(0), jt1, JNULL])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    jt1 = jr_getf(mut rt, v_l__point, Q_f__x)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__point, Q_f__y)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__bufferedImage, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__g, Z_jm__drawImage_6, [v_l__bufferedImage, jt1, jt2, jt3, jt4, JNULL])
+    if rt.xp {
+        return JNULL
+    }
+    return v_l__newBufferedImage
+    JNULL
+}
+fn i_JcImagesRatioUtil_m_jm__fudge_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__bufferedImageArray: JV = a1
+    let v_l__totalImages: JV = a2
+    let v_l__ratio: JV = a3
+    let (v_l__end, v_l__fudgedBufferedImageArray, v_l__index, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    v_l__end = v_l__totalImages
+    jt1 = jr_alen(mut rt, v_l__bufferedImageArray)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_lt(mut rt, jt1, v_l__totalImages)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_alen(mut rt, v_l__bufferedImageArray)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__end = jt1
+    }
+    jt1 = jr_newarr(mut rt, [v_l__end], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__fudgedBufferedImageArray = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__end)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__bufferedImageArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__fudge_2, [jt1, v_l__ratio])
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, v_l__fudgedBufferedImageArray, v_l__index, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__fudgedBufferedImageArray
+    JNULL
+}
+

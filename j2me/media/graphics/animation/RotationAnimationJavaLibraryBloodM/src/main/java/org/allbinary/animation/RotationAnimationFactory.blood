@@ -1,0 +1,195 @@
+// Generated Code Do Not Modify
+
+//@class JcRotationAnimationFactory class
+//@sel Z_jinit__JcRotationAnimationFactory_2
+//@sel Z_jm__getInstance_1
+//@sel Z_jm__getInstanceAnimation_1
+//@sel Z_jm__setInitialScale_1
+//@fld Q_f__totalAngle
+//@fld Q_f__angleIncrement
+fn jsd_JcRotationAnimationFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcRotationAnimationFactory] = jsv
+}
+fn jdesc_JcRotationAnimationFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcRotationAnimationFactory] {
+        return K_JcRotationAnimationFactory
+    }
+    jr_desc_new(mut rt, K_JcRotationAnimationFactory, "JcRotationAnimationFactory", "org.allbinary.animation", "class", jhas_JcRotationAnimationFactory, jdisp_JcRotationAnimationFactory, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcRotationAnimationFactory, jsup)
+    jr_add_interface_name(mut rt, K_JcRotationAnimationFactory, "JcAnimationInterfaceFactoryInterface")
+    jr_add_interface_name(mut rt, K_JcRotationAnimationFactory, "JcProceduralAnimationInterfaceFactoryInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcRotationAnimationFactory, Q_f__totalAngle, jI(0))
+    jr_add_slot(mut rt, K_JcRotationAnimationFactory, Q_f__angleIncrement, jI(0))
+    jr_link(mut rt, K_JcRotationAnimationFactory)
+    K_JcRotationAnimationFactory
+}
+fn jss_JcRotationAnimationFactory(mut rt: Rt) {
+    let _ = s_JcRotationAnimationFactory_m_jclinit_0(mut rt)
+}
+fn jhas_JcRotationAnimationFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcRotationAnimationFactory_2 => true
+        Z_jm__getInstance_1 => true
+        Z_jm__getInstanceAnimation_1 => true
+        Z_jm__setInitialScale_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcRotationAnimationFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcRotationAnimationFactory_2 => i_JcRotationAnimationFactory_m_jinit__JcRotationAnimationFactory_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getInstance_1 => i_JcRotationAnimationFactory_m_jm__getInstance_1(mut rt, jthis, a[0])
+        Z_jm__getInstanceAnimation_1 => i_JcRotationAnimationFactory_m_jm__getInstanceAnimation_1(mut rt, jthis, a[0])
+        Z_jm__setInitialScale_1 => i_JcRotationAnimationFactory_m_jm__setInitialScale_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcRotationAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcRotationAnimationFactory] {
+        rt.ci[K_JcRotationAnimationFactory] = true
+    }
+    JNULL
+}
+fn s_JcRotationAnimationFactory_m_jm__createFactory_0(mut rt: Rt) -> JV {
+    let (v_l__totalAngle, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcRotationAnimationFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAngleFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__TOTAL__ANGLE)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__totalAngle = jt2
+    jt1 = jr_conv(mut rt, v_l__totalAngle, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcGameConfigurationCentral_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getGameControlFidelity_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_div_i(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_conv(mut rt, jt4, 's')
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = s_JcRotationAnimationFactory_m_jnew_2(mut rt, v_l__totalAngle, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    return jt6
+    JNULL
+}
+fn s_JcRotationAnimationFactory_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__totalAngle: JV = a1
+    let v_l__angleIncrement: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcRotationAnimationFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcRotationAnimationFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcRotationAnimationFactory, false)
+    jdz = i_JcRotationAnimationFactory_m_jinit__JcRotationAnimationFactory_2(mut rt, jt1, v_l__totalAngle, v_l__angleIncrement)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcRotationAnimationFactory_m_jinit__JcRotationAnimationFactory_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__totalAngle: JV = a1
+    let v_l__angleIncrement: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__totalAngle, v_l__totalAngle)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__angleIncrement, v_l__angleIncrement)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcRotationAnimationFactory_m_jm__getInstance_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__instanceId: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__angleIncrement)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcAngleInfo_m_jm__getInstance_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__totalAngle)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcAnimationBehavior_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcNullRotationAnimation_m_jm__createTotalAngle_3(mut rt, jt2, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    return jt5
+    JNULL
+}
+fn i_JcRotationAnimationFactory_m_jm__getInstanceAnimation_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__animationInterface: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__angleIncrement)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcAngleInfo_m_jm__getInstance_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__totalAngle)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcAnimationBehavior_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcNullRotationAnimation_m_jm__createTotalAngle_3(mut rt, jt2, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    return jt5
+    JNULL
+}
+fn i_JcRotationAnimationFactory_m_jm__setInitialScale_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__scaleProperties: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+

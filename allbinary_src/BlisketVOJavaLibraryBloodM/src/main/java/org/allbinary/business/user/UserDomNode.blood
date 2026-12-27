@@ -1,0 +1,163 @@
+// Generated Code Do Not Modify
+
+//@class JcUserDomNode class
+//@sel Z_jinit__JcUserDomNode_1
+//@sel Z_jm__toXmlNode_1
+//@sel Z_jm__toXmlDoc_0
+//@sel Z_jm__view_0
+//@fld Q_f__dataMappingInterface
+fn jsd_JcUserDomNode(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcUserDomNode] = jsv
+}
+fn jdesc_JcUserDomNode(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcUserDomNode] {
+        return K_JcUserDomNode
+    }
+    jr_desc_new(mut rt, K_JcUserDomNode, "JcUserDomNode", "org.allbinary.business.user", "class", jhas_JcUserDomNode, jdisp_JcUserDomNode, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcUserDomNode, jsup)
+    jr_add_interface_name(mut rt, K_JcUserDomNode, "JcDomNodeInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcUserDomNode, Q_f__dataMappingInterface, JNULL)
+    jr_link(mut rt, K_JcUserDomNode)
+    K_JcUserDomNode
+}
+fn jss_JcUserDomNode(mut rt: Rt) {
+    let _ = s_JcUserDomNode_m_jclinit_0(mut rt)
+}
+fn jhas_JcUserDomNode(s: i64) -> bool {
+    match s {
+        Z_jinit__JcUserDomNode_1 => true
+        Z_jm__toXmlNode_1 => true
+        Z_jm__toXmlDoc_0 => true
+        Z_jm__view_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcUserDomNode(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcUserDomNode_1 => i_JcUserDomNode_m_jinit__JcUserDomNode_1(mut rt, jthis, a[0])
+        Z_jm__toXmlNode_1 => i_JcUserDomNode_m_jm__toXmlNode_1(mut rt, jthis, a[0])
+        Z_jm__toXmlDoc_0 => i_JcUserDomNode_m_jm__toXmlDoc_0(mut rt, jthis)
+        Z_jm__view_0 => i_JcUserDomNode_m_jm__view_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcUserDomNode_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcUserDomNode] {
+        rt.ci[K_JcUserDomNode] = true
+    }
+    JNULL
+}
+fn s_JcUserDomNode_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__dataMappingInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcUserDomNode_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcUserDomNode_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcUserDomNode, false)
+    jdz = i_JcUserDomNode_m_jinit__JcUserDomNode_1(mut rt, jt1, v_l__dataMappingInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcUserDomNode_m_jinit__JcUserDomNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__dataMappingInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__dataMappingInterface, v_l__dataMappingInterface)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcUserDomNode_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__document: JV = a1
+    let (v_l__EMPTY__STRING, v_l__hashMap, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__EMPTY__STRING = jt2
+    jt1 = jr_getf(mut rt, jthis, Q_f__dataMappingInterface)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hashMap = jt2
+    jt1 = s_JcEntryData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__LASTMODIFIED)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt2, v_l__EMPTY__STRING])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcEntryData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__ENCRYPTION)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt2, v_l__EMPTY__STRING])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcUserData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD]
+    jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, v_l__EMPTY__STRING])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcUserData(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcUserData][X_JcUserData_f_NAME]
+    jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, v_l__hashMap)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcUserDomNode_m_jm__toXmlDoc_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return JNULL
+    JNULL
+}
+fn i_JcUserDomNode_m_jm__view_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return JNULL
+    JNULL
+}
+

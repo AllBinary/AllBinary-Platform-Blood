@@ -1,0 +1,156 @@
+// Generated Code Do Not Modify
+
+//@class JcDesktopBundle class
+//@sel Z_jinit__JcDesktopBundle_0
+//@sel Z_jm__start_0
+//@fld Q_f__bundle
+const X_JcDesktopBundle_f_DESKTOP__SYMBOLIC__NAME: u64 = 0
+fn jsd_JcDesktopBundle(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcDesktopBundle] = jsv
+}
+fn jdesc_JcDesktopBundle(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDesktopBundle] {
+        return K_JcDesktopBundle
+    }
+    jr_desc_new(mut rt, K_JcDesktopBundle, "JcDesktopBundle", "org.allbinary.input.automation.osgi", "class", jhas_JcDesktopBundle, jdisp_JcDesktopBundle, jnewi_JcDesktopBundle)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcDesktopBundle, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcDesktopBundle, Q_f__bundle, JNULL)
+    jr_link(mut rt, K_JcDesktopBundle)
+    K_JcDesktopBundle
+}
+fn jss_JcDesktopBundle(mut rt: Rt) {
+    let _ = s_JcDesktopBundle_m_jclinit_0(mut rt)
+}
+fn jnewi_JcDesktopBundle(mut rt: Rt) -> JV {
+    s_JcDesktopBundle_m_jnew_0(mut rt)
+}
+fn jhas_JcDesktopBundle(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDesktopBundle_0 => true
+        Z_jm__start_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcDesktopBundle(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDesktopBundle_0 => i_JcDesktopBundle_m_jinit__JcDesktopBundle_0(mut rt, jthis)
+        Z_jm__start_0 => i_JcDesktopBundle_m_jm__start_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDesktopBundle_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcDesktopBundle] {
+        rt.ci[K_JcDesktopBundle] = true
+        jt1 = jr_s(mut rt, "org.knopflerfish.bundle.desktop")
+        rt.sv[K_JcDesktopBundle][X_JcDesktopBundle_f_DESKTOP__SYMBOLIC__NAME] = jt1
+    }
+    JNULL
+}
+fn s_JcDesktopBundle_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDesktopBundle_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDesktopBundle_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDesktopBundle, false)
+    jdz = i_JcDesktopBundle_m_jinit__JcDesktopBundle_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDesktopBundle_m_jinit__JcDesktopBundle_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__bundleContext, v_l__bundleArray, v_l__index, v_l__bundle, v_l__symbolicName, v_l__textJDialog, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcInputAutomationBundleActivator_m_jm__getBundleContext_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__bundleContext = jt1
+    if !jr_jeq(mut rt, v_l__bundleContext, JNULL) {
+        jt1 = jr_send(mut rt, v_l__bundleContext, Z_jm__getBundles_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__bundleArray = jt1
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jt2 = jr_alen(mut rt, v_l__bundleArray)
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                return JNULL
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_aget(mut rt, v_l__bundleArray, v_l__index)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__bundle = jt1
+            jt1 = jr_send(mut rt, v_l__bundle, Z_jm__getSymbolicName_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__symbolicName = jt1
+            jt1 = rt.sv[K_JcDesktopBundle][X_JcDesktopBundle_f_DESKTOP__SYMBOLIC__NAME]
+            jt2 = jr_send(mut rt, v_l__symbolicName, Z_jm__compareTo_1, [jt1])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_jeq(mut rt, jt2, jI(0)) {
+                jdz = jr_setf(mut rt, jthis, Q_f__bundle, v_l__bundle)
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                return JNULL
+            }
+        }
+    } else {
+        jt1 = jr_s(mut rt, "BundlContext is Null")
+        jt2 = s_JcBasicTextJDialog_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__textJDialog = jt2
+        jt1 = jr_send(mut rt, v_l__textJDialog, Z_jm__setVisible_1, [jB(true)])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcDesktopBundle_m_jm__start_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__bundle)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__start_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

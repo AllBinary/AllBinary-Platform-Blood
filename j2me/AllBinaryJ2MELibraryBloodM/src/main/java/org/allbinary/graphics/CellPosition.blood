@@ -1,0 +1,242 @@
+// Generated Code Do Not Modify
+
+//@class JcCellPosition class
+//@sel Z_jinit__JcCellPosition_4
+//@sel Z_jm__getColumn_0
+//@sel Z_jm__getRow_0
+//@sel Z_jm__toString_0
+//@sel Z_jm__getId_0
+//@fld Q_f__id
+//@fld Q_f__column
+//@fld Q_f__row
+fn jsd_JcCellPosition(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCellPosition] = jsv
+}
+fn jdesc_JcCellPosition(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCellPosition] {
+        return K_JcCellPosition
+    }
+    jr_desc_new(mut rt, K_JcCellPosition, "JcCellPosition", "org.allbinary.graphics", "class", jhas_JcCellPosition, jdisp_JcCellPosition, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcV(mut rt)
+    jr_set_super(mut rt, K_JcCellPosition, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCellPosition, Q_f__id, jI(0))
+    jr_add_slot(mut rt, K_JcCellPosition, Q_f__column, jI(0))
+    jr_add_slot(mut rt, K_JcCellPosition, Q_f__row, jI(0))
+    jr_link(mut rt, K_JcCellPosition)
+    K_JcCellPosition
+}
+fn jss_JcCellPosition(mut rt: Rt) {
+    let _ = s_JcCellPosition_m_jclinit_0(mut rt)
+}
+fn jhas_JcCellPosition(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCellPosition_4 => true
+        Z_jm__getColumn_0 => true
+        Z_jm__getRow_0 => true
+        Z_jm__toString_0 => true
+        Z_jm__getId_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcCellPosition(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCellPosition_4 => i_JcCellPosition_m_jinit__JcCellPosition_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__getColumn_0 => i_JcCellPosition_m_jm__getColumn_0(mut rt, jthis)
+        Z_jm__getRow_0 => i_JcCellPosition_m_jm__getRow_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcCellPosition_m_jm__toString_0(mut rt, jthis)
+        Z_jm__getId_0 => i_JcCellPosition_m_jm__getId_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCellPosition_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCellPosition] {
+        rt.ci[K_JcCellPosition] = true
+        jt1 = s_JcV_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcCellPosition_m_jnew_4(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__column: JV = a1
+    let v_l__row: JV = a2
+    let v_l__columns: JV = a3
+    let v_l__rows: JV = a4
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCellPosition_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCellPosition_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCellPosition, false)
+    jdz = i_JcCellPosition_m_jinit__JcCellPosition_4(mut rt, jt1, v_l__column, v_l__row, v_l__columns, v_l__rows)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCellPosition_m_jinit__JcCellPosition_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__column: JV = a1
+    let v_l__row: JV = a2
+    let v_l__columns: JV = a3
+    let v_l__rows: JV = a4
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcV_m_jinit__JcV_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__column, v_l__column)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__row, v_l__row)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_op_mul_i(mut rt, v_l__row, v_l__columns)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_i(mut rt, jt1, v_l__column)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__id, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCellPosition_m_jm__getColumn_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__column)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCellPosition_m_jm__getRow_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__row)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCellPosition_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcCellPosition_m_jm__toStringColRow_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+fn s_JcCellPosition_m_jm__toStringCellPosition_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__basicGeographicMapCellPosition: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcCellPosition_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__basicGeographicMapCellPosition, Z_jm__getColumn_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__basicGeographicMapCellPosition, Z_jm__getRow_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcCellPosition_m_jm__toStringColRow_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+fn s_JcCellPosition_m_jm__toStringColRow_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__i__column: JV = a1
+    let v_l__i__row: JV = a2
+    let (v_l__stringBuffer, v_l__commonSeps, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcCellPosition_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringBuffer = jt1
+    jt1 = s_JcCommonSeps_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonSeps = jt1
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__PARENTHESIS__OPEN)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__i__column])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__COMMA)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [v_l__i__row])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__commonSeps, Q_f__PARENTHESIS__CLOSE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCellPosition_m_jm__getId_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__id)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

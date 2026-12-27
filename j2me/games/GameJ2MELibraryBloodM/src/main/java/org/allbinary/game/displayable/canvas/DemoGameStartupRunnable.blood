@@ -1,0 +1,180 @@
+// Generated Code Do Not Modify
+
+//@class JcDemoGameStartupRunnable class
+//@sel Z_jinit__JcDemoGameStartupRunnable_1
+//@sel Z_jm__run_0
+//@sel Z_jm__getType_0
+//@fld Q_f__logUtil
+//@fld Q_f__demoCanvas
+const X_JcDemoGameStartupRunnable_f_TYPE: u64 = 0
+fn jsd_JcDemoGameStartupRunnable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(jI(0))
+    rt.sv[K_JcDemoGameStartupRunnable] = jsv
+}
+fn jdesc_JcDemoGameStartupRunnable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDemoGameStartupRunnable] {
+        return K_JcDemoGameStartupRunnable
+    }
+    jr_desc_new(mut rt, K_JcDemoGameStartupRunnable, "JcDemoGameStartupRunnable", "org.allbinary.game.displayable.canvas", "class", jhas_JcDemoGameStartupRunnable, jdisp_JcDemoGameStartupRunnable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcABRunnable(mut rt)
+    jr_set_super(mut rt, K_JcDemoGameStartupRunnable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcDemoGameStartupRunnable, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcDemoGameStartupRunnable, Q_f__demoCanvas, JNULL)
+    jr_link(mut rt, K_JcDemoGameStartupRunnable)
+    K_JcDemoGameStartupRunnable
+}
+fn jss_JcDemoGameStartupRunnable(mut rt: Rt) {
+    let _ = s_JcDemoGameStartupRunnable_m_jclinit_0(mut rt)
+}
+fn jhas_JcDemoGameStartupRunnable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDemoGameStartupRunnable_1 => true
+        Z_jm__run_0 => true
+        Z_jm__getType_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcDemoGameStartupRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDemoGameStartupRunnable_1 => i_JcDemoGameStartupRunnable_m_jinit__JcDemoGameStartupRunnable_1(mut rt, jthis, a[0])
+        Z_jm__run_0 => i_JcDemoGameStartupRunnable_m_jm__run_0(mut rt, jthis)
+        Z_jm__getType_0 => i_JcDemoGameStartupRunnable_m_jm__getType_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDemoGameStartupRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcDemoGameStartupRunnable] {
+        rt.ci[K_JcDemoGameStartupRunnable] = true
+        jt1 = s_JcABRunnable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcDemoGameStartupRunnable][X_JcDemoGameStartupRunnable_f_TYPE] = jI(4)
+    }
+    JNULL
+}
+fn s_JcDemoGameStartupRunnable_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__demoCanvas: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDemoGameStartupRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDemoGameStartupRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDemoGameStartupRunnable, false)
+    jdz = i_JcDemoGameStartupRunnable_m_jinit__JcDemoGameStartupRunnable_1(mut rt, jt1, v_l__demoCanvas)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDemoGameStartupRunnable_m_jinit__JcDemoGameStartupRunnable_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__demoCanvas: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcABRunnable_m_jinit__JcABRunnable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__demoCanvas, v_l__demoCanvas)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcDemoGameStartupRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(true)])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__demoCanvas)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__stopGameDemo_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__demoCanvas)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__create_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__demoCanvas)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__start_0, [])
+        if rt.xp {
+            break
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(false)])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_send(mut rt, jthis, Z_jm__setRunning_1, [jB(false)])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__commonStrings = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__RUN)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__put_4, [jt2, jthis, jt3, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcDemoGameStartupRunnable_m_jm__getType_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = rt.sv[K_JcDemoGameStartupRunnable][X_JcDemoGameStartupRunnable_f_TYPE]
+    return jt1
+    JNULL
+}
+

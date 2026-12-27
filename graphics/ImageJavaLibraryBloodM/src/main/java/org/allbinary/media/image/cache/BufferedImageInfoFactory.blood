@@ -1,0 +1,135 @@
+// Generated Code Do Not Modify
+
+//@class JcBufferedImageInfoFactory class
+//@sel Z_jinit__JcBufferedImageInfoFactory_0
+const X_JcBufferedImageInfoFactory_f_hashMap: u64 = 0
+fn jsd_JcBufferedImageInfoFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBufferedImageInfoFactory] = jsv
+}
+fn jdesc_JcBufferedImageInfoFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBufferedImageInfoFactory] {
+        return K_JcBufferedImageInfoFactory
+    }
+    jr_desc_new(mut rt, K_JcBufferedImageInfoFactory, "JcBufferedImageInfoFactory", "org.allbinary.media.image.cache", "class", jhas_JcBufferedImageInfoFactory, jdisp_JcBufferedImageInfoFactory, jnewi_JcBufferedImageInfoFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBufferedImageInfoFactory, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcBufferedImageInfoFactory)
+    K_JcBufferedImageInfoFactory
+}
+fn jss_JcBufferedImageInfoFactory(mut rt: Rt) {
+    let _ = s_JcBufferedImageInfoFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBufferedImageInfoFactory(mut rt: Rt) -> JV {
+    s_JcBufferedImageInfoFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcBufferedImageInfoFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBufferedImageInfoFactory_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBufferedImageInfoFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBufferedImageInfoFactory_0 => i_JcBufferedImageInfoFactory_m_jinit__JcBufferedImageInfoFactory_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBufferedImageInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcBufferedImageInfoFactory] {
+        rt.ci[K_JcBufferedImageInfoFactory] = true
+        jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBufferedImageInfoFactory][X_JcBufferedImageInfoFactory_f_hashMap] = jt2
+    }
+    JNULL
+}
+fn s_JcBufferedImageInfoFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBufferedImageInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBufferedImageInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBufferedImageInfoFactory, false)
+    jdz = i_JcBufferedImageInfoFactory_m_jinit__JcBufferedImageInfoFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBufferedImageInfoFactory_m_jinit__JcBufferedImageInfoFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBufferedImageInfoFactory_m_jm__getInstance_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__width: JV = a1
+    let v_l__height: JV = a2
+    let v_l__type: JV = a3
+    let (v_l__stringbuffer, v_l__key, v_l__bufferedImageInfo, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcBufferedImageInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__stringbuffer = jt1
+    jt1 = jr_send(mut rt, v_l__stringbuffer, Z_jm__appendint_1, [v_l__width])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringbuffer, Z_jm__appendint_1, [v_l__height])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringbuffer, Z_jm__appendint_1, [v_l__type])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__stringbuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__key = jt1
+    jt1 = rt.sv[K_JcBufferedImageInfoFactory][X_JcBufferedImageInfoFactory_f_hashMap]
+    jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__key])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__bufferedImageInfo = jt2
+    if jr_jeq(mut rt, v_l__bufferedImageInfo, JNULL) {
+        jt1 = s_JcBufferedImageInfo_m_jnew_3(mut rt, v_l__width, v_l__height, v_l__type)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__bufferedImageInfo = jt1
+        jt1 = rt.sv[K_JcBufferedImageInfoFactory][X_JcBufferedImageInfoFactory_f_hashMap]
+        jt2 = jr_send(mut rt, jt1, Z_jm__put_2, [v_l__key, v_l__bufferedImageInfo])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__bufferedImageInfo
+    JNULL
+}
+

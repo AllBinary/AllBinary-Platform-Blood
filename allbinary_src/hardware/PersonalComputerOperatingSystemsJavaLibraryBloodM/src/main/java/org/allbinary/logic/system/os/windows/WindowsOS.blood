@@ -1,0 +1,88 @@
+// Generated Code Do Not Modify
+
+//@class JcWindowsOS class
+//@sel Z_jinit__JcWindowsOS_0
+//@sel Z_jm__isAutoHide_0
+fn jsd_JcWindowsOS(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcWindowsOS] = jsv
+}
+fn jdesc_JcWindowsOS(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcWindowsOS] {
+        return K_JcWindowsOS
+    }
+    jr_desc_new(mut rt, K_JcWindowsOS, "JcWindowsOS", "org.allbinary.logic.system.os.windows", "class", jhas_JcWindowsOS, jdisp_JcWindowsOS, jnewi_JcWindowsOS)
+    let jsup: u64 = jdesc_JcGenericOperatingSystem(mut rt)
+    jr_set_super(mut rt, K_JcWindowsOS, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcWindowsOS)
+    K_JcWindowsOS
+}
+fn jss_JcWindowsOS(mut rt: Rt) {
+    let _ = s_JcWindowsOS_m_jclinit_0(mut rt)
+}
+fn jnewi_JcWindowsOS(mut rt: Rt) -> JV {
+    s_JcWindowsOS_m_jnew_0(mut rt)
+}
+fn jhas_JcWindowsOS(s: i64) -> bool {
+    match s {
+        Z_jinit__JcWindowsOS_0 => true
+        Z_jm__isAutoHide_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcWindowsOS(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcWindowsOS_0 => i_JcWindowsOS_m_jinit__JcWindowsOS_0(mut rt, jthis)
+        Z_jm__isAutoHide_0 => i_JcWindowsOS_m_jm__isAutoHide_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcWindowsOS_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcWindowsOS] {
+        rt.ci[K_JcWindowsOS] = true
+        jt1 = s_JcGenericOperatingSystem_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcWindowsOS_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcWindowsOS_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcWindowsOS_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcWindowsOS, false)
+    jdz = i_JcWindowsOS_m_jinit__JcWindowsOS_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcWindowsOS_m_jinit__JcWindowsOS_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcGenericOperatingSystem_m_jinit__JcGenericOperatingSystem_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__scalable, jB(true))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcWindowsOS_m_jm__isAutoHide_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return jB(true)
+    JNULL
+}
+

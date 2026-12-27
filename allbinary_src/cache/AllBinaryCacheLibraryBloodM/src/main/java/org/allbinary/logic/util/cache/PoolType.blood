@@ -1,0 +1,118 @@
+// Generated Code Do Not Modify
+
+//@class JcPoolType class
+//@sel Z_jinit__JcPoolType_1
+//@sel Z_jm__getCacheType_0
+//@sel Z_jm__toString_0
+//@fld Q_f__cacheType
+fn jsd_JcPoolType(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcPoolType] = jsv
+}
+fn jdesc_JcPoolType(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPoolType] {
+        return K_JcPoolType
+    }
+    jr_desc_new(mut rt, K_JcPoolType, "JcPoolType", "org.allbinary.logic.util.cache", "class", jhas_JcPoolType, jdisp_JcPoolType, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPoolType, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPoolType, Q_f__cacheType, JNULL)
+    jr_link(mut rt, K_JcPoolType)
+    K_JcPoolType
+}
+fn jss_JcPoolType(mut rt: Rt) {
+    let _ = s_JcPoolType_m_jclinit_0(mut rt)
+}
+fn jhas_JcPoolType(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPoolType_1 => true
+        Z_jm__getCacheType_0 => true
+        Z_jm__toString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcPoolType(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPoolType_1 => i_JcPoolType_m_jinit__JcPoolType_1(mut rt, jthis, a[0])
+        Z_jm__getCacheType_0 => i_JcPoolType_m_jm__getCacheType_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcPoolType_m_jm__toString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPoolType_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcPoolType] {
+        rt.ci[K_JcPoolType] = true
+    }
+    JNULL
+}
+fn s_JcPoolType_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__cacheType: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPoolType_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPoolType_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPoolType, false)
+    jdz = i_JcPoolType_m_jinit__JcPoolType_1(mut rt, jt1, v_l__cacheType)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPoolType_m_jinit__JcPoolType_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__cacheType: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__cacheType, v_l__cacheType)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPoolType_m_jm__getCacheType_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__cacheType)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPoolType_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__POOL__TYPE, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    v_l__POOL__TYPE = jr_s(mut rt, "PoolType: ")
+    jt1 = jr_str(mut rt, v_l__POOL__TYPE)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getCacheType_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt1, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    return jt5
+    JNULL
+}
+

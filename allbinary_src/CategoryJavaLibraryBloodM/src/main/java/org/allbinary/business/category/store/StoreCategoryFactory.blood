@@ -1,0 +1,384 @@
+// Generated Code Do Not Modify
+
+//@class JcStoreCategoryFactory class
+//@sel Z_jinit__JcStoreCategoryFactory_1
+//@sel Z_jm__getRootInstance_0
+//@sel Z_jm__getRootInstance_1
+//@sel Z_jm__getRootInstanceFromNode_1
+//@fld Q_f__logUtil__StoreCategoryFactory
+//@fld Q_f__transformInfoInterface
+fn jsd_JcStoreCategoryFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcStoreCategoryFactory] = jsv
+}
+fn jdesc_JcStoreCategoryFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcStoreCategoryFactory] {
+        return K_JcStoreCategoryFactory
+    }
+    jr_desc_new(mut rt, K_JcStoreCategoryFactory, "JcStoreCategoryFactory", "org.allbinary.business.category.store", "class", jhas_JcStoreCategoryFactory, jdisp_JcStoreCategoryFactory, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcCategoryAbstractFactory(mut rt)
+    jr_set_super(mut rt, K_JcStoreCategoryFactory, jsup)
+    jr_add_interface_name(mut rt, K_JcStoreCategoryFactory, "JcCategoryFactoryInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcStoreCategoryFactory, Q_f__logUtil__StoreCategoryFactory, JNULL)
+    jr_add_slot(mut rt, K_JcStoreCategoryFactory, Q_f__transformInfoInterface, JNULL)
+    jr_link(mut rt, K_JcStoreCategoryFactory)
+    K_JcStoreCategoryFactory
+}
+fn jss_JcStoreCategoryFactory(mut rt: Rt) {
+    let _ = s_JcStoreCategoryFactory_m_jclinit_0(mut rt)
+}
+fn jhas_JcStoreCategoryFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcStoreCategoryFactory_1 => true
+        Z_jm__getRootInstance_0 => true
+        Z_jm__getRootInstance_1 => true
+        Z_jm__getRootInstanceFromNode_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcStoreCategoryFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcStoreCategoryFactory_1 => i_JcStoreCategoryFactory_m_jinit__JcStoreCategoryFactory_1(mut rt, jthis, a[0])
+        Z_jm__getRootInstance_0 => i_JcStoreCategoryFactory_m_jm__getRootInstance_0(mut rt, jthis)
+        Z_jm__getRootInstance_1 => i_JcStoreCategoryFactory_m_jm__getRootInstance_1(mut rt, jthis, a[0])
+        Z_jm__getRootInstanceFromNode_1 => i_JcStoreCategoryFactory_m_jm__getRootInstanceFromNode_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcStoreCategoryFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcStoreCategoryFactory] {
+        rt.ci[K_JcStoreCategoryFactory] = true
+        jt1 = s_JcCategoryAbstractFactory_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcStoreCategoryFactory_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__transformInfoInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStoreCategoryFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcStoreCategoryFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcStoreCategoryFactory, false)
+    jdz = i_JcStoreCategoryFactory_m_jinit__JcStoreCategoryFactory_1(mut rt, jt1, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStoreCategoryFactory_m_jinit__JcStoreCategoryFactory_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__transformInfoInterface: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcCategoryAbstractFactory_m_jinit__JcCategoryAbstractFactory_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__StoreCategoryFactory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__CATEGORY)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__StoreCategoryFactory)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_s(mut rt, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)")
+        jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt4])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__transformInfoInterface, v_l__transformInfoInterface)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStoreCategoryFactory_m_jm__getRootInstance_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__categoryPropertiesFactoryInterface, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__transformInfoInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcRootStoreCategoryPropertiesFactory_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        v_l__categoryPropertiesFactoryInterface = jt2
+        jt1 = s_JcCategory_m_jnew_1(mut rt, v_l__categoryPropertiesFactoryInterface)
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__ENTITYFACTORYERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__StoreCategoryFactory)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "getInstance(String, int)")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return JNULL
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStoreCategoryFactory_m_jm__getRootInstance_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__categoryPath: JV = a1
+    let (v_l__level, v_l__categoryPropertiesFactoryInterface, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    if (!jr_jeq(mut rt, v_l__categoryPath, JNULL) && !(jr_inst(mut rt, v_l__categoryPath, "JcAbPath"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCategoryAbstractFactory, Z_jm__getRootInstance_1, [v_l__categoryPath])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    while true {
+        jt1 = s_JcCategoryUtil_m_jm__getPathLevel_1(mut rt, v_l__categoryPath)
+        if rt.xp {
+            break
+        }
+        v_l__level = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__transformInfoInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcRootStoreCategoryPropertiesFactory_m_jnew_2(mut rt, jt1, v_l__categoryPath)
+        if rt.xp {
+            break
+        }
+        v_l__categoryPropertiesFactoryInterface = jt2
+        jt1 = s_JcCategory_m_jnew_2(mut rt, v_l__categoryPropertiesFactoryInterface, v_l__level)
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__ENTITYFACTORYERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__StoreCategoryFactory)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "getInstance(String, int)")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return JNULL
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcStoreCategoryFactory_m_jm__getRootInstanceFromNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__node: JV = a1
+    let (v_l__categoryPropertiesFactoryInterface, v_l__categoryPath, v_l__level, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    if (!jr_jeq(mut rt, v_l__node, JNULL) && !(jr_inst(mut rt, v_l__node, "JcNode"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcCategoryAbstractFactory, Z_jm__getRootInstanceFromNode_1, [v_l__node])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__transformInfoInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcRootStoreCategoryPropertiesFactory_m_jnew_2(mut rt, jt1, v_l__node)
+        if rt.xp {
+            break
+        }
+        v_l__categoryPropertiesFactoryInterface = jt2
+        jt1 = s_JcCategoryUtil_m_jm__getNameFromNode_1(mut rt, v_l__node)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+        if rt.xp {
+            break
+        }
+        jt4 = s_JcAbPath_m_jnew_2(mut rt, jt1, jt3)
+        if rt.xp {
+            break
+        }
+        v_l__categoryPath = jt4
+        jt1 = s_JcCategoryUtil_m_jm__getPathLevel_1(mut rt, v_l__categoryPath)
+        if rt.xp {
+            break
+        }
+        v_l__level = jt1
+        jt1 = s_JcCategory_m_jnew_2(mut rt, v_l__categoryPropertiesFactoryInterface, v_l__level)
+        if rt.xp {
+            break
+        }
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__ENTITYFACTORYERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__StoreCategoryFactory)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "getInstance(String, int)")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return JNULL
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

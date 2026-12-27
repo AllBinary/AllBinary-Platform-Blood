@@ -1,0 +1,157 @@
+// Generated Code Do Not Modify
+
+//@class JcAdminEmailInfo class
+//@sel Z_jinit__JcAdminEmailInfo_2
+//@sel Z_jm__init_0
+//@fld Q_f__logUtil__AdminEmailInfo
+fn jsd_JcAdminEmailInfo(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcAdminEmailInfo] = jsv
+}
+fn jdesc_JcAdminEmailInfo(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcAdminEmailInfo] {
+        return K_JcAdminEmailInfo
+    }
+    jr_desc_new(mut rt, K_JcAdminEmailInfo, "JcAdminEmailInfo", "org.allbinary.logic.communication.smtp.info", "class", jhas_JcAdminEmailInfo, jdisp_JcAdminEmailInfo, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcBasicEmailInfo(mut rt)
+    jr_set_super(mut rt, K_JcAdminEmailInfo, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcAdminEmailInfo, Q_f__logUtil__AdminEmailInfo, JNULL)
+    jr_link(mut rt, K_JcAdminEmailInfo)
+    K_JcAdminEmailInfo
+}
+fn jss_JcAdminEmailInfo(mut rt: Rt) {
+    let _ = s_JcAdminEmailInfo_m_jclinit_0(mut rt)
+}
+fn jhas_JcAdminEmailInfo(s: i64) -> bool {
+    match s {
+        Z_jinit__JcAdminEmailInfo_2 => true
+        Z_jm__init_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcAdminEmailInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcAdminEmailInfo_2 => i_JcAdminEmailInfo_m_jinit__JcAdminEmailInfo_2(mut rt, jthis, a[0], a[1])
+        Z_jm__init_0 => i_JcAdminEmailInfo_m_jm__init_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcAdminEmailInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcAdminEmailInfo] {
+        rt.ci[K_JcAdminEmailInfo] = true
+        jt1 = s_JcBasicEmailInfo_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcAdminEmailInfo_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__subject: JV = a1
+    let v_l__textBody: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcAdminEmailInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcAdminEmailInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcAdminEmailInfo, false)
+    jdz = i_JcAdminEmailInfo_m_jinit__JcAdminEmailInfo_2(mut rt, jt1, v_l__subject, v_l__textBody)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcAdminEmailInfo_m_jinit__JcAdminEmailInfo_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__subject: JV = a1
+    let v_l__textBody: JV = a2
+    let (v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcBasicEmailInfo_m_jinit__JcBasicEmailInfo_2(mut rt, jthis, v_l__subject, v_l__textBody)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__AdminEmailInfo, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcLogConfigTypes(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+    jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMAILLOGGING)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt4) {
+        jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__commonStrings = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__AdminEmailInfo)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, v_l__commonStrings, Q_f__START)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, v_l__commonStrings, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt3])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__init_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcAdminEmailInfo_m_jm__init_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__adminConfigurationInterface, v_l__contextConfigurationInterface, v_l__emailServerConfigurationInterface, jt1, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcAdminConfiguration_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__adminConfigurationInterface = jt1
+    jt1 = jr_send(mut rt, v_l__adminConfigurationInterface, Z_jm__getContextConfigurationInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__contextConfigurationInterface = jt1
+    jt1 = jr_send(mut rt, v_l__contextConfigurationInterface, Z_jm__getEmailServerConfigurationInterface_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__emailServerConfigurationInterface = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__setEmailServerConfigurationInterface_1, [v_l__emailServerConfigurationInterface])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,433 @@
+// Generated Code Do Not Modify
+
+//@class JcShippingAddressTag class
+//@sel Z_jinit__JcShippingAddressTag_0
+//@sel Z_jm__setValue_1
+//@sel Z_jm__set_0
+//@sel Z_jm__setToBillingAddress_0
+//@sel Z_jm__doStartTag_0
+//@fld Q_f__logUtil__ShippingAddressTag
+//@fld Q_f__value
+fn jsd_JcShippingAddressTag(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcShippingAddressTag] = jsv
+}
+fn jdesc_JcShippingAddressTag(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcShippingAddressTag] {
+        return K_JcShippingAddressTag
+    }
+    jr_desc_new(mut rt, K_JcShippingAddressTag, "JcShippingAddressTag", "admin.tags", "class", jhas_JcShippingAddressTag, jdisp_JcShippingAddressTag, jnewi_JcShippingAddressTag)
+    let jsup: u64 = jdesc_JcTableTag(mut rt)
+    jr_set_super(mut rt, K_JcShippingAddressTag, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcShippingAddressTag, Q_f__logUtil__ShippingAddressTag, JNULL)
+    jr_add_slot(mut rt, K_JcShippingAddressTag, Q_f__value, JNULL)
+    jr_link(mut rt, K_JcShippingAddressTag)
+    K_JcShippingAddressTag
+}
+fn jss_JcShippingAddressTag(mut rt: Rt) {
+    let _ = s_JcShippingAddressTag_m_jclinit_0(mut rt)
+}
+fn jnewi_JcShippingAddressTag(mut rt: Rt) -> JV {
+    s_JcShippingAddressTag_m_jnew_0(mut rt)
+}
+fn jhas_JcShippingAddressTag(s: i64) -> bool {
+    match s {
+        Z_jinit__JcShippingAddressTag_0 => true
+        Z_jm__setValue_1 => true
+        Z_jm__set_0 => true
+        Z_jm__setToBillingAddress_0 => true
+        Z_jm__doStartTag_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcShippingAddressTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcShippingAddressTag_0 => i_JcShippingAddressTag_m_jinit__JcShippingAddressTag_0(mut rt, jthis)
+        Z_jm__setValue_1 => i_JcShippingAddressTag_m_jm__setValue_1(mut rt, jthis, a[0])
+        Z_jm__set_0 => i_JcShippingAddressTag_m_jm__set_0(mut rt, jthis)
+        Z_jm__setToBillingAddress_0 => i_JcShippingAddressTag_m_jm__setToBillingAddress_0(mut rt, jthis)
+        Z_jm__doStartTag_0 => i_JcShippingAddressTag_m_jm__doStartTag_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcShippingAddressTag_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcShippingAddressTag] {
+        rt.ci[K_JcShippingAddressTag] = true
+        jt1 = s_JcTableTag_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcShippingAddressTag_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcShippingAddressTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcShippingAddressTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcShippingAddressTag, false)
+    jdz = i_JcShippingAddressTag_m_jinit__JcShippingAddressTag_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcShippingAddressTag_m_jinit__JcShippingAddressTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcTableTag_m_jinit__JcTableTag_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil__ShippingAddressTag, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcShippingAddressHelperFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setTagHelperFactory_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcShippingAddressHelperFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__setTagRequestHelperFactory_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcShippingAddressTag_m_jm__setValue_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__value, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcShippingAddressTag_m_jm__set_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__anyType, v_l__addressHelperClass, v_l__method, v_l__result, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcShippingAddressHelperFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__getPropertiesHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__pageContext)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        v_l__anyType = jt4
+        jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__addressHelperClass = jt1
+        jt1 = jr_s(mut rt, "set")
+        jt2 = jr_send(mut rt, v_l__addressHelperClass, Z_jm__getMethod_2, [jt1, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__method = jt2
+        jt1 = jr_send(mut rt, v_l__method, Z_jm__invoke_2, [v_l__anyType, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__result = jt1
+        return v_l__result
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed to set Shipping Address")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__ShippingAddressTag)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "set()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcShippingAddressTag_m_jm__setToBillingAddress_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__anyType, v_l__addressHelperClass, v_l__method, v_l__result, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcShippingAddressHelperFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__getPropertiesHashMap_0, [])
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__pageContext)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
+        if rt.xp {
+            break
+        }
+        v_l__anyType = jt4
+        jt1 = jr_send(mut rt, v_l__anyType, Z_jm__getClass_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__addressHelperClass = jt1
+        jt1 = jr_s(mut rt, "setToBillingAddress")
+        jt2 = jr_send(mut rt, v_l__addressHelperClass, Z_jm__getMethod_2, [jt1, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__method = jt2
+        jt1 = jr_send(mut rt, v_l__method, Z_jm__invoke_2, [v_l__anyType, JNULL])
+        if rt.xp {
+            break
+        }
+        v_l__result = jt1
+        return v_l__result
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            v_l__error = jr_s(mut rt, "Failed Setting Shipping address to Billing Address")
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__SQLTAGSERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil__ShippingAddressTag)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "setShippingAddressToBillingAddress()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+            return v_l__error
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcShippingAddressTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, jt1, jt2, jt3, jbk, jdz, jex1): (JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__isEnabled_0, [])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt1) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+            if rt.xp {
+                break
+            }
+            if !jr_jeq(mut rt, jt1, JNULL) {
+                jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                if rt.xp {
+                    break
+                }
+                jss_JcShippingAddressData(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SELECT]
+                jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                if rt.xp {
+                    break
+                }
+                if jr_jeq(mut rt, jt3, jI(0)) {
+                    jt1 = jr_send(mut rt, jthis, Z_jm__set_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_getf(mut rt, jthis, Q_f__EVAL__BODY__INCLUDE)
+                    if rt.xp {
+                        break
+                    }
+                    return jt1
+                } else {
+                    jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jss_JcShippingAddressData(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SETTOBILLINGADDRESS]
+                    jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                    if rt.xp {
+                        break
+                    }
+                    if jr_jeq(mut rt, jt3, jI(0)) {
+                        jt1 = jr_send(mut rt, jthis, Z_jm__setToBillingAddress_0, [])
+                        if rt.xp {
+                            break
+                        }
+                    } else {
+                        jt1 = jr_supsend(mut rt, jthis, jdesc_JcTableTag, Z_jm__doStartTag_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        return jt1
+                    }
+                }
+            }
+        }
+        jss_JcTableTag(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcTableTag(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
+            return jt1
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcTableTag(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
+            return jt1
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,125 @@
+// Generated Code Do Not Modify
+
+//@class JcPointFactory class
+//@sel Z_jinit__JcPointFactory_0
+const X_JcPointFactory_f_pointArray: u64 = 0
+fn jsd_JcPointFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcPointFactory] = jsv
+}
+fn jdesc_JcPointFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPointFactory] {
+        return K_JcPointFactory
+    }
+    jr_desc_new(mut rt, K_JcPointFactory, "JcPointFactory", "org.allbinary.input.automation", "class", jhas_JcPointFactory, jdisp_JcPointFactory, jnewi_JcPointFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcPointFactory, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcPointFactory)
+    K_JcPointFactory
+}
+fn jss_JcPointFactory(mut rt: Rt) {
+    let _ = s_JcPointFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcPointFactory(mut rt: Rt) -> JV {
+    s_JcPointFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcPointFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPointFactory_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcPointFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPointFactory_0 => i_JcPointFactory_m_jinit__JcPointFactory_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPointFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcPointFactory] {
+        rt.ci[K_JcPointFactory] = true
+        jt1 = jr_newarr(mut rt, [jI(3000), jI(3000)], JNULL)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcPointFactory][X_JcPointFactory_f_pointArray] = jt1
+    }
+    JNULL
+}
+fn s_JcPointFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPointFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPointFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPointFactory, false)
+    jdz = i_JcPointFactory_m_jinit__JcPointFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPointFactory_m_jinit__JcPointFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPointFactory_m_jm__getInstance_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__x: JV = a1
+    let v_l__y: JV = a2
+    let (v_l__point, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcPointFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcPointFactory][X_JcPointFactory_f_pointArray]
+    jt2 = jr_aget(mut rt, jt1, v_l__x)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_aget(mut rt, jt2, v_l__y)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__point = jt3
+    if jr_jeq(mut rt, v_l__point, JNULL) {
+        jt1 = rt.sv[K_JcPointFactory][X_JcPointFactory_f_pointArray]
+        jt2 = jr_aget(mut rt, jt1, v_l__x)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcPoint_m_jnew_2(mut rt, v_l__x, v_l__y)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_aset(mut rt, jt2, v_l__y, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = rt.sv[K_JcPointFactory][X_JcPointFactory_f_pointArray]
+        jt2 = jr_aget(mut rt, jt1, v_l__x)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_aget(mut rt, jt2, v_l__y)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__point = jt3
+    }
+    return v_l__point
+    JNULL
+}
+

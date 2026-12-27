@@ -1,0 +1,228 @@
+// Generated Code Do Not Modify
+
+//@class JcColorTemperatureUtil class
+//@sel Z_jinit__JcColorTemperatureUtil_0
+//@sel Z_jm__getBasicColor_1
+//@fld Q_f__basicColorFactory
+const X_JcColorTemperatureUtil_f_instance: u64 = 0
+fn jsd_JcColorTemperatureUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcColorTemperatureUtil] = jsv
+}
+fn jdesc_JcColorTemperatureUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcColorTemperatureUtil] {
+        return K_JcColorTemperatureUtil
+    }
+    jr_desc_new(mut rt, K_JcColorTemperatureUtil, "JcColorTemperatureUtil", "org.allbinary.graphics.color", "class", jhas_JcColorTemperatureUtil, jdisp_JcColorTemperatureUtil, jnewi_JcColorTemperatureUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcColorTemperatureUtil, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcColorTemperatureUtil, Q_f__basicColorFactory, JNULL)
+    jr_link(mut rt, K_JcColorTemperatureUtil)
+    K_JcColorTemperatureUtil
+}
+fn jss_JcColorTemperatureUtil(mut rt: Rt) {
+    let _ = s_JcColorTemperatureUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcColorTemperatureUtil(mut rt: Rt) -> JV {
+    s_JcColorTemperatureUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcColorTemperatureUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcColorTemperatureUtil_0 => true
+        Z_jm__getBasicColor_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcColorTemperatureUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcColorTemperatureUtil_0 => i_JcColorTemperatureUtil_m_jinit__JcColorTemperatureUtil_0(mut rt, jthis)
+        Z_jm__getBasicColor_1 => i_JcColorTemperatureUtil_m_jm__getBasicColor_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcColorTemperatureUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcColorTemperatureUtil] {
+        rt.ci[K_JcColorTemperatureUtil] = true
+        jt1 = s_JcColorTemperatureUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcColorTemperatureUtil][X_JcColorTemperatureUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcColorTemperatureUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcColorTemperatureUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcColorTemperatureUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcColorTemperatureUtil, false)
+    jdz = i_JcColorTemperatureUtil_m_jinit__JcColorTemperatureUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcColorTemperatureUtil_m_jinit__JcColorTemperatureUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__basicColorFactory, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcColorTemperatureUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcColorTemperatureUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcColorTemperatureUtil][X_JcColorTemperatureUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcColorTemperatureUtil_m_jm__getBasicColor_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__thirdTemp: JV = a1
+    let (v_l__basicColor, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__RED)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__basicColor = jt2
+    jb1 = jr_gt(mut rt, v_l__thirdTemp, jI(3700))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__PURPLE)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__basicColor = jt2
+    } else {
+        jb1 = jr_gt(mut rt, v_l__thirdTemp, jI(3200))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__BLUE)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__basicColor = jt2
+        } else {
+            jb1 = jr_gt(mut rt, v_l__thirdTemp, jI(2700))
+            if rt.xp {
+                return JNULL
+            }
+            if jb1 {
+                jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jt1, Q_f__PUCE)
+                if rt.xp {
+                    return JNULL
+                }
+                v_l__basicColor = jt2
+            } else {
+                jb1 = jr_gt(mut rt, v_l__thirdTemp, jI(2200))
+                if rt.xp {
+                    return JNULL
+                }
+                if jb1 {
+                    jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    jt2 = jr_getf(mut rt, jt1, Q_f__WHITE)
+                    if rt.xp {
+                        return JNULL
+                    }
+                    v_l__basicColor = jt2
+                } else {
+                    jb1 = jr_gt(mut rt, v_l__thirdTemp, jI(1700))
+                    if rt.xp {
+                        return JNULL
+                    }
+                    if jb1 {
+                        jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        jt2 = jr_getf(mut rt, jt1, Q_f__GREEN)
+                        if rt.xp {
+                            return JNULL
+                        }
+                        v_l__basicColor = jt2
+                    } else {
+                        jb1 = jr_gt(mut rt, v_l__thirdTemp, jI(1200))
+                        if rt.xp {
+                            return JNULL
+                        }
+                        if jb1 {
+                            jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            jt2 = jr_getf(mut rt, jt1, Q_f__YELLOW)
+                            if rt.xp {
+                                return JNULL
+                            }
+                            v_l__basicColor = jt2
+                        } else {
+                            jb1 = jr_gt(mut rt, v_l__thirdTemp, jI(700))
+                            if rt.xp {
+                                return JNULL
+                            }
+                            if jb1 {
+                                jt1 = jr_getf(mut rt, jthis, Q_f__basicColorFactory)
+                                if rt.xp {
+                                    return JNULL
+                                }
+                                jt2 = jr_getf(mut rt, jt1, Q_f__ORANGE)
+                                if rt.xp {
+                                    return JNULL
+                                }
+                                v_l__basicColor = jt2
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return v_l__basicColor
+    JNULL
+}
+

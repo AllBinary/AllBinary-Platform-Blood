@@ -1,0 +1,312 @@
+// Generated Code Do Not Modify
+
+//@class JcCustomLoaderTag class
+//@sel Z_jinit__JcCustomLoaderTag_0
+//@sel Z_jm__setCommand_1
+//@sel Z_jm__setWebappPath_1
+//@sel Z_jm__setCustomLoaderWebappPath_0
+//@sel Z_jm__doStartTag_0
+//@fld Q_f__logUtil
+//@fld Q_f__command
+//@fld Q_f__webappPath
+fn jsd_JcCustomLoaderTag(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcCustomLoaderTag] = jsv
+}
+fn jdesc_JcCustomLoaderTag(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcCustomLoaderTag] {
+        return K_JcCustomLoaderTag
+    }
+    jr_desc_new(mut rt, K_JcCustomLoaderTag, "JcCustomLoaderTag", "admin.tags", "class", jhas_JcCustomLoaderTag, jdisp_JcCustomLoaderTag, jnewi_JcCustomLoaderTag)
+    let jsup: u64 = jdesc_JcCustomTagSupport(mut rt)
+    jr_set_super(mut rt, K_JcCustomLoaderTag, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCustomLoaderTag, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcCustomLoaderTag, Q_f__command, JNULL)
+    jr_add_slot(mut rt, K_JcCustomLoaderTag, Q_f__webappPath, JNULL)
+    jr_link(mut rt, K_JcCustomLoaderTag)
+    K_JcCustomLoaderTag
+}
+fn jss_JcCustomLoaderTag(mut rt: Rt) {
+    let _ = s_JcCustomLoaderTag_m_jclinit_0(mut rt)
+}
+fn jnewi_JcCustomLoaderTag(mut rt: Rt) -> JV {
+    s_JcCustomLoaderTag_m_jnew_0(mut rt)
+}
+fn jhas_JcCustomLoaderTag(s: i64) -> bool {
+    match s {
+        Z_jinit__JcCustomLoaderTag_0 => true
+        Z_jm__setCommand_1 => true
+        Z_jm__setWebappPath_1 => true
+        Z_jm__setCustomLoaderWebappPath_0 => true
+        Z_jm__doStartTag_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcCustomLoaderTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcCustomLoaderTag_0 => i_JcCustomLoaderTag_m_jinit__JcCustomLoaderTag_0(mut rt, jthis)
+        Z_jm__setCommand_1 => i_JcCustomLoaderTag_m_jm__setCommand_1(mut rt, jthis, a[0])
+        Z_jm__setWebappPath_1 => i_JcCustomLoaderTag_m_jm__setWebappPath_1(mut rt, jthis, a[0])
+        Z_jm__setCustomLoaderWebappPath_0 => i_JcCustomLoaderTag_m_jm__setCustomLoaderWebappPath_0(mut rt, jthis)
+        Z_jm__doStartTag_0 => i_JcCustomLoaderTag_m_jm__doStartTag_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcCustomLoaderTag_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcCustomLoaderTag] {
+        rt.ci[K_JcCustomLoaderTag] = true
+        jt1 = s_JcCustomTagSupport_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcCustomLoaderTag_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcCustomLoaderTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcCustomLoaderTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcCustomLoaderTag, false)
+    jdz = i_JcCustomLoaderTag_m_jinit__JcCustomLoaderTag_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcCustomLoaderTag_m_jinit__JcCustomLoaderTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcCustomTagSupport_m_jinit__JcCustomTagSupport_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCustomLoaderTag_m_jm__setCommand_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__command: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__command, v_l__command)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCustomLoaderTag_m_jm__setWebappPath_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__webappPath, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCustomLoaderTag_m_jm__setCustomLoaderWebappPath_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__urlGlobals, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = s_JcAppUrlGlobals_m_jnew_0(mut rt)
+        if rt.xp {
+            break
+        }
+        v_l__urlGlobals = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__webappPath)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, v_l__urlGlobals, Z_jm__setWebappPath_1, [jt1])
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcURLGLOBALS_m_jm__init_1(mut rt, v_l__urlGlobals)
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+            jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__JSPTAGERROR)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+            if rt.xp {
+                return JNULL
+            }
+            if jr_tb(mut rt, jt4) {
+                jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+                if rt.xp {
+                    return JNULL
+                }
+                jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                if rt.xp {
+                    return JNULL
+                }
+                jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+                if rt.xp {
+                    return JNULL
+                }
+                jt4 = jr_s(mut rt, "setCustomLoaderWebappPath()")
+                jt5 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt4, v_l__e])
+                if rt.xp {
+                    return JNULL
+                }
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCustomLoaderTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
+        jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__JSPTAG)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__contains_1, [jt3])
+        if rt.xp {
+            break
+        }
+        if jr_tb(mut rt, jt4) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__START)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__tagStrings)
+            if rt.xp {
+                break
+            }
+            jt5 = jr_getf(mut rt, jt4, Q_f__DO__START__TAG)
+            if rt.xp {
+                break
+            }
+            jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__command)
+        if rt.xp {
+            break
+        }
+        if !jr_jeq(mut rt, jt1, JNULL) {
+            jt1 = jr_getf(mut rt, jthis, Q_f__command)
+            if rt.xp {
+                break
+            }
+            jss_JcGLOBALS2(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_SET]
+            jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, jt3, jI(0)) {
+                jt1 = jr_send(mut rt, jthis, Z_jm__setCustomLoaderWebappPath_0, [])
+                if rt.xp {
+                    break
+                }
+            }
+        }
+        jss_JcCustomTagSupport(mut rt)
+        if rt.xp {
+            break
+        }
+        jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
+        return jt1
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcCustomTagSupport(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
+            return jt1
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcCustomTagSupport(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
+            return jt1
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

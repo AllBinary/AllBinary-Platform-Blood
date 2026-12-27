@@ -1,0 +1,986 @@
+// Generated Code Do Not Modify
+
+//@class JcBaseMusicService class
+//@sel Z_jinit__JcBaseMusicService_0
+//@sel Z_jm__onBind_1
+//@sel Z_jm__onCreate_0
+//@sel Z_jm__onDestroy_0
+//@sel Z_jm__pause_0
+//@sel Z_jm__resume_0
+//@sel Z_jm__start_0
+//@sel Z_jm__onStart_2
+//@sel Z_jm__onStartCommand_3
+//@sel Z_jm__onStartCommandIntent_1
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__commonStateStrings
+//@fld Q_f__ALREADY__PLAYING
+//@fld Q_f__WAITING__FOR__MUSIC__TO__END
+//@fld Q_f__player
+//@fld Q_f__songId
+//@fld Q_f__leftVolume
+//@fld Q_f__rightVolume
+fn jsd_JcBaseMusicService(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBaseMusicService] = jsv
+}
+fn jdesc_JcBaseMusicService(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBaseMusicService] {
+        return K_JcBaseMusicService
+    }
+    jr_desc_new(mut rt, K_JcBaseMusicService, "JcBaseMusicService", "org.allbinary.media.audio.music", "class", jhas_JcBaseMusicService, jdisp_JcBaseMusicService, jnewi_JcBaseMusicService)
+    let jsup: u64 = jdesc_JcService(mut rt)
+    jr_set_super(mut rt, K_JcBaseMusicService, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBaseMusicService, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcBaseMusicService, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcBaseMusicService, Q_f__commonStateStrings, JNULL)
+    jr_add_slot(mut rt, K_JcBaseMusicService, Q_f__ALREADY__PLAYING, JNULL)
+    jr_add_slot(mut rt, K_JcBaseMusicService, Q_f__WAITING__FOR__MUSIC__TO__END, JNULL)
+    jr_add_slot(mut rt, K_JcBaseMusicService, Q_f__player, JNULL)
+    jr_add_slot(mut rt, K_JcBaseMusicService, Q_f__songId, jI(0))
+    jr_add_slot(mut rt, K_JcBaseMusicService, Q_f__leftVolume, jI(0))
+    jr_add_slot(mut rt, K_JcBaseMusicService, Q_f__rightVolume, jI(0))
+    jr_link(mut rt, K_JcBaseMusicService)
+    K_JcBaseMusicService
+}
+fn jss_JcBaseMusicService(mut rt: Rt) {
+    let _ = s_JcBaseMusicService_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBaseMusicService(mut rt: Rt) -> JV {
+    s_JcBaseMusicService_m_jnew_0(mut rt)
+}
+fn jhas_JcBaseMusicService(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBaseMusicService_0 => true
+        Z_jm__onBind_1 => true
+        Z_jm__onCreate_0 => true
+        Z_jm__onDestroy_0 => true
+        Z_jm__pause_0 => true
+        Z_jm__resume_0 => true
+        Z_jm__start_0 => true
+        Z_jm__onStart_2 => true
+        Z_jm__onStartCommand_3 => true
+        Z_jm__onStartCommandIntent_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcBaseMusicService(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBaseMusicService_0 => i_JcBaseMusicService_m_jinit__JcBaseMusicService_0(mut rt, jthis)
+        Z_jm__onBind_1 => i_JcBaseMusicService_m_jm__onBind_1(mut rt, jthis, a[0])
+        Z_jm__onCreate_0 => i_JcBaseMusicService_m_jm__onCreate_0(mut rt, jthis)
+        Z_jm__onDestroy_0 => i_JcBaseMusicService_m_jm__onDestroy_0(mut rt, jthis)
+        Z_jm__pause_0 => i_JcBaseMusicService_m_jm__pause_0(mut rt, jthis)
+        Z_jm__resume_0 => i_JcBaseMusicService_m_jm__resume_0(mut rt, jthis)
+        Z_jm__start_0 => i_JcBaseMusicService_m_jm__start_0(mut rt, jthis)
+        Z_jm__onStart_2 => i_JcBaseMusicService_m_jm__onStart_2(mut rt, jthis, a[0], a[1])
+        Z_jm__onStartCommand_3 => i_JcBaseMusicService_m_jm__onStartCommand_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__onStartCommandIntent_1 => i_JcBaseMusicService_m_jm__onStartCommandIntent_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBaseMusicService_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBaseMusicService] {
+        rt.ci[K_JcBaseMusicService] = true
+        jt1 = s_JcService_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBaseMusicService_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBaseMusicService_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBaseMusicService_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBaseMusicService, false)
+    jdz = i_JcBaseMusicService_m_jinit__JcBaseMusicService_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBaseMusicService_m_jinit__JcBaseMusicService_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcService_m_jinit__JcService_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStateStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStateStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "This is one song per music service")
+    jdz = jr_setf(mut rt, jthis, Q_f__ALREADY__PLAYING, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Waiting for music to end")
+    jdz = jr_setf(mut rt, jthis, Q_f__WAITING__FOR__MUSIC__TO__END, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcNullAndroidCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcNullAndroidCanvas][X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER]
+    jdz = jr_setf(mut rt, jthis, Q_f__player, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__songId, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__leftVolume, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__rightVolume, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseMusicService_m_jm__onBind_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__intent: JV = a1
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__START)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__BIND)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+    if rt.xp {
+        return JNULL
+    }
+    return JNULL
+    JNULL
+}
+fn i_JcBaseMusicService_m_jm__onCreate_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__START)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__CREATE)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseMusicService_m_jm__onDestroy_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__START)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__DESTROY)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__player)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcNullAndroidCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcNullAndroidCanvas][X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER]
+    if !jr_jeq(mut rt, jt1, jt2) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__PAUSE)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__player)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__stop_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__player)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__reset_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__player)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__release_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBaseMusicService_m_jm__pause_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__player)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcNullAndroidCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcNullAndroidCanvas][X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER]
+    if !jr_jeq(mut rt, jt1, jt2) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__PAUSE)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__player)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__pause_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBaseMusicService_m_jm__resume_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__player)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcNullAndroidCanvas(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcNullAndroidCanvas][X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER]
+    jb1 = !jr_jeq(mut rt, jt1, jt2)
+    if jb1 {
+        jt3 = jr_getf(mut rt, jthis, Q_f__player)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__isPlaying_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = !(jr_tb(mut rt, jt4))
+    }
+    if jb1 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__START)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_getf(mut rt, jt4, Q_f__RESUME)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__player)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__start_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcBaseMusicService_m_jm__start_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__songId)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcMediaPlayer_m_jm__create_2(mut rt, jthis, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__player, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__player)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__leftVolume)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, jt2, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_div_d(mut rt, jt3, jD(100.0))
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jthis, Q_f__rightVolume)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_conv(mut rt, jt5, 'd')
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_op_div_d(mut rt, jt6, jD(100.0))
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt1, Z_jm__setVolume_2, [jt4, jt7])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__player)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__setLooping_1, [jB(false)])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__player)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__start_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseMusicService_m_jm__onStart_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__intent: JV = a1
+    let v_l__startid: JV = a2
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__onStartCommandIntent_1, [v_l__intent])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__START)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__START)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseMusicService_m_jm__onStartCommand_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__intent: JV = a1
+    let v_l__flags: JV = a2
+    let v_l__startId: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__onStartCommandIntent_1, [v_l__intent])
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcService(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcService][X_JcService_f_START__STICKY]
+    return jt1
+    JNULL
+}
+fn i_JcBaseMusicService_m_jm__onStartCommandIntent_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__intent: JV = a1
+    let (v_l__musicStrings, v_l__command, v_l__player, v_l__runnable, v_l__thread, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__START)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__ON__START__COMMAND)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt3, jthis, jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcMusicStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__musicStrings = jt1
+    if !jr_jeq(mut rt, v_l__intent, JNULL) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__ON__START__COMMAND)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, v_l__intent, Z_jm__getIntExtra_2, [jt2, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__command = jt4
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jt2, Q_f__COMMAND__LABEL)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_str(mut rt, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_str(mut rt, v_l__command)
+        if rt.xp {
+            return JNULL
+        }
+        jt6 = jr_cat(mut rt, jt4, jt5)
+        if rt.xp {
+            return JNULL
+        }
+        jt7 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+        if rt.xp {
+            return JNULL
+        }
+        jt8 = jr_getf(mut rt, jt7, Q_f__ON__START__COMMAND)
+        if rt.xp {
+            return JNULL
+        }
+        jt9 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt6, jthis, jt8])
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, v_l__command, jI(1)) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__pause_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            return JNULL
+        } else if jr_jeq(mut rt, v_l__command, jI(2)) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__resume_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            return JNULL
+        } else {
+            jt1 = jr_getf(mut rt, v_l__musicStrings, Q_f__SONG__EXTRA)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_neg(mut rt, jI(1), 'i')
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__intent, Z_jm__getIntExtra_2, [jt1, jt2])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__songId, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, v_l__musicStrings, Q_f__LEFT__VOLUME)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_neg(mut rt, jI(1), 'i')
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__intent, Z_jm__getIntExtra_2, [jt1, jt2])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__leftVolume, jt3)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = jr_getf(mut rt, v_l__musicStrings, Q_f__RIGHT__VOLUME)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_neg(mut rt, jI(1), 'i')
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__intent, Z_jm__getIntExtra_2, [jt1, jt2])
+            if rt.xp {
+                return JNULL
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__rightVolume, jt3)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    } else {
+        jt1 = jr_s(mut rt, "Started service without intent")
+        jt2 = s_JcRuntimeException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__songId)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, jt1, jt2) {
+        jt1 = s_JcSystem_m_jm__gc_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__player)
+        if rt.xp {
+            return JNULL
+        }
+        jss_JcNullAndroidCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = rt.sv[K_JcNullAndroidCanvas][X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER]
+        jb1 = !jr_jeq(mut rt, jt1, jt2)
+        if jb1 {
+            jt3 = jr_getf(mut rt, jthis, Q_f__player)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_send(mut rt, jt3, Z_jm__isPlaying_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = jr_tb(mut rt, jt4)
+        }
+        if jb1 {
+            jt1 = jr_getf(mut rt, jthis, Q_f__player)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__player = jt1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__ALREADY__PLAYING)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jthis, Q_f__commonStateStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jt3, Q_f__ON__START__COMMAND)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = s_JcBaseMusicService__MusicRunnable_m_jnew_3(mut rt, jthis, v_l__player, v_l__intent)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__runnable = jt1
+            jt1 = s_JcThread_m_jnew_1(mut rt, v_l__runnable)
+            if rt.xp {
+                return JNULL
+            }
+            v_l__thread = jt1
+            jt1 = jr_send(mut rt, v_l__thread, Z_jm__start_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__start_0, [])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+
+//@class JcBaseMusicService_MusicRunnable class
+//@sel Z_jinit__JcBaseMusicService__MusicRunnable_3
+//@sel Z_jm__run_0
+//@fld Q_f__baseMusicService
+//@fld Q_f__player
+//@fld Q_f__intent
+fn jsd_JcBaseMusicService__MusicRunnable(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBaseMusicService__MusicRunnable] = jsv
+}
+fn jdesc_JcBaseMusicService__MusicRunnable(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBaseMusicService__MusicRunnable] {
+        return K_JcBaseMusicService__MusicRunnable
+    }
+    jr_desc_new(mut rt, K_JcBaseMusicService__MusicRunnable, "JcBaseMusicService_MusicRunnable", "org.allbinary.media.audio.music", "class", jhas_JcBaseMusicService__MusicRunnable, jdisp_JcBaseMusicService__MusicRunnable, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcARunnable(mut rt)
+    jr_set_super(mut rt, K_JcBaseMusicService__MusicRunnable, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBaseMusicService__MusicRunnable, Q_f__baseMusicService, JNULL)
+    jr_add_slot(mut rt, K_JcBaseMusicService__MusicRunnable, Q_f__player, JNULL)
+    jr_add_slot(mut rt, K_JcBaseMusicService__MusicRunnable, Q_f__intent, JNULL)
+    jr_link(mut rt, K_JcBaseMusicService__MusicRunnable)
+    K_JcBaseMusicService__MusicRunnable
+}
+fn jss_JcBaseMusicService__MusicRunnable(mut rt: Rt) {
+    let _ = s_JcBaseMusicService__MusicRunnable_m_jclinit_0(mut rt)
+}
+fn jhas_JcBaseMusicService__MusicRunnable(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBaseMusicService__MusicRunnable_3 => true
+        Z_jm__run_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBaseMusicService__MusicRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBaseMusicService__MusicRunnable_3 => i_JcBaseMusicService__MusicRunnable_m_jinit__JcBaseMusicService__MusicRunnable_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__run_0 => i_JcBaseMusicService__MusicRunnable_m_jm__run_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBaseMusicService__MusicRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBaseMusicService__MusicRunnable] {
+        rt.ci[K_JcBaseMusicService__MusicRunnable] = true
+        jt1 = s_JcARunnable_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBaseMusicService__MusicRunnable_m_jnew_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__baseMusicService: JV = a1
+    let v_l__player: JV = a2
+    let v_l__intent: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBaseMusicService__MusicRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBaseMusicService__MusicRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBaseMusicService__MusicRunnable, false)
+    jdz = i_JcBaseMusicService__MusicRunnable_m_jinit__JcBaseMusicService__MusicRunnable_3(mut rt, jt1, v_l__baseMusicService, v_l__player, v_l__intent)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBaseMusicService__MusicRunnable_m_jinit__JcBaseMusicService__MusicRunnable_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__baseMusicService: JV = a1
+    let v_l__player: JV = a2
+    let v_l__intent: JV = a3
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcARunnable_m_jinit__JcARunnable_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__baseMusicService, v_l__baseMusicService)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__player, v_l__player)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__intent, v_l__intent)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBaseMusicService__MusicRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__logUtil, v_l__commonStrings, v_l__commonStateStrings, v_l__e, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__logUtil = jt1
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonStrings = jt1
+    jt1 = s_JcCommonStateStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonStateStrings = jt1
+    while true {
+        while true {
+            jt1 = jr_getf(mut rt, jthis, Q_f__player)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__isPlaying_0, [])
+            if rt.xp {
+                break
+            }
+            if !(jr_tb(mut rt, jt2)) {
+                break
+            }
+            jt1 = jr_getf(mut rt, jthis, Q_f__baseMusicService)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jt1, Q_f__WAITING__FOR__MUSIC__TO__END)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, v_l__commonStateStrings, Q_f__ON__START__COMMAND)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, v_l__logUtil, Z_jm__putF_3, [jt2, jthis, jt3])
+            if rt.xp {
+                break
+            }
+            jt1 = s_JcThread_m_jm__sleep_1(mut rt, jI(1200))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__baseMusicService)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_getf(mut rt, jthis, Q_f__intent)
+        if rt.xp {
+            break
+        }
+        jt3 = jr_send(mut rt, jt1, Z_jm__onStartCommandIntent_1, [jt2])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, v_l__commonStrings, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, v_l__commonStateStrings, Q_f__ON__START__COMMAND)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__logUtil, Z_jm__put_4, [jt1, jthis, jt2, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

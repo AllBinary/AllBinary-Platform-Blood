@@ -1,0 +1,903 @@
+// Generated Code Do Not Modify
+
+//@class JcVectorCenterGenerator class
+//@sel Z_jinit__JcVectorCenterGenerator_0
+//@sel Z_jm__calculate_1
+//@sel Z_jm__transform_1
+//@sel Z_jm__getInstance_1
+//@sel Z_jm__getWidth_0
+//@sel Z_jm__setWidth_1
+//@sel Z_jm__getHeight_0
+//@sel Z_jm__setHeight_1
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__minX
+//@fld Q_f__minY
+//@fld Q_f__maxX
+//@fld Q_f__maxY
+//@fld Q_f__dx
+//@fld Q_f__dy
+//@fld Q_f__width
+//@fld Q_f__height
+fn jsd_JcVectorCenterGenerator(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcVectorCenterGenerator] = jsv
+}
+fn jdesc_JcVectorCenterGenerator(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcVectorCenterGenerator] {
+        return K_JcVectorCenterGenerator
+    }
+    jr_desc_new(mut rt, K_JcVectorCenterGenerator, "JcVectorCenterGenerator", "org.allbinary.animation.vector", "class", jhas_JcVectorCenterGenerator, jdisp_JcVectorCenterGenerator, jnewi_JcVectorCenterGenerator)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcVectorCenterGenerator, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__minX, jI(0))
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__minY, jI(0))
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__maxX, jI(0))
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__maxY, jI(0))
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__dx, jI(0))
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__dy, jI(0))
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__width, jI(0))
+    jr_add_slot(mut rt, K_JcVectorCenterGenerator, Q_f__height, jI(0))
+    jr_link(mut rt, K_JcVectorCenterGenerator)
+    K_JcVectorCenterGenerator
+}
+fn jss_JcVectorCenterGenerator(mut rt: Rt) {
+    let _ = s_JcVectorCenterGenerator_m_jclinit_0(mut rt)
+}
+fn jnewi_JcVectorCenterGenerator(mut rt: Rt) -> JV {
+    s_JcVectorCenterGenerator_m_jnew_0(mut rt)
+}
+fn jhas_JcVectorCenterGenerator(s: i64) -> bool {
+    match s {
+        Z_jinit__JcVectorCenterGenerator_0 => true
+        Z_jm__calculate_1 => true
+        Z_jm__transform_1 => true
+        Z_jm__getInstance_1 => true
+        Z_jm__getWidth_0 => true
+        Z_jm__setWidth_1 => true
+        Z_jm__getHeight_0 => true
+        Z_jm__setHeight_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcVectorCenterGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcVectorCenterGenerator_0 => i_JcVectorCenterGenerator_m_jinit__JcVectorCenterGenerator_0(mut rt, jthis)
+        Z_jm__calculate_1 => i_JcVectorCenterGenerator_m_jm__calculate_1(mut rt, jthis, a[0])
+        Z_jm__transform_1 => i_JcVectorCenterGenerator_m_jm__transform_1(mut rt, jthis, a[0])
+        Z_jm__getInstance_1 => i_JcVectorCenterGenerator_m_jm__getInstance_1(mut rt, jthis, a[0])
+        Z_jm__getWidth_0 => i_JcVectorCenterGenerator_m_jm__getWidth_0(mut rt, jthis)
+        Z_jm__setWidth_1 => i_JcVectorCenterGenerator_m_jm__setWidth_1(mut rt, jthis, a[0])
+        Z_jm__getHeight_0 => i_JcVectorCenterGenerator_m_jm__getHeight_0(mut rt, jthis)
+        Z_jm__setHeight_1 => i_JcVectorCenterGenerator_m_jm__setHeight_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcVectorCenterGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcVectorCenterGenerator] {
+        rt.ci[K_JcVectorCenterGenerator] = true
+    }
+    JNULL
+}
+fn s_JcVectorCenterGenerator_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcVectorCenterGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcVectorCenterGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcVectorCenterGenerator, false)
+    jdz = i_JcVectorCenterGenerator_m_jinit__JcVectorCenterGenerator_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcVectorCenterGenerator_m_jinit__JcVectorCenterGenerator_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcInteger(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
+    jdz = jr_setf(mut rt, jthis, Q_f__minX, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcInteger(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
+    jdz = jr_setf(mut rt, jthis, Q_f__minY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcInteger(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MIN__VALUE]
+    jdz = jr_setf(mut rt, jthis, Q_f__maxX, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jss_JcInteger(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MIN__VALUE]
+    jdz = jr_setf(mut rt, jthis, Q_f__maxY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__dx, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__dy, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcVectorCenterGenerator_m_jm__calculate_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let (v_l__graphicItemArray, v_l__size, v_l__index, v_l__item, v_l__max, v_l__middle, v_l__commonLabels, v_l__s, v_l__currentMiddleX, v_l__currentMiddleY, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__hashMap, Z_jm__keySet_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__graphicItemArray = jt2
+    jt1 = jr_alen(mut rt, v_l__graphicItemArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__graphicItemArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__item = jt2
+        jt1 = jr_send(mut rt, v_l__item, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcLinesGraphicItem_m_jm__getStaticName_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        if jr_jeq(mut rt, jt1, jt2) {
+            jt1 = jr_send(mut rt, v_l__item, Z_jm__getPointsInterface_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getPoints_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, jthis, Z_jm__getInstance_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "minX: ")
+    jt3 = jr_str(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jthis, Q_f__minX)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_str(mut rt, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_cat(mut rt, jt3, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_str(mut rt, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_s(mut rt, " minY: ")
+    jt9 = jr_str(mut rt, jt8)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_cat(mut rt, jt7, jt9)
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_str(mut rt, jt10)
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_getf(mut rt, jthis, Q_f__minY)
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = jr_str(mut rt, jt12)
+    if rt.xp {
+        return JNULL
+    }
+    jt14 = jr_cat(mut rt, jt11, jt13)
+    if rt.xp {
+        return JNULL
+    }
+    jt15 = jr_str(mut rt, jt14)
+    if rt.xp {
+        return JNULL
+    }
+    jt16 = jr_s(mut rt, " maxX: ")
+    jt17 = jr_str(mut rt, jt16)
+    if rt.xp {
+        return JNULL
+    }
+    jt18 = jr_cat(mut rt, jt15, jt17)
+    if rt.xp {
+        return JNULL
+    }
+    jt19 = jr_str(mut rt, jt18)
+    if rt.xp {
+        return JNULL
+    }
+    jt20 = jr_getf(mut rt, jthis, Q_f__maxX)
+    if rt.xp {
+        return JNULL
+    }
+    jt21 = jr_str(mut rt, jt20)
+    if rt.xp {
+        return JNULL
+    }
+    jt22 = jr_cat(mut rt, jt19, jt21)
+    if rt.xp {
+        return JNULL
+    }
+    jt23 = jr_str(mut rt, jt22)
+    if rt.xp {
+        return JNULL
+    }
+    jt24 = jr_s(mut rt, " maxY: ")
+    jt25 = jr_str(mut rt, jt24)
+    if rt.xp {
+        return JNULL
+    }
+    jt26 = jr_cat(mut rt, jt23, jt25)
+    if rt.xp {
+        return JNULL
+    }
+    jt27 = jr_str(mut rt, jt26)
+    if rt.xp {
+        return JNULL
+    }
+    jt28 = jr_getf(mut rt, jthis, Q_f__maxY)
+    if rt.xp {
+        return JNULL
+    }
+    jt29 = jr_str(mut rt, jt28)
+    if rt.xp {
+        return JNULL
+    }
+    jt30 = jr_cat(mut rt, jt27, jt29)
+    if rt.xp {
+        return JNULL
+    }
+    jt31 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt32 = jr_getf(mut rt, jt31, Q_f__GET__INSTANCE)
+    if rt.xp {
+        return JNULL
+    }
+    jt33 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt30, jthis, jt32])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__maxX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__minX)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__setWidth_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__maxY)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__minY)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__setHeight_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__max = jt1
+    jt1 = jr_send(mut rt, jthis, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_gt(mut rt, jt1, v_l__max)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getHeight_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__max = jt1
+    }
+    jt1 = jr_op_div_i(mut rt, v_l__max, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    v_l__middle = jt1
+    jt1 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__commonLabels = jt1
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, v_l__commonLabels, Q_f__WIDTH__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jthis, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, jt3, Z_jm__appendint_1, [jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_getf(mut rt, v_l__commonLabels, Q_f__HEIGHT__LABEL)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_send(mut rt, jt5, Z_jm__append_1, [jt6])
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jthis, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, jt7, Z_jm__appendint_1, [jt8])
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_s(mut rt, " max: ")
+    jt11 = jr_send(mut rt, jt9, Z_jm__append_1, [jt10])
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_send(mut rt, jt11, Z_jm__appendint_1, [v_l__max])
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = jr_s(mut rt, " middle: ")
+    jt14 = jr_send(mut rt, jt12, Z_jm__append_1, [jt13])
+    if rt.xp {
+        return JNULL
+    }
+    jt15 = jr_send(mut rt, jt14, Z_jm__appendint_1, [v_l__middle])
+    if rt.xp {
+        return JNULL
+    }
+    jt16 = jr_send(mut rt, jt15, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__s = jt16
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__GET__INSTANCE)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt1, Z_jm__putF_3, [v_l__s, jthis, jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__minX)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_i(mut rt, jt2, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__currentMiddleX = jt4
+    jt1 = jr_getf(mut rt, jthis, Q_f__minY)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jthis, Z_jm__getHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_i(mut rt, jt2, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_add_i(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__currentMiddleY = jt4
+    jt1 = jr_op_sub_i(mut rt, v_l__middle, v_l__currentMiddleX)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__dx, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_op_sub_i(mut rt, v_l__middle, v_l__currentMiddleY)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__dy, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcVectorCenterGenerator_m_jm__transform_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__hashMap: JV = a1
+    let (v_l__graphicItemArray, v_l__size, v_l__index, v_l__item, v_l__list, v_l__newPoints, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_send(mut rt, jthis, Z_jm__calculate_1, [v_l__hashMap])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, " dx: ")
+    jt4 = jr_send(mut rt, jt2, Z_jm__append_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jthis, Q_f__dx)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt4, Z_jm__appendint_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_s(mut rt, " dy: ")
+    jt8 = jr_send(mut rt, jt6, Z_jm__append_1, [jt7])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_getf(mut rt, jthis, Q_f__dy)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_send(mut rt, jt8, Z_jm__appendint_1, [jt9])
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_send(mut rt, jt10, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = jr_getf(mut rt, jt12, Q_f__GET__INSTANCE)
+    if rt.xp {
+        return JNULL
+    }
+    jt14 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt11, jthis, jt13])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__hashMap, Z_jm__keySet_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__toArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__graphicItemArray = jt2
+    jt1 = jr_alen(mut rt, v_l__graphicItemArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__graphicItemArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__item = jt2
+        jt1 = jr_send(mut rt, v_l__item, Z_jm__getPointsInterface_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getPoints_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_getf(mut rt, jthis, Q_f__dx)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_getf(mut rt, jthis, Q_f__dy)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = s_JcVectorCenterGenerator_m_jm__translate_3(mut rt, jt2, jt3, jt4)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__list = jt5
+        jt1 = s_JcPoints_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__newPoints = jt1
+        jt1 = jr_send(mut rt, v_l__newPoints, Z_jm__addPoints_1, [v_l__list])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__item, Z_jm__setPointsInterface_1, [v_l__newPoints])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcVectorCenterGenerator_m_jm__getInstance_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__pointVector: JV = a1
+    let (v_l__size, v_l__index, v_l__point, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, v_l__pointVector, Z_jm__size_0, [])
+        if rt.xp {
+            break
+        }
+        v_l__size = jt1
+        v_l__index = jI(0)
+        while true {
+            jt1 = v_l__index
+            jb1 = jr_lt(mut rt, jt1, v_l__size)
+            if rt.xp {
+                break
+            }
+            if !(jb1) {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__pointVector, Z_jm__get_1, [v_l__index])
+            if rt.xp {
+                break
+            }
+            v_l__point = jt1
+            jt1 = jr_send(mut rt, v_l__point, Z_jm__getX_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__minX)
+            if rt.xp {
+                break
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__point, Z_jm__getX_0, [])
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__minX, jt1)
+                if rt.xp {
+                    break
+                }
+            }
+            jt1 = jr_send(mut rt, v_l__point, Z_jm__getX_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__maxX)
+            if rt.xp {
+                break
+            }
+            jb1 = jr_gt(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__point, Z_jm__getX_0, [])
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__maxX, jt1)
+                if rt.xp {
+                    break
+                }
+            }
+            jt1 = jr_send(mut rt, v_l__point, Z_jm__getY_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__minY)
+            if rt.xp {
+                break
+            }
+            jb1 = jr_lt(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__point, Z_jm__getY_0, [])
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__minY, jt1)
+                if rt.xp {
+                    break
+                }
+            }
+            jt1 = jr_send(mut rt, v_l__point, Z_jm__getY_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__maxY)
+            if rt.xp {
+                break
+            }
+            jb1 = jr_gt(mut rt, jt1, jt2)
+            if rt.xp {
+                break
+            }
+            if jb1 {
+                jt1 = jr_send(mut rt, v_l__point, Z_jm__getY_0, [])
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__maxY, jt1)
+                if rt.xp {
+                    break
+                }
+            }
+            v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+            if rt.xp {
+                break
+            }
+        }
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_getf(mut rt, jt4, Q_f__GET__INSTANCE)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt5, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+            jr_throw(mut rt, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcVectorCenterGenerator_m_jm__translate_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__list: JV = a1
+    let v_l__x: JV = a2
+    let v_l__y: JV = a3
+    let (v_l__graphicsPipe, jt1, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jdz = s_JcVectorCenterGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicGraphicsPipeline_m_jnew_1(mut rt, v_l__list)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__graphicsPipe = jt1
+    jt1 = jr_send(mut rt, v_l__graphicsPipe, Z_jm__createMatrix_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__graphicsPipe, Z_jm__translate_2, [v_l__x, v_l__y])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__graphicsPipe, Z_jm__getMatrix_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcVectorCenterGenerator_m_jm__getWidth_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__width)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcVectorCenterGenerator_m_jm__setWidth_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__width: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__width, v_l__width)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcVectorCenterGenerator_m_jm__getHeight_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__height)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcVectorCenterGenerator_m_jm__setHeight_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__height: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__height, v_l__height)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

@@ -1,0 +1,105 @@
+// Generated Code Do Not Modify
+
+//@class JcPreGameLockableFormPaintableFactory class
+//@sel Z_jinit__JcPreGameLockableFormPaintableFactory_1
+//@sel Z_jm__getInstanceItemPaintable_1
+//@fld Q_f__lockedIndex
+fn jsd_JcPreGameLockableFormPaintableFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcPreGameLockableFormPaintableFactory] = jsv
+}
+fn jdesc_JcPreGameLockableFormPaintableFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcPreGameLockableFormPaintableFactory] {
+        return K_JcPreGameLockableFormPaintableFactory
+    }
+    jr_desc_new(mut rt, K_JcPreGameLockableFormPaintableFactory, "JcPreGameLockableFormPaintableFactory", "org.allbinary.game.displayable.canvas", "class", jhas_JcPreGameLockableFormPaintableFactory, jdisp_JcPreGameLockableFormPaintableFactory, jr_no_new_instance)
+    let jsup: u64 = jdesc_JcItemPaintableFactory(mut rt)
+    jr_set_super(mut rt, K_JcPreGameLockableFormPaintableFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcPreGameLockableFormPaintableFactory, Q_f__lockedIndex, jI(0))
+    jr_link(mut rt, K_JcPreGameLockableFormPaintableFactory)
+    K_JcPreGameLockableFormPaintableFactory
+}
+fn jss_JcPreGameLockableFormPaintableFactory(mut rt: Rt) {
+    let _ = s_JcPreGameLockableFormPaintableFactory_m_jclinit_0(mut rt)
+}
+fn jhas_JcPreGameLockableFormPaintableFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcPreGameLockableFormPaintableFactory_1 => true
+        Z_jm__getInstanceItemPaintable_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcPreGameLockableFormPaintableFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcPreGameLockableFormPaintableFactory_1 => i_JcPreGameLockableFormPaintableFactory_m_jinit__JcPreGameLockableFormPaintableFactory_1(mut rt, jthis, a[0])
+        Z_jm__getInstanceItemPaintable_1 => i_JcPreGameLockableFormPaintableFactory_m_jm__getInstanceItemPaintable_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcPreGameLockableFormPaintableFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcPreGameLockableFormPaintableFactory] {
+        rt.ci[K_JcPreGameLockableFormPaintableFactory] = true
+        jt1 = s_JcItemPaintableFactory_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcPreGameLockableFormPaintableFactory_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__lockedIndex: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcPreGameLockableFormPaintableFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcPreGameLockableFormPaintableFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcPreGameLockableFormPaintableFactory, false)
+    jdz = i_JcPreGameLockableFormPaintableFactory_m_jinit__JcPreGameLockableFormPaintableFactory_1(mut rt, jt1, v_l__lockedIndex)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcPreGameLockableFormPaintableFactory_m_jinit__JcPreGameLockableFormPaintableFactory_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__lockedIndex: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcItemPaintableFactory_m_jinit__JcItemPaintableFactory_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockedIndex, v_l__lockedIndex)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcPreGameLockableFormPaintableFactory_m_jm__getInstanceItemPaintable_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__paintableForm: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if (!jr_jeq(mut rt, v_l__paintableForm, JNULL) && !(jr_inst(mut rt, v_l__paintableForm, "JcPaintableForm"))) {
+        jt1 = jr_supsend(mut rt, jthis, jdesc_JcItemPaintableFactory, Z_jm__getInstanceItemPaintable_1, [v_l__paintableForm])
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockedIndex)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcPreGameLockablePaintable_m_jnew_2(mut rt, v_l__paintableForm, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+

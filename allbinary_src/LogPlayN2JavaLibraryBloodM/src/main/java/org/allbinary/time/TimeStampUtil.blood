@@ -1,0 +1,112 @@
+// Generated Code Do Not Modify
+
+//@class JcTimeStampUtil class
+//@sel Z_jinit__JcTimeStampUtil_0
+//@sel Z_jm__getAsString_0
+const X_JcTimeStampUtil_f_instance: u64 = 0
+fn jsd_JcTimeStampUtil(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcTimeStampUtil] = jsv
+}
+fn jdesc_JcTimeStampUtil(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcTimeStampUtil] {
+        return K_JcTimeStampUtil
+    }
+    jr_desc_new(mut rt, K_JcTimeStampUtil, "JcTimeStampUtil", "org.allbinary.time", "class", jhas_JcTimeStampUtil, jdisp_JcTimeStampUtil, jnewi_JcTimeStampUtil)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcTimeStampUtil, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcTimeStampUtil)
+    K_JcTimeStampUtil
+}
+fn jss_JcTimeStampUtil(mut rt: Rt) {
+    let _ = s_JcTimeStampUtil_m_jclinit_0(mut rt)
+}
+fn jnewi_JcTimeStampUtil(mut rt: Rt) -> JV {
+    s_JcTimeStampUtil_m_jnew_0(mut rt)
+}
+fn jhas_JcTimeStampUtil(s: i64) -> bool {
+    match s {
+        Z_jinit__JcTimeStampUtil_0 => true
+        Z_jm__getAsString_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcTimeStampUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcTimeStampUtil_0 => i_JcTimeStampUtil_m_jinit__JcTimeStampUtil_0(mut rt, jthis)
+        Z_jm__getAsString_0 => i_JcTimeStampUtil_m_jm__getAsString_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcTimeStampUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcTimeStampUtil] {
+        rt.ci[K_JcTimeStampUtil] = true
+        jt1 = s_JcTimeStampUtil_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcTimeStampUtil][X_JcTimeStampUtil_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcTimeStampUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTimeStampUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcTimeStampUtil][X_JcTimeStampUtil_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcTimeStampUtil_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcTimeStampUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcTimeStampUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcTimeStampUtil, false)
+    jdz = i_JcTimeStampUtil_m_jinit__JcTimeStampUtil_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcTimeStampUtil_m_jinit__JcTimeStampUtil_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcTimeStampUtil_m_jm__getAsString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__simpleDataFormat, v_l__date, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "yyyy-MM-dd HH:mm:ss.SSS")
+    jt2 = s_JcDateTimeFormat_m_jm__getFormat_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__simpleDataFormat = jt2
+    jt1 = s_JcDate_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__date = jt1
+    jt1 = jr_send(mut rt, v_l__simpleDataFormat, Z_jm__format_1, [v_l__date])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

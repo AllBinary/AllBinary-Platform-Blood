@@ -1,0 +1,119 @@
+// Generated Code Do Not Modify
+
+//@class JcDomNodeListHelper class
+//@sel Z_jinit__JcDomNodeListHelper_0
+fn jsd_JcDomNodeListHelper(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcDomNodeListHelper] = jsv
+}
+fn jdesc_JcDomNodeListHelper(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDomNodeListHelper] {
+        return K_JcDomNodeListHelper
+    }
+    jr_desc_new(mut rt, K_JcDomNodeListHelper, "JcDomNodeListHelper", "org.allbinary.data.tree.dom", "class", jhas_JcDomNodeListHelper, jdisp_JcDomNodeListHelper, jnewi_JcDomNodeListHelper)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcDomNodeListHelper, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcDomNodeListHelper)
+    K_JcDomNodeListHelper
+}
+fn jss_JcDomNodeListHelper(mut rt: Rt) {
+    let _ = s_JcDomNodeListHelper_m_jclinit_0(mut rt)
+}
+fn jnewi_JcDomNodeListHelper(mut rt: Rt) -> JV {
+    s_JcDomNodeListHelper_m_jnew_0(mut rt)
+}
+fn jhas_JcDomNodeListHelper(s: i64) -> bool {
+    match s {
+        Z_jinit__JcDomNodeListHelper_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcDomNodeListHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcDomNodeListHelper_0 => i_JcDomNodeListHelper_m_jinit__JcDomNodeListHelper_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDomNodeListHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcDomNodeListHelper] {
+        rt.ci[K_JcDomNodeListHelper] = true
+    }
+    JNULL
+}
+fn s_JcDomNodeListHelper_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcDomNodeListHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcDomNodeListHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcDomNodeListHelper, false)
+    jdz = i_JcDomNodeListHelper_m_jinit__JcDomNodeListHelper_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDomNodeListHelper_m_jinit__JcDomNodeListHelper_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcDomNodeListHelper_m_jm__getVector_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__nodeList: JV = a1
+    let (v_l__vector, v_l__size, v_l__index, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jdz = s_JcDomNodeListHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__vector = jt1
+    jt1 = jr_send(mut rt, v_l__nodeList, Z_jm__getLength_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__nodeList, Z_jm__item_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__vector, Z_jm__add_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__vector
+    JNULL
+}
+

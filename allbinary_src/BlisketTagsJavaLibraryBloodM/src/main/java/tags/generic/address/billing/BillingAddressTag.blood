@@ -1,0 +1,360 @@
+// Generated Code Do Not Modify
+
+//@class JcBillingAddressTag class
+//@sel Z_jinit__JcBillingAddressTag_0
+//@sel Z_jm__doStartTag_0
+fn jsd_JcBillingAddressTag(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcBillingAddressTag] = jsv
+}
+fn jdesc_JcBillingAddressTag(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBillingAddressTag] {
+        return K_JcBillingAddressTag
+    }
+    jr_desc_new(mut rt, K_JcBillingAddressTag, "JcBillingAddressTag", "tags.generic.address.billing", "class", jhas_JcBillingAddressTag, jdisp_JcBillingAddressTag, jnewi_JcBillingAddressTag)
+    let jsup: u64 = jdesc_JcStoreValidationTransformTag(mut rt)
+    jr_set_super(mut rt, K_JcBillingAddressTag, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcBillingAddressTag)
+    K_JcBillingAddressTag
+}
+fn jss_JcBillingAddressTag(mut rt: Rt) {
+    let _ = s_JcBillingAddressTag_m_jclinit_0(mut rt)
+}
+fn jnewi_JcBillingAddressTag(mut rt: Rt) -> JV {
+    s_JcBillingAddressTag_m_jnew_0(mut rt)
+}
+fn jhas_JcBillingAddressTag(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBillingAddressTag_0 => true
+        Z_jm__doStartTag_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBillingAddressTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBillingAddressTag_0 => i_JcBillingAddressTag_m_jinit__JcBillingAddressTag_0(mut rt, jthis)
+        Z_jm__doStartTag_0 => i_JcBillingAddressTag_m_jm__doStartTag_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBillingAddressTag_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBillingAddressTag] {
+        rt.ci[K_JcBillingAddressTag] = true
+        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn s_JcBillingAddressTag_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBillingAddressTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBillingAddressTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBillingAddressTag, false)
+    jdz = i_JcBillingAddressTag_m_jinit__JcBillingAddressTag_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBillingAddressTag_m_jinit__JcBillingAddressTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JcStoreValidationTransformTag_m_jinit__JcStoreValidationTransformTag_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBillingAddressTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+        if rt.xp {
+            break
+        }
+        if !jr_jeq(mut rt, jt1, JNULL) {
+            jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+            if rt.xp {
+                break
+            }
+            jss_JcGLOBALS2(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_VIEW]
+            jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+            if rt.xp {
+                break
+            }
+            if jr_jeq(mut rt, jt3, jI(0)) {
+                jt1 = jr_s(mut rt, "Basic Billing Address View")
+                jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_s(mut rt, "views.generic.address.billing.ValidationView")
+                jt2 = jr_send(mut rt, jthis, Z_jm__setObjectFile_1, [jt1])
+                if rt.xp {
+                    break
+                }
+            } else {
+                jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                if rt.xp {
+                    break
+                }
+                jss_JcGLOBALS2(mut rt)
+                if rt.xp {
+                    break
+                }
+                jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_EDIT]
+                jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                if rt.xp {
+                    break
+                }
+                if jr_jeq(mut rt, jt3, jI(0)) {
+                    jt1 = jr_s(mut rt, "Basic Billing Address View")
+                    jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+                    if rt.xp {
+                        break
+                    }
+                    jt1 = jr_s(mut rt, "views.generic.address.billing.EditValidationView")
+                    jt2 = jr_send(mut rt, jthis, Z_jm__setObjectFile_1, [jt1])
+                    if rt.xp {
+                        break
+                    }
+                } else {
+                    jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    jss_JcGLOBALS2(mut rt)
+                    if rt.xp {
+                        break
+                    }
+                    jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_NEW]
+                    jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                    if rt.xp {
+                        break
+                    }
+                    if jr_jeq(mut rt, jt3, jI(0)) {
+                        jt1 = jr_s(mut rt, "Basic Billing Address View")
+                        jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+                        if rt.xp {
+                            break
+                        }
+                        jt1 = jr_s(mut rt, "views.generic.address.billing.NewValidationView")
+                        jt2 = jr_send(mut rt, jthis, Z_jm__setObjectFile_1, [jt1])
+                        if rt.xp {
+                            break
+                        }
+                    } else {
+                        jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                        if rt.xp {
+                            break
+                        }
+                        jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                        if rt.xp {
+                            break
+                        }
+                        jt3 = jr_getf(mut rt, jt2, Q_f__INSERT)
+                        if rt.xp {
+                            break
+                        }
+                        jt4 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt3])
+                        if rt.xp {
+                            break
+                        }
+                        if jr_jeq(mut rt, jt4, jI(0)) {
+                            jt1 = jr_s(mut rt, "Basic Billing Address View")
+                            jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+                            if rt.xp {
+                                break
+                            }
+                            jt1 = jr_s(mut rt, "views.generic.address.billing.AddValidationView")
+                            jt2 = jr_send(mut rt, jthis, Z_jm__setObjectFile_1, [jt1])
+                            if rt.xp {
+                                break
+                            }
+                        } else {
+                            jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                            if rt.xp {
+                                break
+                            }
+                            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+                            if rt.xp {
+                                break
+                            }
+                            jt3 = jr_getf(mut rt, jt2, Q_f__DELETE)
+                            if rt.xp {
+                                break
+                            }
+                            jt4 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt3])
+                            if rt.xp {
+                                break
+                            }
+                            if jr_jeq(mut rt, jt4, jI(0)) {
+                                jt1 = jr_s(mut rt, "Basic Billing Address View")
+                                jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+                                if rt.xp {
+                                    break
+                                }
+                                jt1 = jr_s(mut rt, "views.generic.address.billing.DeleteValidationView")
+                                jt2 = jr_send(mut rt, jthis, Z_jm__setObjectFile_1, [jt1])
+                                if rt.xp {
+                                    break
+                                }
+                            } else {
+                                jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                                if rt.xp {
+                                    break
+                                }
+                                jss_JcBillingAddressData(mut rt)
+                                if rt.xp {
+                                    break
+                                }
+                                jt2 = rt.sv[K_JcBillingAddressData][X_JcBillingAddressData_f_SELECT]
+                                jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                                if rt.xp {
+                                    break
+                                }
+                                if jr_jeq(mut rt, jt3, jI(0)) {
+                                    jt1 = jr_s(mut rt, "Basic Billing Address View")
+                                    jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+                                    if rt.xp {
+                                        break
+                                    }
+                                    jt1 = jr_s(mut rt, "views.generic.address.billing.SelectValidationView")
+                                    jt2 = jr_send(mut rt, jthis, Z_jm__setObjectFile_1, [jt1])
+                                    if rt.xp {
+                                        break
+                                    }
+                                } else {
+                                    jt1 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                                    if rt.xp {
+                                        break
+                                    }
+                                    jss_JcBillingAddressData(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
+                                    jt2 = rt.sv[K_JcBillingAddressData][X_JcBillingAddressData_f_SETTOSHIPPINGADDRESS]
+                                    jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
+                                    if rt.xp {
+                                        break
+                                    }
+                                    if jr_jeq(mut rt, jt3, jI(0)) {
+                                        jt1 = jr_s(mut rt, "Basic Billing Address View")
+                                        jt2 = jr_send(mut rt, jthis, Z_jm__setName_1, [jt1])
+                                        if rt.xp {
+                                            break
+                                        }
+                                        jt1 = jr_s(mut rt, "views.generic.address.billing.SetValidationView")
+                                        jt2 = jr_send(mut rt, jthis, Z_jm__setObjectFile_1, [jt1])
+                                        if rt.xp {
+                                            break
+                                        }
+                                    } else {
+                                        jt1 = jr_s(mut rt, "No Such View Command: ")
+                                        jt2 = jr_str(mut rt, jt1)
+                                        if rt.xp {
+                                            break
+                                        }
+                                        jt3 = jr_send(mut rt, jthis, Z_jm__getCommand_0, [])
+                                        if rt.xp {
+                                            break
+                                        }
+                                        jt4 = jr_str(mut rt, jt3)
+                                        if rt.xp {
+                                            break
+                                        }
+                                        jt5 = jr_cat(mut rt, jt2, jt4)
+                                        if rt.xp {
+                                            break
+                                        }
+                                        jt6 = s_JcException_m_jnew_1(mut rt, jt5)
+                                        if rt.xp {
+                                            break
+                                        }
+                                        jr_throw(mut rt, jt6)
+                                        if rt.xp {
+                                            break
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            jt1 = jr_supsend(mut rt, jthis, jdesc_JcStoreValidationTransformTag, Z_jm__doStartTag_0, [])
+            if rt.xp {
+                break
+            }
+            return jt1
+        }
+        jt1 = jr_s(mut rt, "Command Null")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            break
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagLicensingRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcStoreValidationTransformTag(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcStoreValidationTransformTag][X_JcStoreValidationTransformTag_f_SKIP__BODY]
+            return jt1
+        } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__pageContext)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = s_JcAbResponseHandler_m_jm__sendJspTagRedirect_2(mut rt, jt1, v_l__e)
+            if rt.xp {
+                return JNULL
+            }
+            jss_JcStoreValidationTransformTag(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+            jt1 = rt.sv[K_JcStoreValidationTransformTag][X_JcStoreValidationTransformTag_f_SKIP__BODY]
+            return jt1
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+

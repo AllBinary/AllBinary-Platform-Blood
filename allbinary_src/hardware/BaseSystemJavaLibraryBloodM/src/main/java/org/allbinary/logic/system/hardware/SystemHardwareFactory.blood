@@ -1,0 +1,267 @@
+// Generated Code Do Not Modify
+
+//@class JcSystemHardwareFactory class
+//@sel Z_jinit__JcSystemHardwareFactory_0
+//@sel Z_jm__getInstance_1
+//@fld Q_f__logUtil
+//@fld Q_f__commonStrings
+//@fld Q_f__hardwareInterface
+const X_JcSystemHardwareFactory_f_instance: u64 = 0
+fn jsd_JcSystemHardwareFactory(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcSystemHardwareFactory] = jsv
+}
+fn jdesc_JcSystemHardwareFactory(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcSystemHardwareFactory] {
+        return K_JcSystemHardwareFactory
+    }
+    jr_desc_new(mut rt, K_JcSystemHardwareFactory, "JcSystemHardwareFactory", "org.allbinary.logic.system.hardware", "class", jhas_JcSystemHardwareFactory, jdisp_JcSystemHardwareFactory, jnewi_JcSystemHardwareFactory)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcSystemHardwareFactory, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcSystemHardwareFactory, Q_f__logUtil, JNULL)
+    jr_add_slot(mut rt, K_JcSystemHardwareFactory, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcSystemHardwareFactory, Q_f__hardwareInterface, JNULL)
+    jr_link(mut rt, K_JcSystemHardwareFactory)
+    K_JcSystemHardwareFactory
+}
+fn jss_JcSystemHardwareFactory(mut rt: Rt) {
+    let _ = s_JcSystemHardwareFactory_m_jclinit_0(mut rt)
+}
+fn jnewi_JcSystemHardwareFactory(mut rt: Rt) -> JV {
+    s_JcSystemHardwareFactory_m_jnew_0(mut rt)
+}
+fn jhas_JcSystemHardwareFactory(s: i64) -> bool {
+    match s {
+        Z_jinit__JcSystemHardwareFactory_0 => true
+        Z_jm__getInstance_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcSystemHardwareFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcSystemHardwareFactory_0 => i_JcSystemHardwareFactory_m_jinit__JcSystemHardwareFactory_0(mut rt, jthis)
+        Z_jm__getInstance_1 => i_JcSystemHardwareFactory_m_jm__getInstance_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcSystemHardwareFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcSystemHardwareFactory] {
+        rt.ci[K_JcSystemHardwareFactory] = true
+        jt1 = s_JcSystemHardwareFactory_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcSystemHardwareFactory][X_JcSystemHardwareFactory_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcSystemHardwareFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSystemHardwareFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcSystemHardwareFactory][X_JcSystemHardwareFactory_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcSystemHardwareFactory_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcSystemHardwareFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcSystemHardwareFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcSystemHardwareFactory, false)
+    jdz = i_JcSystemHardwareFactory_m_jinit__JcSystemHardwareFactory_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcSystemHardwareFactory_m_jinit__JcSystemHardwareFactory_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcLogUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__logUtil, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNoHardware_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__hardwareInterface, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcSystemHardwareFactory_m_jm__getInstance_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__operatingSystemInterface: JV = a1
+    let (v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    while true {
+        jt1 = jr_getf(mut rt, jthis, Q_f__hardwareInterface)
+        if rt.xp {
+            break
+        }
+        jt2 = s_JcNoHardware_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        if jr_jeq(mut rt, jt1, jt2) {
+            jt1 = s_JcHardwareFactory_m_jm__getInstance_0(mut rt)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [v_l__operatingSystemInterface])
+            if rt.xp {
+                break
+            }
+            jdz = jr_setf(mut rt, jthis, Q_f__hardwareInterface, jt2)
+            if rt.xp {
+                break
+            }
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_s(mut rt, "Found Hardware")
+        jt3 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+        if rt.xp {
+            break
+        }
+        jt4 = jr_getf(mut rt, jt3, Q_f__CONSTRUCTOR)
+        if rt.xp {
+            break
+        }
+        jt5 = jr_send(mut rt, jt1, Z_jm__putF_3, [jt2, jthis, jt4])
+        if rt.xp {
+            break
+        }
+        break
+    }
+    if rt.xp {
+        jex1 = rt.xv
+        if jr_catch_match(mut rt, jex1, ["JcException"]) {
+            jr_clear(mut rt)
+            v_l__e = jex1
+            jt1 = jr_getf(mut rt, jthis, Q_f__logUtil)
+            if rt.xp {
+                return JNULL
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__EXCEPTION)
+            if rt.xp {
+                return JNULL
+            }
+            jt4 = jr_getf(mut rt, jthis, Q_f__commonStrings)
+            if rt.xp {
+                return JNULL
+            }
+            jt5 = jr_getf(mut rt, jt4, Q_f__CONSTRUCTOR)
+            if rt.xp {
+                return JNULL
+            }
+            jt6 = jr_send(mut rt, jt1, Z_jm__put_4, [jt3, jthis, jt5, v_l__e])
+            if rt.xp {
+                return JNULL
+            }
+        }
+    }
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__hardwareInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn s_JcSystemHardwareFactory_m_jm__static__toString_0(mut rt: Rt) -> JV {
+    let (v_l__systemHardwareFactory, v_l__osBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jdz = s_JcSystemHardwareFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSystemHardwareFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__systemHardwareFactory = jt1
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__osBuffer = jt1
+    jt1 = jr_s(mut rt, "Hardware Info: \n")
+    jt2 = jr_send(mut rt, v_l__osBuffer, Z_jm__append_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, v_l__systemHardwareFactory, Q_f__hardwareInterface)
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, jt1, JNULL) {
+        jt1 = jr_getf(mut rt, v_l__systemHardwareFactory, Q_f__hardwareInterface)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__osBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__STRING)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__osBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_send(mut rt, v_l__osBuffer, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

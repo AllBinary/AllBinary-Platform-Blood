@@ -1,0 +1,607 @@
+// Generated Code Do Not Modify
+
+//@class JcBasicDecimal class
+//@sel Z_jinit__JcBasicDecimal_1
+//@sel Z_jm__setint_1
+//@sel Z_jm__setlong_1
+//@sel Z_jm__set_1
+//@sel Z_jm__addint_1
+//@sel Z_jm__addlong_1
+//@sel Z_jm__add_1
+//@sel Z_jm__subtractint_1
+//@sel Z_jm__subtractlong_1
+//@sel Z_jm__subtract_1
+//@sel Z_jm__multiplyint_1
+//@sel Z_jm__multiplylong_1
+//@sel Z_jm__multiply_1
+//@sel Z_jm__divideint_1
+//@sel Z_jm__dividelong_1
+//@sel Z_jm__divide_1
+//@sel Z_jm__getUnscaled_0
+//@sel Z_jm__updateScaled_0
+//@sel Z_jm__getScaled_0
+//@sel Z_jm__toString_0
+//@sel Z_jm__getScaledFactor_0
+//@sel Z_jm__getScaledFactorValue_0
+//@fld Q_f__units
+//@fld Q_f__scaled
+//@fld Q_f__factor
+//@fld Q_f__factorValue
+const X_JcBasicDecimal_f_ZERO__BIGDECIMAL: u64 = 0
+fn jsd_JcBasicDecimal(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcBasicDecimal] = jsv
+}
+fn jdesc_JcBasicDecimal(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcBasicDecimal] {
+        return K_JcBasicDecimal
+    }
+    jr_desc_new(mut rt, K_JcBasicDecimal, "JcBasicDecimal", "org.allbinary.logic.math", "class", jhas_JcBasicDecimal, jdisp_JcBasicDecimal, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcBasicDecimal, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcBasicDecimal, Q_f__units, jI(0))
+    jr_add_slot(mut rt, K_JcBasicDecimal, Q_f__scaled, jI(0))
+    jr_add_slot(mut rt, K_JcBasicDecimal, Q_f__factor, jI(0))
+    jr_add_slot(mut rt, K_JcBasicDecimal, Q_f__factorValue, jI(0))
+    jr_link(mut rt, K_JcBasicDecimal)
+    K_JcBasicDecimal
+}
+fn jss_JcBasicDecimal(mut rt: Rt) {
+    let _ = s_JcBasicDecimal_m_jclinit_0(mut rt)
+}
+fn jhas_JcBasicDecimal(s: i64) -> bool {
+    match s {
+        Z_jinit__JcBasicDecimal_1 => true
+        Z_jm__setint_1 => true
+        Z_jm__setlong_1 => true
+        Z_jm__set_1 => true
+        Z_jm__addint_1 => true
+        Z_jm__addlong_1 => true
+        Z_jm__add_1 => true
+        Z_jm__subtractint_1 => true
+        Z_jm__subtractlong_1 => true
+        Z_jm__subtract_1 => true
+        Z_jm__multiplyint_1 => true
+        Z_jm__multiplylong_1 => true
+        Z_jm__multiply_1 => true
+        Z_jm__divideint_1 => true
+        Z_jm__dividelong_1 => true
+        Z_jm__divide_1 => true
+        Z_jm__getUnscaled_0 => true
+        Z_jm__updateScaled_0 => true
+        Z_jm__getScaled_0 => true
+        Z_jm__toString_0 => true
+        Z_jm__getScaledFactor_0 => true
+        Z_jm__getScaledFactorValue_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcBasicDecimal(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcBasicDecimal_1 => i_JcBasicDecimal_m_jinit__JcBasicDecimal_1(mut rt, jthis, a[0])
+        Z_jm__setint_1 => i_JcBasicDecimal_m_jm__setint_1(mut rt, jthis, a[0])
+        Z_jm__setlong_1 => i_JcBasicDecimal_m_jm__setlong_1(mut rt, jthis, a[0])
+        Z_jm__set_1 => i_JcBasicDecimal_m_jm__set_1(mut rt, jthis, a[0])
+        Z_jm__addint_1 => i_JcBasicDecimal_m_jm__addint_1(mut rt, jthis, a[0])
+        Z_jm__addlong_1 => i_JcBasicDecimal_m_jm__addlong_1(mut rt, jthis, a[0])
+        Z_jm__add_1 => i_JcBasicDecimal_m_jm__add_1(mut rt, jthis, a[0])
+        Z_jm__subtractint_1 => i_JcBasicDecimal_m_jm__subtractint_1(mut rt, jthis, a[0])
+        Z_jm__subtractlong_1 => i_JcBasicDecimal_m_jm__subtractlong_1(mut rt, jthis, a[0])
+        Z_jm__subtract_1 => i_JcBasicDecimal_m_jm__subtract_1(mut rt, jthis, a[0])
+        Z_jm__multiplyint_1 => i_JcBasicDecimal_m_jm__multiplyint_1(mut rt, jthis, a[0])
+        Z_jm__multiplylong_1 => i_JcBasicDecimal_m_jm__multiplylong_1(mut rt, jthis, a[0])
+        Z_jm__multiply_1 => i_JcBasicDecimal_m_jm__multiply_1(mut rt, jthis, a[0])
+        Z_jm__divideint_1 => i_JcBasicDecimal_m_jm__divideint_1(mut rt, jthis, a[0])
+        Z_jm__dividelong_1 => i_JcBasicDecimal_m_jm__dividelong_1(mut rt, jthis, a[0])
+        Z_jm__divide_1 => i_JcBasicDecimal_m_jm__divide_1(mut rt, jthis, a[0])
+        Z_jm__getUnscaled_0 => i_JcBasicDecimal_m_jm__getUnscaled_0(mut rt, jthis)
+        Z_jm__updateScaled_0 => i_JcBasicDecimal_m_jm__updateScaled_0(mut rt, jthis)
+        Z_jm__getScaled_0 => i_JcBasicDecimal_m_jm__getScaled_0(mut rt, jthis)
+        Z_jm__toString_0 => i_JcBasicDecimal_m_jm__toString_0(mut rt, jthis)
+        Z_jm__getScaledFactor_0 => i_JcBasicDecimal_m_jm__getScaledFactor_0(mut rt, jthis)
+        Z_jm__getScaledFactorValue_0 => i_JcBasicDecimal_m_jm__getScaledFactorValue_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcBasicDecimal_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcBasicDecimal] {
+        rt.ci[K_JcBasicDecimal] = true
+        jt1 = s_JcBasicDecimal_m_jnew_1(mut rt, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcBasicDecimal][X_JcBasicDecimal_f_ZERO__BIGDECIMAL] = jt1
+    }
+    JNULL
+}
+fn s_JcBasicDecimal_m_jm__createBigDecimal_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__bigDecimal: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jdz = s_JcBasicDecimal_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__bigDecimal, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcBasicDecimal_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn s_JcBasicDecimal_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__units: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcBasicDecimal_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcBasicDecimal_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcBasicDecimal, false)
+    jdz = i_JcBasicDecimal_m_jinit__JcBasicDecimal_1(mut rt, jt1, v_l__units)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicDecimal_m_jinit__JcBasicDecimal_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__units: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcScaleFactorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DEFAULT__SCALE__FACTOR)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__factor, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcScaleFactorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__DEFAULT__SCALE__VALUE)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__factorValue, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, v_l__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__setint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_conv(mut rt, v_l__value, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__setlong_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = jr_setf(mut rt, jthis, Q_f__units, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__set_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__bigDecimal: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_send(mut rt, v_l__bigDecimal, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__addint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, v_l__value, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__addlong_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_l(mut rt, jt1, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__bigDecimal: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__bigDecimal, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__subtractint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, v_l__value, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__subtractlong_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_l(mut rt, jt1, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__subtract_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__bigDecimal: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__bigDecimal, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_sub_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__multiplyint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, v_l__value, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_mul_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__multiplylong_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_mul_l(mut rt, jt1, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__multiply_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__bigDecimal: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__bigDecimal, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_mul_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__divideint_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_conv(mut rt, v_l__value, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__dividelong_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__value: JV = a1
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_div_l(mut rt, jt1, v_l__value)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__divide_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__bigDecimal: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__bigDecimal, Z_jm__getUnscaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_div_l(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__units, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__updateScaled_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__getUnscaled_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__updateScaled_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__factorValue)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_conv(mut rt, jt2, 'l')
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_op_div_l(mut rt, jt1, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_conv(mut rt, jt4, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__scaled, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__getScaled_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__scaled)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__units)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__getScaledFactor_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__factor)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcBasicDecimal_m_jm__getScaledFactorValue_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__factorValue)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

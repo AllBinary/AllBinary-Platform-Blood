@@ -1,0 +1,159 @@
+// Generated Code Do Not Modify
+
+//@class JcShaderManager class
+//@sel Z_jinit__JcShaderManager_2
+//@sel Z_jm__load_4
+//@sel Z_jm__loadShader_4
+//@fld Q_f__LOAD__SHADER
+//@fld Q_f__commonStrings
+//@fld Q_f__GL__VERTEX__SHADER
+//@fld Q_f__GL__FRAGMENT__SHADER
+const X_JcShaderManager_f_instance: u64 = 0
+fn jsd_JcShaderManager(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcShaderManager] = jsv
+}
+fn jdesc_JcShaderManager(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcShaderManager] {
+        return K_JcShaderManager
+    }
+    jr_desc_new(mut rt, K_JcShaderManager, "JcShaderManager", "org.allbinary.graphics.opengles.shader", "class", jhas_JcShaderManager, jdisp_JcShaderManager, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcShaderManager, jsup)
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcShaderManager, Q_f__LOAD__SHADER, JNULL)
+    jr_add_slot(mut rt, K_JcShaderManager, Q_f__commonStrings, JNULL)
+    jr_add_slot(mut rt, K_JcShaderManager, Q_f__GL__VERTEX__SHADER, jI(0))
+    jr_add_slot(mut rt, K_JcShaderManager, Q_f__GL__FRAGMENT__SHADER, jI(0))
+    jr_link(mut rt, K_JcShaderManager)
+    K_JcShaderManager
+}
+fn jss_JcShaderManager(mut rt: Rt) {
+    let _ = s_JcShaderManager_m_jclinit_0(mut rt)
+}
+fn jhas_JcShaderManager(s: i64) -> bool {
+    match s {
+        Z_jinit__JcShaderManager_2 => true
+        Z_jm__load_4 => true
+        Z_jm__loadShader_4 => true
+        _ => false
+    }
+}
+fn jdisp_JcShaderManager(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcShaderManager_2 => i_JcShaderManager_m_jinit__JcShaderManager_2(mut rt, jthis, a[0], a[1])
+        Z_jm__load_4 => i_JcShaderManager_m_jm__load_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        Z_jm__loadShader_4 => i_JcShaderManager_m_jm__loadShader_4(mut rt, jthis, a[0], a[1], a[2], a[3])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcShaderManager_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if !rt.ci[K_JcShaderManager] {
+        rt.ci[K_JcShaderManager] = true
+        jt1 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = s_JcShaderManager_m_jnew_2(mut rt, jt1, jt2)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcShaderManager][X_JcShaderManager_f_instance] = jt3
+    }
+    JNULL
+}
+fn s_JcShaderManager_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcShaderManager_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcShaderManager][X_JcShaderManager_f_instance]
+    return jt1
+    JNULL
+}
+fn s_JcShaderManager_m_jnew_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
+    let v_l__GL__VERTEX__SHADER: JV = a1
+    let v_l__GL__FRAGMENT__SHADER: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcShaderManager_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcShaderManager_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcShaderManager, false)
+    jdz = i_JcShaderManager_m_jinit__JcShaderManager_2(mut rt, jt1, v_l__GL__VERTEX__SHADER, v_l__GL__FRAGMENT__SHADER)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcShaderManager_m_jinit__JcShaderManager_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__GL__VERTEX__SHADER: JV = a1
+    let v_l__GL__FRAGMENT__SHADER: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "loadShader")
+    jdz = jr_setf(mut rt, jthis, Q_f__LOAD__SHADER, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commonStrings, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__GL__VERTEX__SHADER, v_l__GL__VERTEX__SHADER)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__GL__FRAGMENT__SHADER, v_l__GL__FRAGMENT__SHADER)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcShaderManager_m_jm__load_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__gl: JV = a1
+    let v_l__resource: JV = a2
+    let v_l__shaderAsStringArray: JV = a3
+    let v_l__shaderType: JV = a4
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcShaderManager_m_jm__loadShader_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV) -> JV {
+    let v_l__gl: JV = a1
+    let v_l__resource: JV = a2
+    let v_l__stringList: JV = a3
+    let v_l__shaderType: JV = a4
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+

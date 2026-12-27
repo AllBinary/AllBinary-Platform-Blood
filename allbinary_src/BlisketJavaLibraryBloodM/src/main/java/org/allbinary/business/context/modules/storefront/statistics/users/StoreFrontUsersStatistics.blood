@@ -1,0 +1,322 @@
+// Generated Code Do Not Modify
+
+//@class JcStoreFrontUsersStatistics class
+//@sel Z_jinit__JcStoreFrontUsersStatistics_1
+//@sel Z_jm__getNewTotal_1
+//@sel Z_jm__getNumberOfUsers_0
+//@sel Z_jm__getNumberOfUsersByRole_1
+//@sel Z_jm__toHashMap_0
+//@sel Z_jm__toVector_0
+//@sel Z_jm__getKey_0
+//@fld Q_f__totalNumberOfUsers
+//@fld Q_f__totalUsersByRoleHashMap
+fn jsd_JcStoreFrontUsersStatistics(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcStoreFrontUsersStatistics] = jsv
+}
+fn jdesc_JcStoreFrontUsersStatistics(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcStoreFrontUsersStatistics] {
+        return K_JcStoreFrontUsersStatistics
+    }
+    jr_desc_new(mut rt, K_JcStoreFrontUsersStatistics, "JcStoreFrontUsersStatistics", "org.allbinary.business.context.modules.storefront.statistics.users", "class", jhas_JcStoreFrontUsersStatistics, jdisp_JcStoreFrontUsersStatistics, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcStoreFrontUsersStatistics, jsup)
+    jr_add_interface_name(mut rt, K_JcStoreFrontUsersStatistics, "JcStoreFrontUsersStatisticsInterface")
+    let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcStoreFrontUsersStatistics, Q_f__totalNumberOfUsers, JNULL)
+    jr_add_slot(mut rt, K_JcStoreFrontUsersStatistics, Q_f__totalUsersByRoleHashMap, JNULL)
+    jr_link(mut rt, K_JcStoreFrontUsersStatistics)
+    K_JcStoreFrontUsersStatistics
+}
+fn jss_JcStoreFrontUsersStatistics(mut rt: Rt) {
+    let _ = s_JcStoreFrontUsersStatistics_m_jclinit_0(mut rt)
+}
+fn jhas_JcStoreFrontUsersStatistics(s: i64) -> bool {
+    match s {
+        Z_jinit__JcStoreFrontUsersStatistics_1 => true
+        Z_jm__getNewTotal_1 => true
+        Z_jm__getNumberOfUsers_0 => true
+        Z_jm__getNumberOfUsersByRole_1 => true
+        Z_jm__toHashMap_0 => true
+        Z_jm__toVector_0 => true
+        Z_jm__getKey_0 => true
+        _ => false
+    }
+}
+fn jdisp_JcStoreFrontUsersStatistics(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcStoreFrontUsersStatistics_1 => i_JcStoreFrontUsersStatistics_m_jinit__JcStoreFrontUsersStatistics_1(mut rt, jthis, a[0])
+        Z_jm__getNewTotal_1 => i_JcStoreFrontUsersStatistics_m_jm__getNewTotal_1(mut rt, jthis, a[0])
+        Z_jm__getNumberOfUsers_0 => i_JcStoreFrontUsersStatistics_m_jm__getNumberOfUsers_0(mut rt, jthis)
+        Z_jm__getNumberOfUsersByRole_1 => i_JcStoreFrontUsersStatistics_m_jm__getNumberOfUsersByRole_1(mut rt, jthis, a[0])
+        Z_jm__toHashMap_0 => i_JcStoreFrontUsersStatistics_m_jm__toHashMap_0(mut rt, jthis)
+        Z_jm__toVector_0 => i_JcStoreFrontUsersStatistics_m_jm__toVector_0(mut rt, jthis)
+        Z_jm__getKey_0 => i_JcStoreFrontUsersStatistics_m_jm__getKey_0(mut rt, jthis)
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcStoreFrontUsersStatistics_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcStoreFrontUsersStatistics] {
+        rt.ci[K_JcStoreFrontUsersStatistics] = true
+    }
+    JNULL
+}
+fn s_JcStoreFrontUsersStatistics_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__storeFrontInterface: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcStoreFrontUsersStatistics_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcStoreFrontUsersStatistics_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcStoreFrontUsersStatistics, false)
+    jdz = i_JcStoreFrontUsersStatistics_m_jinit__JcStoreFrontUsersStatistics_1(mut rt, jt1, v_l__storeFrontInterface)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStoreFrontUsersStatistics_m_jinit__JcStoreFrontUsersStatistics_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__storeFrontInterface: JV = a1
+    let (v_l__userEntityInterface, v_l__userVector, v_l__size, v_l__index, v_l__userInterface, v_l__nextUserRole, v_l__currentNumberOfUsersForRole, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__totalUsersByRoleHashMap, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcUserEntityFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__userEntityInterface = jt1
+    jt1 = jr_send(mut rt, v_l__userEntityInterface, Z_jm__getCustomers_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__userVector = jt1
+    jt1 = jr_send(mut rt, v_l__userVector, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__totalNumberOfUsers, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__userVector, Z_jm__size_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_send(mut rt, v_l__userVector, Z_jm__get_1, [v_l__index])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__userInterface = jt1
+        jt1 = jr_send(mut rt, v_l__userInterface, Z_jm__getRole_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__nextUserRole = jt1
+        jt1 = jr_send(mut rt, jthis, Z_jm__getNewTotal_1, [v_l__nextUserRole])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__currentNumberOfUsersForRole = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__totalUsersByRoleHashMap)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__put_2, [v_l__nextUserRole, v_l__currentNumberOfUsersForRole])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+fn i_JcStoreFrontUsersStatistics_m_jm__getNewTotal_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__userRole: JV = a1
+    let (v_l__numberOfUsersForRoleLong, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__totalUsersByRoleHashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__userRole])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__numberOfUsersForRoleLong = jt2
+    if jr_jeq(mut rt, v_l__numberOfUsersForRoleLong, JNULL) {
+        v_l__numberOfUsersForRoleLong = jI(0)
+    }
+    jt1 = jr_send(mut rt, v_l__numberOfUsersForRoleLong, Z_jm__longValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_add_l(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
+fn i_JcStoreFrontUsersStatistics_m_jm__getNumberOfUsers_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__totalNumberOfUsers)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcStoreFrontUsersStatistics_m_jm__getNumberOfUsersByRole_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__role: JV = a1
+    let (v_l__totalForRole, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__totalUsersByRoleHashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__role])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__totalForRole = jt2
+    return v_l__totalForRole
+    JNULL
+}
+fn i_JcStoreFrontUsersStatistics_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__hashMap, v_l__setOfUserRoles, v_l__nextUserRole, v_l__userRoleArray, v_l__size, v_l__index, v_l__totalForRole, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__hashMap = jt2
+    jt1 = s_JcStoreFrontUsersStatisticsData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NUMBEROFUSERS)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jthis, Z_jm__getNumberOfUsers_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt2, jt4])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__totalUsersByRoleHashMap)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__keySet_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__setOfUserRoles = jt2
+    v_l__nextUserRole = JNULL
+    jt1 = jr_send(mut rt, v_l__setOfUserRoles, Z_jm__toArray_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__userRoleArray = jt1
+    jt1 = jr_alen(mut rt, v_l__userRoleArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__size = jt1
+    v_l__index = jI(0)
+    while true {
+        jt1 = v_l__index
+        jb1 = jr_lt(mut rt, jt1, v_l__size)
+        if rt.xp {
+            return JNULL
+        }
+        if !(jb1) {
+            break
+        }
+        jt1 = jr_aget(mut rt, v_l__userRoleArray, v_l__index)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__nextUserRole = jt1
+        jt1 = jr_getf(mut rt, jthis, Q_f__totalUsersByRoleHashMap)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__get_1, [v_l__nextUserRole])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__totalForRole = jt2
+        jt1 = jr_send(mut rt, v_l__nextUserRole, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, v_l__totalForRole, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, jt2])
+        if rt.xp {
+            return JNULL
+        }
+        v_l__index = jr_inc(mut rt, v_l__index, 'i', jI(1))
+        if rt.xp {
+            return JNULL
+        }
+    }
+    return v_l__hashMap
+    JNULL
+}
+fn i_JcStoreFrontUsersStatistics_m_jm__toVector_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return JNULL
+    JNULL
+}
+fn i_JcStoreFrontUsersStatistics_m_jm__getKey_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return JNULL
+    JNULL
+}
+

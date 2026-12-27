@@ -1,0 +1,159 @@
+// Generated Code Do Not Modify
+
+//@class JcParentInventoryTagHelper class
+//@sel Z_jinit__JcParentInventoryTagHelper_0
+//@sel Z_jm__isValid_2
+const X_JcParentInventoryTagHelper_f_instance: u64 = 0
+fn jsd_JcParentInventoryTagHelper(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    jsv.push(JNULL)
+    rt.sv[K_JcParentInventoryTagHelper] = jsv
+}
+fn jdesc_JcParentInventoryTagHelper(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcParentInventoryTagHelper] {
+        return K_JcParentInventoryTagHelper
+    }
+    jr_desc_new(mut rt, K_JcParentInventoryTagHelper, "JcParentInventoryTagHelper", "admin.tags", "class", jhas_JcParentInventoryTagHelper, jdisp_JcParentInventoryTagHelper, jnewi_JcParentInventoryTagHelper)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcParentInventoryTagHelper, jsup)
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcParentInventoryTagHelper)
+    K_JcParentInventoryTagHelper
+}
+fn jss_JcParentInventoryTagHelper(mut rt: Rt) {
+    let _ = s_JcParentInventoryTagHelper_m_jclinit_0(mut rt)
+}
+fn jnewi_JcParentInventoryTagHelper(mut rt: Rt) -> JV {
+    s_JcParentInventoryTagHelper_m_jnew_0(mut rt)
+}
+fn jhas_JcParentInventoryTagHelper(s: i64) -> bool {
+    match s {
+        Z_jinit__JcParentInventoryTagHelper_0 => true
+        Z_jm__isValid_2 => true
+        _ => false
+    }
+}
+fn jdisp_JcParentInventoryTagHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jinit__JcParentInventoryTagHelper_0 => i_JcParentInventoryTagHelper_m_jinit__JcParentInventoryTagHelper_0(mut rt, jthis)
+        Z_jm__isValid_2 => i_JcParentInventoryTagHelper_m_jm__isValid_2(mut rt, jthis, a[0], a[1])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcParentInventoryTagHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    if !rt.ci[K_JcParentInventoryTagHelper] {
+        rt.ci[K_JcParentInventoryTagHelper] = true
+        jt1 = s_JcParentInventoryTagHelper_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        rt.sv[K_JcParentInventoryTagHelper][X_JcParentInventoryTagHelper_f_instance] = jt1
+    }
+    JNULL
+}
+fn s_JcParentInventoryTagHelper_m_jnew_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcParentInventoryTagHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = s_JcParentInventoryTagHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_alloc(mut rt, jdesc_JcParentInventoryTagHelper, false)
+    jdz = i_JcParentInventoryTagHelper_m_jinit__JcParentInventoryTagHelper_0(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcParentInventoryTagHelper_m_jinit__JcParentInventoryTagHelper_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = i_JObject_m_jinit__JObject_0(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcParentInventoryTagHelper_m_jm__getInstance_0(mut rt: Rt) -> JV {
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jdz = s_JcParentInventoryTagHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = rt.sv[K_JcParentInventoryTagHelper][X_JcParentInventoryTagHelper_f_instance]
+    return jt1
+    JNULL
+}
+fn i_JcParentInventoryTagHelper_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__tagClass: JV = a1
+    let v_l__parentTag: JV = a2
+    let (v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if jr_jeq(mut rt, v_l__parentTag, JNULL) {
+        jt1 = jr_s(mut rt, "Must have parent tag.")
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    } else if !(jr_inst(mut rt, v_l__parentTag, "JcHelperTag")) {
+        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__stringBuffer = jt1
+        jt1 = jr_s(mut rt, "Must have at least a ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "tags.HelperTag")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, " as parent")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_s(mut rt, "and not: ")
+        jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__parentTag, Z_jm__getClass_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt2])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, v_l__stringBuffer, Z_jm__toString_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = s_JcException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    JNULL
+}
+

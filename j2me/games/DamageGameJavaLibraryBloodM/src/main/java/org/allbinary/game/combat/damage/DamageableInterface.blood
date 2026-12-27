@@ -1,0 +1,68 @@
+// Generated Code Do Not Modify
+
+//@class JcDamageableInterface interface
+//@sel Z_jm__damage_2
+//@sel Z_jm__getDamage_1
+fn jsd_JcDamageableInterface(mut rt: Rt) {
+    let jsv: Vec<JV> = []
+    let jsd: JV = JNULL
+    rt.sv[K_JcDamageableInterface] = jsv
+}
+fn jdesc_JcDamageableInterface(mut rt: Rt) -> u64 {
+    if rt.dmade[K_JcDamageableInterface] {
+        return K_JcDamageableInterface
+    }
+    jr_desc_new(mut rt, K_JcDamageableInterface, "JcDamageableInterface", "org.allbinary.game.combat.damage", "interface", jhas_JcDamageableInterface, jdisp_JcDamageableInterface, jr_no_new_instance)
+    let jsup: u64 = jdesc_JObject(mut rt)
+    jr_set_super(mut rt, K_JcDamageableInterface, jsup)
+    jr_add_interface_name(mut rt, K_JcDamageableInterface, "JcNamedInterface")
+    let jdv: JV = JNULL
+    jr_link(mut rt, K_JcDamageableInterface)
+    K_JcDamageableInterface
+}
+fn jss_JcDamageableInterface(mut rt: Rt) {
+    let _ = s_JcDamageableInterface_m_jclinit_0(mut rt)
+}
+fn jhas_JcDamageableInterface(s: i64) -> bool {
+    match s {
+        Z_jm__damage_2 => true
+        Z_jm__getDamage_1 => true
+        _ => false
+    }
+}
+fn jdisp_JcDamageableInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
+    match s {
+        Z_jm__damage_2 => i_JcDamageableInterface_m_jm__damage_2(mut rt, jthis, a[0], a[1])
+        Z_jm__getDamage_1 => i_JcDamageableInterface_m_jm__getDamage_1(mut rt, jthis, a[0])
+        _ => jr_no_method(mut rt, jthis, s)
+    }
+}
+fn s_JcDamageableInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    if !rt.ci[K_JcDamageableInterface] {
+        rt.ci[K_JcDamageableInterface] = true
+    }
+    JNULL
+}
+fn i_JcDamageableInterface_m_jm__damage_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
+    let v_l__damage: JV = a1
+    let v_l__damageType: JV = a2
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_abstract_method(mut rt, "JcDamageableInterface.damage")
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcDamageableInterface_m_jm__getDamage_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__damageType: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_abstract_method(mut rt, "JcDamageableInterface.getDamage")
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+
