@@ -225,18 +225,30 @@ perl -e '
     print $root "    ]\n    rt.kinds = [\n";
     print $root "        " . quoted($kind{$_}) . ",\n" for @names;
     print $root "    ]\n";
-    for my $name (@names) {
-        print $root "    rt.dmk.push(jdesc_" . encode($name) . ")\n";
-    }
+    # The descriptor and static initializer tables in functions of 50 entries each: one function with an entry (a function
+    # value) for every class made blood\x27s ownership check of the whole package about 20 times slower (264 s instead of
+    # 12 s for 529 classes)
+    my @entries;
+    push @entries, "    rt.dmk.push(jdesc_" . encode($_) . ")\n" for @names;
     for my $name (@names) {
         my $clinit = "s_" . encode($name) . "_m_jclinit_0";
         if (($kind{$name} eq "class" || $kind{$name} eq "interface") && $text{$name} =~ /^fn \Q$clinit\E\(mut rt: Rt\)/m) {
-            print $root "    rt.cmk.push($clinit)\n";
+            push @entries, "    rt.cmk.push($clinit)\n";
         } else {
-            print $root "    rt.cmk.push(jr_no_clinit)\n";
+            push @entries, "    rt.cmk.push(jr_no_clinit)\n";
         }
     }
-    print $root "}\n\nfn jroot_defaults(mut rt: Rt) {\n";
+    my @parts;
+    while (@entries) {
+        my @part = splice(@entries, 0, 50);
+        push @parts, join("", @part);
+        print $root "    jroot_init_" . scalar(@parts) . "(mut rt)\n";
+    }
+    print $root "}\n";
+    for my $p (1..scalar(@parts)) {
+        print $root "\nfn jroot_init_$p(mut rt: Rt) {\n" . $parts[$p - 1] . "}\n";
+    }
+    print $root "\nfn jroot_defaults(mut rt: Rt) {\n";
     for my $name (@names) {
         print $root "    jsd_" . encode($name) . "(mut rt)\n";
     }
