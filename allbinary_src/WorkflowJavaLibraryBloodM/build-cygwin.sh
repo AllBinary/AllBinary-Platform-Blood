@@ -212,12 +212,26 @@ perl -e '
         }
         return $result;
     }
+    # The encoded class name in the names of a class (BloodNames.classPart): an encoded name over 100 characters is its
+    # first 88 characters, _x and the FNV-1a hash of the whole encoded name (8 hex digits), so K_, jdesc_, jsd_ and
+    # s_<class>_m_jclinit_0 stay within the 128 bytes of a Blood identifier
+    sub classpart {
+        my ($name) = @_;
+        my $encoded = encode($name);
+        return $encoded if length($encoded) <= 100;
+        my $hash = 0x811c9dc5;
+        for my $c (split //, $encoded) {
+            $hash ^= ord($c);
+            $hash = ($hash * 0x01000193) & 0xffffffff;
+        }
+        return substr($encoded, 0, 88) . "_x" . sprintf("%08x", $hash);
+    }
     sub quoted { my ($s) = @_; $s =~ s/\\/\\\\/g; $s =~ s/"/\\"/g; $s =~ s/\$/\$\$/g; return "\"$s\""; }
     open(my $root, ">", "$classes/jroot.blood");
     print $root "namespace jp\n\n// The root of the check program (written by build-cygwin.sh): every class of the program in name order\n\n";
     $k = 0;
     for my $name (@names) {
-        print $root "const K_" . encode($name) . ": u64 = $k\n";
+        print $root "const K_" . classpart($name) . ": u64 = $k\n";
         $k++;
     }
     print $root "const JROOT_COUNT: u64 = $k\n\nfn jroot_init(mut rt: Rt) {\n    rt.names = [\n";
@@ -229,9 +243,9 @@ perl -e '
     # value) for every class made blood\x27s ownership check of the whole package about 20 times slower (264 s instead of
     # 12 s for 529 classes)
     my @entries;
-    push @entries, "    rt.dmk.push(jdesc_" . encode($_) . ")\n" for @names;
+    push @entries, "    rt.dmk.push(jdesc_" . classpart($_) . ")\n" for @names;
     for my $name (@names) {
-        my $clinit = "s_" . encode($name) . "_m_jclinit_0";
+        my $clinit = "s_" . classpart($name) . "_m_jclinit_0";
         if (($kind{$name} eq "class" || $kind{$name} eq "interface") && $text{$name} =~ /^fn \Q$clinit\E\(mut rt: Rt\)/m) {
             push @entries, "    rt.cmk.push($clinit)\n";
         } else {
@@ -250,7 +264,7 @@ perl -e '
     }
     print $root "\nfn jroot_defaults(mut rt: Rt) {\n";
     for my $name (@names) {
-        print $root "    jsd_" . encode($name) . "(mut rt)\n";
+        print $root "    jsd_" . classpart($name) . "(mut rt)\n";
     }
     print $root "}\n\npub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {\n";
     print $root "    let rt: Rt = jr_new_rt(JROOT_COUNT)\n    jroot_init(mut rt)\n    jroot_defaults(mut rt)\n";

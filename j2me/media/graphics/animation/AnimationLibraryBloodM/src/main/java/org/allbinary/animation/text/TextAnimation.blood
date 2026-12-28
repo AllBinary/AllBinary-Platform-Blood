@@ -5,7 +5,9 @@
 //@sel Z_jm__updateMeasurement_1
 //@sel Z_jm__nextFrame_0
 //@sel Z_jm__paintXY_3
+//@sel Z_jm__setAlpha_1
 //@sel Z_jm__paintXYNoUpdate_3
+//@sel Z_jm__drawLines_3
 //@sel Z_jm__setTextWithOnMeasure_2
 //@sel Z_jm__setText_1
 //@sel Z_jm__getTextArray_0
@@ -17,6 +19,7 @@
 //@fld Q_f__fontHeight
 //@fld Q_f__offsetY
 //@fld Q_f__textChangeListener
+//@fld Q_f__hasTextAlpha
 const X_JcTextAnimation_f_fontTextureOffset: u64 = 0
 fn jsd_JcTextAnimation(mut rt: Rt) {
     let jsv: Vec<JV> = []
@@ -40,6 +43,7 @@ fn jdesc_JcTextAnimation(mut rt: Rt) -> u64 {
     jr_add_slot(mut rt, K_JcTextAnimation, Q_f__fontHeight, jI(0))
     jr_add_slot(mut rt, K_JcTextAnimation, Q_f__offsetY, jI(0))
     jr_add_slot(mut rt, K_JcTextAnimation, Q_f__textChangeListener, JNULL)
+    jr_add_slot(mut rt, K_JcTextAnimation, Q_f__hasTextAlpha, jB(false))
     jr_link(mut rt, K_JcTextAnimation)
     K_JcTextAnimation
 }
@@ -52,7 +56,9 @@ fn jhas_JcTextAnimation(s: i64) -> bool {
         Z_jm__updateMeasurement_1 => true
         Z_jm__nextFrame_0 => true
         Z_jm__paintXY_3 => true
+        Z_jm__setAlpha_1 => true
         Z_jm__paintXYNoUpdate_3 => true
+        Z_jm__drawLines_3 => true
         Z_jm__setTextWithOnMeasure_2 => true
         Z_jm__setText_1 => true
         Z_jm__getTextArray_0 => true
@@ -66,7 +72,9 @@ fn jdisp_JcTextAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         Z_jm__updateMeasurement_1 => i_JcTextAnimation_m_jm__updateMeasurement_1(mut rt, jthis, a[0])
         Z_jm__nextFrame_0 => i_JcTextAnimation_m_jm__nextFrame_0(mut rt, jthis)
         Z_jm__paintXY_3 => i_JcTextAnimation_m_jm__paintXY_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__setAlpha_1 => i_JcTextAnimation_m_jm__setAlpha_1(mut rt, jthis, a[0])
         Z_jm__paintXYNoUpdate_3 => i_JcTextAnimation_m_jm__paintXYNoUpdate_3(mut rt, jthis, a[0], a[1], a[2])
+        Z_jm__drawLines_3 => i_JcTextAnimation_m_jm__drawLines_3(mut rt, jthis, a[0], a[1], a[2])
         Z_jm__setTextWithOnMeasure_2 => i_JcTextAnimation_m_jm__setTextWithOnMeasure_2(mut rt, jthis, a[0], a[1])
         Z_jm__setText_1 => i_JcTextAnimation_m_jm__setText_1(mut rt, jthis, a[0])
         Z_jm__getTextArray_0 => i_JcTextAnimation_m_jm__getTextArray_0(mut rt, jthis)
@@ -301,27 +309,141 @@ fn i_JcTextAnimation_m_jm__paintXY_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: 
     }
     JNULL
 }
+fn i_JcTextAnimation_m_jm__setAlpha_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__alpha: JV = a1
+    let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_supsend(mut rt, jthis, jdesc_JcIndexedAnimation, Z_jm__setAlpha_1, [v_l__alpha])
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__hasTextAlpha, jB(true))
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
 fn i_JcTextAnimation_m_jm__paintXYNoUpdate_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
     let v_l__graphics: JV = a1
     let v_l__x: JV = a2
     let v_l__y: JV = a3
+    let (v_l__previousColor, v_l__color, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jbk, jdz, jfs1, jfr1, jfe1, jfv1): (JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV, i64, JV, bool, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL, 0, JNULL, false, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__hasTextAlpha)
+    if rt.xp {
+        return JNULL
+    }
+    jb2 = !(jr_tb(mut rt, jt1))
+    if !jb2 {
+        jt2 = jr_getf(mut rt, jthis, Q_f__alphaP)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_ge(mut rt, jt2, jI(255))
+        if rt.xp {
+            return JNULL
+        }
+        jb2 = jb1
+    }
+    if jb2 {
+        jt1 = jr_getf(mut rt, jthis, Q_f__basicSetColorUtil)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jthis, Z_jm__getBasicColorP_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jthis, Z_jm__getColor_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt1, Z_jm__setBasicColorP3_3, [v_l__graphics, jt2, jt3])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_send(mut rt, jthis, Z_jm__drawLines_3, [v_l__graphics, v_l__x, v_l__y])
+        if rt.xp {
+            return JNULL
+        }
+    } else {
+        jt1 = jr_getf(mut rt, jthis, Q_f__alphaP)
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_gt(mut rt, jt1, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        if jb1 {
+            jt1 = jr_send(mut rt, v_l__graphics, Z_jm__getColor_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            v_l__previousColor = jt1
+            jfs1 = 0
+            while true {
+                jt1 = jr_getf(mut rt, jthis, Q_f__alphaP)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_op_shl_i(mut rt, jt1, jI(24))
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, jthis, Z_jm__getColor_0, [])
+                if rt.xp {
+                    break
+                }
+                jt4 = jr_conv(mut rt, jI(16777215), 'i')
+                if rt.xp {
+                    break
+                }
+                jt5 = jr_op_and_i(mut rt, jt3, jt4)
+                if rt.xp {
+                    break
+                }
+                jt6 = jr_op_or_i(mut rt, jt2, jt5)
+                if rt.xp {
+                    break
+                }
+                v_l__color = jt6
+                jt1 = jr_getf(mut rt, jthis, Q_f__basicSetColorUtil)
+                if rt.xp {
+                    break
+                }
+                jt2 = jr_send(mut rt, jthis, Z_jm__getBasicColorP_0, [])
+                if rt.xp {
+                    break
+                }
+                jt3 = jr_send(mut rt, jt1, Z_jm__setBasicColorP3_3, [v_l__graphics, jt2, v_l__color])
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, jthis, Z_jm__drawLines_3, [v_l__graphics, v_l__x, v_l__y])
+                if rt.xp {
+                    break
+                }
+                break
+            }
+            jfe1 = rt.xp
+            jfv1 = rt.xv
+            jr_clear(mut rt)
+            jt1 = jr_send(mut rt, v_l__graphics, Z_jm__setColor_1, [v_l__previousColor])
+            if rt.xp {
+                return JNULL
+            }
+            if jfe1 {
+                jr_rethrow(mut rt, jfv1)
+                return JNULL
+            }
+        }
+    }
+    JNULL
+}
+fn i_JcTextAnimation_m_jm__drawLines_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let v_l__x: JV = a2
+    let v_l__y: JV = a3
     let (v_l__size, v_l__index, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jt1 = jr_getf(mut rt, jthis, Q_f__basicSetColorUtil)
-    if rt.xp {
-        return JNULL
-    }
-    jt2 = jr_send(mut rt, jthis, Z_jm__getBasicColorP_0, [])
-    if rt.xp {
-        return JNULL
-    }
-    jt3 = jr_send(mut rt, jthis, Z_jm__getColor_0, [])
-    if rt.xp {
-        return JNULL
-    }
-    jt4 = jr_send(mut rt, jt1, Z_jm__setBasicColorP3_3, [v_l__graphics, jt2, jt3])
-    if rt.xp {
-        return JNULL
-    }
     jt1 = jr_getf(mut rt, jthis, Q_f__textArrayP)
     if rt.xp {
         return JNULL
