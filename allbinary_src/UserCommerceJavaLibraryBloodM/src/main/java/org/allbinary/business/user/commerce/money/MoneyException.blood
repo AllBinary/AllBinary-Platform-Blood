@@ -36,12 +36,26 @@ fn jdisp_JcMoneyException(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMoneyException_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMoneyException(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcException_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcMoneyException_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMoneyException] {
+        let d: u64 = jdesc_JcMoneyException(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMoneyException] {
         rt.ci[K_JcMoneyException] = true
-        jt1 = s_JcException_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcMoneyException(mut rt)
         if rt.xp {
+            rt.cf[K_JcMoneyException] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

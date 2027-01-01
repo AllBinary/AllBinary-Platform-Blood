@@ -67,12 +67,26 @@ fn jdisp_JcCustomTextAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCustomTextAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCustomTextAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTextAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcCustomTextAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCustomTextAnimation] {
+        let d: u64 = jdesc_JcCustomTextAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCustomTextAnimation] {
         rt.ci[K_JcCustomTextAnimation] = true
-        jt1 = s_JcTextAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcCustomTextAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcCustomTextAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -136,14 +150,18 @@ fn i_JcCustomTextAnimation_m_jinit__JcCustomTextAnimation_3(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_FACE__SYSTEM {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFont][X_JcFont_f_FACE__SYSTEM]
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_STYLE__PLAIN {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcFont][X_JcFont_f_STYLE__PLAIN]
     jt3 = s_JcFont_m_jm__getFont_3(mut rt, jt1, jt2, v_l__fontSize)
@@ -225,14 +243,18 @@ fn i_JcCustomTextAnimation_m_jm__setScale_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
     if rt.xp {
         return JNULL
     }
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_FACE__SYSTEM {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFont][X_JcFont_f_FACE__SYSTEM]
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_STYLE__PLAIN {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcFont][X_JcFont_f_STYLE__PLAIN]
     jt3 = jr_getf(mut rt, jthis, Q_f__fontSize)

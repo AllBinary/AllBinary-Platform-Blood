@@ -38,12 +38,26 @@ fn jdisp_JcSelectExistingView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSelectExistingView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSelectExistingView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPaymentGatewayViewAbstract_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSelectExistingView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSelectExistingView] {
+        let d: u64 = jdesc_JcSelectExistingView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSelectExistingView] {
         rt.ci[K_JcSelectExistingView] = true
-        jt1 = s_JcPaymentGatewayViewAbstract_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSelectExistingView(mut rt)
         if rt.xp {
+            rt.cf[K_JcSelectExistingView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -126,9 +140,11 @@ fn i_JcSelectExistingView_m_jm__view_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

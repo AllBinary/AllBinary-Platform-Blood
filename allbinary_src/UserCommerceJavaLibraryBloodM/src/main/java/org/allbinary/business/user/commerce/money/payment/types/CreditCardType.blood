@@ -5,10 +5,11 @@
 //@sel Z_jm__toString_0
 //@fld Q_f__name
 const X_JcCreditCardType_f_MAXLEN: u64 = 0
+const XK_JcCreditCardType_f_MAXLEN: bool = true
 fn jsd_JcCreditCardType(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
+    jsv.push(jI(19))
     rt.sv[K_JcCreditCardType] = jsv
 }
 fn jdesc_JcCreditCardType(mut rt: Rt) -> u64 {
@@ -40,11 +41,25 @@ fn jdisp_JcCreditCardType(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCreditCardType_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCreditCardType(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    rt.sv[K_JcCreditCardType][X_JcCreditCardType_f_MAXLEN] = jI(19)
+    JNULL
+}
+fn s_JcCreditCardType_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCreditCardType] {
+        let d: u64 = jdesc_JcCreditCardType(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCreditCardType] {
         rt.ci[K_JcCreditCardType] = true
-        rt.sv[K_JcCreditCardType][X_JcCreditCardType_f_MAXLEN] = jI(19)
+        let jdz: JV = jcb_JcCreditCardType(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCreditCardType] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

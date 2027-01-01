@@ -98,12 +98,26 @@ fn jdisp_JcAuthenticationTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAuthenticationTag_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAuthenticationTag(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCustomTagSupport_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAuthenticationTag_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAuthenticationTag] {
+        let d: u64 = jdesc_JcAuthenticationTag(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAuthenticationTag] {
         rt.ci[K_JcAuthenticationTag] = true
-        jt1 = s_JcCustomTagSupport_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAuthenticationTag(mut rt)
         if rt.xp {
+            rt.cf[K_JcAuthenticationTag] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -264,9 +278,11 @@ fn i_JcAuthenticationTag_m_jm__changePassword_0(mut rt: Rt, jthis: JV) -> JV {
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -363,9 +379,11 @@ fn i_JcAuthenticationTag_m_jm__newPassword_0(mut rt: Rt, jthis: JV) -> JV {
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -462,9 +480,11 @@ fn i_JcAuthenticationTag_m_jm__invalidateSession_0(mut rt: Rt, jthis: JV) -> JV 
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -498,9 +518,11 @@ fn i_JcAuthenticationTag_m_jm__invalidateSession_0(mut rt: Rt, jthis: JV) -> JV 
                     return JNULL
                 }
             }
-            jss_JcTagSupport(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcTagSupport_f_SKIP__BODY {
+                jss_JcTagSupport(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_SKIP__BODY]
             return jt1
@@ -566,9 +588,11 @@ fn i_JcAuthenticationTag_m_jm__isSessionOld_0(mut rt: Rt, jthis: JV) -> JV {
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -705,9 +729,11 @@ fn i_JcAuthenticationTag_m_jm__isRoleValid_0(mut rt: Rt, jthis: JV) -> JV {
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -801,9 +827,11 @@ fn i_JcAuthenticationTag_m_jm__validRole_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to set valid role")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -897,9 +925,11 @@ fn i_JcAuthenticationTag_m_jm__invalidRole_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to set role invalid")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1012,9 +1042,11 @@ fn i_JcAuthenticationTag_m_jm__isAuthenticationSessionValid_0(mut rt: Rt, jthis:
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1139,9 +1171,11 @@ fn i_JcAuthenticationTag_m_jm__processIfNewLogin_0(mut rt: Rt, jthis: JV) -> JV 
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1238,9 +1272,11 @@ fn i_JcAuthenticationTag_m_jm__processInvalidation_0(mut rt: Rt, jthis: JV) -> J
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1290,9 +1326,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__stringUtil = jt1
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1377,9 +1415,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcGLOBALS2(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGLOBALS2_f_NEWPASSWORD {
+                jss_JcGLOBALS2(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_NEWPASSWORD]
             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -1387,9 +1427,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                 break
             }
             if jr_jeq(mut rt, jt3, jI(0)) {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1441,9 +1483,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                     if rt.xp {
                         break
                     }
-                    jss_JcCustomTagSupport(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCustomTagSupport_f_EVAL__BODY__INCLUDE {
+                        jss_JcCustomTagSupport(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE]
                     return jt1
@@ -1461,9 +1505,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                     if rt.xp {
                         break
                     }
-                    jss_JcCustomTagSupport(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCustomTagSupport_f_SKIP__BODY {
+                        jss_JcCustomTagSupport(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
                     return jt1
@@ -1473,9 +1519,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcGLOBALS2(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcGLOBALS2_f_CHANGEPASSWORD {
+                    jss_JcGLOBALS2(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_CHANGEPASSWORD]
                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -1483,9 +1531,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                     break
                 }
                 if jr_jeq(mut rt, jt3, jI(0)) {
-                    jss_JcLogConfigTypes(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1537,9 +1587,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCustomTagSupport(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCustomTagSupport_f_EVAL__BODY__INCLUDE {
+                            jss_JcCustomTagSupport(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE]
                         return jt1
@@ -1557,9 +1609,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCustomTagSupport(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCustomTagSupport_f_SKIP__BODY {
+                            jss_JcCustomTagSupport(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
                         return jt1
@@ -1569,9 +1623,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                     if rt.xp {
                         break
                     }
-                    jss_JcWeblisketSessionData(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcWeblisketSessionData_f_INVALIDATESESSION {
+                        jss_JcWeblisketSessionData(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_INVALIDATESESSION]
                     jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -1579,9 +1635,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                         break
                     }
                     if jr_jeq(mut rt, jt3, jI(0)) {
-                        jss_JcLogConfigTypes(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1631,9 +1689,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                 break
                             }
                             if jr_tb(mut rt, jt1) {
-                                jss_JcLogConfigTypes(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcLogConfigTypes_f_LOGGING {
+                                    jss_JcLogConfigTypes(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1684,9 +1744,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                 if rt.xp {
                                     break
                                 }
-                                jss_JcGLOBALS2(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                                    jss_JcGLOBALS2(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED]
                                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -1694,24 +1756,30 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                     break
                                 }
                                 if jr_jeq(mut rt, jt3, jI(0)) {
-                                    jss_JcTagSupport(mut rt)
-                                    if rt.xp {
-                                        break
+                                    if !XK_JcTagSupport_f_SKIP__BODY {
+                                        jss_JcTagSupport(mut rt)
+                                        if rt.xp {
+                                            break
+                                        }
                                     }
                                     jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_SKIP__BODY]
                                     return jt1
                                 } else {
-                                    jss_JcTagSupport(mut rt)
-                                    if rt.xp {
-                                        break
+                                    if !XK_JcTagSupport_f_EVAL__BODY__INCLUDE {
+                                        jss_JcTagSupport(mut rt)
+                                        if rt.xp {
+                                            break
+                                        }
                                     }
                                     jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_EVAL__BODY__INCLUDE]
                                     return jt1
                                 }
                             } else {
-                                jss_JcLogConfigTypes(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcLogConfigTypes_f_LOGGING {
+                                    jss_JcLogConfigTypes(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1749,9 +1817,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                 if rt.xp {
                                     break
                                 }
-                                jss_JcGLOBALS2(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                                    jss_JcGLOBALS2(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED]
                                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -1759,16 +1829,20 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                     break
                                 }
                                 if jr_jeq(mut rt, jt3, jI(0)) {
-                                    jss_JcTagSupport(mut rt)
-                                    if rt.xp {
-                                        break
+                                    if !XK_JcTagSupport_f_SKIP__BODY {
+                                        jss_JcTagSupport(mut rt)
+                                        if rt.xp {
+                                            break
+                                        }
                                     }
                                     jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_SKIP__BODY]
                                     return jt1
                                 } else {
-                                    jss_JcTagSupport(mut rt)
-                                    if rt.xp {
-                                        break
+                                    if !XK_JcTagSupport_f_EVAL__BODY__INCLUDE {
+                                        jss_JcTagSupport(mut rt)
+                                        if rt.xp {
+                                            break
+                                        }
                                     }
                                     jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_EVAL__BODY__INCLUDE]
                                     return jt1
@@ -1836,9 +1910,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                             jb5 = jr_tb(mut rt, jt10)
                         }
                         if jb5 {
-                            jss_JcLogConfigTypes(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcLogConfigTypes_f_LOGGING {
+                                jss_JcLogConfigTypes(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1876,9 +1952,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                             if rt.xp {
                                 break
                             }
-                            jss_JcGLOBALS2(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                                jss_JcGLOBALS2(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED]
                             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -1886,16 +1964,20 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                 break
                             }
                             if jr_jeq(mut rt, jt3, jI(0)) {
-                                jss_JcTagSupport(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcTagSupport_f_EVAL__BODY__INCLUDE {
+                                    jss_JcTagSupport(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_EVAL__BODY__INCLUDE]
                                 return jt1
                             } else {
-                                jss_JcTagSupport(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcTagSupport_f_SKIP__BODY {
+                                    jss_JcTagSupport(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_SKIP__BODY]
                                 return jt1
@@ -1922,9 +2004,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                             jb2 = jr_tb(mut rt, jt3)
                         }
                         if jb2 {
-                            jss_JcLogConfigTypes(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcLogConfigTypes_f_LOGGING {
+                                jss_JcLogConfigTypes(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1963,9 +2047,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                 break
                             }
                             if jr_tb(mut rt, jt1) {
-                                jss_JcLogConfigTypes(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcLogConfigTypes_f_LOGGING {
+                                    jss_JcLogConfigTypes(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -2019,9 +2105,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                 if rt.xp {
                                     break
                                 }
-                                jss_JcGLOBALS2(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                                    jss_JcGLOBALS2(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED]
                                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -2029,24 +2117,30 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                     break
                                 }
                                 if jr_jeq(mut rt, jt3, jI(0)) {
-                                    jss_JcCustomTagSupport(mut rt)
-                                    if rt.xp {
-                                        break
+                                    if !XK_JcCustomTagSupport_f_EVAL__BODY__INCLUDE {
+                                        jss_JcCustomTagSupport(mut rt)
+                                        if rt.xp {
+                                            break
+                                        }
                                     }
                                     jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE]
                                     return jt1
                                 } else {
-                                    jss_JcCustomTagSupport(mut rt)
-                                    if rt.xp {
-                                        break
+                                    if !XK_JcCustomTagSupport_f_SKIP__BODY {
+                                        jss_JcCustomTagSupport(mut rt)
+                                        if rt.xp {
+                                            break
+                                        }
                                     }
                                     jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
                                     return jt1
                                 }
                             } else {
-                                jss_JcLogConfigTypes(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcLogConfigTypes_f_LOGGING {
+                                    jss_JcLogConfigTypes(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -2100,9 +2194,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                 if rt.xp {
                                     break
                                 }
-                                jss_JcGLOBALS2(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                                    jss_JcGLOBALS2(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED]
                                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -2110,25 +2206,31 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                     break
                                 }
                                 if jr_jeq(mut rt, jt3, jI(0)) {
-                                    jss_JcCustomTagSupport(mut rt)
-                                    if rt.xp {
-                                        break
+                                    if !XK_JcCustomTagSupport_f_SKIP__BODY {
+                                        jss_JcCustomTagSupport(mut rt)
+                                        if rt.xp {
+                                            break
+                                        }
                                     }
                                     jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
                                     return jt1
                                 } else {
-                                    jss_JcCustomTagSupport(mut rt)
-                                    if rt.xp {
-                                        break
+                                    if !XK_JcCustomTagSupport_f_EVAL__BODY__INCLUDE {
+                                        jss_JcCustomTagSupport(mut rt)
+                                        if rt.xp {
+                                            break
+                                        }
                                     }
                                     jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_EVAL__BODY__INCLUDE]
                                     return jt1
                                 }
                             }
                         } else {
-                            jss_JcLogConfigTypes(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcLogConfigTypes_f_LOGGING {
+                                jss_JcLogConfigTypes(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -2222,9 +2324,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                                 }
                             }
                         }
-                        jss_JcLogConfigTypes(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -2308,9 +2412,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcGLOBALS2(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED {
+                            jss_JcGLOBALS2(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_PROCESSBODYIFAUTHENTICATED]
                         jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -2318,16 +2424,20 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                             break
                         }
                         if jr_jeq(mut rt, jt3, jI(0)) {
-                            jss_JcTagSupport(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcTagSupport_f_SKIP__BODY {
+                                jss_JcTagSupport(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_SKIP__BODY]
                             return jt1
                         } else {
-                            jss_JcTagSupport(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcTagSupport_f_EVAL__BODY__INCLUDE {
+                                jss_JcTagSupport(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_EVAL__BODY__INCLUDE]
                             return jt1
@@ -2336,9 +2446,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                 }
             }
         }
-        jss_JcCustomTagSupport(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcCustomTagSupport_f_SKIP__BODY {
+            jss_JcCustomTagSupport(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
         return jt1
@@ -2357,9 +2469,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 return JNULL
             }
-            jss_JcCustomTagSupport(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCustomTagSupport_f_SKIP__BODY {
+                jss_JcCustomTagSupport(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
             return jt1
@@ -2374,9 +2488,11 @@ fn i_JcAuthenticationTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 return JNULL
             }
-            jss_JcCustomTagSupport(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCustomTagSupport_f_SKIP__BODY {
+                jss_JcCustomTagSupport(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCustomTagSupport][X_JcCustomTagSupport_f_SKIP__BODY]
             return jt1

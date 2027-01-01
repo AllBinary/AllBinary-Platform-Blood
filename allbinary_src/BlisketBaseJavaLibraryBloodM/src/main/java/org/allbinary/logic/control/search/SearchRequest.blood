@@ -76,12 +76,26 @@ fn jdisp_JcSearchRequest(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSearchRequest_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSearchRequest(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbContext_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSearchRequest_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSearchRequest] {
+        let d: u64 = jdesc_JcSearchRequest(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSearchRequest] {
         rt.ci[K_JcSearchRequest] = true
-        jt1 = s_JcAbContext_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSearchRequest(mut rt)
         if rt.xp {
+            rt.cf[K_JcSearchRequest] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -242,9 +256,11 @@ fn i_JcSearchRequest_m_jm__getContentType_0(mut rt: Rt, jthis: JV) -> JV {
 fn i_JcSearchRequest_m_jm__getFileBaseNameNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_FILENAME {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_FILENAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__getFileBaseName_0, [])

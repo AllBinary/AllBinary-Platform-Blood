@@ -34,10 +34,24 @@ fn jdisp_JcProceduralAnimationInterfaceFactoryInterface(mut rt: Rt, s: i64, jthi
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcProceduralAnimationInterfaceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcProceduralAnimationInterfaceFactoryInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcProceduralAnimationInterfaceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcProceduralAnimationInterfaceFactoryInterface] {
+        let d: u64 = jdesc_JcProceduralAnimationInterfaceFactoryInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcProceduralAnimationInterfaceFactoryInterface] {
         rt.ci[K_JcProceduralAnimationInterfaceFactoryInterface] = true
+        let jdz: JV = jcb_JcProceduralAnimationInterfaceFactoryInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcProceduralAnimationInterfaceFactoryInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

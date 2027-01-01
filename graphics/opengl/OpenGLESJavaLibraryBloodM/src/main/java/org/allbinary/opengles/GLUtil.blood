@@ -10,6 +10,7 @@
 //@fld Q_f__BYTES__PER__FLOAT
 //@fld Q_f__NULL__FLOAT__BUFFER
 const X_JcGLUtil_f_instance: u64 = 0
+const XK_JcGLUtil_f_instance: bool = false
 fn jsd_JcGLUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -57,15 +58,29 @@ fn jdisp_JcGLUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGLUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGLUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGLUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGLUtil][X_JcGLUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcGLUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGLUtil] {
+        let d: u64 = jdesc_JcGLUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGLUtil] {
         rt.ci[K_JcGLUtil] = true
-        jt1 = s_JcGLUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcGLUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcGLUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGLUtil][X_JcGLUtil_f_instance] = jt1
     }
     JNULL
 }

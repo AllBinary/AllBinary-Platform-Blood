@@ -87,10 +87,24 @@ fn jdisp_JcTimeDelayHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTimeDelayHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTimeDelayHelper(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTimeDelayHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTimeDelayHelper] {
+        let d: u64 = jdesc_JcTimeDelayHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTimeDelayHelper] {
         rt.ci[K_JcTimeDelayHelper] = true
+        let jdz: JV = jcb_JcTimeDelayHelper(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTimeDelayHelper] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -132,9 +146,11 @@ fn i_JcTimeDelayHelper_m_jinit__JcTimeDelayHelper_1(mut rt: Rt, jthis: JV, a1: J
     if rt.xp {
         return JNULL
     }
-    jss_JcLong(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLong_f_MIN__VALUE {
+        jss_JcLong(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLong][X_JcLong_f_MIN__VALUE]
     jdz = jr_setf(mut rt, jthis, Q_f__elapsedTimeAtPause, jt1)
@@ -426,9 +442,11 @@ fn i_JcTimeDelayHelper_m_jm__pause_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLong(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLong_f_MAX__VALUE {
+        jss_JcLong(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLong][X_JcLong_f_MAX__VALUE]
     jdz = jr_setf(mut rt, jthis, Q_f__startTime, jt1)
@@ -443,9 +461,11 @@ fn i_JcTimeDelayHelper_m_jm__resume_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLong(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLong_f_MIN__VALUE {
+        jss_JcLong(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcLong][X_JcLong_f_MIN__VALUE]
     if !jr_jeq(mut rt, jt1, jt2) {
@@ -465,9 +485,11 @@ fn i_JcTimeDelayHelper_m_jm__resume_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcLong(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLong_f_MIN__VALUE {
+            jss_JcLong(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLong][X_JcLong_f_MIN__VALUE]
         jdz = jr_setf(mut rt, jthis, Q_f__elapsedTimeAtPause, jt1)

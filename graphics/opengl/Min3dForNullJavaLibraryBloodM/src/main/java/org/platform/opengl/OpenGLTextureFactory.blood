@@ -5,6 +5,7 @@
 //@sel Z_jm__load_6
 //@fld Q_f__gluUtils
 const X_JcOpenGLTextureFactory_f_instance: u64 = 0
+const XK_JcOpenGLTextureFactory_f_instance: bool = false
 fn jsd_JcOpenGLTextureFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,19 +44,33 @@ fn jdisp_JcOpenGLTextureFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLTextureFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLTextureFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPlatformTextureBaseFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcOpenGLTextureFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcOpenGLTextureFactory][X_JcOpenGLTextureFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcOpenGLTextureFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLTextureFactory] {
+        let d: u64 = jdesc_JcOpenGLTextureFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLTextureFactory] {
         rt.ci[K_JcOpenGLTextureFactory] = true
-        jt1 = s_JcPlatformTextureBaseFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcOpenGLTextureFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcOpenGLTextureFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcOpenGLTextureFactory_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcOpenGLTextureFactory][X_JcOpenGLTextureFactory_f_instance] = jt1
     }
     JNULL
 }

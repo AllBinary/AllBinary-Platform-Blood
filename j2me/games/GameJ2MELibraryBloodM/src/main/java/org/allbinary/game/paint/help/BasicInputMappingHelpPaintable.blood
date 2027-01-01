@@ -43,12 +43,26 @@ fn jdisp_JcBasicInputMappingHelpPaintable(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicInputMappingHelpPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicInputMappingHelpPaintable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHelpPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasicInputMappingHelpPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicInputMappingHelpPaintable] {
+        let d: u64 = jdesc_JcBasicInputMappingHelpPaintable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicInputMappingHelpPaintable] {
         rt.ci[K_JcBasicInputMappingHelpPaintable] = true
-        jt1 = s_JcHelpPaintable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicInputMappingHelpPaintable(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicInputMappingHelpPaintable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

@@ -46,10 +46,24 @@ fn jdisp_JcContextUriResolver(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcContextUriResolver_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcContextUriResolver(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcContextUriResolver_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcContextUriResolver] {
+        let d: u64 = jdesc_JcContextUriResolver(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcContextUriResolver] {
         rt.ci[K_JcContextUriResolver] = true
+        let jdz: JV = jcb_JcContextUriResolver(mut rt)
+        if rt.xp {
+            rt.cf[K_JcContextUriResolver] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -168,9 +182,11 @@ fn i_JcContextUriResolver_m_jm__resolve_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV)
             break
         }
         v_l__fileAbPath = jt2
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

@@ -48,10 +48,24 @@ fn jdisp_JcOnDemandLoader(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOnDemandLoader_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOnDemandLoader(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcOnDemandLoader_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOnDemandLoader] {
+        let d: u64 = jdesc_JcOnDemandLoader(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOnDemandLoader] {
         rt.ci[K_JcOnDemandLoader] = true
+        let jdz: JV = jcb_JcOnDemandLoader(mut rt)
+        if rt.xp {
+            rt.cf[K_JcOnDemandLoader] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -206,9 +220,11 @@ fn i_JcOnDemandLoader_m_jm__initAll_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> 
             return JNULL
         }
         v_l__onDemandResources = jt2
-        jss_JcOnDemandResources(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES {
+            jss_JcOnDemandResources(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcOnDemandResources][X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES]
         if !jr_jeq(mut rt, v_l__onDemandResources, jt1) {
@@ -304,9 +320,11 @@ fn i_JcOnDemandLoader_m_jm__initLevel_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a
             return JNULL
         }
         v_l__onDemandResources = jt3
-        jss_JcOnDemandResources(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES {
+            jss_JcOnDemandResources(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcOnDemandResources][X_JcOnDemandResources_f_NULL__ON__DEMAND__RESOURCES]
         if !jr_jeq(mut rt, v_l__onDemandResources, jt1) {

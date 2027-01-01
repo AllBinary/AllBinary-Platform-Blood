@@ -10,6 +10,7 @@
 //@fld Q_f__STARTED
 //@fld Q_f__CLOSED
 const X_JcPlayerStateUtil_f_instance: u64 = 0
+const XK_JcPlayerStateUtil_f_instance: bool = false
 fn jsd_JcPlayerStateUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -53,15 +54,29 @@ fn jdisp_JcPlayerStateUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPlayerStateUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPlayerStateUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPlayerStateUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPlayerStateUtil][X_JcPlayerStateUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcPlayerStateUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPlayerStateUtil] {
+        let d: u64 = jdesc_JcPlayerStateUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPlayerStateUtil] {
         rt.ci[K_JcPlayerStateUtil] = true
-        jt1 = s_JcPlayerStateUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcPlayerStateUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcPlayerStateUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcPlayerStateUtil][X_JcPlayerStateUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -137,9 +152,11 @@ fn s_JcPlayerStateUtil_m_jm__getInstance_0(mut rt: Rt) -> JV {
 fn i_JcPlayerStateUtil_m_jm__convert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__state: JV = a1
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
-    jss_JcPlayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPlayer_f_UNREALIZED {
+        jss_JcPlayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_UNREALIZED]
     if jr_jeq(mut rt, v_l__state, jt1) {
@@ -149,9 +166,11 @@ fn i_JcPlayerStateUtil_m_jm__convert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         }
         return jt1
     } else {
-        jss_JcPlayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayer_f_REALIZED {
+            jss_JcPlayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_REALIZED]
         if jr_jeq(mut rt, v_l__state, jt1) {
@@ -161,9 +180,11 @@ fn i_JcPlayerStateUtil_m_jm__convert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             }
             return jt1
         } else {
-            jss_JcPlayer(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcPlayer_f_PREFETCHED {
+                jss_JcPlayer(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_PREFETCHED]
             if jr_jeq(mut rt, v_l__state, jt1) {
@@ -173,9 +194,11 @@ fn i_JcPlayerStateUtil_m_jm__convert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 }
                 return jt1
             } else {
-                jss_JcPlayer(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcPlayer_f_STARTED {
+                    jss_JcPlayer(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_STARTED]
                 if jr_jeq(mut rt, v_l__state, jt1) {
@@ -185,9 +208,11 @@ fn i_JcPlayerStateUtil_m_jm__convert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                     }
                     return jt1
                 } else {
-                    jss_JcPlayer(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcPlayer_f_CLOSED {
+                        jss_JcPlayer(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_CLOSED]
                     if jr_jeq(mut rt, v_l__state, jt1) {

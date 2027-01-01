@@ -3,18 +3,28 @@
 //@class JcUrlGlobalsData class
 //@sel Z_jinit__JcUrlGlobalsData_0
 const X_JcUrlGlobalsData_f_NAME: u64 = 0
+const XK_JcUrlGlobalsData_f_NAME: bool = true
 const X_JcUrlGlobalsData_f_WEBAPPPATH: u64 = 1
+const XK_JcUrlGlobalsData_f_WEBAPPPATH: bool = true
 const X_JcUrlGlobalsData_f_TESTINGMODE: u64 = 2
+const XK_JcUrlGlobalsData_f_TESTINGMODE: bool = true
 const X_JcUrlGlobalsData_f_TESTINGHTMLPATH: u64 = 3
+const XK_JcUrlGlobalsData_f_TESTINGHTMLPATH: bool = true
 const X_JcUrlGlobalsData_f_MAINPATH: u64 = 4
+const XK_JcUrlGlobalsData_f_MAINPATH: bool = true
 fn jsd_JcUrlGlobalsData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "URLGLOBALS_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "URLGLOBALS_WEBAPPPATH")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "URLGLOBALS_TESTINGMODE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "URLGLOBALS_TESTINGHTMLPATH")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "URLGLOBALS_MAINPATH")
+    jsv.push(jsd)
     rt.sv[K_JcUrlGlobalsData] = jsv
 }
 fn jdesc_JcUrlGlobalsData(mut rt: Rt) -> u64 {
@@ -46,20 +56,34 @@ fn jdisp_JcUrlGlobalsData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUrlGlobalsData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUrlGlobalsData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "URLGLOBALS_NAME")
+    rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "URLGLOBALS_WEBAPPPATH")
+    rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_WEBAPPPATH] = jt1
+    jt1 = jr_s(mut rt, "URLGLOBALS_TESTINGMODE")
+    rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_TESTINGMODE] = jt1
+    jt1 = jr_s(mut rt, "URLGLOBALS_TESTINGHTMLPATH")
+    rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_TESTINGHTMLPATH] = jt1
+    jt1 = jr_s(mut rt, "URLGLOBALS_MAINPATH")
+    rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_MAINPATH] = jt1
+    JNULL
+}
+fn s_JcUrlGlobalsData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUrlGlobalsData] {
+        let d: u64 = jdesc_JcUrlGlobalsData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUrlGlobalsData] {
         rt.ci[K_JcUrlGlobalsData] = true
-        jt1 = jr_s(mut rt, "URLGLOBALS_NAME")
-        rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "URLGLOBALS_WEBAPPPATH")
-        rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_WEBAPPPATH] = jt1
-        jt1 = jr_s(mut rt, "URLGLOBALS_TESTINGMODE")
-        rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_TESTINGMODE] = jt1
-        jt1 = jr_s(mut rt, "URLGLOBALS_TESTINGHTMLPATH")
-        rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_TESTINGHTMLPATH] = jt1
-        jt1 = jr_s(mut rt, "URLGLOBALS_MAINPATH")
-        rt.sv[K_JcUrlGlobalsData][X_JcUrlGlobalsData_f_MAINPATH] = jt1
+        let jdz: JV = jcb_JcUrlGlobalsData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUrlGlobalsData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

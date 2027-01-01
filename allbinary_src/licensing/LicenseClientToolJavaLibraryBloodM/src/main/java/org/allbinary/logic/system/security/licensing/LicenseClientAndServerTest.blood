@@ -42,10 +42,24 @@ fn jdisp_JcLicenseClientAndServerTest(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLicenseClientAndServerTest_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLicenseClientAndServerTest(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcLicenseClientAndServerTest_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLicenseClientAndServerTest] {
+        let d: u64 = jdesc_JcLicenseClientAndServerTest(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLicenseClientAndServerTest] {
         rt.ci[K_JcLicenseClientAndServerTest] = true
+        let jdz: JV = jcb_JcLicenseClientAndServerTest(mut rt)
+        if rt.xp {
+            rt.cf[K_JcLicenseClientAndServerTest] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -103,9 +117,11 @@ fn i_JcLicenseClientAndServerTest_m_jinit__JcLicenseClientAndServerTest_1(mut rt
     if rt.xp {
         return JNULL
     }
-    jss_JcPrintLicenseInitInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPrintLicenseInitInfo_f_PATH {
+        jss_JcPrintLicenseInitInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcPrintLicenseInitInfo][X_JcPrintLicenseInitInfo_f_PATH]
     jt3 = jr_str(mut rt, jt2)
@@ -172,9 +188,11 @@ fn i_JcLicenseClientAndServerTest_m_jinit__JcLicenseClientAndServerTest_1(mut rt
         return JNULL
     }
     if jb1 {
-        jss_JcPrintLicenseInitInfo(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPrintLicenseInitInfo_f_PATH {
+            jss_JcPrintLicenseInitInfo(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcPrintLicenseInitInfo][X_JcPrintLicenseInitInfo_f_PATH]
         jt2 = jr_str(mut rt, jt1)

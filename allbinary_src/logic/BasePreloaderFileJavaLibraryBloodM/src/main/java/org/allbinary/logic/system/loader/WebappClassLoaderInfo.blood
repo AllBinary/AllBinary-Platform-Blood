@@ -3,7 +3,9 @@
 //@class JcWebappClassLoaderInfo class
 //@sel Z_jinit__JcWebappClassLoaderInfo_0
 const X_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcWebappClassLoaderInfo_f_classLoader: u64 = 1
+const XK_JcWebappClassLoaderInfo_f_classLoader: bool = false
 fn jsd_JcWebappClassLoaderInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,24 +42,38 @@ fn jdisp_JcWebappClassLoaderInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWebappClassLoaderInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWebappClassLoaderInfo(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcWebappClassLoaderInfo][X_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcWebappClassLoaderInfo][X_JcWebappClassLoaderInfo_f_classLoader] = jt2
+    JNULL
+}
+fn s_JcWebappClassLoaderInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWebappClassLoaderInfo] {
+        let d: u64 = jdesc_JcWebappClassLoaderInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWebappClassLoaderInfo] {
         rt.ci[K_JcWebappClassLoaderInfo] = true
-        jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcWebappClassLoaderInfo(mut rt)
         if rt.xp {
+            rt.cf[K_JcWebappClassLoaderInfo] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcWebappClassLoaderInfo][X_JcWebappClassLoaderInfo_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcWebappClassLoaderInfo][X_JcWebappClassLoaderInfo_f_classLoader] = jt2
     }
     JNULL
 }

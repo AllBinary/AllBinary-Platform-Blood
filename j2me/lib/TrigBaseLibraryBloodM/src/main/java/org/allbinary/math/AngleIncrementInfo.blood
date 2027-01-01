@@ -13,10 +13,12 @@
 //@fld Q_f__RIGHT__FRAME
 //@fld Q_f__frameUtil
 const X_JcAngleIncrementInfo_f_INCREMENT: u64 = 0
+const XK_JcAngleIncrementInfo_f_INCREMENT: bool = true
 fn jsd_JcAngleIncrementInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Inc: ")
+    jsv.push(jsd)
     rt.sv[K_JcAngleIncrementInfo] = jsv
 }
 fn jdesc_JcAngleIncrementInfo(mut rt: Rt) -> u64 {
@@ -59,12 +61,26 @@ fn jdisp_JcAngleIncrementInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAngleIncrementInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAngleIncrementInfo(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "Inc: ")
+    rt.sv[K_JcAngleIncrementInfo][X_JcAngleIncrementInfo_f_INCREMENT] = jt1
+    JNULL
+}
+fn s_JcAngleIncrementInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAngleIncrementInfo] {
+        let d: u64 = jdesc_JcAngleIncrementInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAngleIncrementInfo] {
         rt.ci[K_JcAngleIncrementInfo] = true
-        jt1 = jr_s(mut rt, "Inc: ")
-        rt.sv[K_JcAngleIncrementInfo][X_JcAngleIncrementInfo_f_INCREMENT] = jt1
+        let jdz: JV = jcb_JcAngleIncrementInfo(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAngleIncrementInfo] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

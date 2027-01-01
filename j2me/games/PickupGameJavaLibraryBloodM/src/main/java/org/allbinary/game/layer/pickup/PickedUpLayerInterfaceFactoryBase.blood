@@ -6,6 +6,7 @@
 //@sel Z_jm__getAnimationInterface_0
 //@sel Z_jm__getPickedUpLayerType_0
 const X_JcPickedUpLayerInterfaceFactoryBase_f_NULL__PICKED__UP__LAYER__FACTORY__BASE: u64 = 0
+const XK_JcPickedUpLayerInterfaceFactoryBase_f_NULL__PICKED__UP__LAYER__FACTORY__BASE: bool = false
 fn jsd_JcPickedUpLayerInterfaceFactoryBase(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcPickedUpLayerInterfaceFactoryBase(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPickedUpLayerInterfaceFactoryBase_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPickedUpLayerInterfaceFactoryBase(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPickedUpLayerInterfaceFactoryBase_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPickedUpLayerInterfaceFactoryBase][X_JcPickedUpLayerInterfaceFactoryBase_f_NULL__PICKED__UP__LAYER__FACTORY__BASE] = jt1
+    JNULL
+}
+fn s_JcPickedUpLayerInterfaceFactoryBase_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPickedUpLayerInterfaceFactoryBase] {
+        let d: u64 = jdesc_JcPickedUpLayerInterfaceFactoryBase(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPickedUpLayerInterfaceFactoryBase] {
         rt.ci[K_JcPickedUpLayerInterfaceFactoryBase] = true
-        jt1 = s_JcPickedUpLayerInterfaceFactoryBase_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcPickedUpLayerInterfaceFactoryBase(mut rt)
         if rt.xp {
+            rt.cf[K_JcPickedUpLayerInterfaceFactoryBase] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcPickedUpLayerInterfaceFactoryBase][X_JcPickedUpLayerInterfaceFactoryBase_f_NULL__PICKED__UP__LAYER__FACTORY__BASE] = jt1
     }
     JNULL
 }

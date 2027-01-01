@@ -39,12 +39,26 @@ fn jdisp_JcInputAutomationGenericModuleBundleActivator(mut rt: Rt, s: i64, jthis
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputAutomationGenericModuleBundleActivator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputAutomationGenericModuleBundleActivator(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcInputAutomationModuleBundleActivator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcInputAutomationGenericModuleBundleActivator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputAutomationGenericModuleBundleActivator] {
+        let d: u64 = jdesc_JcInputAutomationGenericModuleBundleActivator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputAutomationGenericModuleBundleActivator] {
         rt.ci[K_JcInputAutomationGenericModuleBundleActivator] = true
-        jt1 = s_JcInputAutomationModuleBundleActivator_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcInputAutomationGenericModuleBundleActivator(mut rt)
         if rt.xp {
+            rt.cf[K_JcInputAutomationGenericModuleBundleActivator] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

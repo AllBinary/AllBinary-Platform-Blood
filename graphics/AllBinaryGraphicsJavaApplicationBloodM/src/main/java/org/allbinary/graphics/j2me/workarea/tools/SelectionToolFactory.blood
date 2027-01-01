@@ -40,10 +40,24 @@ fn jdisp_JcSelectionToolFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSelectionToolFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSelectionToolFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcSelectionToolFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSelectionToolFactory] {
+        let d: u64 = jdesc_JcSelectionToolFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSelectionToolFactory] {
         rt.ci[K_JcSelectionToolFactory] = true
+        let jdz: JV = jcb_JcSelectionToolFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcSelectionToolFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

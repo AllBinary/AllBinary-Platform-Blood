@@ -59,10 +59,24 @@ fn jdisp_JcSimpleStateTaxModule(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSimpleStateTaxModule_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSimpleStateTaxModule(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcSimpleStateTaxModule_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSimpleStateTaxModule] {
+        let d: u64 = jdesc_JcSimpleStateTaxModule(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSimpleStateTaxModule] {
         rt.ci[K_JcSimpleStateTaxModule] = true
+        let jdz: JV = jcb_JcSimpleStateTaxModule(mut rt)
+        if rt.xp {
+            rt.cf[K_JcSimpleStateTaxModule] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -244,9 +258,11 @@ fn i_JcSimpleStateTaxModule_m_jm__getTaxRate_2(mut rt: Rt, jthis: JV, a1: JV, a2
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -320,9 +336,11 @@ fn i_JcSimpleStateTaxModule_m_jm__getTaxRate_2(mut rt: Rt, jthis: JV, a1: JV, a2
     if rt.xp {
         return JNULL
     }
-    jss_JcTaxData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTaxData_f_NAME {
+        jss_JcTaxData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcTaxData][X_JcTaxData_f_NAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getElementsByTagName_1, [jt2])
@@ -354,9 +372,11 @@ fn i_JcSimpleStateTaxModule_m_jm__getTaxRate_2(mut rt: Rt, jthis: JV, a1: JV, a2
             return JNULL
         }
         v_l__taxNodeChildren = jt1
-        jss_JcStreetAddressData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcStreetAddressData_f_NAME {
+            jss_JcStreetAddressData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME]
         jt2 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, v_l__taxNodeChildren)
@@ -424,9 +444,11 @@ fn i_JcSimpleStateTaxModule_m_jm__getTaxRate_2(mut rt: Rt, jthis: JV, a1: JV, a2
                 jb2 = jr_jeq(mut rt, jt3, jI(0))
             }
             if jb2 {
-                jss_JcTaxData(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcTaxData_f_RATE {
+                    jss_JcTaxData(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcTaxData][X_JcTaxData_f_RATE]
                 jt2 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, v_l__taxNodeChildren)
@@ -578,9 +600,11 @@ fn i_JcSimpleStateTaxModule_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -668,9 +692,11 @@ fn i_JcSimpleStateTaxModule_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
         if rt.xp {
             break
         }
-        jss_JcTaxData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcTaxData_f_NAME {
+            jss_JcTaxData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcTaxData][X_JcTaxData_f_NAME]
         jt3 = jr_send(mut rt, jt1, Z_jm__getElementsByTagName_1, [jt2])
@@ -702,9 +728,11 @@ fn i_JcSimpleStateTaxModule_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
                 break
             }
             v_l__taxNodeChildren = jt1
-            jss_JcStreetAddressData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcStreetAddressData_f_NAME {
+                jss_JcStreetAddressData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME]
             jt2 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, v_l__taxNodeChildren)
@@ -712,9 +740,11 @@ fn i_JcSimpleStateTaxModule_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
                 break
             }
             v_l__streetAddressNode = jt2
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -906,9 +936,11 @@ fn i_JcSimpleStateTaxModule_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

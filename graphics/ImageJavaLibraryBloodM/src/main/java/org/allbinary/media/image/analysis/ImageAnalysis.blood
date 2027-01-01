@@ -5,6 +5,7 @@
 //@sel Z_jm__process_2
 //@fld Q_f__logUtil
 const X_JcImageAnalysis_f_instance: u64 = 0
+const XK_JcImageAnalysis_f_instance: bool = false
 fn jsd_JcImageAnalysis(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,15 +44,29 @@ fn jdisp_JcImageAnalysis(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageAnalysis_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageAnalysis(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageAnalysis_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageAnalysis][X_JcImageAnalysis_f_instance] = jt1
+    JNULL
+}
+fn s_JcImageAnalysis_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageAnalysis] {
+        let d: u64 = jdesc_JcImageAnalysis(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageAnalysis] {
         rt.ci[K_JcImageAnalysis] = true
-        jt1 = s_JcImageAnalysis_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcImageAnalysis(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageAnalysis] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcImageAnalysis][X_JcImageAnalysis_f_instance] = jt1
     }
     JNULL
 }

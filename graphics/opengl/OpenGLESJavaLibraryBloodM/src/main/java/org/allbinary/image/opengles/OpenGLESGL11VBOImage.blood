@@ -57,12 +57,26 @@ fn jdisp_JcOpenGLESGL11VBOImage(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLESGL11VBOImage_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLESGL11VBOImage(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcOpenGLESImage_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcOpenGLESGL11VBOImage_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLESGL11VBOImage] {
+        let d: u64 = jdesc_JcOpenGLESGL11VBOImage(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLESGL11VBOImage] {
         rt.ci[K_JcOpenGLESGL11VBOImage] = true
-        jt1 = s_JcOpenGLESImage_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcOpenGLESGL11VBOImage(mut rt)
         if rt.xp {
+            rt.cf[K_JcOpenGLESGL11VBOImage] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -330,18 +344,22 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__set_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcGL10(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
         jt3 = jr_send(mut rt, jt1, Z_jm__load_6, [v_l__gl10, jt2, jI(0), jthis, jI(0), jB(true)])
         if rt.xp {
             return JNULL
         }
-        jss_JcGL10(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGL10_f_GL__TEXTURE__2D {
+            jss_JcGL10(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
         jt2 = jr_send(mut rt, v_l__gl10, Z_jm__glDisable_1, [jt1])
@@ -658,9 +676,11 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__drawRegion_9(mut rt: Rt, jthis: JV, a1: JV, a2
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__FLOAT {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__FLOAT]
     jt2 = jr_getf(mut rt, jthis, Q_f__regionRectangleVertexFloatBuffer)
@@ -671,27 +691,33 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__drawRegion_9(mut rt: Rt, jthis: JV, a1: JV, a2
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__VERTEX__ARRAY {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__VERTEX__ARRAY]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glEnableClientState_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glEnable_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
     jt2 = jr_getf(mut rt, jthis, Q_f__openGLESImageProperties)
@@ -706,9 +732,11 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__drawRegion_9(mut rt: Rt, jthis: JV, a1: JV, a2
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__COORD__ARRAY {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__COORD__ARRAY]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glEnableClientState_1, [jt1])
@@ -727,9 +755,11 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__drawRegion_9(mut rt: Rt, jthis: JV, a1: JV, a2
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__FLOAT {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__FLOAT]
     jt2 = jr_getf(mut rt, jthis, Q_f__regionTextureVertexFloatBuffer)
@@ -740,36 +770,44 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__drawRegion_9(mut rt: Rt, jthis: JV, a1: JV, a2
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TRIANGLE__STRIP {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TRIANGLE__STRIP]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glDrawArrays_3, [jt1, jI(0), jI(4)])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__VERTEX__ARRAY {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__VERTEX__ARRAY]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glDisableClientState_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__COORD__ARRAY {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__COORD__ARRAY]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glDisableClientState_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glDisable_1, [jt1])
@@ -940,9 +978,11 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__draw_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, 
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__FLOAT {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__FLOAT]
     jt2 = jr_getf(mut rt, jthis, Q_f__regionRectangleVertexFloatBuffer)
@@ -953,27 +993,33 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__draw_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, 
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__VERTEX__ARRAY {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__VERTEX__ARRAY]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glEnableClientState_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glEnable_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
     jt2 = jr_getf(mut rt, jthis, Q_f__openGLESImageProperties)
@@ -988,9 +1034,11 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__draw_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, 
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__COORD__ARRAY {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__COORD__ARRAY]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glEnableClientState_1, [jt1])
@@ -1009,9 +1057,11 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__draw_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, 
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__FLOAT {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__FLOAT]
     jt2 = jr_getf(mut rt, jthis, Q_f__textureVertexFloatBuffer)
@@ -1022,36 +1072,44 @@ fn i_JcOpenGLESGL11VBOImage_m_jm__draw_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, 
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TRIANGLE__STRIP {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TRIANGLE__STRIP]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glDrawArrays_3, [jt1, jI(0), jI(4)])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__VERTEX__ARRAY {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__VERTEX__ARRAY]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glDisableClientState_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__COORD__ARRAY {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__COORD__ARRAY]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glDisableClientState_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__TEXTURE__2D {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__TEXTURE__2D]
     jt2 = jr_send(mut rt, v_l__gl, Z_jm__glDisable_1, [jt1])

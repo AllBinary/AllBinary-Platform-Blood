@@ -3,52 +3,95 @@
 //@class JcUserData class
 //@sel Z_jinit__JcUserData_0
 const X_JcUserData_f_MAXLEN: u64 = 0
+const XK_JcUserData_f_MAXLEN: bool = false
 const X_JcUserData_f_NAME: u64 = 1
+const XK_JcUserData_f_NAME: bool = true
 const X_JcUserData_f_USERNAME: u64 = 2
+const XK_JcUserData_f_USERNAME: bool = true
 const X_JcUserData_f_PASSWORD: u64 = 3
+const XK_JcUserData_f_PASSWORD: bool = true
 const X_JcUserData_f_PREFIXNAME: u64 = 4
+const XK_JcUserData_f_PREFIXNAME: bool = true
 const X_JcUserData_f_FIRSTNAME: u64 = 5
+const XK_JcUserData_f_FIRSTNAME: bool = true
 const X_JcUserData_f_LASTNAME: u64 = 6
+const XK_JcUserData_f_LASTNAME: bool = true
 const X_JcUserData_f_MIDDLENAME: u64 = 7
+const XK_JcUserData_f_MIDDLENAME: bool = true
 const X_JcUserData_f_SUFFIXNAME: u64 = 8
+const XK_JcUserData_f_SUFFIXNAME: bool = true
 const X_JcUserData_f_COMPANY: u64 = 9
+const XK_JcUserData_f_COMPANY: bool = true
 const X_JcUserData_f_POSITIONATCOMPANY: u64 = 10
+const XK_JcUserData_f_POSITIONATCOMPANY: bool = true
 const X_JcUserData_f_MAINEMAIL: u64 = 11
+const XK_JcUserData_f_MAINEMAIL: bool = true
 const X_JcUserData_f_SECONDARYEMAIL: u64 = 12
+const XK_JcUserData_f_SECONDARYEMAIL: bool = true
 const X_JcUserData_f_HOMEPHONE: u64 = 13
+const XK_JcUserData_f_HOMEPHONE: bool = true
 const X_JcUserData_f_CELLPHONE: u64 = 14
+const XK_JcUserData_f_CELLPHONE: bool = true
 const X_JcUserData_f_WORKPHONE: u64 = 15
+const XK_JcUserData_f_WORKPHONE: bool = true
 const X_JcUserData_f_OTHERCONTACT: u64 = 16
+const XK_JcUserData_f_OTHERCONTACT: bool = true
 const X_JcUserData_f_ELECTRONICDEVICE: u64 = 17
+const XK_JcUserData_f_ELECTRONICDEVICE: bool = true
 const X_JcUserData_f_FAX: u64 = 18
+const XK_JcUserData_f_FAX: bool = true
 const X_JcUserData_f_SECRET: u64 = 19
+const XK_JcUserData_f_SECRET: bool = true
 const X_JcUserData_f_PERMISSIONS: u64 = 20
+const XK_JcUserData_f_PERMISSIONS: bool = true
 const X_JcUserData_f_CONFIGURATION: u64 = 21
+const XK_JcUserData_f_CONFIGURATION: bool = true
 fn jsd_JcUserData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(jI(0))
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "USER_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_USER_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_PASSWORD")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_PREFIX_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_FIRST_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_LAST_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_MIDDLE_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_SUFFIX_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_COMPANY")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_POSITION_AT_COMPANY")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_MAIN_EMAIL")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_SECONDARY_EMAIL")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_HOME_PHONE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_CELL_PHONE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_WORK_PHONE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_OTHER_CONTACT")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_ELECTRONIC_DEVICE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_FAX")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_SECRET")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_PERMISSIONS")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "CUSTOMER_CONFIGURATION")
+    jsv.push(jsd)
     rt.sv[K_JcUserData] = jsv
 }
 fn jdesc_JcUserData(mut rt: Rt) -> u64 {
@@ -80,53 +123,67 @@ fn jdisp_JcUserData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN] = jI(250)
+    jt1 = jr_s(mut rt, "USER_NAME")
+    rt.sv[K_JcUserData][X_JcUserData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_USER_NAME")
+    rt.sv[K_JcUserData][X_JcUserData_f_USERNAME] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_PASSWORD")
+    rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_PREFIX_NAME")
+    rt.sv[K_JcUserData][X_JcUserData_f_PREFIXNAME] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_FIRST_NAME")
+    rt.sv[K_JcUserData][X_JcUserData_f_FIRSTNAME] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_LAST_NAME")
+    rt.sv[K_JcUserData][X_JcUserData_f_LASTNAME] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_MIDDLE_NAME")
+    rt.sv[K_JcUserData][X_JcUserData_f_MIDDLENAME] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_SUFFIX_NAME")
+    rt.sv[K_JcUserData][X_JcUserData_f_SUFFIXNAME] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_COMPANY")
+    rt.sv[K_JcUserData][X_JcUserData_f_COMPANY] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_POSITION_AT_COMPANY")
+    rt.sv[K_JcUserData][X_JcUserData_f_POSITIONATCOMPANY] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_MAIN_EMAIL")
+    rt.sv[K_JcUserData][X_JcUserData_f_MAINEMAIL] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_SECONDARY_EMAIL")
+    rt.sv[K_JcUserData][X_JcUserData_f_SECONDARYEMAIL] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_HOME_PHONE")
+    rt.sv[K_JcUserData][X_JcUserData_f_HOMEPHONE] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_CELL_PHONE")
+    rt.sv[K_JcUserData][X_JcUserData_f_CELLPHONE] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_WORK_PHONE")
+    rt.sv[K_JcUserData][X_JcUserData_f_WORKPHONE] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_OTHER_CONTACT")
+    rt.sv[K_JcUserData][X_JcUserData_f_OTHERCONTACT] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_ELECTRONIC_DEVICE")
+    rt.sv[K_JcUserData][X_JcUserData_f_ELECTRONICDEVICE] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_FAX")
+    rt.sv[K_JcUserData][X_JcUserData_f_FAX] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_SECRET")
+    rt.sv[K_JcUserData][X_JcUserData_f_SECRET] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_PERMISSIONS")
+    rt.sv[K_JcUserData][X_JcUserData_f_PERMISSIONS] = jt1
+    jt1 = jr_s(mut rt, "CUSTOMER_CONFIGURATION")
+    rt.sv[K_JcUserData][X_JcUserData_f_CONFIGURATION] = jt1
+    JNULL
+}
+fn s_JcUserData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserData] {
+        let d: u64 = jdesc_JcUserData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserData] {
         rt.ci[K_JcUserData] = true
-        rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN] = jI(250)
-        jt1 = jr_s(mut rt, "USER_NAME")
-        rt.sv[K_JcUserData][X_JcUserData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_USER_NAME")
-        rt.sv[K_JcUserData][X_JcUserData_f_USERNAME] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_PASSWORD")
-        rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_PREFIX_NAME")
-        rt.sv[K_JcUserData][X_JcUserData_f_PREFIXNAME] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_FIRST_NAME")
-        rt.sv[K_JcUserData][X_JcUserData_f_FIRSTNAME] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_LAST_NAME")
-        rt.sv[K_JcUserData][X_JcUserData_f_LASTNAME] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_MIDDLE_NAME")
-        rt.sv[K_JcUserData][X_JcUserData_f_MIDDLENAME] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_SUFFIX_NAME")
-        rt.sv[K_JcUserData][X_JcUserData_f_SUFFIXNAME] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_COMPANY")
-        rt.sv[K_JcUserData][X_JcUserData_f_COMPANY] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_POSITION_AT_COMPANY")
-        rt.sv[K_JcUserData][X_JcUserData_f_POSITIONATCOMPANY] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_MAIN_EMAIL")
-        rt.sv[K_JcUserData][X_JcUserData_f_MAINEMAIL] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_SECONDARY_EMAIL")
-        rt.sv[K_JcUserData][X_JcUserData_f_SECONDARYEMAIL] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_HOME_PHONE")
-        rt.sv[K_JcUserData][X_JcUserData_f_HOMEPHONE] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_CELL_PHONE")
-        rt.sv[K_JcUserData][X_JcUserData_f_CELLPHONE] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_WORK_PHONE")
-        rt.sv[K_JcUserData][X_JcUserData_f_WORKPHONE] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_OTHER_CONTACT")
-        rt.sv[K_JcUserData][X_JcUserData_f_OTHERCONTACT] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_ELECTRONIC_DEVICE")
-        rt.sv[K_JcUserData][X_JcUserData_f_ELECTRONICDEVICE] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_FAX")
-        rt.sv[K_JcUserData][X_JcUserData_f_FAX] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_SECRET")
-        rt.sv[K_JcUserData][X_JcUserData_f_SECRET] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_PERMISSIONS")
-        rt.sv[K_JcUserData][X_JcUserData_f_PERMISSIONS] = jt1
-        jt1 = jr_s(mut rt, "CUSTOMER_CONFIGURATION")
-        rt.sv[K_JcUserData][X_JcUserData_f_CONFIGURATION] = jt1
+        let jdz: JV = jcb_JcUserData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

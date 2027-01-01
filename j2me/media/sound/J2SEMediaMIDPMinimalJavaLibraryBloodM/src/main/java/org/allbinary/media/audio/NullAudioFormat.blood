@@ -3,6 +3,7 @@
 //@class JcNullAudioFormat class
 //@sel Z_jinit__JcNullAudioFormat_0
 const X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT: u64 = 0
+const XK_JcNullAudioFormat_f_NULL__AUDIO__FORMAT: bool = false
 fn jsd_JcNullAudioFormat(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,24 +39,36 @@ fn jdisp_JcNullAudioFormat(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
+fn jcb_JcNullAudioFormat(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !XK_JcAudioFormat__Encoding_f_PCM__UNSIGNED {
+        jss_JcAudioFormat__Encoding(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcAudioFormat__Encoding][X_JcAudioFormat__Encoding_f_PCM__UNSIGNED]
+    jt2 = s_JcAudioFormat_m_jnew_7(mut rt, jt1, jD(0.0), jI(0), jI(0), jI(0), jD(0.0), jB(false))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullAudioFormat][X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT] = jt2
+    JNULL
+}
 fn s_JcNullAudioFormat_m_jclinit_0(mut rt: Rt) -> JV {
-    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if rt.cf[K_JcNullAudioFormat] {
+        let d: u64 = jdesc_JcNullAudioFormat(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullAudioFormat] {
         rt.ci[K_JcNullAudioFormat] = true
-        jss_JcAudioFormat(mut rt)
+        let jdz: JV = jcb_JcNullAudioFormat(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullAudioFormat] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = rt.sv[K_JcAudioFormat][X_JcAudioFormat_f_Encoding]
-        jt2 = jr_getf(mut rt, jt1, Q_f__PCM__UNSIGNED)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = s_JcAudioFormat_m_jnew_7(mut rt, jt2, jD(0.0), jI(0), jI(0), jI(0), jD(0.0), jB(false))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNullAudioFormat][X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT] = jt3
     }
     JNULL
 }

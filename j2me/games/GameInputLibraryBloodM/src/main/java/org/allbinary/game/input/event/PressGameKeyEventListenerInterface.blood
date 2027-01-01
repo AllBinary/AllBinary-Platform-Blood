@@ -34,10 +34,24 @@ fn jdisp_JcPressGameKeyEventListenerInterface(mut rt: Rt, s: i64, jthis: JV, a: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPressGameKeyEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPressGameKeyEventListenerInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcPressGameKeyEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPressGameKeyEventListenerInterface] {
+        let d: u64 = jdesc_JcPressGameKeyEventListenerInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPressGameKeyEventListenerInterface] {
         rt.ci[K_JcPressGameKeyEventListenerInterface] = true
+        let jdz: JV = jcb_JcPressGameKeyEventListenerInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPressGameKeyEventListenerInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

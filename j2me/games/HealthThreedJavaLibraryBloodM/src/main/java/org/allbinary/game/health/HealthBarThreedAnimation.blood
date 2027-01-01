@@ -51,12 +51,26 @@ fn jdisp_JcHealthBarThreedAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHealthBarThreedAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHealthBarThreedAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHealthBarAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcHealthBarThreedAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHealthBarThreedAnimation] {
+        let d: u64 = jdesc_JcHealthBarThreedAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHealthBarThreedAnimation] {
         rt.ci[K_JcHealthBarThreedAnimation] = true
-        jt1 = s_JcHealthBarAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcHealthBarThreedAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcHealthBarThreedAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -374,7 +388,7 @@ fn i_JcHealthBarThreedAnimation_m_jm__paintThreedXYZ_4(mut rt: Rt, jthis: JV, a1
     let v_l__x: JV = a2
     let v_l__y: JV = a3
     let v_l__z: JV = a4
-    let (v_l__openGLESGraphics, v_l__gl, v_l__viewPosition, v_l__positionNumber3d, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    let (v_l__openGLESGraphics, v_l__gl, v_l__viewPosition, v_l__positionNumber3d, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     v_l__openGLESGraphics = v_l__graphics
     jt1 = jr_send(mut rt, v_l__openGLESGraphics, Z_jm__getGl10_0, [])
     if rt.xp {
@@ -447,11 +461,7 @@ fn i_JcHealthBarThreedAnimation_m_jm__paintThreedXYZ_4(mut rt: Rt, jthis: JV, a1
     if rt.xp {
         return JNULL
     }
-    jt5 = jr_conv(mut rt, jt4, 'd')
-    if rt.xp {
-        return JNULL
-    }
-    jdz = jr_setf(mut rt, v_l__positionNumber3d, Q_f__y, jt5)
+    jdz = jr_setf(mut rt, v_l__positionNumber3d, Q_f__y, jt4)
     if rt.xp {
         return JNULL
     }

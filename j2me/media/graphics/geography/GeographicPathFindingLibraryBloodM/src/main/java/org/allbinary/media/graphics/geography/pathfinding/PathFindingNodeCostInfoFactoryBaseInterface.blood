@@ -36,10 +36,24 @@ fn jdisp_JcPathFindingNodeCostInfoFactoryBaseInterface(mut rt: Rt, s: i64, jthis
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPathFindingNodeCostInfoFactoryBaseInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPathFindingNodeCostInfoFactoryBaseInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcPathFindingNodeCostInfoFactoryBaseInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPathFindingNodeCostInfoFactoryBaseInterface] {
+        let d: u64 = jdesc_JcPathFindingNodeCostInfoFactoryBaseInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPathFindingNodeCostInfoFactoryBaseInterface] {
         rt.ci[K_JcPathFindingNodeCostInfoFactoryBaseInterface] = true
+        let jdz: JV = jcb_JcPathFindingNodeCostInfoFactoryBaseInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPathFindingNodeCostInfoFactoryBaseInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

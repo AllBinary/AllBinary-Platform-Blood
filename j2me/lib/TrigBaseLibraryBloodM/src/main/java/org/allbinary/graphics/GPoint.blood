@@ -13,10 +13,12 @@
 //@fld Q_f__y
 //@fld Q_f__z
 const X_JcGPoint_f_POINT__LABEL: u64 = 0
+const XK_JcGPoint_f_POINT__LABEL: bool = true
 fn jsd_JcGPoint(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Point: ")
+    jsv.push(jsd)
     rt.sv[K_JcGPoint] = jsv
 }
 fn jdesc_JcGPoint(mut rt: Rt) -> u64 {
@@ -62,12 +64,26 @@ fn jdisp_JcGPoint(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGPoint_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGPoint(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "Point: ")
+    rt.sv[K_JcGPoint][X_JcGPoint_f_POINT__LABEL] = jt1
+    JNULL
+}
+fn s_JcGPoint_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGPoint] {
+        let d: u64 = jdesc_JcGPoint(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGPoint] {
         rt.ci[K_JcGPoint] = true
-        jt1 = jr_s(mut rt, "Point: ")
-        rt.sv[K_JcGPoint][X_JcGPoint_f_POINT__LABEL] = jt1
+        let jdz: JV = jcb_JcGPoint(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGPoint] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

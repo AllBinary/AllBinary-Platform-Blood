@@ -36,10 +36,24 @@ fn jdisp_JcPaymentFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPaymentFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPaymentFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcPaymentFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPaymentFactory] {
+        let d: u64 = jdesc_JcPaymentFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPaymentFactory] {
         rt.ci[K_JcPaymentFactory] = true
+        let jdz: JV = jcb_JcPaymentFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPaymentFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -99,9 +113,11 @@ fn s_JcPaymentFactory_m_jm__getInstance_1(mut rt: Rt, a1: JV) -> JV {
                 return JNULL
             }
             v_l__commonStrings = jt1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

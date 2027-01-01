@@ -8,6 +8,7 @@
 //@sel Z_jm__getContext_0
 //@fld Q_f__context
 const X_JcFileStreamFactory_f_SINGLETON: u64 = 0
+const XK_JcFileStreamFactory_f_SINGLETON: bool = false
 fn jsd_JcFileStreamFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -49,19 +50,33 @@ fn jdisp_JcFileStreamFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFileStreamFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFileStreamFactory(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileStreamFactory][X_JcFileStreamFactory_f_SINGLETON] = jt2
+    JNULL
+}
+fn s_JcFileStreamFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFileStreamFactory] {
+        let d: u64 = jdesc_JcFileStreamFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFileStreamFactory] {
         rt.ci[K_JcFileStreamFactory] = true
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcFileStreamFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcFileStreamFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFileStreamFactory][X_JcFileStreamFactory_f_SINGLETON] = jt2
     }
     JNULL
 }

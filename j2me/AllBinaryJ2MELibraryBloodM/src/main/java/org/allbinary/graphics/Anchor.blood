@@ -3,6 +3,7 @@
 //@class JcAnchor class
 //@sel Z_jinit__JcAnchor_0
 const X_JcAnchor_f_TOP__LEFT: u64 = 0
+const XK_JcAnchor_f_TOP__LEFT: bool = false
 fn jsd_JcAnchor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,25 +39,43 @@ fn jdisp_JcAnchor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAnchor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAnchor(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if !XK_JcGraphics_f_TOP {
+        jss_JcGraphics(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_TOP]
+    if !XK_JcGraphics_f_LEFT {
+        jss_JcGraphics(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt2 = rt.sv[K_JcGraphics][X_JcGraphics_f_LEFT]
+    jt3 = jr_op_and_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT] = jt3
+    JNULL
+}
+fn s_JcAnchor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAnchor] {
+        let d: u64 = jdesc_JcAnchor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAnchor] {
         rt.ci[K_JcAnchor] = true
-        jss_JcGraphics(mut rt)
+        let jdz: JV = jcb_JcAnchor(mut rt)
         if rt.xp {
+            rt.cf[K_JcAnchor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_TOP]
-        jss_JcGraphics(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = rt.sv[K_JcGraphics][X_JcGraphics_f_LEFT]
-        jt3 = jr_op_and_i(mut rt, jt1, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT] = jt3
     }
     JNULL
 }

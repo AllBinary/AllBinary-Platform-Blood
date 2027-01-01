@@ -3,6 +3,7 @@
 //@class JcAndroidAPI12KeyFactory class
 //@sel Z_jinit__JcAndroidAPI12KeyFactory_0
 const X_JcAndroidAPI12KeyFactory_f_instance12: u64 = 0
+const XK_JcAndroidAPI12KeyFactory_f_instance12: bool = false
 fn jsd_JcAndroidAPI12KeyFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,23 +39,37 @@ fn jdisp_JcAndroidAPI12KeyFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidAPI12KeyFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidAPI12KeyFactory(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcAndroidAPI9KeyFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAndroidAPI12KeyFactory][X_JcAndroidAPI12KeyFactory_f_instance12] = jt2
+    JNULL
+}
+fn s_JcAndroidAPI12KeyFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidAPI12KeyFactory] {
+        let d: u64 = jdesc_JcAndroidAPI12KeyFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidAPI12KeyFactory] {
         rt.ci[K_JcAndroidAPI12KeyFactory] = true
-        jt1 = s_JcAndroidAPI9KeyFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAndroidAPI12KeyFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcAndroidAPI12KeyFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcAndroidAPI12KeyFactory][X_JcAndroidAPI12KeyFactory_f_instance12] = jt2
     }
     JNULL
 }
@@ -108,9 +123,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__1 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__1]
     jt2 = jr_s(mut rt, "BUTTON 1")
@@ -122,9 +139,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__10 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__10]
     jt2 = jr_s(mut rt, "BUTTON 10")
@@ -136,9 +155,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__11 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__11]
     jt2 = jr_s(mut rt, "BUTTON 11")
@@ -150,9 +171,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__12 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__12]
     jt2 = jr_s(mut rt, "BUTTON 12")
@@ -164,9 +187,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__13 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__13]
     jt2 = jr_s(mut rt, "BUTTON 13")
@@ -178,9 +203,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__14 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__14]
     jt2 = jr_s(mut rt, "BUTTON 14")
@@ -192,9 +219,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__15 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__15]
     jt2 = jr_s(mut rt, "BUTTON 15")
@@ -206,9 +235,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__16 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__16]
     jt2 = jr_s(mut rt, "BUTTON 16")
@@ -220,9 +251,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__2 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__2]
     jt2 = jr_s(mut rt, "BUTTON 2")
@@ -234,9 +267,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__3 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__3]
     jt2 = jr_s(mut rt, "BUTTON 3")
@@ -248,9 +283,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__4 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__4]
     jt2 = jr_s(mut rt, "BUTTON 4")
@@ -262,9 +299,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__5 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__5]
     jt2 = jr_s(mut rt, "BUTTON 5")
@@ -276,9 +315,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__6 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__6]
     jt2 = jr_s(mut rt, "BUTTON 6")
@@ -290,9 +331,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__7 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__7]
     jt2 = jr_s(mut rt, "BUTTON 7")
@@ -304,9 +347,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__8 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__8]
     jt2 = jr_s(mut rt, "BUTTON 8")
@@ -318,9 +363,11 @@ fn i_JcAndroidAPI12KeyFactory_m_jinit__JcAndroidAPI12KeyFactory_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BUTTON__9 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BUTTON__9]
     jt2 = jr_s(mut rt, "BUTTON 9")

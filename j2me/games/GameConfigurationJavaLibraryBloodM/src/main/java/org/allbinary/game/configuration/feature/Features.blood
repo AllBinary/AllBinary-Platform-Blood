@@ -15,6 +15,7 @@
 //@fld Q_f__list
 //@fld Q_f__defaultList
 const X_JcFeatures_f_SINGLETON: u64 = 0
+const XK_JcFeatures_f_SINGLETON: bool = false
 fn jsd_JcFeatures(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -70,19 +71,33 @@ fn jdisp_JcFeatures(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFeatures_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFeatures(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFeatures][X_JcFeatures_f_SINGLETON] = jt2
+    JNULL
+}
+fn s_JcFeatures_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFeatures] {
+        let d: u64 = jdesc_JcFeatures(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFeatures] {
         rt.ci[K_JcFeatures] = true
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcFeatures(mut rt)
         if rt.xp {
+            rt.cf[K_JcFeatures] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFeatures][X_JcFeatures_f_SINGLETON] = jt2
     }
     JNULL
 }

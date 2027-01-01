@@ -77,12 +77,26 @@ fn jdisp_JcUserNameOrderHistoryView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserNameOrderHistoryView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserNameOrderHistoryView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcUserNameOrderHistoryView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserNameOrderHistoryView] {
+        let d: u64 = jdesc_JcUserNameOrderHistoryView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserNameOrderHistoryView] {
         rt.ci[K_JcUserNameOrderHistoryView] = true
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUserNameOrderHistoryView(mut rt)
         if rt.xp {
+            rt.cf[K_JcUserNameOrderHistoryView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -143,9 +157,11 @@ fn i_JcUserNameOrderHistoryView_m_jinit__JcUserNameOrderHistoryView_1(mut rt: Rt
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -160,9 +176,11 @@ fn i_JcUserNameOrderHistoryView_m_jinit__JcUserNameOrderHistoryView_1(mut rt: Rt
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_PREPROCESSINGNAME {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PREPROCESSINGNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -177,9 +195,11 @@ fn i_JcUserNameOrderHistoryView_m_jinit__JcUserNameOrderHistoryView_1(mut rt: Rt
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_SHIPPEDNAME {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPEDNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -194,9 +214,11 @@ fn i_JcUserNameOrderHistoryView_m_jinit__JcUserNameOrderHistoryView_1(mut rt: Rt
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -211,9 +233,11 @@ fn i_JcUserNameOrderHistoryView_m_jinit__JcUserNameOrderHistoryView_1(mut rt: Rt
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_PROCESSINGNAME {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PROCESSINGNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -228,9 +252,11 @@ fn i_JcUserNameOrderHistoryView_m_jinit__JcUserNameOrderHistoryView_1(mut rt: Rt
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_CANCELLEDNAME {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_CANCELLEDNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -270,9 +296,11 @@ fn i_JcUserNameOrderHistoryView_m_jm__view_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -321,9 +349,11 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
     let v_l__document: JV = a1
     let (v_l__node, v_l__orderHistoryEntity, v_l__orderReviewVector, v_l__size, v_l__index, v_l__orderHistory, v_l__orderHistoryNode, v_l__orderNode, v_l__e, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
     while true {
-        jss_JcOrderData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderData_f_ORDERS {
+            jss_JcOrderData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_ORDERS]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -395,9 +425,11 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -424,14 +456,18 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
                 break
             }
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_PREPROCESSINGNAME {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PREPROCESSINGNAME]
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_PREPROCESSING {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PREPROCESSING]
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, jt2)
@@ -442,14 +478,18 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
         if rt.xp {
             break
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_PROCESSINGNAME {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PROCESSINGNAME]
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_PROCESSING {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PROCESSING]
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, jt2)
@@ -460,14 +500,18 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
         if rt.xp {
             break
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_CANCELLEDNAME {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_CANCELLEDNAME]
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_CANCELLED {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_CANCELLED]
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, jt2)
@@ -478,14 +522,18 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
         if rt.xp {
             break
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PARTIALLYSHIPPEDNAME]
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_PARTIALLYSHIPPED {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PARTIALLYSHIPPED]
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, jt2)
@@ -496,14 +544,18 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
         if rt.xp {
             break
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_SHIPPEDNAME {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPEDNAME]
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_SHIPPED {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPED]
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, jt2)
@@ -514,14 +566,18 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
         if rt.xp {
             break
         }
-        jss_JcGLOBALS2(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcGLOBALS2_f_VIEWNAME {
+            jss_JcGLOBALS2(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_VIEWNAME]
-        jss_JcGLOBALS2(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcGLOBALS2_f_VIEW {
+            jss_JcGLOBALS2(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_VIEW]
         jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, jt2)
@@ -540,9 +596,11 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -586,9 +644,11 @@ fn i_JcUserNameOrderHistoryView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV)
 }
 fn i_JcUserNameOrderHistoryView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

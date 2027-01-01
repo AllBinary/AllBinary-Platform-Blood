@@ -40,10 +40,24 @@ fn jdisp_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface(mut rt: Rt,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface] {
+        let d: u64 = jdesc_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface] {
         rt.ci[K_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface] = true
+        let jdz: JV = jcb_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMultiLevelRaceTrackGeographicMapInterfaceFactoryInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

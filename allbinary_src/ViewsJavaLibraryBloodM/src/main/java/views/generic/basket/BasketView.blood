@@ -47,12 +47,26 @@ fn jdisp_JcBasketView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasketView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasketView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasketView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasketView] {
+        let d: u64 = jdesc_JcBasketView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasketView] {
         rt.ci[K_JcBasketView] = true
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasketView(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasketView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -132,9 +146,11 @@ fn i_JcBasketView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             break
         }
         v_l__basketInterface = jt3
-        jss_JcBasketData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcBasketData_f_BASKET {
+            jss_JcBasketData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcBasketData][X_JcBasketData_f_BASKET]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -211,9 +227,11 @@ fn i_JcBasketView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                     break
                 }
                 v_l__numberInBasket = jt2
-                jss_JcBasketData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcBasketData_f_ITEMTOTALINBASKET {
+                    jss_JcBasketData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcBasketData][X_JcBasketData_f_ITEMTOTALINBASKET]
                 jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, v_l__numberInBasket)
@@ -246,9 +264,11 @@ fn i_JcBasketView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcBasketData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcBasketData_f_ITEMTOTAL {
+                    jss_JcBasketData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcBasketData][X_JcBasketData_f_ITEMTOTAL]
                 jt2 = jr_send(mut rt, v_l__itemTotal, Z_jm__toString_0, [])
@@ -303,9 +323,11 @@ fn i_JcBasketView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcSearchData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcSearchData_f_TOTAL__NUMBER__ITEMS {
+            jss_JcSearchData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_TOTAL__NUMBER__ITEMS]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -330,9 +352,11 @@ fn i_JcBasketView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcBasketData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcBasketData_f_TOTALWEIGHT {
+            jss_JcBasketData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcBasketData][X_JcBasketData_f_TOTALWEIGHT]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -357,9 +381,11 @@ fn i_JcBasketView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcBasketData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcBasketData_f_SUBTOTAL {
+            jss_JcBasketData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcBasketData][X_JcBasketData_f_SUBTOTAL]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -404,9 +430,11 @@ fn i_JcBasketView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -478,9 +506,11 @@ fn i_JcBasketView_m_jm__view_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

@@ -36,10 +36,24 @@ fn jdisp_JcKeyNameDefaultComboBoxModelFactory(mut rt: Rt, s: i64, jthis: JV, a: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcKeyNameDefaultComboBoxModelFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcKeyNameDefaultComboBoxModelFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcKeyNameDefaultComboBoxModelFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcKeyNameDefaultComboBoxModelFactory] {
+        let d: u64 = jdesc_JcKeyNameDefaultComboBoxModelFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcKeyNameDefaultComboBoxModelFactory] {
         rt.ci[K_JcKeyNameDefaultComboBoxModelFactory] = true
+        let jdz: JV = jcb_JcKeyNameDefaultComboBoxModelFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcKeyNameDefaultComboBoxModelFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

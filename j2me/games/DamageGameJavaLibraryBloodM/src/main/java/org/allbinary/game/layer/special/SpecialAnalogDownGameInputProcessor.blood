@@ -36,12 +36,26 @@ fn jdisp_JcSpecialAnalogDownGameInputProcessor(mut rt: Rt, s: i64, jthis: JV, a:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSpecialAnalogDownGameInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSpecialAnalogDownGameInputProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSpecialAnalogDownGameInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSpecialAnalogDownGameInputProcessor] {
+        let d: u64 = jdesc_JcSpecialAnalogDownGameInputProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSpecialAnalogDownGameInputProcessor] {
         rt.ci[K_JcSpecialAnalogDownGameInputProcessor] = true
-        jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSpecialAnalogDownGameInputProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcSpecialAnalogDownGameInputProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

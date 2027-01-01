@@ -5,6 +5,7 @@
 //@sel Z_jm__getOperatingSystemInstance_0
 //@fld Q_f__logUtil
 const X_JcSolarisOperatingSystemFactory_f_instance: u64 = 0
+const XK_JcSolarisOperatingSystemFactory_f_instance: bool = false
 fn jsd_JcSolarisOperatingSystemFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,15 +44,29 @@ fn jdisp_JcSolarisOperatingSystemFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSolarisOperatingSystemFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSolarisOperatingSystemFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSolarisOperatingSystemFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSolarisOperatingSystemFactory][X_JcSolarisOperatingSystemFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcSolarisOperatingSystemFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSolarisOperatingSystemFactory] {
+        let d: u64 = jdesc_JcSolarisOperatingSystemFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSolarisOperatingSystemFactory] {
         rt.ci[K_JcSolarisOperatingSystemFactory] = true
-        jt1 = s_JcSolarisOperatingSystemFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcSolarisOperatingSystemFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcSolarisOperatingSystemFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcSolarisOperatingSystemFactory][X_JcSolarisOperatingSystemFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -174,9 +189,11 @@ fn i_JcSolarisOperatingSystemFactory_m_jm__getOperatingSystemInstance_0(mut rt: 
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -214,9 +231,11 @@ fn i_JcSolarisOperatingSystemFactory_m_jm__getOperatingSystemInstance_0(mut rt: 
                     return JNULL
                 }
             }
-            jss_JcNoOperatingSystem(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM {
+                jss_JcNoOperatingSystem(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcNoOperatingSystem][X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM]
             return jt1

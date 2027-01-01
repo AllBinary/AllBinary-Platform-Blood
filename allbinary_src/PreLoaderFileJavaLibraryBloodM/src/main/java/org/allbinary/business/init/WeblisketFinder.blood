@@ -8,12 +8,15 @@
 //@fld Q_f__commonStrings
 //@fld Q_f__subDirectory
 const X_JcWeblisketFinder_f_instance: u64 = 0
+const XK_JcWeblisketFinder_f_instance: bool = false
 const X_JcWeblisketFinder_f_KEY: u64 = 1
+const XK_JcWeblisketFinder_f_KEY: bool = true
 fn jsd_JcWeblisketFinder(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "installerdata.dat")
+    jsv.push(jsd)
     rt.sv[K_JcWeblisketFinder] = jsv
 }
 fn jdesc_JcWeblisketFinder(mut rt: Rt) -> u64 {
@@ -52,17 +55,31 @@ fn jdisp_JcWeblisketFinder(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWeblisketFinder_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWeblisketFinder(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcWeblisketFinder_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcWeblisketFinder][X_JcWeblisketFinder_f_instance] = jt1
+    jt1 = jr_s(mut rt, "installerdata.dat")
+    rt.sv[K_JcWeblisketFinder][X_JcWeblisketFinder_f_KEY] = jt1
+    JNULL
+}
+fn s_JcWeblisketFinder_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWeblisketFinder] {
+        let d: u64 = jdesc_JcWeblisketFinder(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWeblisketFinder] {
         rt.ci[K_JcWeblisketFinder] = true
-        jt1 = s_JcWeblisketFinder_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcWeblisketFinder(mut rt)
         if rt.xp {
+            rt.cf[K_JcWeblisketFinder] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcWeblisketFinder][X_JcWeblisketFinder_f_instance] = jt1
-        jt1 = jr_s(mut rt, "installerdata.dat")
-        rt.sv[K_JcWeblisketFinder][X_JcWeblisketFinder_f_KEY] = jt1
     }
     JNULL
 }
@@ -185,9 +202,11 @@ fn i_JcWeblisketFinder_m_jm__findAll_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             if rt.xp {
                 return JNULL
             }
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -263,9 +282,11 @@ fn i_JcWeblisketFinder_m_jm__getInstallationPath_1(mut rt: Rt, jthis: JV, a1: JV
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcDestroyedLayerProcessor_0
 //@sel Z_jm__process_1
 const X_JcDestroyedLayerProcessor_f_DESTROYED__LAYER__PROCESSOR: u64 = 0
+const XK_JcDestroyedLayerProcessor_f_DESTROYED__LAYER__PROCESSOR: bool = false
 fn jsd_JcDestroyedLayerProcessor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,20 +42,36 @@ fn jdisp_JcDestroyedLayerProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDestroyedLayerProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDestroyedLayerProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    if !rt.ci[K_JcDestroyedLayerProcessor] {
-        rt.ci[K_JcDestroyedLayerProcessor] = true
-        jt1 = s_JcBasicLayerProcessor_m_jclinit_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
+    jt1 = s_JcBasicLayerProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR {
         jss_JcBasicLayerProcessor(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcBasicLayerProcessor][X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR]
-        rt.sv[K_JcDestroyedLayerProcessor][X_JcDestroyedLayerProcessor_f_DESTROYED__LAYER__PROCESSOR] = jt1
+    }
+    jt1 = rt.sv[K_JcBasicLayerProcessor][X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR]
+    rt.sv[K_JcDestroyedLayerProcessor][X_JcDestroyedLayerProcessor_f_DESTROYED__LAYER__PROCESSOR] = jt1
+    JNULL
+}
+fn s_JcDestroyedLayerProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDestroyedLayerProcessor] {
+        let d: u64 = jdesc_JcDestroyedLayerProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcDestroyedLayerProcessor] {
+        rt.ci[K_JcDestroyedLayerProcessor] = true
+        let jdz: JV = jcb_JcDestroyedLayerProcessor(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDestroyedLayerProcessor] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

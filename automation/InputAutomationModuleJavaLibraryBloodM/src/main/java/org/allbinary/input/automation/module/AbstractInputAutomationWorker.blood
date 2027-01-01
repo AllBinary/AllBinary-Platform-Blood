@@ -105,10 +105,24 @@ fn jdisp_JcAbstractInputAutomationWorker(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAbstractInputAutomationWorker_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAbstractInputAutomationWorker(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAbstractInputAutomationWorker_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAbstractInputAutomationWorker] {
+        let d: u64 = jdesc_JcAbstractInputAutomationWorker(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAbstractInputAutomationWorker] {
         rt.ci[K_JcAbstractInputAutomationWorker] = true
+        let jdz: JV = jcb_JcAbstractInputAutomationWorker(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAbstractInputAutomationWorker] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -33,10 +33,24 @@ fn jdisp_JcLongArrayIdentifierInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLongArrayIdentifierInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLongArrayIdentifierInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcLongArrayIdentifierInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLongArrayIdentifierInterface] {
+        let d: u64 = jdesc_JcLongArrayIdentifierInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLongArrayIdentifierInterface] {
         rt.ci[K_JcLongArrayIdentifierInterface] = true
+        let jdz: JV = jcb_JcLongArrayIdentifierInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcLongArrayIdentifierInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

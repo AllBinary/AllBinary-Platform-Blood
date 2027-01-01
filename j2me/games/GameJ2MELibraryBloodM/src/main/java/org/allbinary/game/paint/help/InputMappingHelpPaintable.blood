@@ -20,14 +20,20 @@
 //@fld Q_f__selectedBasicColor
 //@fld Q_f__updateMyFontProperties
 const X_JcInputMappingHelpPaintable_f_AND: u64 = 0
+const XK_JcInputMappingHelpPaintable_f_AND: bool = true
 const X_JcInputMappingHelpPaintable_f_SEP: u64 = 1
+const XK_JcInputMappingHelpPaintable_f_SEP: bool = true
 const X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND: u64 = 2
+const XK_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND: bool = true
 fn jsd_JcInputMappingHelpPaintable(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, " and ")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, ", ")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, ", and ")
+    jsv.push(jsd)
     rt.sv[K_JcInputMappingHelpPaintable] = jsv
 }
 fn jdesc_JcInputMappingHelpPaintable(mut rt: Rt) -> u64 {
@@ -77,20 +83,34 @@ fn jdisp_JcInputMappingHelpPaintable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputMappingHelpPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputMappingHelpPaintable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHelpPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " and ")
+    rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_AND] = jt1
+    jt1 = jr_s(mut rt, ", ")
+    rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_SEP] = jt1
+    jt1 = jr_s(mut rt, ", and ")
+    rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND] = jt1
+    JNULL
+}
+fn s_JcInputMappingHelpPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputMappingHelpPaintable] {
+        let d: u64 = jdesc_JcInputMappingHelpPaintable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputMappingHelpPaintable] {
         rt.ci[K_JcInputMappingHelpPaintable] = true
-        jt1 = s_JcHelpPaintable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcInputMappingHelpPaintable(mut rt)
         if rt.xp {
+            rt.cf[K_JcInputMappingHelpPaintable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, " and ")
-        rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_AND] = jt1
-        jt1 = jr_s(mut rt, ", ")
-        rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_SEP] = jt1
-        jt1 = jr_s(mut rt, ", and ")
-        rt.sv[K_JcInputMappingHelpPaintable][X_JcInputMappingHelpPaintable_f_MORE__THAN__TWO__IN__LIST__AND] = jt1
     }
     JNULL
 }

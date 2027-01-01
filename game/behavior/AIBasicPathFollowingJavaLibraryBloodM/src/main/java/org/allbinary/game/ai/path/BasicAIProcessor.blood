@@ -78,10 +78,24 @@ fn jdisp_JcBasicAIProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicAIProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicAIProcessor(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicAIProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicAIProcessor] {
+        let d: u64 = jdesc_JcBasicAIProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicAIProcessor] {
         rt.ci[K_JcBasicAIProcessor] = true
+        let jdz: JV = jcb_JcBasicAIProcessor(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicAIProcessor] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

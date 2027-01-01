@@ -46,10 +46,24 @@ fn jdisp_JcCustomTextBoxIndexedAnimationFactory(mut rt: Rt, s: i64, jthis: JV, a
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCustomTextBoxIndexedAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCustomTextBoxIndexedAnimationFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCustomTextBoxIndexedAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCustomTextBoxIndexedAnimationFactory] {
+        let d: u64 = jdesc_JcCustomTextBoxIndexedAnimationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCustomTextBoxIndexedAnimationFactory] {
         rt.ci[K_JcCustomTextBoxIndexedAnimationFactory] = true
+        let jdz: JV = jcb_JcCustomTextBoxIndexedAnimationFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCustomTextBoxIndexedAnimationFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -124,14 +138,18 @@ fn i_JcCustomTextBoxIndexedAnimationFactory_m_jm__getInstance_1(mut rt: Rt, jthi
         return JNULL
     }
     v_l__abCanvas = jt1
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_FACE__SYSTEM {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFont][X_JcFont_f_FACE__SYSTEM]
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_STYLE__PLAIN {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcFont][X_JcFont_f_STYLE__PLAIN]
     jt3 = jr_getf(mut rt, jthis, Q_f__scaleProperties)
@@ -171,9 +189,11 @@ fn i_JcCustomTextBoxIndexedAnimationFactory_m_jm__getInstance_1(mut rt: Rt, jthi
     if rt.xp {
         return JNULL
     }
-    jss_JcTextField(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTextField_f_ANY {
+        jss_JcTextField(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt7 = rt.sv[K_JcTextField][X_JcTextField_f_ANY]
     jt8 = jr_send(mut rt, v_l__abCanvas, Z_jm__getLayerManager_0, [])

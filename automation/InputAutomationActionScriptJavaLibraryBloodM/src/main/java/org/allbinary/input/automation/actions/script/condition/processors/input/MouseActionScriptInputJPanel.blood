@@ -100,12 +100,26 @@ fn jdisp_JcMouseActionScriptInputJPanel(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMouseActionScriptInputJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMouseActionScriptInputJPanel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcMouseActionScriptInputJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMouseActionScriptInputJPanel] {
+        let d: u64 = jdesc_JcMouseActionScriptInputJPanel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMouseActionScriptInputJPanel] {
         rt.ci[K_JcMouseActionScriptInputJPanel] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcMouseActionScriptInputJPanel(mut rt)
         if rt.xp {
+            rt.cf[K_JcMouseActionScriptInputJPanel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -202,27 +216,33 @@ fn i_JcMouseActionScriptInputJPanel_m_jinit__JcMouseActionScriptInputJPanel_1(mu
         return JNULL
     }
     v_l__defaultComboBoxModel = jt1
-    jss_JcTempInputRobotNames(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTempInputRobotNames_f_LOW__NAME {
+        jss_JcTempInputRobotNames(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_LOW__NAME]
     jt2 = jr_send(mut rt, v_l__defaultComboBoxModel, Z_jm__addElement_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcTempInputRobotNames(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTempInputRobotNames_f_SYS__NAME {
+        jss_JcTempInputRobotNames(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_SYS__NAME]
     jt2 = jr_send(mut rt, v_l__defaultComboBoxModel, Z_jm__addElement_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcInputRobot(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputRobot_f_NAME {
+        jss_JcInputRobot(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInputRobot][X_JcInputRobot_f_NAME]
     jt2 = jr_send(mut rt, v_l__defaultComboBoxModel, Z_jm__addElement_1, [jt1])
@@ -278,9 +298,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__set_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcInputEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputEvent_f_BUTTON1__MASK {
+        jss_JcInputEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON1__MASK]
     jt4 = jr_op_and_i(mut rt, jt2, jt3)
@@ -314,9 +336,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__set_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcInputEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputEvent_f_BUTTON2__MASK {
+        jss_JcInputEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON2__MASK]
     jt4 = jr_op_and_i(mut rt, jt2, jt3)
@@ -537,9 +561,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
         if rt.xp {
             return JNULL
         }
-        jss_JcInputEvent(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInputEvent_f_BUTTON1__MASK {
+            jss_JcInputEvent(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON1__MASK]
         jt4 = jr_op_and_i(mut rt, jt2, jt3)
@@ -559,9 +585,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
             if rt.xp {
                 return JNULL
             }
-            jss_JcInputEvent(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcInputEvent_f_BUTTON1__MASK {
+                jss_JcInputEvent(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt4 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON1__MASK]
             jt5 = jr_op_or_i(mut rt, jt3, jt4)
@@ -612,9 +640,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
         if rt.xp {
             return JNULL
         }
-        jss_JcInputEvent(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInputEvent_f_BUTTON1__MASK {
+            jss_JcInputEvent(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON1__MASK]
         jt4 = jr_op_and_i(mut rt, jt2, jt3)
@@ -634,9 +664,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
             if rt.xp {
                 return JNULL
             }
-            jss_JcInputEvent(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcInputEvent_f_BUTTON1__MASK {
+                jss_JcInputEvent(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt4 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON1__MASK]
             jt5 = jr_op_xor_i(mut rt, jt3, jt4)
@@ -696,9 +728,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
         if rt.xp {
             return JNULL
         }
-        jss_JcInputEvent(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInputEvent_f_BUTTON2__MASK {
+            jss_JcInputEvent(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON2__MASK]
         jt4 = jr_op_and_i(mut rt, jt2, jt3)
@@ -718,9 +752,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
             if rt.xp {
                 return JNULL
             }
-            jss_JcInputEvent(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcInputEvent_f_BUTTON2__MASK {
+                jss_JcInputEvent(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt4 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON2__MASK]
             jt5 = jr_op_or_i(mut rt, jt3, jt4)
@@ -771,9 +807,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
         if rt.xp {
             return JNULL
         }
-        jss_JcInputEvent(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInputEvent_f_BUTTON2__MASK {
+            jss_JcInputEvent(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON2__MASK]
         jt4 = jr_op_and_i(mut rt, jt2, jt3)
@@ -793,9 +831,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
             if rt.xp {
                 return JNULL
             }
-            jss_JcInputEvent(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcInputEvent_f_BUTTON2__MASK {
+                jss_JcInputEvent(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt4 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON2__MASK]
             jt5 = jr_op_xor_i(mut rt, jt3, jt4)
@@ -960,9 +1000,9 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__setMouseActionJDialog_1(mut rt: Rt, jt
     }
     JNULL
 }
-fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
-    let (v_l__mouseActionJDialogLayout, v_l__layout, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jt34, jt35, jt36, jt37, jt38, jt39, jt40, jt41, jt42, jt43, jt44, jt45, jt46, jt47, jt48, jt49, jt50, jt51, jt52, jt53, jt54, jt55, jt56, jt57, jt58, jt59, jt60, jt61, jt62, jt63, jt64, jt65, jt66, jt67, jt68, jt69, jt70, jt71, jt72, jt73, jt74, jt75, jt76, jt77, jt78, jt79, jt80, jt81, jt82, jt83, jt84, jt85, jt86, jt87, jt88, jt89, jt90, jt91, jt92, jt93, jt94, jt95, jt96, jt97, jt98): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL)
-    let (jt99, jt100, jt101, jt102, jt103, jt104, jt105, jt106, jt107, jt108, jt109, jt110, jt111, jt112, jt113, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l__mouseActionJDialogLayout: JV, mut v_l__layout: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jt34, jt35, jt36, jt37, jt38, jt39, jt40, jt41, jt42, jt43, jt44, jt45, jt46, jt47, jt48, jt49, jt50, jt51, jt52, jt53, jt54, jt55, jt56, jt57, jt58, jt59, jt60, jt61, jt62, jt63, jt64, jt65, jt66, jt67, jt68, jt69, jt70, jt71, jt72, jt73, jt74, jt75, jt76, jt77, jt78, jt79, jt80, jt81, jt82, jt83, jt84, jt85, jt86, jt87, jt88, jt89, jt90, jt91, jt92, jt93, jt94, jt95, jt96, jt97, jt98, jt99, jt100): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL)
+    let (jt101, jt102, jt103, jt104, jt105, jt106, jt107, jt108, jt109, jt110, jt111, jt112, jt113, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = s_JcJDialog_m_jnew_0(mut rt)
     if rt.xp {
         return JNULL
@@ -1367,9 +1407,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1388,9 +1430,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt7 = jr_getf(mut rt, jt6, Q_f__LEADING)
@@ -1409,9 +1453,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt11 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt12 = jr_getf(mut rt, jt11, Q_f__TRAILING)
@@ -1422,9 +1468,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt14 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt15 = jr_getf(mut rt, jt14, Q_f__LEADING)
@@ -1435,9 +1483,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt17 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt18 = jr_getf(mut rt, jt17, Q_f__TRAILING)
@@ -1468,9 +1518,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt25 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt26 = jr_getf(mut rt, jt25, Q_f__LEADING)
@@ -1501,9 +1553,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt33 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt34 = jr_getf(mut rt, jt33, Q_f__RELATED)
@@ -1522,9 +1576,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt38 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt39 = jr_getf(mut rt, jt38, Q_f__LEADING)
@@ -1539,23 +1595,29 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt42 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt43 = jr_getf(mut rt, jt42, Q_f__TRAILING)
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt44 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt45 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt46 = jr_send(mut rt, jt40, Z_jm__addComponent_5, [jt41, jt43, jt44, jI(154), jt45])
@@ -1582,9 +1644,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt52 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt53 = jr_getf(mut rt, jt52, Q_f__TRAILING)
@@ -1595,9 +1659,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt55 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt56 = jr_getf(mut rt, jt55, Q_f__RELATED)
@@ -1612,9 +1678,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt59 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt60 = jr_send(mut rt, jt57, Z_jm__addComponent_4, [jt58, jI(0), jI(154), jt59])
@@ -1637,9 +1705,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt65 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt66 = jr_getf(mut rt, jt65, Q_f__RELATED)
@@ -1666,9 +1736,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt72 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt73 = jr_getf(mut rt, jt72, Q_f__TRAILING)
@@ -1683,9 +1755,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt76 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt77 = jr_getf(mut rt, jt76, Q_f__RELATED)
@@ -1720,18 +1794,22 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt85 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt86 = jr_getf(mut rt, jt85, Q_f__RELATED)
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt87 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt88 = jr_send(mut rt, jt84, Z_jm__addPreferredGap_3, [jt86, jI(5), jt87])
@@ -1742,14 +1820,18 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt90 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt91 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt92 = jr_send(mut rt, jt88, Z_jm__addComponent_4, [jt89, jt90, jI(59), jt91])
@@ -1764,9 +1846,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt95 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt96 = jr_getf(mut rt, jt95, Q_f__RELATED)
@@ -1785,9 +1869,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt100 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt101 = jr_getf(mut rt, jt100, Q_f__RELATED)
@@ -1802,14 +1888,18 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt104 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt105 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt106 = jr_send(mut rt, jt102, Z_jm__addComponent_4, [jt103, jt104, jI(62), jt105])
@@ -1844,9 +1934,15 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    JNULL
+}
+fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV, mut v_l__mouseActionJDialogLayout: JV, mut v_l__layout: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jt34, jt35, jt36, jt37, jt38, jt39, jt40, jt41, jt42, jt43, jt44, jt45, jt46, jt47, jt48, jt49, jt50, jt51, jt52, jt53, jt54, jt55, jt56, jt57, jt58, jt59, jt60, jt61, jt62, jt63, jt64, jt65, jt66, jt67, jt68, jt69, jt70, jt71, jt72, jt73, jt74, jt75, jt76, jt77, jt78, jt79, jt80, jt81, jt82, jt83, jt84, jt85, jt86, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1869,9 +1965,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt7 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt8 = jr_getf(mut rt, jt7, Q_f__RELATED)
@@ -1882,9 +1980,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt10 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt11 = jr_getf(mut rt, jt10, Q_f__BASELINE)
@@ -1907,19 +2007,25 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt16 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt17 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt18 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt19 = jr_send(mut rt, jt14, Z_jm__addComponent_4, [jt15, jt16, jt17, jt18])
@@ -1930,9 +2036,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt21 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt22 = jr_getf(mut rt, jt21, Q_f__RELATED)
@@ -1943,9 +2051,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt24 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt25 = jr_getf(mut rt, jt24, Q_f__LEADING)
@@ -1960,23 +2070,29 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt28 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt29 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt30 = jr_send(mut rt, jt26, Z_jm__addComponent_4, [jt27, jt28, jI(15), jt29])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt31 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt32 = jr_getf(mut rt, jt31, Q_f__BASELINE)
@@ -2011,9 +2127,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt40 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt41 = jr_getf(mut rt, jt40, Q_f__RELATED)
@@ -2024,9 +2142,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt43 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt44 = jr_getf(mut rt, jt43, Q_f__BASELINE)
@@ -2049,19 +2169,25 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt49 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt50 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt51 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt52 = jr_send(mut rt, jt47, Z_jm__addComponent_4, [jt48, jt49, jt50, jt51])
@@ -2072,9 +2198,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt54 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt55 = jr_getf(mut rt, jt54, Q_f__RELATED)
@@ -2085,9 +2213,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt57 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt58 = jr_getf(mut rt, jt57, Q_f__BASELINE)
@@ -2126,19 +2256,25 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt67 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt68 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt69 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt70 = jr_send(mut rt, jt65, Z_jm__addComponent_4, [jt66, jt67, jt68, jt69])
@@ -2149,19 +2285,25 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt72 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt73 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt74 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt75 = jr_send(mut rt, jt70, Z_jm__addComponent_4, [jt71, jt72, jt73, jt74])
@@ -2172,23 +2314,29 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt77 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt78 = jr_getf(mut rt, jt77, Q_f__RELATED)
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt79 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt80 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt81 = jr_send(mut rt, jt76, Z_jm__addPreferredGap_3, [jt78, jt79, jt80])
@@ -2269,9 +2417,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -2294,18 +2444,22 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt7 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt8 = jr_getf(mut rt, jt7, Q_f__RELATED)
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt9 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt10 = jr_send(mut rt, jt6, Z_jm__addPreferredGap_3, [jt8, jI(36), jt9])
@@ -2328,9 +2482,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -2341,9 +2497,11 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt5 = jr_getf(mut rt, jt4, Q_f__BASELINE)
@@ -2377,6 +2535,26 @@ fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV
     jt12 = jr_send(mut rt, v_l__layout, Z_jm__setVerticalGroup_1, [jt11])
     if rt.xp {
         return JNULL
+    }
+    JNULL
+}
+fn i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
+    let (v_l__mouseActionJDialogLayout, v_l__layout, jt1, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt, jthis, mut v_l__mouseActionJDialogLayout, mut v_l__layout)
+    if rt.xp {
+        return JNULL
+    }
+    if rt.jret {
+        rt.jret = false
+        return jt1
+    }
+    jt1 = i_JcMouseActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt, jthis, mut v_l__mouseActionJDialogLayout, mut v_l__layout)
+    if rt.xp {
+        return JNULL
+    }
+    if rt.jret {
+        rt.jret = false
+        return jt1
     }
     JNULL
 }

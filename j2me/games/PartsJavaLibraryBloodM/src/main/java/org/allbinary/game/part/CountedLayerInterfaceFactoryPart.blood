@@ -25,6 +25,7 @@
 //@fld Q_f__countedPickedUpLayerInterfaceFactory
 //@fld Q_f__primitiveLongUtil
 const X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY: u64 = 0
+const XK_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY: bool = false
 fn jsd_JcCountedLayerInterfaceFactoryPart(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -95,20 +96,36 @@ fn jdisp_JcCountedLayerInterfaceFactoryPart(mut rt: Rt, s: i64, jthis: JV, a: Ve
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCountedLayerInterfaceFactoryPart_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCountedLayerInterfaceFactoryPart(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
-    if !rt.ci[K_JcCountedLayerInterfaceFactoryPart] {
-        rt.ci[K_JcCountedLayerInterfaceFactoryPart] = true
+    if !XK_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
         jss_JcCountedPickedUpLayerInterfaceFactory(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcCountedPickedUpLayerInterfaceFactory][X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY]
-        jt2 = s_JcCountedLayerInterfaceFactoryPart_m_jnew_2(mut rt, jI(0), jt1)
+    }
+    jt1 = rt.sv[K_JcCountedPickedUpLayerInterfaceFactory][X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY]
+    jt2 = s_JcCountedLayerInterfaceFactoryPart_m_jnew_2(mut rt, jI(0), jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCountedLayerInterfaceFactoryPart][X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY] = jt2
+    JNULL
+}
+fn s_JcCountedLayerInterfaceFactoryPart_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCountedLayerInterfaceFactoryPart] {
+        let d: u64 = jdesc_JcCountedLayerInterfaceFactoryPart(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcCountedLayerInterfaceFactoryPart] {
+        rt.ci[K_JcCountedLayerInterfaceFactoryPart] = true
+        let jdz: JV = jcb_JcCountedLayerInterfaceFactoryPart(mut rt)
         if rt.xp {
+            rt.cf[K_JcCountedLayerInterfaceFactoryPart] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcCountedLayerInterfaceFactoryPart][X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY] = jt2
     }
     JNULL
 }
@@ -180,9 +197,11 @@ fn i_JcCountedLayerInterfaceFactoryPart_m_jinit__JcCountedLayerInterfaceFactoryP
     if rt.xp {
         return JNULL
     }
-    jss_JcCountedPickedUpLayerInterfaceFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
+        jss_JcCountedPickedUpLayerInterfaceFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCountedPickedUpLayerInterfaceFactory][X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY]
     jdz = jr_setf(mut rt, jthis, Q_f__countedPickedUpLayerInterfaceFactory, jt1)

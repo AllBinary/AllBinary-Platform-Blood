@@ -40,10 +40,24 @@ fn jdisp_JcSpinnerAIFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSpinnerAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSpinnerAIFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcSpinnerAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSpinnerAIFactory] {
+        let d: u64 = jdesc_JcSpinnerAIFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSpinnerAIFactory] {
         rt.ci[K_JcSpinnerAIFactory] = true
+        let jdz: JV = jcb_JcSpinnerAIFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcSpinnerAIFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -78,9 +92,11 @@ fn i_JcSpinnerAIFactory_m_jm__getInstance_3(mut rt: Rt, jthis: JV, a1: JV, a2: J
     let v_l__ownerLayerInterface: JV = a2
     let v_l__gameInput: JV = a3
     let (v_l__direction, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_LEFT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
     jt2 = jr_arr(mut rt, [jt1])

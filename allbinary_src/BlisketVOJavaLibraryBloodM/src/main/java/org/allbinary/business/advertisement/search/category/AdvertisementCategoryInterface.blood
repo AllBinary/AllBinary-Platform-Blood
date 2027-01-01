@@ -33,10 +33,24 @@ fn jdisp_JcAdvertisementCategoryInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvertisementCategoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementCategoryInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAdvertisementCategoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementCategoryInterface] {
+        let d: u64 = jdesc_JcAdvertisementCategoryInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementCategoryInterface] {
         rt.ci[K_JcAdvertisementCategoryInterface] = true
+        let jdz: JV = jcb_JcAdvertisementCategoryInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAdvertisementCategoryInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

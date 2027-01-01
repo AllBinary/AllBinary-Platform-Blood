@@ -8,6 +8,7 @@
 //@fld Q_f__MULTI__PLAYER
 //@fld Q_f__BOT
 const X_JcGameTypeFactory_f_instance: u64 = 0
+const XK_JcGameTypeFactory_f_instance: bool = false
 fn jsd_JcGameTypeFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcGameTypeFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameTypeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameTypeFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGameTypeFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameTypeFactory][X_JcGameTypeFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcGameTypeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameTypeFactory] {
+        let d: u64 = jdesc_JcGameTypeFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameTypeFactory] {
         rt.ci[K_JcGameTypeFactory] = true
-        jt1 = s_JcGameTypeFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcGameTypeFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameTypeFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGameTypeFactory][X_JcGameTypeFactory_f_instance] = jt1
     }
     JNULL
 }

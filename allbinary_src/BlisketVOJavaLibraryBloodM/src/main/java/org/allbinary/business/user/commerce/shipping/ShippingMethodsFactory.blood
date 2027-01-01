@@ -8,12 +8,15 @@
 //@fld Q_f__document
 //@fld Q_f__shippingVector
 const X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILEPATHSTRING: u64 = 0
+const XK_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILEPATHSTRING: bool = false
 const X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME: u64 = 1
+const XK_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME: bool = true
 fn jsd_JcShippingMethodsFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "shippingMethods.xml")
+    jsv.push(jsd)
     rt.sv[K_JcShippingMethodsFactory] = jsv
 }
 fn jdesc_JcShippingMethodsFactory(mut rt: Rt) -> u64 {
@@ -49,16 +52,30 @@ fn jdisp_JcShippingMethodsFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcShippingMethodsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcShippingMethodsFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcShippingMethodsFactory_m_jclinitBlock1_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "shippingMethods.xml")
+    rt.sv[K_JcShippingMethodsFactory][X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME] = jt1
+    JNULL
+}
+fn s_JcShippingMethodsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcShippingMethodsFactory] {
+        let d: u64 = jdesc_JcShippingMethodsFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcShippingMethodsFactory] {
         rt.ci[K_JcShippingMethodsFactory] = true
-        jt1 = s_JcShippingMethodsFactory_m_jclinitBlock1_0(mut rt)
+        let jdz: JV = jcb_JcShippingMethodsFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcShippingMethodsFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "shippingMethods.xml")
-        rt.sv[K_JcShippingMethodsFactory][X_JcShippingMethodsFactory_f_SHIPPINGMETHODSFILENAME] = jt1
     }
     JNULL
 }
@@ -241,9 +258,11 @@ fn i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingMethodsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingMethodsData_f_NAME {
+        jss_JcShippingMethodsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcShippingMethodsData][X_JcShippingMethodsData_f_NAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getElementsByTagName_1, [jt2])
@@ -275,9 +294,11 @@ fn i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2(mut rt: Rt, jt
             return JNULL
         }
         v_l__shippingMethodNodeChildren = jt1
-        jss_JcShippingMethodData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcShippingMethodData_f_NAME {
+            jss_JcShippingMethodData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME]
         jt2 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, v_l__shippingMethodNodeChildren)
@@ -285,9 +306,11 @@ fn i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2(mut rt: Rt, jt
             return JNULL
         }
         v_l__shippingMethodNameNode = jt2
-        jss_JcDynamicObjectData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDynamicObjectData_f_NAME {
+            jss_JcDynamicObjectData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDynamicObjectData][X_JcDynamicObjectData_f_NAME]
         jt2 = jr_send(mut rt, v_l__shippingMethodNameNode, Z_jm__getChildNodes_0, [])
@@ -321,9 +344,11 @@ fn i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2(mut rt: Rt, jt
         if rt.xp {
             return JNULL
         }
-        jss_JcShippingMethodData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcShippingMethodData_f_DEFAULT {
+            jss_JcShippingMethodData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_DEFAULT]
         jt2 = jr_send(mut rt, v_l__shippingMethodNameNode, Z_jm__getChildNodes_0, [])
@@ -342,9 +367,11 @@ fn i_JcShippingMethodsFactory_m_jinit__JcShippingMethodsFactory_2(mut rt: Rt, jt
         v_l__defaultShippingMethodNameNodeValue = jt1
         jb1 = !jr_jeq(mut rt, v_l__defaultShippingMethodNameNodeValue, JNULL)
         if jb1 {
-            jss_JcShippingMethodData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcShippingMethodData_f_DEFAULT {
+                jss_JcShippingMethodData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_DEFAULT]
             jt2 = jr_send(mut rt, v_l__defaultShippingMethodNameNodeValue, Z_jm__compareTo_1, [jt1])

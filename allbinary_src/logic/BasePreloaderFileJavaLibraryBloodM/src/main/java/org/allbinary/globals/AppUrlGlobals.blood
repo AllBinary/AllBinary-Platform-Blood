@@ -10,6 +10,7 @@
 //@fld Q_f__lockObject
 //@fld Q_f__path
 const X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS: u64 = 0
+const XK_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS: bool = false
 fn jsd_JcAppUrlGlobals(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -57,19 +58,33 @@ fn jdisp_JcAppUrlGlobals(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAppUrlGlobals_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAppUrlGlobals(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcUrlGlobalsInterface_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAppUrlGlobals_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAppUrlGlobals][X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS] = jt1
+    JNULL
+}
+fn s_JcAppUrlGlobals_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAppUrlGlobals] {
+        let d: u64 = jdesc_JcAppUrlGlobals(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAppUrlGlobals] {
         rt.ci[K_JcAppUrlGlobals] = true
-        jt1 = s_JcUrlGlobalsInterface_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAppUrlGlobals(mut rt)
         if rt.xp {
+            rt.cf[K_JcAppUrlGlobals] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcAppUrlGlobals_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcAppUrlGlobals][X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS] = jt1
     }
     JNULL
 }

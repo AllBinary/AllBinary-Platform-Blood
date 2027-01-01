@@ -36,12 +36,26 @@ fn jdisp_JcSpecialAnalogLeftTriggerGameInputProcessor(mut rt: Rt, s: i64, jthis:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSpecialAnalogLeftTriggerGameInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSpecialAnalogLeftTriggerGameInputProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSpecialAnalogLeftTriggerGameInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSpecialAnalogLeftTriggerGameInputProcessor] {
+        let d: u64 = jdesc_JcSpecialAnalogLeftTriggerGameInputProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSpecialAnalogLeftTriggerGameInputProcessor] {
         rt.ci[K_JcSpecialAnalogLeftTriggerGameInputProcessor] = true
-        jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSpecialAnalogLeftTriggerGameInputProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcSpecialAnalogLeftTriggerGameInputProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

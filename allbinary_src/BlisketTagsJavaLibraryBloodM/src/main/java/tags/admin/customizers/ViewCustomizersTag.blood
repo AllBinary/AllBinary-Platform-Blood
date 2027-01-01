@@ -39,12 +39,26 @@ fn jdisp_JcViewCustomizersTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcViewCustomizersTag_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcViewCustomizersTag(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcStoreValidationTransformTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcViewCustomizersTag_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcViewCustomizersTag] {
+        let d: u64 = jdesc_JcViewCustomizersTag(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcViewCustomizersTag] {
         rt.ci[K_JcViewCustomizersTag] = true
-        jt1 = s_JcStoreValidationTransformTag_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcViewCustomizersTag(mut rt)
         if rt.xp {
+            rt.cf[K_JcViewCustomizersTag] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -109,9 +123,11 @@ fn i_JcViewCustomizersTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 return JNULL
             }
-            jss_JcStoreValidationTransformTag(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcStoreValidationTransformTag_f_SKIP__BODY {
+                jss_JcStoreValidationTransformTag(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcStoreValidationTransformTag][X_JcStoreValidationTransformTag_f_SKIP__BODY]
             return jt1

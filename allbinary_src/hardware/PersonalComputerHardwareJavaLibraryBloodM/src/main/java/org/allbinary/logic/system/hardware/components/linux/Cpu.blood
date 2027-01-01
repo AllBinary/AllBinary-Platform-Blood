@@ -91,10 +91,24 @@ fn jdisp_JcCpu(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCpu_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCpu(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCpu_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCpu] {
+        let d: u64 = jdesc_JcCpu(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCpu] {
         rt.ci[K_JcCpu] = true
+        let jdz: JV = jcb_JcCpu(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCpu] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -222,9 +236,11 @@ fn i_JcCpu_m_jm__init_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -339,9 +355,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                 break
             }
             v_l__fileVector = jt5
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -459,9 +477,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         break
                     }
                     v_l__value = jt2
-                    jss_JcCpuInfo(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCpuInfo_f_PROCESSOR {
+                        jss_JcCpuInfo(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_PROCESSOR]
                     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -481,9 +501,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCpuInfo(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCpuInfo_f_PROCESSOR {
+                            jss_JcCpuInfo(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_PROCESSOR]
                         jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__value])
@@ -491,9 +513,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                             break
                         }
                     }
-                    jss_JcCpuInfo(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCpuInfo_f_VENDORID {
+                        jss_JcCpuInfo(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_VENDORID]
                     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -513,9 +537,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCpuInfo(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCpuInfo_f_VENDORID {
+                            jss_JcCpuInfo(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_VENDORID]
                         jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__value])
@@ -523,9 +549,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                             break
                         }
                     }
-                    jss_JcCpuInfo(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCpuInfo_f_CPUFAMILY {
+                        jss_JcCpuInfo(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUFAMILY]
                     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -545,9 +573,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCpuInfo(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCpuInfo_f_CPUFAMILY {
+                            jss_JcCpuInfo(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUFAMILY]
                         jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__value])
@@ -555,9 +585,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                             break
                         }
                     }
-                    jss_JcCpuInfo(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCpuInfo_f_MODEL {
+                        jss_JcCpuInfo(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODEL]
                     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -577,9 +609,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCpuInfo(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCpuInfo_f_MODEL {
+                            jss_JcCpuInfo(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODEL]
                         jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__value])
@@ -587,9 +621,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                             break
                         }
                     }
-                    jss_JcCpuInfo(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCpuInfo_f_MODELNAME {
+                        jss_JcCpuInfo(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODELNAME]
                     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -609,9 +645,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCpuInfo(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCpuInfo_f_MODELNAME {
+                            jss_JcCpuInfo(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODELNAME]
                         jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__value])
@@ -619,9 +657,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                             break
                         }
                     }
-                    jss_JcCpuInfo(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCpuInfo_f_STEPPING {
+                        jss_JcCpuInfo(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_STEPPING]
                     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -641,9 +681,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCpuInfo(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCpuInfo_f_STEPPING {
+                            jss_JcCpuInfo(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_STEPPING]
                         jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__value])
@@ -651,9 +693,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                             break
                         }
                     }
-                    jss_JcCpuInfo(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCpuInfo_f_CPUMHZ {
+                        jss_JcCpuInfo(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUMHZ]
                     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -673,9 +717,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCpuInfo(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCpuInfo_f_CPUMHZ {
+                            jss_JcCpuInfo(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUMHZ]
                         jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__value])
@@ -683,9 +729,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                             break
                         }
                     }
-                    jss_JcCpuInfo(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcCpuInfo_f_CACHESIZE {
+                        jss_JcCpuInfo(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CACHESIZE]
                     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -705,9 +753,11 @@ fn i_JcCpu_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         if rt.xp {
                             break
                         }
-                        jss_JcCpuInfo(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcCpuInfo_f_CACHESIZE {
+                            jss_JcCpuInfo(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CACHESIZE]
                         jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__value])
@@ -749,9 +799,11 @@ fn i_JcCpu_m_jm__getProcessor_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_PROCESSOR {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_PROCESSOR]
     jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -767,9 +819,11 @@ fn i_JcCpu_m_jm__getVendorId_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_VENDORID {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_VENDORID]
     jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -785,9 +839,11 @@ fn i_JcCpu_m_jm__getCpuFamily_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_CPUFAMILY {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUFAMILY]
     jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -803,9 +859,11 @@ fn i_JcCpu_m_jm__getModel_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_MODEL {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODEL]
     jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -821,9 +879,11 @@ fn i_JcCpu_m_jm__getModelName_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_MODELNAME {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODELNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -839,9 +899,11 @@ fn i_JcCpu_m_jm__getStepping_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_STEPPING {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_STEPPING]
     jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -857,9 +919,11 @@ fn i_JcCpu_m_jm__getCpuSpeed_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_CPUMHZ {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUMHZ]
     jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -875,9 +939,11 @@ fn i_JcCpu_m_jm__getCacheSize_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_CACHESIZE {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CACHESIZE]
     jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -926,9 +992,11 @@ fn i_JcCpu_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__stringMaker = jt1
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_PROCESSOR {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_PROCESSOR]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -963,9 +1031,11 @@ fn i_JcCpu_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_VENDORID {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_VENDORID]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1000,9 +1070,11 @@ fn i_JcCpu_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_CPUFAMILY {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUFAMILY]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1037,9 +1109,11 @@ fn i_JcCpu_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_MODEL {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODEL]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1074,9 +1148,11 @@ fn i_JcCpu_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_MODELNAME {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODELNAME]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1111,9 +1187,11 @@ fn i_JcCpu_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_STEPPING {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_STEPPING]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1148,9 +1226,11 @@ fn i_JcCpu_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_CPUMHZ {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUMHZ]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1185,9 +1265,11 @@ fn i_JcCpu_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCpuInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCpuInfo_f_CACHESIZE {
+        jss_JcCpuInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CACHESIZE]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])

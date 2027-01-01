@@ -3,6 +3,7 @@
 //@class JcEchoResponseTypeThreeData class
 //@sel Z_jinit__JcEchoResponseTypeThreeData_0
 const X_JcEchoResponseTypeThreeData_f_NAME: u64 = 0
+const XK_JcEchoResponseTypeThreeData_f_NAME: bool = false
 fn jsd_JcEchoResponseTypeThreeData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,12 +39,26 @@ fn jdisp_JcEchoResponseTypeThreeData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcEchoResponseTypeThreeData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcEchoResponseTypeThreeData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "ECHOTYPE3")
+    rt.sv[K_JcEchoResponseTypeThreeData][X_JcEchoResponseTypeThreeData_f_NAME] = jt1
+    JNULL
+}
+fn s_JcEchoResponseTypeThreeData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcEchoResponseTypeThreeData] {
+        let d: u64 = jdesc_JcEchoResponseTypeThreeData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcEchoResponseTypeThreeData] {
         rt.ci[K_JcEchoResponseTypeThreeData] = true
-        jt1 = jr_s(mut rt, "ECHOTYPE3")
-        rt.sv[K_JcEchoResponseTypeThreeData][X_JcEchoResponseTypeThreeData_f_NAME] = jt1
+        let jdz: JV = jcb_JcEchoResponseTypeThreeData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcEchoResponseTypeThreeData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

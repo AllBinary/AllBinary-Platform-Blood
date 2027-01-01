@@ -72,12 +72,26 @@ fn jdisp_JcLevelHudWidget(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLevelHudWidget_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLevelHudWidget(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicHud_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLevelHudWidget_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLevelHudWidget] {
+        let d: u64 = jdesc_JcLevelHudWidget(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLevelHudWidget] {
         rt.ci[K_JcLevelHudWidget] = true
-        jt1 = s_JcBasicHud_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcLevelHudWidget(mut rt)
         if rt.xp {
+            rt.cf[K_JcLevelHudWidget] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -199,18 +213,6 @@ fn i_JcLevelHudWidget_m_jm__updateMeasurement_1(mut rt: Rt, jthis: JV, a1: JV) -
         return JNULL
     }
     v_l__font = jt1
-    jt1 = jr_send(mut rt, v_l__font, Z_jm__getSize_0, [])
-    if rt.xp {
-        return JNULL
-    }
-    jt2 = jr_op_mul_i(mut rt, jt1, jI(4))
-    if rt.xp {
-        return JNULL
-    }
-    jdz = jr_setf(mut rt, jthis, Q_f__updateMaxWidth, jt2)
-    if rt.xp {
-        return JNULL
-    }
     jt1 = jr_getf(mut rt, jthis, Q_f__levelString)
     if rt.xp {
         return JNULL
@@ -236,6 +238,34 @@ fn i_JcLevelHudWidget_m_jm__updateMeasurement_1(mut rt: Rt, jthis: JV, a1: JV) -
         return JNULL
     }
     jdz = jr_setf(mut rt, jthis, Q_f__offset, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_send(mut rt, v_l__font, Z_jm__getSize_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_mul_i(mut rt, jt1, jI(4))
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jthis, Q_f__offset)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcMyFontProcessor_m_jm__defaultStringWidth_2(mut rt, v_l__font, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_add_i(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_rt_math__max_2(mut rt, jt2, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__updateMaxWidth, jt6)
     if rt.xp {
         return JNULL
     }

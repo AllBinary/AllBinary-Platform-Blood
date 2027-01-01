@@ -5,6 +5,7 @@
 //@sel Z_jm__initCommands_1
 //@fld Q_f__meUtil
 const X_JcSaveGameForm_f_FORM: u64 = 0
+const XK_JcSaveGameForm_f_FORM: bool = false
 fn jsd_JcSaveGameForm(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,19 +41,33 @@ fn jdisp_JcSaveGameForm(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSaveGameForm_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSaveGameForm(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCommandForm_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommandForm_m_jm__getNullCommandForm_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSaveGameForm][X_JcSaveGameForm_f_FORM] = jt1
+    JNULL
+}
+fn s_JcSaveGameForm_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSaveGameForm] {
+        let d: u64 = jdesc_JcSaveGameForm(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSaveGameForm] {
         rt.ci[K_JcSaveGameForm] = true
-        jt1 = s_JcCommandForm_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSaveGameForm(mut rt)
         if rt.xp {
+            rt.cf[K_JcSaveGameForm] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcCommandForm_m_jm__getNullCommandForm_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcSaveGameForm][X_JcSaveGameForm_f_FORM] = jt1
     }
     JNULL
 }
@@ -167,9 +182,11 @@ fn i_JcSaveGameForm_m_jinit__JcSaveGameForm_4(mut rt: Rt, jthis: JV, a1: JV, a2:
         return JNULL
     }
     jt2 = jr_s(mut rt, "Name: ")
-    jss_JcTextField(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTextField_f_ANY {
+        jss_JcTextField(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcTextField][X_JcTextField_f_ANY]
     jt4 = s_JcTextField_m_jnew_4(mut rt, jt2, v_l__timeString, jI(30), jt3)

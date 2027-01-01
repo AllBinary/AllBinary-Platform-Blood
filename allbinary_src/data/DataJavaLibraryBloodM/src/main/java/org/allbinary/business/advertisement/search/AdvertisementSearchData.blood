@@ -7,6 +7,7 @@
 //@fld Q_f__RELEVANCY
 //@fld Q_f__POPULARITY
 const X_JcAdvertisementSearchData_f_instance: u64 = 0
+const XK_JcAdvertisementSearchData_f_instance: bool = false
 fn jsd_JcAdvertisementSearchData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,15 +47,29 @@ fn jdisp_JcAdvertisementSearchData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvertisementSearchData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementSearchData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAdvertisementSearchData_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAdvertisementSearchData][X_JcAdvertisementSearchData_f_instance] = jt1
+    JNULL
+}
+fn s_JcAdvertisementSearchData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementSearchData] {
+        let d: u64 = jdesc_JcAdvertisementSearchData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementSearchData] {
         rt.ci[K_JcAdvertisementSearchData] = true
-        jt1 = s_JcAdvertisementSearchData_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcAdvertisementSearchData(mut rt)
         if rt.xp {
+            rt.cf[K_JcAdvertisementSearchData] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAdvertisementSearchData][X_JcAdvertisementSearchData_f_instance] = jt1
     }
     JNULL
 }

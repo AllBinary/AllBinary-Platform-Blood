@@ -31,6 +31,7 @@
 //@fld Q_f__actionsDefaultListModelHelper
 //@fld Q_f__hashMap
 const X_JcGenericProfileActions_f_DEFAULT__PROFILE__ACTIONS__PATH: u64 = 0
+const XK_JcGenericProfileActions_f_DEFAULT__PROFILE__ACTIONS__PATH: bool = false
 fn jsd_JcGenericProfileActions(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -115,29 +116,45 @@ fn jdisp_JcGenericProfileActions(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericProfileActions_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericProfileActions(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    if !rt.ci[K_JcGenericProfileActions] {
-        rt.ci[K_JcGenericProfileActions] = true
+    if !XK_JcGenericProfiles_f_DEFAULT__PROFILES__PATH {
         jss_JcGenericProfiles(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcGenericProfiles][X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH]
-        jt2 = jr_str(mut rt, jt1)
+    }
+    jt1 = rt.sv[K_JcGenericProfiles][X_JcGenericProfiles_f_DEFAULT__PROFILES__PATH]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "actions/")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGenericProfileActions][X_JcGenericProfileActions_f_DEFAULT__PROFILE__ACTIONS__PATH] = jt5
+    JNULL
+}
+fn s_JcGenericProfileActions_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericProfileActions] {
+        let d: u64 = jdesc_JcGenericProfileActions(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcGenericProfileActions] {
+        rt.ci[K_JcGenericProfileActions] = true
+        let jdz: JV = jcb_JcGenericProfileActions(mut rt)
         if rt.xp {
+            rt.cf[K_JcGenericProfileActions] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt3 = jr_s(mut rt, "actions/")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGenericProfileActions][X_JcGenericProfileActions_f_DEFAULT__PROFILE__ACTIONS__PATH] = jt5
     }
     JNULL
 }
@@ -533,9 +550,11 @@ fn i_JcGenericProfileActions_m_jm__fileInit_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__document = jt3
-    jss_JcGenericProfileActionsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionsData_f_NAME {
+        jss_JcGenericProfileActionsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionsData][X_JcGenericProfileActionsData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__getElementsByTagName_1, [jt1])
@@ -599,9 +618,11 @@ fn i_JcGenericProfileActions_m_jm__fileInit_1(mut rt: Rt, jthis: JV, a1: JV) -> 
                 return JNULL
             }
         } else {
-            jss_JcGenericProfileActionData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGenericProfileActionData_f_NAME {
+                jss_JcGenericProfileActionData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_NAME]
             jt2 = jr_str(mut rt, jt1)
@@ -745,9 +766,11 @@ fn i_JcGenericProfileActions_m_jm__initActions_1(mut rt: Rt, jthis: JV, a1: JV) 
                 return JNULL
             }
         } else {
-            jss_JcGenericProfileActionData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGenericProfileActionData_f_NAME {
+                jss_JcGenericProfileActionData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_NAME]
             jt2 = jr_str(mut rt, jt1)
@@ -924,9 +947,11 @@ fn i_JcGenericProfileActions_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
 fn i_JcGenericProfileActions_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, v_l__set, v_l__actionNameArray, v_l__size, v_l__index, v_l__nextActionName, v_l__nextGenericProfileAction, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcGenericProfileActionsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionsData_f_NAME {
+        jss_JcGenericProfileActionsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionsData][X_JcGenericProfileActionsData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])

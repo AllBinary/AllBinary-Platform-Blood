@@ -7,6 +7,7 @@
 //@sel Z_jm__getAnimationInterface_0
 //@fld Q_f__animationInterface
 const X_JcIconLayer_f_NULL__ICON__LAYER: u64 = 0
+const XK_JcIconLayer_f_NULL__ICON__LAYER: bool = false
 fn jsd_JcIconLayer(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,27 +47,41 @@ fn jdisp_JcIconLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcIconLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcIconLayer(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcIconLayer_m_jnew_3(mut rt, jt2, jI(0), jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcIconLayer][X_JcIconLayer_f_NULL__ICON__LAYER] = jt3
+    JNULL
+}
+fn s_JcIconLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcIconLayer] {
+        let d: u64 = jdesc_JcIconLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcIconLayer] {
         rt.ci[K_JcIconLayer] = true
-        jt1 = s_JcAllBinaryLayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcIconLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcIconLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullAnimationFactory_m_jm__getFactoryInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_send(mut rt, jt1, Z_jm__getInstance_1, [jI(0)])
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = s_JcIconLayer_m_jnew_3(mut rt, jt2, jI(0), jI(0))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcIconLayer][X_JcIconLayer_f_NULL__ICON__LAYER] = jt3
     }
     JNULL
 }

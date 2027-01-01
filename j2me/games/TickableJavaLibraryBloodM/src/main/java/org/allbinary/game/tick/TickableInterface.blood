@@ -34,10 +34,24 @@ fn jdisp_JcTickableInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTickableInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTickableInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTickableInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTickableInterface] {
+        let d: u64 = jdesc_JcTickableInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTickableInterface] {
         rt.ci[K_JcTickableInterface] = true
+        let jdz: JV = jcb_JcTickableInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTickableInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

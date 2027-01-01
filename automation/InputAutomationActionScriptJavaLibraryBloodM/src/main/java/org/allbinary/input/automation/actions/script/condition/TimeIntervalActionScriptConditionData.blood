@@ -3,7 +3,9 @@
 //@class JcTimeIntervalActionScriptConditionData class
 //@sel Z_jinit__JcTimeIntervalActionScriptConditionData_0
 const X_JcTimeIntervalActionScriptConditionData_f_NAME: u64 = 0
+const XK_JcTimeIntervalActionScriptConditionData_f_NAME: bool = false
 const X_JcTimeIntervalActionScriptConditionData_f_TIME: u64 = 1
+const XK_JcTimeIntervalActionScriptConditionData_f_TIME: bool = false
 fn jsd_JcTimeIntervalActionScriptConditionData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,14 +42,28 @@ fn jdisp_JcTimeIntervalActionScriptConditionData(mut rt: Rt, s: i64, jthis: JV, 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTimeIntervalActionScriptConditionData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTimeIntervalActionScriptConditionData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "TIME_INTERVAL_ACTION_CONDITION_NAME")
+    rt.sv[K_JcTimeIntervalActionScriptConditionData][X_JcTimeIntervalActionScriptConditionData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "TIME_INTERVAL_ACTION_CONDITION_TIME")
+    rt.sv[K_JcTimeIntervalActionScriptConditionData][X_JcTimeIntervalActionScriptConditionData_f_TIME] = jt1
+    JNULL
+}
+fn s_JcTimeIntervalActionScriptConditionData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTimeIntervalActionScriptConditionData] {
+        let d: u64 = jdesc_JcTimeIntervalActionScriptConditionData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTimeIntervalActionScriptConditionData] {
         rt.ci[K_JcTimeIntervalActionScriptConditionData] = true
-        jt1 = jr_s(mut rt, "TIME_INTERVAL_ACTION_CONDITION_NAME")
-        rt.sv[K_JcTimeIntervalActionScriptConditionData][X_JcTimeIntervalActionScriptConditionData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "TIME_INTERVAL_ACTION_CONDITION_TIME")
-        rt.sv[K_JcTimeIntervalActionScriptConditionData][X_JcTimeIntervalActionScriptConditionData_f_TIME] = jt1
+        let jdz: JV = jcb_JcTimeIntervalActionScriptConditionData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTimeIntervalActionScriptConditionData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -12,16 +12,23 @@
 //@fld Q_f__AUTHORIZE
 //@fld Q_f__FINISH
 const X_JcPaymentGatewayPageData_f_EXTENSION: u64 = 0
+const XK_JcPaymentGatewayPageData_f_EXTENSION: bool = true
 const X_JcPaymentGatewayPageData_f_NAME: u64 = 1
+const XK_JcPaymentGatewayPageData_f_NAME: bool = false
 const X_JcPaymentGatewayPageData_f_FORWARDMAKEPAYMENT: u64 = 2
+const XK_JcPaymentGatewayPageData_f_FORWARDMAKEPAYMENT: bool = true
 const X_JcPaymentGatewayPageData_f_PAYMENTOPTIONS: u64 = 3
+const XK_JcPaymentGatewayPageData_f_PAYMENTOPTIONS: bool = false
 const X_JcPaymentGatewayPageData_f_STARTCHECKOUT: u64 = 4
+const XK_JcPaymentGatewayPageData_f_STARTCHECKOUT: bool = false
 fn jsd_JcPaymentGatewayPageData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
+    jsd = jr_s(mut rt, ".jsp")
+    jsv.push(jsd)
     jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "MakePayment.jsp")
+    jsv.push(jsd)
     jsv.push(JNULL)
     jsv.push(JNULL)
     rt.sv[K_JcPaymentGatewayPageData] = jsv
@@ -61,53 +68,67 @@ fn jdisp_JcPaymentGatewayPageData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPaymentGatewayPageData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPaymentGatewayPageData(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, ".jsp")
+    rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_EXTENSION] = jt1
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_NAME] = jt2
+    jt1 = jr_s(mut rt, "MakePayment.jsp")
+    rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_FORWARDMAKEPAYMENT] = jt1
+    jt1 = jr_s(mut rt, "PaymentOptions")
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_EXTENSION]
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_PAYMENTOPTIONS] = jt5
+    jt1 = jr_s(mut rt, "StartCheckout")
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_EXTENSION]
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_STARTCHECKOUT] = jt5
+    JNULL
+}
+fn s_JcPaymentGatewayPageData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPaymentGatewayPageData] {
+        let d: u64 = jdesc_JcPaymentGatewayPageData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPaymentGatewayPageData] {
         rt.ci[K_JcPaymentGatewayPageData] = true
-        jt1 = jr_s(mut rt, ".jsp")
-        rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_EXTENSION] = jt1
-        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcPaymentGatewayPageData(mut rt)
         if rt.xp {
+            rt.cf[K_JcPaymentGatewayPageData] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_NAME] = jt2
-        jt1 = jr_s(mut rt, "MakePayment.jsp")
-        rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_FORWARDMAKEPAYMENT] = jt1
-        jt1 = jr_s(mut rt, "PaymentOptions")
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_EXTENSION]
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_PAYMENTOPTIONS] = jt5
-        jt1 = jr_s(mut rt, "StartCheckout")
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_EXTENSION]
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcPaymentGatewayPageData][X_JcPaymentGatewayPageData_f_STARTCHECKOUT] = jt5
     }
     JNULL
 }

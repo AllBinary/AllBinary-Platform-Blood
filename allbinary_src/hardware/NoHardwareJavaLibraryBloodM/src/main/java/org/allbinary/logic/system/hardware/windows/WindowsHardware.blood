@@ -82,10 +82,24 @@ fn jdisp_JcWindowsHardware(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWindowsHardware_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWindowsHardware(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcWindowsHardware_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWindowsHardware] {
+        let d: u64 = jdesc_JcWindowsHardware(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWindowsHardware] {
         rt.ci[K_JcWindowsHardware] = true
+        let jdz: JV = jcb_JcWindowsHardware(mut rt)
+        if rt.xp {
+            rt.cf[K_JcWindowsHardware] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -3,38 +3,68 @@
 //@class JcShippingAddressData class
 //@sel Z_jinit__JcShippingAddressData_0
 const X_JcShippingAddressData_f_SETTOBILLINGADDRESS: u64 = 0
+const XK_JcShippingAddressData_f_SETTOBILLINGADDRESS: bool = true
 const X_JcShippingAddressData_f_SELECT: u64 = 1
+const XK_JcShippingAddressData_f_SELECT: bool = true
 const X_JcShippingAddressData_f_SELECTNAME: u64 = 2
+const XK_JcShippingAddressData_f_SELECTNAME: bool = true
 const X_JcShippingAddressData_f_MULTIPLE: u64 = 3
+const XK_JcShippingAddressData_f_MULTIPLE: bool = true
 const X_JcShippingAddressData_f_SHIPPINGADDRESSES: u64 = 4
+const XK_JcShippingAddressData_f_SHIPPINGADDRESSES: bool = true
 const X_JcShippingAddressData_f_SHIPPINGADDRESS: u64 = 5
+const XK_JcShippingAddressData_f_SHIPPINGADDRESS: bool = true
 const X_JcShippingAddressData_f_ID: u64 = 6
+const XK_JcShippingAddressData_f_ID: bool = true
 const X_JcShippingAddressData_f_ADDRESS: u64 = 7
+const XK_JcShippingAddressData_f_ADDRESS: bool = true
 const X_JcShippingAddressData_f_NAME: u64 = 8
+const XK_JcShippingAddressData_f_NAME: bool = true
 const X_JcShippingAddressData_f_STREET: u64 = 9
+const XK_JcShippingAddressData_f_STREET: bool = true
 const X_JcShippingAddressData_f_CITY: u64 = 10
+const XK_JcShippingAddressData_f_CITY: bool = true
 const X_JcShippingAddressData_f_STATE: u64 = 11
+const XK_JcShippingAddressData_f_STATE: bool = true
 const X_JcShippingAddressData_f_CODE: u64 = 12
+const XK_JcShippingAddressData_f_CODE: bool = true
 const X_JcShippingAddressData_f_COUNTRY: u64 = 13
+const XK_JcShippingAddressData_f_COUNTRY: bool = true
 const X_JcShippingAddressData_f_TAX: u64 = 14
+const XK_JcShippingAddressData_f_TAX: bool = true
 fn jsd_JcShippingAddressData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Set To Billing Address")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Select Shipping Address")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SELECTSHIPPINGADDRESS")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESSES")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESSES")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS_ID")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS_ADDRESS")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS_STREET")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS_CITY")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS_STATE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS_CODE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS_COUNTRY")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGADDRESS_TAX")
+    jsv.push(jsd)
     rt.sv[K_JcShippingAddressData] = jsv
 }
 fn jdesc_JcShippingAddressData(mut rt: Rt) -> u64 {
@@ -66,40 +96,54 @@ fn jdisp_JcShippingAddressData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcShippingAddressData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcShippingAddressData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "Set To Billing Address")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SETTOBILLINGADDRESS] = jt1
+    jt1 = jr_s(mut rt, "Select Shipping Address")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SELECT] = jt1
+    jt1 = jr_s(mut rt, "SELECTSHIPPINGADDRESS")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SELECTNAME] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESSES")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_MULTIPLE] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESSES")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SHIPPINGADDRESSES] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SHIPPINGADDRESS] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS_ID")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_ID] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS_ADDRESS")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_ADDRESS] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS_NAME")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS_STREET")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STREET] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS_CITY")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CITY] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS_STATE")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STATE] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS_CODE")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CODE] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS_COUNTRY")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_COUNTRY] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGADDRESS_TAX")
+    rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_TAX] = jt1
+    JNULL
+}
+fn s_JcShippingAddressData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcShippingAddressData] {
+        let d: u64 = jdesc_JcShippingAddressData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcShippingAddressData] {
         rt.ci[K_JcShippingAddressData] = true
-        jt1 = jr_s(mut rt, "Set To Billing Address")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SETTOBILLINGADDRESS] = jt1
-        jt1 = jr_s(mut rt, "Select Shipping Address")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SELECT] = jt1
-        jt1 = jr_s(mut rt, "SELECTSHIPPINGADDRESS")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SELECTNAME] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESSES")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_MULTIPLE] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESSES")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SHIPPINGADDRESSES] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_SHIPPINGADDRESS] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS_ID")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_ID] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS_ADDRESS")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_ADDRESS] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS_NAME")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS_STREET")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STREET] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS_CITY")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CITY] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS_STATE")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STATE] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS_CODE")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CODE] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS_COUNTRY")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_COUNTRY] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGADDRESS_TAX")
-        rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_TAX] = jt1
+        let jdz: JV = jcb_JcShippingAddressData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcShippingAddressData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

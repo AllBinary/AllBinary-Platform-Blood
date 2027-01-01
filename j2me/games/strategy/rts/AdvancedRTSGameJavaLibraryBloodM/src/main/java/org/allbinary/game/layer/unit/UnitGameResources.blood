@@ -10,15 +10,22 @@
 //@fld Q_f__RESOURCE__ICON
 //@fld Q_f__ICON__SIZE
 const X_JcUnitGameResources_f_ICON: u64 = 0
+const XK_JcUnitGameResources_f_ICON: bool = true
 const X_JcUnitGameResources_f_BUILD: u64 = 1
+const XK_JcUnitGameResources_f_BUILD: bool = true
 const X_JcUnitGameResources_f_DESTROY: u64 = 2
+const XK_JcUnitGameResources_f_DESTROY: bool = true
 const X_JcUnitGameResources_f_ICON__BUILD: u64 = 3
+const XK_JcUnitGameResources_f_ICON__BUILD: bool = false
 fn jsd_JcUnitGameResources(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "_icon")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "_build")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "_destroy")
+    jsv.push(jsd)
     jsv.push(JNULL)
     rt.sv[K_JcUnitGameResources] = jsv
 }
@@ -60,35 +67,49 @@ fn jdisp_JcUnitGameResources(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUnitGameResources_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUnitGameResources(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBasicGameResources_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "_icon")
+    rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_ICON] = jt1
+    jt1 = jr_s(mut rt, "_build")
+    rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_BUILD] = jt1
+    jt1 = jr_s(mut rt, "_destroy")
+    rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_DESTROY] = jt1
+    jt1 = jr_s(mut rt, "_icon")
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_BUILD]
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_ICON__BUILD] = jt5
+    JNULL
+}
+fn s_JcUnitGameResources_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUnitGameResources] {
+        let d: u64 = jdesc_JcUnitGameResources(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUnitGameResources] {
         rt.ci[K_JcUnitGameResources] = true
-        jt1 = s_JcBasicGameResources_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUnitGameResources(mut rt)
         if rt.xp {
+            rt.cf[K_JcUnitGameResources] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "_icon")
-        rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_ICON] = jt1
-        jt1 = jr_s(mut rt, "_build")
-        rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_BUILD] = jt1
-        jt1 = jr_s(mut rt, "_destroy")
-        rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_DESTROY] = jt1
-        jt1 = jr_s(mut rt, "_icon")
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_BUILD]
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_ICON__BUILD] = jt5
     }
     JNULL
 }
@@ -188,14 +209,18 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
         return JNULL
     }
     v_l__string = jt2
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt3 = jr_send(mut rt, jt2, Z_jm__length_0, [])
@@ -206,18 +231,22 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__ROOT])
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_DESTROY]
@@ -225,27 +254,33 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__string])
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__sizeString])
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -256,14 +291,18 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt3 = jr_send(mut rt, jt2, Z_jm__length_0, [])
@@ -274,9 +313,11 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_ICON]
@@ -284,18 +325,22 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__ROOT])
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -306,14 +351,18 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt3 = jr_send(mut rt, jt2, Z_jm__length_0, [])
@@ -324,18 +373,22 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__ROOT])
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_ICON]
@@ -343,18 +396,22 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__string])
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_getf(mut rt, jthis, Q_f__ICON__SIZE)
@@ -365,9 +422,11 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -378,14 +437,18 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt3 = jr_send(mut rt, jt2, Z_jm__length_0, [])
@@ -396,18 +459,22 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__ROOT])
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = rt.sv[K_JcUnitGameResources][X_JcUnitGameResources_f_ICON__BUILD]
@@ -415,18 +482,22 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__append_1, [v_l__string])
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_getf(mut rt, jthis, Q_f__ICON__SIZE)
@@ -437,9 +508,11 @@ fn i_JcUnitGameResources_m_jm__append_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGameResources(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGameResources_f_stringBuffer {
+        jss_JcBasicGameResources(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGameResources][X_JcBasicGameResources_f_stringBuffer]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])

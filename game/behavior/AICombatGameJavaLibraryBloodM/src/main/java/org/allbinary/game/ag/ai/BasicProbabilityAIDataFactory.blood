@@ -39,10 +39,24 @@ fn jdisp_JcBasicProbabilityAIDataFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicProbabilityAIDataFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicProbabilityAIDataFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicProbabilityAIDataFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicProbabilityAIDataFactory] {
+        let d: u64 = jdesc_JcBasicProbabilityAIDataFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicProbabilityAIDataFactory] {
         rt.ci[K_JcBasicProbabilityAIDataFactory] = true
+        let jdz: JV = jcb_JcBasicProbabilityAIDataFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicProbabilityAIDataFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -74,9 +88,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jinit__JcBasicProbabilityAIDataFactory_0(
 }
 fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__likelyhoodIntegerArray, v_l__smallIntegerSingletonFactory, v_l__repeatLikelyhoodIntegerArray, v_l__inputProbability, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
     jt2 = jr_op_add_i(mut rt, jt1, jI(1))
@@ -93,9 +109,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
         return JNULL
     }
     v_l__smallIntegerSingletonFactory = jt1
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_UP {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -110,9 +128,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_UP {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -127,9 +147,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_DOWN {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -144,9 +166,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_DOWN {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -161,9 +185,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_LEFT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -178,9 +204,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_LEFT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -195,9 +223,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_RIGHT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -212,9 +242,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_RIGHT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -229,9 +261,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM7]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -246,9 +280,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM7]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -263,9 +299,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -280,9 +318,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -297,9 +337,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM1]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -314,9 +356,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM1]
     jt2 = jr_aget(mut rt, v_l__likelyhoodIntegerArray, jt1)
@@ -331,9 +375,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
     jt2 = jr_op_add_i(mut rt, jt1, jI(1))
@@ -345,9 +391,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
         return JNULL
     }
     v_l__repeatLikelyhoodIntegerArray = jt3
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_UP {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
     jt2 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, [jI(0)])
@@ -358,9 +406,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_DOWN {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
     jt2 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, [jI(0)])
@@ -371,9 +421,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_LEFT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
     jt2 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, [jI(0)])
@@ -384,9 +436,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_RIGHT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
     jt2 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, [jI(0)])
@@ -397,9 +451,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM7]
     jt2 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, [jI(0)])
@@ -410,9 +466,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
     jt2 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, [jI(0)])
@@ -423,9 +481,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM1]
     jt2 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, [jI(10)])
@@ -436,9 +496,11 @@ fn i_JcBasicProbabilityAIDataFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcNoTimeDelayHelper(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNoTimeDelayHelper_f_SINGLETON {
+        jss_JcNoTimeDelayHelper(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNoTimeDelayHelper][X_JcNoTimeDelayHelper_f_SINGLETON]
     jt2 = s_JcInputProbability_m_jnew_4(mut rt, v_l__likelyhoodIntegerArray, v_l__repeatLikelyhoodIntegerArray, jI(42), jt1)

@@ -58,12 +58,26 @@ fn jdisp_JcAllBinaryVisualDebugVibration(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryVisualDebugVibration_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryVisualDebugVibration(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryVibrationME_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAllBinaryVisualDebugVibration_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryVisualDebugVibration] {
+        let d: u64 = jdesc_JcAllBinaryVisualDebugVibration(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryVisualDebugVibration] {
         rt.ci[K_JcAllBinaryVisualDebugVibration] = true
-        jt1 = s_JcAllBinaryVibrationME_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryVisualDebugVibration(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryVisualDebugVibration] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -101,9 +115,11 @@ fn i_JcAllBinaryVisualDebugVibration_m_jinit__JcAllBinaryVisualDebugVibration_0(
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jt2 = s_JcTimeDelayHelper_m_jnew_1(mut rt, jt1)
@@ -127,9 +143,11 @@ fn i_JcAllBinaryVisualDebugVibration_m_jinit__JcAllBinaryVisualDebugVibration_0(
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)
@@ -199,9 +217,11 @@ fn i_JcAllBinaryVisualDebugVibration_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV
         if rt.xp {
             return JNULL
         }
-        jss_JcInteger(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInteger_f_MAX__VALUE {
+            jss_JcInteger(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
         jdz = jr_setf(mut rt, jt1, Q_f__delay, jt2)

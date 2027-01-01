@@ -8,7 +8,9 @@
 //@fld Q_f__motionGestureRecognizer
 //@fld Q_f__id
 const X_JcGestureOnlyMotionRecognizer_f_index: u64 = 0
+const XK_JcGestureOnlyMotionRecognizer_f_index: bool = false
 const X_JcGestureOnlyMotionRecognizer_f_pointCircularPool: u64 = 1
+const XK_JcGestureOnlyMotionRecognizer_f_pointCircularPool: bool = false
 fn jsd_JcGestureOnlyMotionRecognizer(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -53,20 +55,34 @@ fn jdisp_JcGestureOnlyMotionRecognizer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGestureOnlyMotionRecognizer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGestureOnlyMotionRecognizer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMotionRecognizer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGestureOnlyMotionRecognizer][X_JcGestureOnlyMotionRecognizer_f_index] = jI(0)
+    jt1 = s_JcGPointCircularPool_m_jnew_1(mut rt, jI(40))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGestureOnlyMotionRecognizer][X_JcGestureOnlyMotionRecognizer_f_pointCircularPool] = jt1
+    JNULL
+}
+fn s_JcGestureOnlyMotionRecognizer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGestureOnlyMotionRecognizer] {
+        let d: u64 = jdesc_JcGestureOnlyMotionRecognizer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGestureOnlyMotionRecognizer] {
         rt.ci[K_JcGestureOnlyMotionRecognizer] = true
-        jt1 = s_JcMotionRecognizer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGestureOnlyMotionRecognizer(mut rt)
         if rt.xp {
+            rt.cf[K_JcGestureOnlyMotionRecognizer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGestureOnlyMotionRecognizer][X_JcGestureOnlyMotionRecognizer_f_index] = jI(0)
-        jt1 = s_JcGPointCircularPool_m_jnew_1(mut rt, jI(40))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGestureOnlyMotionRecognizer][X_JcGestureOnlyMotionRecognizer_f_pointCircularPool] = jt1
     }
     JNULL
 }

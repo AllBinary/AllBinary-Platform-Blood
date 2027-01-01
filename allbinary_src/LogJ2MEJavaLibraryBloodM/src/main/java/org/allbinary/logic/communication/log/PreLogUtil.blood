@@ -3,10 +3,12 @@
 //@class JcPreLogUtil class
 //@sel Z_jinit__JcPreLogUtil_0
 const X_JcPreLogUtil_f_LOG__SUCCESS: u64 = 0
+const XK_JcPreLogUtil_f_LOG__SUCCESS: bool = true
 fn jsd_JcPreLogUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "org.allbinary: ")
+    jsv.push(jsd)
     rt.sv[K_JcPreLogUtil] = jsv
 }
 fn jdesc_JcPreLogUtil(mut rt: Rt) -> u64 {
@@ -38,12 +40,26 @@ fn jdisp_JcPreLogUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPreLogUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPreLogUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "org.allbinary: ")
+    rt.sv[K_JcPreLogUtil][X_JcPreLogUtil_f_LOG__SUCCESS] = jt1
+    JNULL
+}
+fn s_JcPreLogUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPreLogUtil] {
+        let d: u64 = jdesc_JcPreLogUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPreLogUtil] {
         rt.ci[K_JcPreLogUtil] = true
-        jt1 = jr_s(mut rt, "org.allbinary: ")
-        rt.sv[K_JcPreLogUtil][X_JcPreLogUtil_f_LOG__SUCCESS] = jt1
+        let jdz: JV = jcb_JcPreLogUtil(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPreLogUtil] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

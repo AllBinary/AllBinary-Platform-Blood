@@ -46,10 +46,12 @@
 //@fld Q_f__animation
 //@fld Q_f__scaleProperties
 const X_JcLazyImageRotationAnimation_f_SET__REAL__ANIMATION: u64 = 0
+const XK_JcLazyImageRotationAnimation_f_SET__REAL__ANIMATION: bool = true
 fn jsd_JcLazyImageRotationAnimation(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "setRealAnimation")
+    jsv.push(jsd)
     rt.sv[K_JcLazyImageRotationAnimation] = jsv
 }
 fn jdesc_JcLazyImageRotationAnimation(mut rt: Rt) -> u64 {
@@ -157,16 +159,30 @@ fn jdisp_JcLazyImageRotationAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLazyImageRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLazyImageRotationAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "setRealAnimation")
+    rt.sv[K_JcLazyImageRotationAnimation][X_JcLazyImageRotationAnimation_f_SET__REAL__ANIMATION] = jt1
+    JNULL
+}
+fn s_JcLazyImageRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLazyImageRotationAnimation] {
+        let d: u64 = jdesc_JcLazyImageRotationAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLazyImageRotationAnimation] {
         rt.ci[K_JcLazyImageRotationAnimation] = true
-        jt1 = s_JcRotationAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcLazyImageRotationAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcLazyImageRotationAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "setRealAnimation")
-        rt.sv[K_JcLazyImageRotationAnimation][X_JcLazyImageRotationAnimation_f_SET__REAL__ANIMATION] = jt1
     }
     JNULL
 }
@@ -228,9 +244,11 @@ fn i_JcLazyImageRotationAnimation_m_jinit__JcLazyImageRotationAnimation_5(mut rt
     if rt.xp {
         return JNULL
     }
-    jss_JcScaleProperties(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcScaleProperties_f_instance {
+        jss_JcScaleProperties(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcScaleProperties][X_JcScaleProperties_f_instance]
     jdz = jr_setf(mut rt, jthis, Q_f__scaleProperties, jt1)
@@ -286,7 +304,7 @@ fn i_JcLazyImageRotationAnimation_m_jinit__JcLazyImageRotationAnimation_5(mut rt
     JNULL
 }
 fn i_JcLazyImageRotationAnimation_m_jm__setRealAnimation_0(mut rt: Rt, jthis: JV) -> JV {
-    let (v_l__animation, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    let (v_l__animation, v_l__loaded, v_l__frame, v_l__size, v_l__e, jt1, jt2, jt3, jt4, jt5, jb1, jb2, jb3, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL, JNULL)
     while true {
         jt1 = jr_getf(mut rt, jthis, Q_f__animation)
         if rt.xp {
@@ -317,15 +335,61 @@ fn i_JcLazyImageRotationAnimation_m_jm__setRealAnimation_0(mut rt: Rt, jthis: JV
         if rt.xp {
             break
         }
-        jdz = jr_setf(mut rt, jthis, Q_f__animation, jt3)
+        v_l__loaded = jt3
+        jt1 = jr_send(mut rt, v_l__animation, Z_jm__getFrame_0, [])
         if rt.xp {
             break
         }
-        jt1 = jr_getf(mut rt, jthis, Q_f__animation)
+        v_l__frame = jt1
+        jt1 = jr_send(mut rt, v_l__loaded, Z_jm__getSize_0, [])
         if rt.xp {
             break
         }
-        jt2 = jr_send(mut rt, jt1, Z_jm__setState_1, [v_l__animation])
+        v_l__size = jt1
+        jb1 = jr_gt(mut rt, v_l__size, jI(0))
+        if rt.xp {
+            break
+        }
+        jb3 = jb1
+        if jb3 {
+            jb2 = jr_ge(mut rt, v_l__frame, v_l__size)
+            if rt.xp {
+                break
+            }
+            jb3 = jb2
+        }
+        if jb3 {
+            jt1 = jr_op_rem_i(mut rt, v_l__frame, v_l__size)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__loaded, Z_jm__setFrame_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__animation, Z_jm__getDx_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__loaded, Z_jm__setDx_1, [jt1])
+            if rt.xp {
+                break
+            }
+            jt1 = jr_send(mut rt, v_l__animation, Z_jm__getDy_0, [])
+            if rt.xp {
+                break
+            }
+            jt2 = jr_send(mut rt, v_l__loaded, Z_jm__setDy_1, [jt1])
+            if rt.xp {
+                break
+            }
+        } else {
+            jt1 = jr_send(mut rt, v_l__loaded, Z_jm__setState_1, [v_l__animation])
+            if rt.xp {
+                break
+            }
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__animation, v_l__loaded)
         if rt.xp {
             break
         }
@@ -1017,12 +1081,26 @@ fn jdisp_JcLazyImageRotationAnimation__ActualRotationAnimation(mut rt: Rt, s: i6
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLazyImageRotationAnimation__ActualRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLazyImageRotationAnimation__ActualRotationAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLazyImageRotationAnimation__ActualRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLazyImageRotationAnimation__ActualRotationAnimation] {
+        let d: u64 = jdesc_JcLazyImageRotationAnimation__ActualRotationAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLazyImageRotationAnimation__ActualRotationAnimation] {
         rt.ci[K_JcLazyImageRotationAnimation__ActualRotationAnimation] = true
-        jt1 = s_JcRotationAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcLazyImageRotationAnimation__ActualRotationAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcLazyImageRotationAnimation__ActualRotationAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

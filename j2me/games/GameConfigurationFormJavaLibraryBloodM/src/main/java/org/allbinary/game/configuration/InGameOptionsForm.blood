@@ -4,8 +4,11 @@
 //@sel Z_jinit__JcInGameOptionsForm_4
 //@sel Z_jm__initCommands_1
 const X_JcInGameOptionsForm_f_DISPLAY: u64 = 0
+const XK_JcInGameOptionsForm_f_DISPLAY: bool = false
 const X_JcInGameOptionsForm_f_SAVE: u64 = 1
+const XK_JcInGameOptionsForm_f_SAVE: bool = false
 const X_JcInGameOptionsForm_f_DEFAULT: u64 = 2
+const XK_JcInGameOptionsForm_f_DEFAULT: bool = false
 fn jsd_JcInGameOptionsForm(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -42,71 +45,91 @@ fn jdisp_JcInGameOptionsForm(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInGameOptionsForm_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInGameOptionsForm(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcCommandForm_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Options In Game")
+    jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+    jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInGameOptionsForm][X_JcInGameOptionsForm_f_DISPLAY] = jt5
+    jt1 = jr_s(mut rt, "Save")
+    jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+    jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInGameOptionsForm][X_JcInGameOptionsForm_f_SAVE] = jt5
+    jt1 = jr_s(mut rt, "Default")
+    jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+    jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInGameOptionsForm][X_JcInGameOptionsForm_f_DEFAULT] = jt5
+    JNULL
+}
+fn s_JcInGameOptionsForm_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInGameOptionsForm] {
+        let d: u64 = jdesc_JcInGameOptionsForm(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInGameOptionsForm] {
         rt.ci[K_JcInGameOptionsForm] = true
-        jt1 = s_JcCommandForm_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcInGameOptionsForm(mut rt)
         if rt.xp {
+            rt.cf[K_JcInGameOptionsForm] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Options In Game")
-        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        jss_JcCommand(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
-        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInGameOptionsForm][X_JcInGameOptionsForm_f_DISPLAY] = jt5
-        jt1 = jr_s(mut rt, "Save")
-        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        jss_JcCommand(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
-        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInGameOptionsForm][X_JcInGameOptionsForm_f_SAVE] = jt5
-        jt1 = jr_s(mut rt, "Default")
-        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        jss_JcCommand(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
-        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInGameOptionsForm][X_JcInGameOptionsForm_f_DEFAULT] = jt5
     }
     JNULL
 }
@@ -179,9 +202,11 @@ fn i_JcInGameOptionsForm_m_jinit__JcInGameOptionsForm_4(mut rt: Rt, jthis: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcChoice(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcChoice_f_EXCLUSIVE {
+        jss_JcChoice(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcChoice][X_JcChoice_f_EXCLUSIVE]
     jt4 = jr_send(mut rt, v_l__gameFeatureFormUtil, Z_jm__addChoiceGroup_3, [jthis, jt2, jt3])
@@ -196,9 +221,11 @@ fn i_JcInGameOptionsForm_m_jinit__JcInGameOptionsForm_4(mut rt: Rt, jthis: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcChoice(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcChoice_f_MULTIPLE {
+        jss_JcChoice(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcChoice][X_JcChoice_f_MULTIPLE]
     jt4 = jr_send(mut rt, v_l__gameFeatureFormUtil, Z_jm__addChoiceGroup_3, [jthis, jt2, jt3])

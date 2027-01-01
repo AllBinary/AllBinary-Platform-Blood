@@ -13,6 +13,7 @@
 //@fld Q_f__features
 //@fld Q_f__NO__COPY
 const X_JcImageCopyUtil_f_instance: u64 = 0
+const XK_JcImageCopyUtil_f_instance: bool = false
 fn jsd_JcImageCopyUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -61,15 +62,29 @@ fn jdisp_JcImageCopyUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageCopyUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageCopyUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageCopyUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageCopyUtil][X_JcImageCopyUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcImageCopyUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageCopyUtil] {
+        let d: u64 = jdesc_JcImageCopyUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageCopyUtil] {
         rt.ci[K_JcImageCopyUtil] = true
-        jt1 = s_JcImageCopyUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcImageCopyUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageCopyUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcImageCopyUtil][X_JcImageCopyUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -131,9 +146,11 @@ fn i_JcImageCopyUtil_m_jinit__JcImageCopyUtil_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)

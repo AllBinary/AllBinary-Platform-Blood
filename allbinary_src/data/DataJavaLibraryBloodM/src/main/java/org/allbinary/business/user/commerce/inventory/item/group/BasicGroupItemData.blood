@@ -3,28 +3,48 @@
 //@class JcBasicGroupItemData class
 //@sel Z_jinit__JcBasicGroupItemData_0
 const X_JcBasicGroupItemData_f_ITEM__ONE: u64 = 0
+const XK_JcBasicGroupItemData_f_ITEM__ONE: bool = true
 const X_JcBasicGroupItemData_f_ITEM__TWO: u64 = 1
+const XK_JcBasicGroupItemData_f_ITEM__TWO: bool = true
 const X_JcBasicGroupItemData_f_ITEM__THREE: u64 = 2
+const XK_JcBasicGroupItemData_f_ITEM__THREE: bool = true
 const X_JcBasicGroupItemData_f_ITEM__FOUR: u64 = 3
+const XK_JcBasicGroupItemData_f_ITEM__FOUR: bool = true
 const X_JcBasicGroupItemData_f_ITEM__FIVE: u64 = 4
+const XK_JcBasicGroupItemData_f_ITEM__FIVE: bool = true
 const X_JcBasicGroupItemData_f_ITEM__SIX: u64 = 5
+const XK_JcBasicGroupItemData_f_ITEM__SIX: bool = true
 const X_JcBasicGroupItemData_f_ITEM__SEVEN: u64 = 6
+const XK_JcBasicGroupItemData_f_ITEM__SEVEN: bool = true
 const X_JcBasicGroupItemData_f_ITEM__EIGHT: u64 = 7
+const XK_JcBasicGroupItemData_f_ITEM__EIGHT: bool = true
 const X_JcBasicGroupItemData_f_ITEM__NINE: u64 = 8
+const XK_JcBasicGroupItemData_f_ITEM__NINE: bool = true
 const X_JcBasicGroupItemData_f_ITEM__TEN: u64 = 9
+const XK_JcBasicGroupItemData_f_ITEM__TEN: bool = true
 fn jsd_JcBasicGroupItemData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_ONE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_TWO")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_THREE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_FOUR")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_FIVE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_SIX")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_SEVEN")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_EIGHT")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_NINE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASICGROUPITEM_TEN")
+    jsv.push(jsd)
     rt.sv[K_JcBasicGroupItemData] = jsv
 }
 fn jdesc_JcBasicGroupItemData(mut rt: Rt) -> u64 {
@@ -56,30 +76,44 @@ fn jdisp_JcBasicGroupItemData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicGroupItemData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicGroupItemData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_ONE")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__ONE] = jt1
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_TWO")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__TWO] = jt1
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_THREE")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__THREE] = jt1
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_FOUR")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__FOUR] = jt1
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_FIVE")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__FIVE] = jt1
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_SIX")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__SIX] = jt1
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_SEVEN")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__SEVEN] = jt1
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_EIGHT")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__EIGHT] = jt1
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_NINE")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__NINE] = jt1
+    jt1 = jr_s(mut rt, "BASICGROUPITEM_TEN")
+    rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__TEN] = jt1
+    JNULL
+}
+fn s_JcBasicGroupItemData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicGroupItemData] {
+        let d: u64 = jdesc_JcBasicGroupItemData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicGroupItemData] {
         rt.ci[K_JcBasicGroupItemData] = true
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_ONE")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__ONE] = jt1
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_TWO")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__TWO] = jt1
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_THREE")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__THREE] = jt1
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_FOUR")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__FOUR] = jt1
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_FIVE")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__FIVE] = jt1
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_SIX")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__SIX] = jt1
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_SEVEN")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__SEVEN] = jt1
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_EIGHT")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__EIGHT] = jt1
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_NINE")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__NINE] = jt1
-        jt1 = jr_s(mut rt, "BASICGROUPITEM_TEN")
-        rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__TEN] = jt1
+        let jdz: JV = jcb_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicGroupItemData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

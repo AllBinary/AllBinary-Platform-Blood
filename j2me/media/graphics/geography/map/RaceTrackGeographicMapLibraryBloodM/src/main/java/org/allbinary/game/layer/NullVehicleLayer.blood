@@ -39,6 +39,7 @@
 //@sel Z_jm__paint_1
 //@sel Z_jm__paintThreed_1
 const X_JcNullVehicleLayer_f_NULL__VEHICLE__LAYER: u64 = 0
+const XK_JcNullVehicleLayer_f_NULL__VEHICLE__LAYER: bool = false
 fn jsd_JcNullVehicleLayer(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -147,15 +148,29 @@ fn jdisp_JcNullVehicleLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullVehicleLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullVehicleLayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullVehicleLayer_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullVehicleLayer][X_JcNullVehicleLayer_f_NULL__VEHICLE__LAYER] = jt1
+    JNULL
+}
+fn s_JcNullVehicleLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullVehicleLayer] {
+        let d: u64 = jdesc_JcNullVehicleLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullVehicleLayer] {
         rt.ci[K_JcNullVehicleLayer] = true
-        jt1 = s_JcNullVehicleLayer_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNullVehicleLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullVehicleLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullVehicleLayer][X_JcNullVehicleLayer_f_NULL__VEHICLE__LAYER] = jt1
     }
     JNULL
 }

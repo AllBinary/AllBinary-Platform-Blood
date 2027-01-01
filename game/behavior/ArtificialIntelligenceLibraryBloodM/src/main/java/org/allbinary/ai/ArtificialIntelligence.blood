@@ -5,11 +5,13 @@
 //@sel Z_jm__processAI_1
 //@sel Z_jm__getId_0
 const X_JcArtificialIntelligence_f_AI__ID: u64 = 0
+const XK_JcArtificialIntelligence_f_AI__ID: bool = true
 const X_JcArtificialIntelligence_f_instance: u64 = 1
+const XK_JcArtificialIntelligence_f_instance: bool = false
 fn jsd_JcArtificialIntelligence(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
+    jsv.push(jI(2))
     jsv.push(JNULL)
     rt.sv[K_JcArtificialIntelligence] = jsv
 }
@@ -47,16 +49,30 @@ fn jdisp_JcArtificialIntelligence(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcArtificialIntelligence_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcArtificialIntelligence(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    rt.sv[K_JcArtificialIntelligence][X_JcArtificialIntelligence_f_AI__ID] = jI(2)
+    jt1 = s_JcArtificialIntelligence_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcArtificialIntelligence][X_JcArtificialIntelligence_f_instance] = jt1
+    JNULL
+}
+fn s_JcArtificialIntelligence_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcArtificialIntelligence] {
+        let d: u64 = jdesc_JcArtificialIntelligence(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcArtificialIntelligence] {
         rt.ci[K_JcArtificialIntelligence] = true
-        rt.sv[K_JcArtificialIntelligence][X_JcArtificialIntelligence_f_AI__ID] = jI(2)
-        jt1 = s_JcArtificialIntelligence_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcArtificialIntelligence(mut rt)
         if rt.xp {
+            rt.cf[K_JcArtificialIntelligence] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcArtificialIntelligence][X_JcArtificialIntelligence_f_instance] = jt1
     }
     JNULL
 }

@@ -49,12 +49,26 @@ fn jdisp_JcVectorToImageArrayRotationAnimationFactory(mut rt: Rt, s: i64, jthis:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcVectorToImageArrayRotationAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcVectorToImageArrayRotationAnimationFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcVectorToImageArrayRotationAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcVectorToImageArrayRotationAnimationFactory] {
+        let d: u64 = jdesc_JcVectorToImageArrayRotationAnimationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcVectorToImageArrayRotationAnimationFactory] {
         rt.ci[K_JcVectorToImageArrayRotationAnimationFactory] = true
-        jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcVectorToImageArrayRotationAnimationFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcVectorToImageArrayRotationAnimationFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -122,9 +136,11 @@ fn i_JcVectorToImageArrayRotationAnimationFactory_m_jinit__JcVectorToImageArrayR
     if rt.xp {
         return JNULL
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE__ARRAY {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE__ARRAY]
     jdz = jr_setf(mut rt, jthis, Q_f__imageArray, jt1)

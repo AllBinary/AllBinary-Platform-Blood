@@ -35,6 +35,7 @@
 //@fld Q_f__SHAPE__SEPARATOR
 //@fld Q_f__CIRCLE__SEGMENTS
 const X_JcSVGAsJSONSimpleLoader_f_instance: u64 = 0
+const XK_JcSVGAsJSONSimpleLoader_f_instance: bool = false
 fn jsd_JcSVGAsJSONSimpleLoader(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -115,15 +116,29 @@ fn jdisp_JcSVGAsJSONSimpleLoader(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSVGAsJSONSimpleLoader_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSVGAsJSONSimpleLoader(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSVGAsJSONSimpleLoader_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSVGAsJSONSimpleLoader][X_JcSVGAsJSONSimpleLoader_f_instance] = jt1
+    JNULL
+}
+fn s_JcSVGAsJSONSimpleLoader_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSVGAsJSONSimpleLoader] {
+        let d: u64 = jdesc_JcSVGAsJSONSimpleLoader(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSVGAsJSONSimpleLoader] {
         rt.ci[K_JcSVGAsJSONSimpleLoader] = true
-        jt1 = s_JcSVGAsJSONSimpleLoader_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcSVGAsJSONSimpleLoader(mut rt)
         if rt.xp {
+            rt.cf[K_JcSVGAsJSONSimpleLoader] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcSVGAsJSONSimpleLoader][X_JcSVGAsJSONSimpleLoader_f_instance] = jt1
     }
     JNULL
 }
@@ -673,9 +688,11 @@ fn i_JcSVGAsJSONSimpleLoader_m_jm__addCircle_2(mut rt: Rt, jthis: JV, a1: JV, a2
         if !(jb1) {
             break
         }
-        jss_JcMath(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcMath_f_PI {
+            jss_JcMath(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcMath][X_JcMath_f_PI]
         jt2 = jr_op_mul_d(mut rt, jt1, jD(2.0))

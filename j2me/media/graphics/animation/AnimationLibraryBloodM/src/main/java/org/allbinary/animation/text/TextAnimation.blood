@@ -21,6 +21,7 @@
 //@fld Q_f__textChangeListener
 //@fld Q_f__hasTextAlpha
 const X_JcTextAnimation_f_fontTextureOffset: u64 = 0
+const XK_JcTextAnimation_f_fontTextureOffset: bool = false
 fn jsd_JcTextAnimation(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -82,15 +83,29 @@ fn jdisp_JcTextAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTextAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTextAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTextAnimation][X_JcTextAnimation_f_fontTextureOffset] = jB(true)
+    JNULL
+}
+fn s_JcTextAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTextAnimation] {
+        let d: u64 = jdesc_JcTextAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTextAnimation] {
         rt.ci[K_JcTextAnimation] = true
-        jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTextAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcTextAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcTextAnimation][X_JcTextAnimation_f_fontTextureOffset] = jB(true)
     }
     JNULL
 }
@@ -170,9 +185,11 @@ fn i_JcTextAnimation_m_jinit__JcTextAnimation_2(mut rt: Rt, jthis: JV, a1: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)

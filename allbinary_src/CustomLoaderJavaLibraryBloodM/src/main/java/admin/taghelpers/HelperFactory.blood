@@ -38,10 +38,24 @@ fn jdisp_JcHelperFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHelperFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHelperFactory] {
+        let d: u64 = jdesc_JcHelperFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHelperFactory] {
         rt.ci[K_JcHelperFactory] = true
+        let jdz: JV = jcb_JcHelperFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcHelperFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -223,9 +237,11 @@ fn s_JcHelperFactory_m_jm__getInstance____1_5(mut rt: Rt, a1: JV, a2: JV, a3: JV
                 return JNULL
             }
             v_l__error = jt12
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -268,9 +284,11 @@ fn s_JcHelperFactory_m_jm__getInstance____1_5(mut rt: Rt, a1: JV, a2: JV, a3: JV
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed To Get Instance")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -383,9 +401,11 @@ fn s_JcHelperFactory_m_jm__getInstance____2_5(mut rt: Rt, a1: JV, a2: JV, a3: JV
         if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -470,9 +490,11 @@ fn s_JcHelperFactory_m_jm__getInstance____2_5(mut rt: Rt, a1: JV, a2: JV, a3: JV
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -607,9 +629,11 @@ fn s_JcHelperFactory_m_jm__getInstance_6(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4:
         if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -694,9 +718,11 @@ fn s_JcHelperFactory_m_jm__getInstance_6(mut rt: Rt, a1: JV, a2: JV, a3: JV, a4:
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -780,9 +806,11 @@ fn s_JcHelperFactory_m_jm__getInstance_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> 
         if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -833,9 +861,11 @@ fn s_JcHelperFactory_m_jm__getInstance_3(mut rt: Rt, a1: JV, a2: JV, a3: JV) -> 
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

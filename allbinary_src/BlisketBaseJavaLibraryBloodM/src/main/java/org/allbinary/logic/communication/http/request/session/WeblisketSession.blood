@@ -114,10 +114,24 @@ fn jdisp_JcWeblisketSession(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWeblisketSession_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWeblisketSession(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcWeblisketSession_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWeblisketSession] {
+        let d: u64 = jdesc_JcWeblisketSession(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWeblisketSession] {
         rt.ci[K_JcWeblisketSession] = true
+        let jdz: JV = jcb_JcWeblisketSession(mut rt)
+        if rt.xp {
+            rt.cf[K_JcWeblisketSession] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -228,9 +242,11 @@ fn i_JcWeblisketSession_m_jm__setPassword_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_PASSWORD {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD]
     jt3 = jr_send(mut rt, jt1, Z_jm__setAttribute_2, [jt2, v_l__password])
@@ -246,9 +262,11 @@ fn i_JcWeblisketSession_m_jm__setUserName_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__setAttribute_2, [jt2, v_l__userName])
@@ -264,9 +282,11 @@ fn i_JcWeblisketSession_m_jm__setPaymentMethod_1(mut rt: Rt, jthis: JV, a1: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
     jt3 = jr_send(mut rt, jt2, Z_jm__toString_0, [])
@@ -285,9 +305,11 @@ fn i_JcWeblisketSession_m_jm__setAuthenticated_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcWeblisketSessionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeblisketSessionData_f_AUTHENTICATED {
+        jss_JcWeblisketSessionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_AUTHENTICATED]
     jt3 = s_JcBooleanFactory_m_jm__getInstance_0(mut rt)
@@ -311,9 +333,11 @@ fn i_JcWeblisketSession_m_jm__setRole_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserRoleData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
     jt3 = jr_send(mut rt, jt2, Z_jm__toString_0, [])
@@ -333,9 +357,11 @@ fn i_JcWeblisketSession_m_jm__setAttempts_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
     if rt.xp {
         return JNULL
     }
-    jss_JcWeblisketSessionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeblisketSessionData_f_ATTEMPTS {
+        jss_JcWeblisketSessionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_ATTEMPTS]
     jt3 = jr_send(mut rt, jt1, Z_jm__setAttribute_2, [jt2, v_l__value])
@@ -351,9 +377,11 @@ fn i_JcWeblisketSession_m_jm__setTimeout_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
     if rt.xp {
         return JNULL
     }
-    jss_JcWeblisketSessionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeblisketSessionData_f_TIMEOUT {
+        jss_JcWeblisketSessionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_TIMEOUT]
     jt3 = jr_send(mut rt, jt1, Z_jm__setAttribute_2, [jt2, v_l__value])
@@ -389,9 +417,11 @@ fn i_JcWeblisketSession_m_jm__getWebAppPath_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGLOBALS2(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGLOBALS2_f_WEBAPPPATH {
+        jss_JcGLOBALS2(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_WEBAPPPATH]
     jt3 = jr_send(mut rt, jt1, Z_jm__getAttribute_1, [jt2])
@@ -407,9 +437,11 @@ fn i_JcWeblisketSession_m_jm__getUserName_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getAttribute_1, [jt2])
@@ -425,9 +457,11 @@ fn i_JcWeblisketSession_m_jm__getPassword_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_PASSWORD {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD]
     jt3 = jr_send(mut rt, jt1, Z_jm__getAttribute_1, [jt2])
@@ -443,9 +477,11 @@ fn i_JcWeblisketSession_m_jm__getPaymentMethod_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
     jt3 = jr_send(mut rt, jt2, Z_jm__toString_0, [])
@@ -465,9 +501,11 @@ fn i_JcWeblisketSession_m_jm__getAuthentication_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcWeblisketSessionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeblisketSessionData_f_AUTHENTICATED {
+        jss_JcWeblisketSessionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_AUTHENTICATED]
     jt3 = jr_send(mut rt, jt1, Z_jm__getAttribute_1, [jt2])
@@ -483,9 +521,11 @@ fn i_JcWeblisketSession_m_jm__getAttempts_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcWeblisketSessionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeblisketSessionData_f_ATTEMPTS {
+        jss_JcWeblisketSessionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_ATTEMPTS]
     jt3 = jr_send(mut rt, jt1, Z_jm__getAttribute_1, [jt2])
@@ -501,9 +541,11 @@ fn i_JcWeblisketSession_m_jm__getTimeout_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcWeblisketSessionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeblisketSessionData_f_TIMEOUT {
+        jss_JcWeblisketSessionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_TIMEOUT]
     jt3 = jr_send(mut rt, jt1, Z_jm__getAttribute_1, [jt2])
@@ -540,9 +582,11 @@ fn i_JcWeblisketSession_m_jm__getRole_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserRoleData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
     jt3 = jr_send(mut rt, jt2, Z_jm__toString_0, [])
@@ -647,9 +691,11 @@ fn i_JcWeblisketSession_m_jm__setAuthenticated_1(mut rt: Rt, jthis: JV, a1: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcWeblisketSessionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeblisketSessionData_f_AUTHENTICATED {
+        jss_JcWeblisketSessionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_AUTHENTICATED]
     jt3 = s_JcBooleanFactory_m_jm__getInstance_0(mut rt)
@@ -672,9 +718,11 @@ fn i_JcWeblisketSession_m_jm__clear_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcWeblisketSessionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeblisketSessionData_f_AUTHENTICATED {
+        jss_JcWeblisketSessionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_AUTHENTICATED]
     jt3 = jr_send(mut rt, jt1, Z_jm__removeAttribute_1, [jt2])
@@ -685,9 +733,11 @@ fn i_JcWeblisketSession_m_jm__clear_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcWeblisketSessionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeblisketSessionData_f_TIMEOUT {
+        jss_JcWeblisketSessionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_TIMEOUT]
     jt3 = jr_send(mut rt, jt1, Z_jm__removeAttribute_1, [jt2])
@@ -698,9 +748,11 @@ fn i_JcWeblisketSession_m_jm__clear_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserRoleData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
     jt3 = jr_send(mut rt, jt2, Z_jm__toString_0, [])
@@ -715,9 +767,11 @@ fn i_JcWeblisketSession_m_jm__clear_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__removeAttribute_1, [jt2])

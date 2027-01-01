@@ -17,6 +17,7 @@
 //@fld Q_f__IIOIMAGE__POOL__NAME
 //@fld Q_f__CREATE__BUFFERED__IMAGE
 const X_JcImageUtil_f_instance: u64 = 0
+const XK_JcImageUtil_f_instance: bool = false
 fn jsd_JcImageUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -75,15 +76,29 @@ fn jdisp_JcImageUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageUtil][X_JcImageUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcImageUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageUtil] {
+        let d: u64 = jdesc_JcImageUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageUtil] {
         rt.ci[K_JcImageUtil] = true
-        jt1 = s_JcImageUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcImageUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcImageUtil][X_JcImageUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -222,9 +237,11 @@ fn i_JcImageUtil_m_jm__create_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
     let v_l__width: JV = a1
     let v_l__height: JV = a2
     let (v_l__display, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcBareMain(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBareMain_f_shell {
+        jss_JcBareMain(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBareMain][X_JcBareMain_f_shell]
     jt2 = jr_send(mut rt, jt1, Z_jm__getDisplay_0, [])
@@ -704,9 +721,11 @@ fn i_JcImageUtil_m_jm__createBufferedImage6_5(mut rt: Rt, jthis: JV, a1: JV, a2:
             return JNULL
         }
     }
-    jss_JcBareMain(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBareMain_f_shell {
+        jss_JcBareMain(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBareMain][X_JcBareMain_f_shell]
     jt2 = jr_send(mut rt, jt1, Z_jm__getDisplay_0, [])
@@ -744,18 +763,22 @@ fn i_JcImageUtil_m_jm__createBufferedImage6_5(mut rt: Rt, jthis: JV, a1: JV, a2:
     if rt.xp {
         return JNULL
     }
-    jss_JcSWT(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSWT_f_ON {
+        jss_JcSWT(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSWT][X_JcSWT_f_ON]
     jt2 = jr_send(mut rt, v_l__gc, Z_jm__setAntialias_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcSWT(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSWT_f_HIGH {
+        jss_JcSWT(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSWT][X_JcSWT_f_HIGH]
     jt2 = jr_send(mut rt, v_l__gc, Z_jm__setInterpolation_1, [jt1])
@@ -797,9 +820,11 @@ fn i_JcImageUtil_m_jm__drawTransformedImage_6(mut rt: Rt, jthis: JV, a1: JV, a2:
     let v_l__width: JV = a5
     let v_l__height: JV = a6
     let (v_l__imageCanvas, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcSWT(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSWT_f_NONE {
+        jss_JcSWT(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSWT][X_JcSWT_f_NONE]
     jt2 = s_JcEclipseCanvas_m_jnew_2(mut rt, v_l__parent, jt1)
@@ -959,18 +984,22 @@ fn i_JcAnon__org__allbinary__media__image__ImageUtil__1_m_jm__paintControl_1(mut
     if rt.xp {
         return JNULL
     }
-    jss_JcSWT(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSWT_f_ON {
+        jss_JcSWT(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSWT][X_JcSWT_f_ON]
     jt2 = jr_send(mut rt, v_l__gc, Z_jm__setAntialias_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcSWT(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSWT_f_HIGH {
+        jss_JcSWT(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSWT][X_JcSWT_f_HIGH]
     jt2 = jr_send(mut rt, v_l__gc, Z_jm__setInterpolation_1, [jt1])

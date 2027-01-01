@@ -42,12 +42,26 @@ fn jdisp_JcBasicTextEmailHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicTextEmailHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicTextEmailHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTagHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasicTextEmailHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicTextEmailHelper] {
+        let d: u64 = jdesc_JcBasicTextEmailHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicTextEmailHelper] {
         rt.ci[K_JcBasicTextEmailHelper] = true
-        jt1 = s_JcTagHelper_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicTextEmailHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicTextEmailHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -139,9 +153,11 @@ fn i_JcBasicTextEmailHelper_m_jm__send_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_INSTALLER {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_INSTALLER]
     jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
@@ -149,9 +165,11 @@ fn i_JcBasicTextEmailHelper_m_jm__send_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__adminUserEmailEventHandler = jt4
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_INSTALLER {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_INSTALLER]
     jt2 = jr_send(mut rt, v_l__adminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, [jt1, v_l__adminEmailInfo])

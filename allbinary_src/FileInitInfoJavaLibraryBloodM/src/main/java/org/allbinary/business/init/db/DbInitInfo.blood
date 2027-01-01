@@ -80,12 +80,26 @@ fn jdisp_JcDbInitInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDbInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDbInitInfo(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDbConnectionInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcDbInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDbInitInfo] {
+        let d: u64 = jdesc_JcDbInitInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDbInitInfo] {
         rt.ci[K_JcDbInitInfo] = true
-        jt1 = s_JcDbConnectionInfo_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcDbInitInfo(mut rt)
         if rt.xp {
+            rt.cf[K_JcDbInitInfo] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -188,9 +202,11 @@ fn i_JcDbInitInfo_m_jm__getUrl_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__url = jt1
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -534,9 +550,11 @@ fn i_JcDbInitInfo_m_jm__write_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -838,9 +856,11 @@ fn i_JcDbInitInfo_m_jm__load_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -894,9 +914,11 @@ fn i_JcDbInitInfo_m_jm__load_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -982,9 +1004,11 @@ fn i_JcDbInitInfo_m_jm__updateIfNeeded_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1027,9 +1051,11 @@ fn i_JcDbInitInfo_m_jm__getName_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1081,9 +1107,11 @@ fn i_JcDbInitInfo_m_jm__getUserName_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

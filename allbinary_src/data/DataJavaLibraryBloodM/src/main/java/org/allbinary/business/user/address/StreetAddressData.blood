@@ -3,36 +3,62 @@
 //@class JcStreetAddressData class
 //@sel Z_jinit__JcStreetAddressData_0
 const X_JcStreetAddressData_f_MAX: u64 = 0
+const XK_JcStreetAddressData_f_MAX: bool = true
 const X_JcStreetAddressData_f_MIN: u64 = 1
+const XK_JcStreetAddressData_f_MIN: bool = true
 const X_JcStreetAddressData_f_FORM: u64 = 2
+const XK_JcStreetAddressData_f_FORM: bool = true
 const X_JcStreetAddressData_f_STATES: u64 = 3
+const XK_JcStreetAddressData_f_STATES: bool = true
 const X_JcStreetAddressData_f_NUMBEROFADDRESSES: u64 = 4
+const XK_JcStreetAddressData_f_NUMBEROFADDRESSES: bool = true
 const X_JcStreetAddressData_f_ID: u64 = 5
+const XK_JcStreetAddressData_f_ID: bool = true
 const X_JcStreetAddressData_f_DEFAULT: u64 = 6
+const XK_JcStreetAddressData_f_DEFAULT: bool = true
 const X_JcStreetAddressData_f_ADDRESS: u64 = 7
+const XK_JcStreetAddressData_f_ADDRESS: bool = true
 const X_JcStreetAddressData_f_NAME: u64 = 8
+const XK_JcStreetAddressData_f_NAME: bool = true
 const X_JcStreetAddressData_f_STREET: u64 = 9
+const XK_JcStreetAddressData_f_STREET: bool = true
 const X_JcStreetAddressData_f_CITY: u64 = 10
+const XK_JcStreetAddressData_f_CITY: bool = true
 const X_JcStreetAddressData_f_STATE: u64 = 11
+const XK_JcStreetAddressData_f_STATE: bool = true
 const X_JcStreetAddressData_f_CODE: u64 = 12
+const XK_JcStreetAddressData_f_CODE: bool = true
 const X_JcStreetAddressData_f_COUNTRY: u64 = 13
+const XK_JcStreetAddressData_f_COUNTRY: bool = true
 fn jsd_JcStreetAddressData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
+    jsv.push(jI(255))
     jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "FORM")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STATES")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_NUMBEROFADDRESSES")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_ID")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_DEFAULT_ADDRESS")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_ADDRESS")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_STREET")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_CITY")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_STATE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_CODE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "STREETADDRESS_COUNTRY")
+    jsv.push(jsd)
     rt.sv[K_JcStreetAddressData] = jsv
 }
 fn jdesc_JcStreetAddressData(mut rt: Rt) -> u64 {
@@ -64,36 +90,50 @@ fn jdisp_JcStreetAddressData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStreetAddressData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStreetAddressData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MAX] = jI(255)
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MIN] = jI(0)
+    jt1 = jr_s(mut rt, "FORM")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_FORM] = jt1
+    jt1 = jr_s(mut rt, "STATES")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATES] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_NUMBEROFADDRESSES")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NUMBEROFADDRESSES] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_ID")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_ID] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_DEFAULT_ADDRESS")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_DEFAULT] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_ADDRESS")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_ADDRESS] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_NAME")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_STREET")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STREET] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_CITY")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CITY] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_STATE")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATE] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_CODE")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CODE] = jt1
+    jt1 = jr_s(mut rt, "STREETADDRESS_COUNTRY")
+    rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_COUNTRY] = jt1
+    JNULL
+}
+fn s_JcStreetAddressData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStreetAddressData] {
+        let d: u64 = jdesc_JcStreetAddressData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStreetAddressData] {
         rt.ci[K_JcStreetAddressData] = true
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MAX] = jI(255)
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MIN] = jI(0)
-        jt1 = jr_s(mut rt, "FORM")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_FORM] = jt1
-        jt1 = jr_s(mut rt, "STATES")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATES] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_NUMBEROFADDRESSES")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NUMBEROFADDRESSES] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_ID")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_ID] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_DEFAULT_ADDRESS")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_DEFAULT] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_ADDRESS")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_ADDRESS] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_NAME")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_STREET")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STREET] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_CITY")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CITY] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_STATE")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATE] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_CODE")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CODE] = jt1
-        jt1 = jr_s(mut rt, "STREETADDRESS_COUNTRY")
-        rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_COUNTRY] = jt1
+        let jdz: JV = jcb_JcStreetAddressData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcStreetAddressData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

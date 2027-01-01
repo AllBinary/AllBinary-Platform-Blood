@@ -65,12 +65,26 @@ fn jdisp_JcQuoteRequestEntity(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcQuoteRequestEntity_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcQuoteRequestEntity(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcQuoteRequestEntity_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcQuoteRequestEntity] {
+        let d: u64 = jdesc_JcQuoteRequestEntity(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcQuoteRequestEntity] {
         rt.ci[K_JcQuoteRequestEntity] = true
-        jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcQuoteRequestEntity(mut rt)
         if rt.xp {
+            rt.cf[K_JcQuoteRequestEntity] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -135,9 +149,11 @@ fn i_JcQuoteRequestEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -181,9 +197,11 @@ fn i_JcQuoteRequestEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -240,9 +258,11 @@ fn i_JcQuoteRequestEntity_m_jm__get_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> 
         return JNULL
     }
     v_l__row = jt2
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_send(mut rt, v_l__row, Z_jm__put_2, [jt1, v_l__userName])
@@ -292,9 +312,11 @@ fn i_JcQuoteRequestEntity_m_jm__getIds_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt4 = jr_supsend(mut rt, jthis, jdesc_JcAbSqlBean, Z_jm__getColumnWhere_3, [jt2, jt3, v_l__userName])
@@ -313,9 +335,11 @@ fn i_JcQuoteRequestEntity_m_jm__deleteWhere_2(mut rt: Rt, jthis: JV, a1: JV, a2:
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -356,9 +380,11 @@ fn i_JcQuoteRequestEntity_m_jm__deleteWhere_2(mut rt: Rt, jthis: JV, a1: JV, a2:
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -463,9 +489,11 @@ fn i_JcQuoteRequestEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -702,9 +730,11 @@ fn i_JcQuoteRequestEntity_m_jm__update_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) 
     let v_l__userName: JV = a1
     let v_l__updatedValues: JV = a2
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_supsend(mut rt, jthis, jdesc_JcAbSqlBean, Z_jm__updateWhere_3, [jt1, v_l__userName, v_l__updatedValues])

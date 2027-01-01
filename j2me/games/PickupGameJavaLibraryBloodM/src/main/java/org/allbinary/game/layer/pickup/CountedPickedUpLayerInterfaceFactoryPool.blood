@@ -5,6 +5,7 @@
 //@sel Z_jm__getList_0
 //@fld Q_f__list
 const X_JcCountedPickedUpLayerInterfaceFactoryPool_f_SINGLETON: u64 = 0
+const XK_JcCountedPickedUpLayerInterfaceFactoryPool_f_SINGLETON: bool = false
 fn jsd_JcCountedPickedUpLayerInterfaceFactoryPool(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,15 +44,29 @@ fn jdisp_JcCountedPickedUpLayerInterfaceFactoryPool(mut rt: Rt, s: i64, jthis: J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCountedPickedUpLayerInterfaceFactoryPool_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCountedPickedUpLayerInterfaceFactoryPool(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCountedPickedUpLayerInterfaceFactoryPool_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCountedPickedUpLayerInterfaceFactoryPool][X_JcCountedPickedUpLayerInterfaceFactoryPool_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcCountedPickedUpLayerInterfaceFactoryPool_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCountedPickedUpLayerInterfaceFactoryPool] {
+        let d: u64 = jdesc_JcCountedPickedUpLayerInterfaceFactoryPool(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCountedPickedUpLayerInterfaceFactoryPool] {
         rt.ci[K_JcCountedPickedUpLayerInterfaceFactoryPool] = true
-        jt1 = s_JcCountedPickedUpLayerInterfaceFactoryPool_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcCountedPickedUpLayerInterfaceFactoryPool(mut rt)
         if rt.xp {
+            rt.cf[K_JcCountedPickedUpLayerInterfaceFactoryPool] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcCountedPickedUpLayerInterfaceFactoryPool][X_JcCountedPickedUpLayerInterfaceFactoryPool_f_SINGLETON] = jt1
     }
     JNULL
 }

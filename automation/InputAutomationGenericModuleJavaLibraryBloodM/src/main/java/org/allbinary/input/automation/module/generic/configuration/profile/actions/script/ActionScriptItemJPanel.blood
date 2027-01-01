@@ -79,12 +79,26 @@ fn jdisp_JcActionScriptItemJPanel(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcActionScriptItemJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcActionScriptItemJPanel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcActionScriptItemJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcActionScriptItemJPanel] {
+        let d: u64 = jdesc_JcActionScriptItemJPanel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcActionScriptItemJPanel] {
         rt.ci[K_JcActionScriptItemJPanel] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcActionScriptItemJPanel(mut rt)
         if rt.xp {
+            rt.cf[K_JcActionScriptItemJPanel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -281,9 +295,11 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -294,9 +310,11 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt5 = jr_send(mut rt, jt3, Z_jm__addGap_3, [jI(0), jI(229), jt4])
@@ -307,9 +325,11 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -320,9 +340,11 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt5 = jr_send(mut rt, jt3, Z_jm__addGap_3, [jI(0), jI(8), jt4])
@@ -390,9 +412,11 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -411,23 +435,29 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt7 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt8 = jr_send(mut rt, jt4, Z_jm__addComponent_4, [jt5, jt6, jI(167), jt7])
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt9 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt10 = jr_getf(mut rt, jt9, Q_f__RELATED)
@@ -442,14 +472,18 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt13 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt14 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt15 = jr_send(mut rt, jt11, Z_jm__addComponent_4, [jt12, jt13, jI(56), jt14])
@@ -464,14 +498,18 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt18 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt19 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt20 = jr_send(mut rt, jt16, Z_jm__addComponent_4, [jt17, jt18, jI(229), jt19])
@@ -482,14 +520,18 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt22 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt23 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt24 = jr_send(mut rt, jt20, Z_jm__addComponent_4, [jt21, jt22, jI(229), jt23])
@@ -500,19 +542,25 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt26 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt27 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt28 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt29 = jr_send(mut rt, jt24, Z_jm__addComponent_4, [jt25, jt26, jt27, jt28])
@@ -523,9 +571,11 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -540,9 +590,11 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt6 = jr_getf(mut rt, jt5, Q_f__LEADING)
@@ -557,14 +609,18 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt9 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt10 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt11 = jr_send(mut rt, jt7, Z_jm__addComponent_4, [jt8, jt9, jI(31), jt10])
@@ -575,23 +631,29 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt13 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt14 = jr_getf(mut rt, jt13, Q_f__TRAILING)
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt15 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt16 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt17 = jr_send(mut rt, jt11, Z_jm__addComponent_5, [jt12, jt14, jt15, jI(31), jt16])
@@ -602,9 +664,11 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt19 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt20 = jr_getf(mut rt, jt19, Q_f__RELATED)
@@ -619,28 +683,36 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt23 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt24 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt25 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt26 = jr_send(mut rt, jt21, Z_jm__addComponent_4, [jt22, jt23, jt24, jt25])
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt27 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt28 = jr_getf(mut rt, jt27, Q_f__RELATED)
@@ -655,23 +727,29 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt31 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt32 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt33 = jr_send(mut rt, jt29, Z_jm__addComponent_4, [jt30, jt31, jI(28), jt32])
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt34 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt35 = jr_getf(mut rt, jt34, Q_f__RELATED)
@@ -686,14 +764,18 @@ fn i_JcActionScriptItemJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt38 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt39 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt40 = jr_send(mut rt, jt36, Z_jm__addComponent_4, [jt37, jt38, jI(30), jt39])

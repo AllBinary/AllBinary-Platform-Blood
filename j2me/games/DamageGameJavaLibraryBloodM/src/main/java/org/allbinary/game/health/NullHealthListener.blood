@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullHealthListener_0
 //@sel Z_jm__onHealthChange_0
 const X_JcNullHealthListener_f_NULL__HEALTH__LISTENER: u64 = 0
+const XK_JcNullHealthListener_f_NULL__HEALTH__LISTENER: bool = false
 fn jsd_JcNullHealthListener(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -42,15 +43,29 @@ fn jdisp_JcNullHealthListener(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullHealthListener_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullHealthListener(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullHealthListener_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullHealthListener][X_JcNullHealthListener_f_NULL__HEALTH__LISTENER] = jt1
+    JNULL
+}
+fn s_JcNullHealthListener_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullHealthListener] {
+        let d: u64 = jdesc_JcNullHealthListener(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullHealthListener] {
         rt.ci[K_JcNullHealthListener] = true
-        jt1 = s_JcNullHealthListener_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNullHealthListener(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullHealthListener] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullHealthListener][X_JcNullHealthListener_f_NULL__HEALTH__LISTENER] = jt1
     }
     JNULL
 }

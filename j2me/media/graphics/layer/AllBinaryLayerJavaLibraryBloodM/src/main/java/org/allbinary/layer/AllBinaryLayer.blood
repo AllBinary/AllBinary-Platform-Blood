@@ -42,12 +42,15 @@
 //@fld Q_f__name
 //@fld Q_f__viewPosition
 const X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER: u64 = 0
+const XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER: bool = false
 const X_JcAllBinaryLayer_f_TYPE: u64 = 1
+const XK_JcAllBinaryLayer_f_TYPE: bool = true
 fn jsd_JcAllBinaryLayer(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Type: ")
+    jsv.push(jsd)
     rt.sv[K_JcAllBinaryLayer] = jsv
 }
 fn jdesc_JcAllBinaryLayer(mut rt: Rt) -> u64 {
@@ -150,39 +153,57 @@ fn jdisp_JcAllBinaryLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryLayer(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    if !rt.ci[K_JcAllBinaryLayer] {
-        rt.ci[K_JcAllBinaryLayer] = true
-        jt1 = s_JcLayer_m_jclinit_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
+    jt1 = s_JcLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcRectangleFactory_f_SINGLETON {
         jss_JcRectangleFactory(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt3 = rt.sv[K_JcRectangleFactory][X_JcRectangleFactory_f_SINGLETON]
+    }
+    jt3 = rt.sv[K_JcRectangleFactory][X_JcRectangleFactory_f_SINGLETON]
+    if !XK_JcViewPositionBase_f_NULL__VIEW__POSITION {
         jss_JcViewPositionBase(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt4 = rt.sv[K_JcViewPositionBase][X_JcViewPositionBase_f_NULL__VIEW__POSITION]
-        jt5 = s_JcAllBinaryLayer_m_jnew_3(mut rt, jt2, jt3, jt4)
+    }
+    jt4 = rt.sv[K_JcViewPositionBase][X_JcViewPositionBase_f_NULL__VIEW__POSITION]
+    jt5 = s_JcAllBinaryLayer_m_jnew_3(mut rt, jt2, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER] = jt5
+    jt1 = jr_s(mut rt, "Type: ")
+    rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_TYPE] = jt1
+    JNULL
+}
+fn s_JcAllBinaryLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryLayer] {
+        let d: u64 = jdesc_JcAllBinaryLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcAllBinaryLayer] {
+        rt.ci[K_JcAllBinaryLayer] = true
+        let jdz: JV = jcb_JcAllBinaryLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER] = jt5
-        jt1 = jr_s(mut rt, "Type: ")
-        rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_TYPE] = jt1
     }
     JNULL
 }
@@ -232,9 +253,11 @@ fn i_JcAllBinaryLayer_m_jinit__JcAllBinaryLayer_3(mut rt: Rt, jthis: JV, a1: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcViewPositionBase(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcViewPositionBase_f_NULL__VIEW__POSITION {
+        jss_JcViewPositionBase(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcViewPositionBase][X_JcViewPositionBase_f_NULL__VIEW__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__viewPosition, jt1)

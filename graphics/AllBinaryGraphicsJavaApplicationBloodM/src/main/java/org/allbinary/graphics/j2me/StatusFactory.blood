@@ -8,6 +8,7 @@
 //@fld Q_f__SETSTATUS
 //@fld Q_f__STATUS__LABEL
 const X_JcStatusFactory_f_instance: u64 = 0
+const XK_JcStatusFactory_f_instance: bool = false
 fn jsd_JcStatusFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -50,15 +51,29 @@ fn jdisp_JcStatusFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStatusFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStatusFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcStatusFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcStatusFactory][X_JcStatusFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcStatusFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStatusFactory] {
+        let d: u64 = jdesc_JcStatusFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStatusFactory] {
         rt.ci[K_JcStatusFactory] = true
-        jt1 = s_JcStatusFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcStatusFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcStatusFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcStatusFactory][X_JcStatusFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -119,9 +134,11 @@ fn s_JcStatusFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
 fn i_JcStatusFactory_m_jm__setStatusNoLog_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__status: JV = a1
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
-    jss_JcMyFrame(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMyFrame_f_statusJLabel {
+        jss_JcMyFrame(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMyFrame][X_JcMyFrame_f_statusJLabel]
     jt2 = jr_send(mut rt, jt1, Z_jm__setText_1, [v_l__status])

@@ -3,20 +3,32 @@
 //@class JcDocumentToNode class
 //@sel Z_jinit__JcDocumentToNode_0
 const X_JcDocumentToNode_f_XMLROOT: u64 = 0
+const XK_JcDocumentToNode_f_XMLROOT: bool = true
 const X_JcDocumentToNode_f_XMLROOTSTART: u64 = 1
+const XK_JcDocumentToNode_f_XMLROOTSTART: bool = true
 const X_JcDocumentToNode_f_XMLROOTEND: u64 = 2
+const XK_JcDocumentToNode_f_XMLROOTEND: bool = true
 const X_JcDocumentToNode_f_XMLJSPROOTSTART: u64 = 3
+const XK_JcDocumentToNode_f_XMLJSPROOTSTART: bool = true
 const X_JcDocumentToNode_f_XMLEND: u64 = 4
+const XK_JcDocumentToNode_f_XMLEND: bool = true
 const X_JcDocumentToNode_f_XMLJSPROOTENDSTART: u64 = 5
+const XK_JcDocumentToNode_f_XMLJSPROOTENDSTART: bool = true
 fn jsd_JcDocumentToNode(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "<?xml")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "?>")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "<jsp:root")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, ">")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "</jsp:root")
+    jsv.push(jsd)
     rt.sv[K_JcDocumentToNode] = jsv
 }
 fn jdesc_JcDocumentToNode(mut rt: Rt) -> u64 {
@@ -48,22 +60,36 @@ fn jdisp_JcDocumentToNode(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDocumentToNode_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDocumentToNode(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+    rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLROOT] = jt1
+    jt1 = jr_s(mut rt, "<?xml")
+    rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLROOTSTART] = jt1
+    jt1 = jr_s(mut rt, "?>")
+    rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLROOTEND] = jt1
+    jt1 = jr_s(mut rt, "<jsp:root")
+    rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLJSPROOTSTART] = jt1
+    jt1 = jr_s(mut rt, ">")
+    rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLEND] = jt1
+    jt1 = jr_s(mut rt, "</jsp:root")
+    rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLJSPROOTENDSTART] = jt1
+    JNULL
+}
+fn s_JcDocumentToNode_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDocumentToNode] {
+        let d: u64 = jdesc_JcDocumentToNode(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDocumentToNode] {
         rt.ci[K_JcDocumentToNode] = true
-        jt1 = jr_s(mut rt, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
-        rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLROOT] = jt1
-        jt1 = jr_s(mut rt, "<?xml")
-        rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLROOTSTART] = jt1
-        jt1 = jr_s(mut rt, "?>")
-        rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLROOTEND] = jt1
-        jt1 = jr_s(mut rt, "<jsp:root")
-        rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLJSPROOTSTART] = jt1
-        jt1 = jr_s(mut rt, ">")
-        rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLEND] = jt1
-        jt1 = jr_s(mut rt, "</jsp:root")
-        rt.sv[K_JcDocumentToNode][X_JcDocumentToNode_f_XMLJSPROOTENDSTART] = jt1
+        let jdz: JV = jcb_JcDocumentToNode(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDocumentToNode] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

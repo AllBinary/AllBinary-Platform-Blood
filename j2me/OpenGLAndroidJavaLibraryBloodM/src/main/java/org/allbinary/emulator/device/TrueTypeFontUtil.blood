@@ -10,6 +10,7 @@
 //@fld Q_f__realFontSize
 //@fld Q_f__fontImage
 const X_JcTrueTypeFontUtil_f_instance: u64 = 0
+const XK_JcTrueTypeFontUtil_f_instance: bool = false
 fn jsd_JcTrueTypeFontUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -55,19 +56,33 @@ fn jdisp_JcTrueTypeFontUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTrueTypeFontUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTrueTypeFontUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTrueTypeFontUtilBase_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTrueTypeFontUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTrueTypeFontUtil][X_JcTrueTypeFontUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcTrueTypeFontUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTrueTypeFontUtil] {
+        let d: u64 = jdesc_JcTrueTypeFontUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTrueTypeFontUtil] {
         rt.ci[K_JcTrueTypeFontUtil] = true
-        jt1 = s_JcTrueTypeFontUtilBase_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTrueTypeFontUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcTrueTypeFontUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcTrueTypeFontUtil_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcTrueTypeFontUtil][X_JcTrueTypeFontUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -125,9 +140,11 @@ fn i_JcTrueTypeFontUtil_m_jinit__JcTrueTypeFontUtil_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcOpenGLESImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+        jss_JcOpenGLESImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE]
     jdz = jr_setf(mut rt, jthis, Q_f__fontImage, jt1)
@@ -216,9 +233,11 @@ fn i_JcTrueTypeFontUtil_m_jm__saveFontAtlasAsFile_0(mut rt: Rt, jthis: JV) -> JV
             break
         }
         v_l__bitmap = jt4
-        jss_JcBitmap(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcBitmap_f_CompressFormat {
+            jss_JcBitmap(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcBitmap][X_JcBitmap_f_CompressFormat]
         jt2 = jr_getf(mut rt, jt1, Q_f__PNG)
@@ -270,9 +289,11 @@ fn i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4(mut rt: Rt, jthis: JV, a1: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcOpenGLESImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+        jss_JcOpenGLESImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE]
     if jr_jeq(mut rt, jt1, jt2) {
@@ -330,9 +351,11 @@ fn i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4(mut rt: Rt, jthis: JV, a1: JV, a
             return JNULL
         }
         v_l__cellsPerRow7 = jt2
-        jss_JcTypeface(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcTypeface_f_DEFAULT {
+            jss_JcTypeface(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcTypeface][X_JcTypeface_f_DEFAULT]
         v_l__typeface = jt1
@@ -349,9 +372,11 @@ fn i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4(mut rt: Rt, jthis: JV, a1: JV, a
             return JNULL
         }
         v_l__textureSize = jt3
-        jss_JcBitmap(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcBitmap_f_Config {
+            jss_JcBitmap(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcBitmap][X_JcBitmap_f_Config]
         jt2 = jr_getf(mut rt, jt1, Q_f__ARGB__8888)
@@ -701,9 +726,11 @@ fn i_JcTrueTypeFontUtil_m_jm__getFontWidths_2(mut rt: Rt, jthis: JV, a1: JV, a2:
     let v_l__filename: JV = a1
     let v_l__fontSize: JV = a2
     let (v_l__typeface, v_l__paint, v_l__bounds, v_l__index, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jb1, jb2, jb3, jb4, jb5, jb6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, false, false, false, 0, JNULL)
-    jss_JcTypeface(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTypeface_f_DEFAULT {
+        jss_JcTypeface(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcTypeface][X_JcTypeface_f_DEFAULT]
     v_l__typeface = jt1

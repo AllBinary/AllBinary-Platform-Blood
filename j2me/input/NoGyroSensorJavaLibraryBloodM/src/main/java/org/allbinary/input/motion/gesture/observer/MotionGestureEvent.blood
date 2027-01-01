@@ -16,12 +16,16 @@
 //@fld Q_f__currentPoint
 //@fld Q_f__commonLabels
 const X_JcMotionGestureEvent_f_PREVIOUS: u64 = 0
+const XK_JcMotionGestureEvent_f_PREVIOUS: bool = true
 const X_JcMotionGestureEvent_f_HASHCODE: u64 = 1
+const XK_JcMotionGestureEvent_f_HASHCODE: bool = true
 fn jsd_JcMotionGestureEvent(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, " Previous: ")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, " hashcode: ")
+    jsv.push(jsd)
     rt.sv[K_JcMotionGestureEvent] = jsv
 }
 fn jdesc_JcMotionGestureEvent(mut rt: Rt) -> u64 {
@@ -71,18 +75,32 @@ fn jdisp_JcMotionGestureEvent(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMotionGestureEvent_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMotionGestureEvent(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Previous: ")
+    rt.sv[K_JcMotionGestureEvent][X_JcMotionGestureEvent_f_PREVIOUS] = jt1
+    jt1 = jr_s(mut rt, " hashcode: ")
+    rt.sv[K_JcMotionGestureEvent][X_JcMotionGestureEvent_f_HASHCODE] = jt1
+    JNULL
+}
+fn s_JcMotionGestureEvent_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMotionGestureEvent] {
+        let d: u64 = jdesc_JcMotionGestureEvent(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMotionGestureEvent] {
         rt.ci[K_JcMotionGestureEvent] = true
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcMotionGestureEvent(mut rt)
         if rt.xp {
+            rt.cf[K_JcMotionGestureEvent] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, " Previous: ")
-        rt.sv[K_JcMotionGestureEvent][X_JcMotionGestureEvent_f_PREVIOUS] = jt1
-        jt1 = jr_s(mut rt, " hashcode: ")
-        rt.sv[K_JcMotionGestureEvent][X_JcMotionGestureEvent_f_HASHCODE] = jt1
     }
     JNULL
 }

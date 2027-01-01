@@ -50,12 +50,26 @@ fn jdisp_JcStoreFrontsTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStoreFrontsTag_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStoreFrontsTag(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTableTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcStoreFrontsTag_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStoreFrontsTag] {
+        let d: u64 = jdesc_JcStoreFrontsTag(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStoreFrontsTag] {
         rt.ci[K_JcStoreFrontsTag] = true
-        jt1 = s_JcTableTag_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcStoreFrontsTag(mut rt)
         if rt.xp {
+            rt.cf[K_JcStoreFrontsTag] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -162,9 +176,11 @@ fn i_JcStoreFrontsTag_m_jm__generateSelect_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to generate storefronts select")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -257,9 +273,11 @@ fn i_JcStoreFrontsTag_m_jm__install_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to generate storefronts select")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -352,9 +370,11 @@ fn i_JcStoreFrontsTag_m_jm__sendStoreCreatedEmails_0(mut rt: Rt, jthis: JV) -> J
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to send email")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -500,9 +520,11 @@ fn i_JcStoreFrontsTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                             break
                         }
                         if jr_jeq(mut rt, jt2, jt4) {
-                            jss_JcTagSupport(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcTagSupport_f_EVAL__BODY__INCLUDE {
+                                jss_JcTagSupport(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt1 = rt.sv[K_JcTagSupport][X_JcTagSupport_f_EVAL__BODY__INCLUDE]
                             return jt1
@@ -540,9 +562,11 @@ fn i_JcStoreFrontsTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
                 }
             }
         }
-        jss_JcTableTag(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcTableTag_f_SKIP__BODY {
+            jss_JcTableTag(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
         return jt1
@@ -561,9 +585,11 @@ fn i_JcStoreFrontsTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 return JNULL
             }
-            jss_JcTableTag(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcTableTag_f_SKIP__BODY {
+                jss_JcTableTag(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
             return jt1
@@ -578,9 +604,11 @@ fn i_JcStoreFrontsTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 return JNULL
             }
-            jss_JcTableTag(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcTableTag_f_SKIP__BODY {
+                jss_JcTableTag(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
             return jt1

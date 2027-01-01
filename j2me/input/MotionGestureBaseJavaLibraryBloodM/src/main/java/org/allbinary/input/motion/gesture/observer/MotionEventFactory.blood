@@ -6,6 +6,7 @@
 //@fld Q_f__source
 //@fld Q_f__id
 const X_JcMotionEventFactory_f_index: u64 = 0
+const XK_JcMotionEventFactory_f_index: bool = false
 fn jsd_JcMotionEventFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,11 +44,25 @@ fn jdisp_JcMotionEventFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMotionEventFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMotionEventFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    rt.sv[K_JcMotionEventFactory][X_JcMotionEventFactory_f_index] = jI(0)
+    JNULL
+}
+fn s_JcMotionEventFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMotionEventFactory] {
+        let d: u64 = jdesc_JcMotionEventFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMotionEventFactory] {
         rt.ci[K_JcMotionEventFactory] = true
-        rt.sv[K_JcMotionEventFactory][X_JcMotionEventFactory_f_index] = jI(0)
+        let jdz: JV = jcb_JcMotionEventFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMotionEventFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

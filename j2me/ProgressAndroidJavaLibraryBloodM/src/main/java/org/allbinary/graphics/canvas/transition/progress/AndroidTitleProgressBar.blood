@@ -72,12 +72,26 @@ fn jdisp_JcAndroidTitleProgressBar(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidTitleProgressBar_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidTitleProgressBar(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcProgressCanvas_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAndroidTitleProgressBar_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidTitleProgressBar] {
+        let d: u64 = jdesc_JcAndroidTitleProgressBar(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidTitleProgressBar] {
         rt.ci[K_JcAndroidTitleProgressBar] = true
-        jt1 = s_JcProgressCanvas_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAndroidTitleProgressBar(mut rt)
         if rt.xp {
+            rt.cf[K_JcAndroidTitleProgressBar] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -149,9 +163,11 @@ fn i_JcAndroidTitleProgressBar_m_jinit__JcAndroidTitleProgressBar_3(mut rt: Rt, 
     if rt.xp {
         return JNULL
     }
-    jss_JcNullProgressActivity(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY {
+        jss_JcNullProgressActivity(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullProgressActivity][X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY]
     jdz = jr_setf(mut rt, jthis, Q_f__progressActivity, jt1)
@@ -179,9 +195,11 @@ fn i_JcAndroidTitleProgressBar_m_jm__isInitialized_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcNullProgressActivity(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY {
+        jss_JcNullProgressActivity(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcNullProgressActivity][X_JcNullProgressActivity_f_NULL__PROGRESS__ACTIVITY]
     if !jr_jeq(mut rt, jt1, jt2) {
@@ -579,10 +597,24 @@ fn jdisp_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable(mut rt: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable] {
+        let d: u64 = jdesc_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable] {
         rt.ci[K_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable] = true
+        let jdz: JV = jcb_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAndroidTitleProgressBar__TitleProgressBarSetProgressRunnable] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -722,10 +754,24 @@ fn jdisp_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable(m
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable] {
+        let d: u64 = jdesc_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable] {
         rt.ci[K_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable] = true
+        let jdz: JV = jcb_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAndroidTitleProgressBar__TitleProgressBarPortionSetProgressRunnable] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -889,10 +935,24 @@ fn jdisp_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable(mut rt: Rt, s: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable] {
+        let d: u64 = jdesc_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable] {
         rt.ci[K_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable] = true
+        let jdz: JV = jcb_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAndroidTitleProgressBar__ShowTitleProgressBarRunnable] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -1032,10 +1092,24 @@ fn jdisp_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable(mut rt: Rt, 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable] {
+        let d: u64 = jdesc_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable] {
         rt.ci[K_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable] = true
+        let jdz: JV = jcb_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAndroidTitleProgressBar__DismissTitleProgressBarRunnable] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -43,10 +43,24 @@ fn jdisp_JcWholesaleUserFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWholesaleUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWholesaleUserFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcWholesaleUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWholesaleUserFactory] {
+        let d: u64 = jdesc_JcWholesaleUserFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWholesaleUserFactory] {
         rt.ci[K_JcWholesaleUserFactory] = true
+        let jdz: JV = jcb_JcWholesaleUserFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcWholesaleUserFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

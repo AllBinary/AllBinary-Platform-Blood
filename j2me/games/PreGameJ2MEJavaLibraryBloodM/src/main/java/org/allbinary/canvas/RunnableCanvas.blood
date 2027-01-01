@@ -139,12 +139,26 @@ fn jdisp_JcRunnableCanvas(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRunnableCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRunnableCanvas(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMyCanvas_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcRunnableCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRunnableCanvas] {
+        let d: u64 = jdesc_JcRunnableCanvas(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRunnableCanvas] {
         rt.ci[K_JcRunnableCanvas] = true
-        jt1 = s_JcMyCanvas_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcRunnableCanvas(mut rt)
         if rt.xp {
+            rt.cf[K_JcRunnableCanvas] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -220,18 +234,22 @@ fn i_JcRunnableCanvas_m_jinit__JcRunnableCanvas_3(mut rt: Rt, jthis: JV, a1: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcNullThread(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullThread_f_NULL__THREAD {
+        jss_JcNullThread(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullThread][X_JcNullThread_f_NULL__THREAD]
     jdz = jr_setf(mut rt, jthis, Q_f__thread, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcNullThread(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullThread_f_NULL__THREAD {
+        jss_JcNullThread(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullThread][X_JcNullThread_f_NULL__THREAD]
     jdz = jr_setf(mut rt, jthis, Q_f__currentThread, jt1)
@@ -450,9 +468,11 @@ fn i_JcRunnableCanvas_m_jm__setRunning_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     if !(jr_tb(mut rt, jt1)) {
-        jss_JcNullThread(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcNullThread_f_NULL__THREAD {
+            jss_JcNullThread(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcNullThread][X_JcNullThread_f_NULL__THREAD]
         jdz = jr_setf(mut rt, jthis, Q_f__thread, jt1)

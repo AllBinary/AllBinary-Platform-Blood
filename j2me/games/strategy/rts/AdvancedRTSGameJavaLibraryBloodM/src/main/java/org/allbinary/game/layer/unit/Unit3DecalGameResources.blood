@@ -5,6 +5,7 @@
 //@sel Z_jm__append_2
 //@sel Z_jm__getString_0
 const X_JcUnit3DecalGameResources_f_instance: u64 = 0
+const XK_JcUnit3DecalGameResources_f_instance: bool = false
 fn jsd_JcUnit3DecalGameResources(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,23 +45,37 @@ fn jdisp_JcUnit3DecalGameResources(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUnit3DecalGameResources_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUnit3DecalGameResources(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBasicGameResources_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcUnit3DecalGameResources][X_JcUnit3DecalGameResources_f_instance] = jt2
+    JNULL
+}
+fn s_JcUnit3DecalGameResources_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUnit3DecalGameResources] {
+        let d: u64 = jdesc_JcUnit3DecalGameResources(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUnit3DecalGameResources] {
         rt.ci[K_JcUnit3DecalGameResources] = true
-        jt1 = s_JcBasicGameResources_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUnit3DecalGameResources(mut rt)
         if rt.xp {
+            rt.cf[K_JcUnit3DecalGameResources] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcUnit3DecalGameResources][X_JcUnit3DecalGameResources_f_instance] = jt2
     }
     JNULL
 }

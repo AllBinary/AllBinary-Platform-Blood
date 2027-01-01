@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcColorFillPaintableFactory_0
 //@sel Z_jm__getInstance_2
 const X_JcColorFillPaintableFactory_f_instance: u64 = 0
+const XK_JcColorFillPaintableFactory_f_instance: bool = false
 fn jsd_JcColorFillPaintableFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,15 +42,29 @@ fn jdisp_JcColorFillPaintableFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcColorFillPaintableFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcColorFillPaintableFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcColorFillPaintableFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcColorFillPaintableFactory][X_JcColorFillPaintableFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcColorFillPaintableFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcColorFillPaintableFactory] {
+        let d: u64 = jdesc_JcColorFillPaintableFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcColorFillPaintableFactory] {
         rt.ci[K_JcColorFillPaintableFactory] = true
-        jt1 = s_JcColorFillPaintableFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcColorFillPaintableFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcColorFillPaintableFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcColorFillPaintableFactory][X_JcColorFillPaintableFactory_f_instance] = jt1
     }
     JNULL
 }

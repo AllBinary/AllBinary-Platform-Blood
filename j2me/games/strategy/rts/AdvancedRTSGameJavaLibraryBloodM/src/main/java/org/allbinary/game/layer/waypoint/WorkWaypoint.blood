@@ -5,6 +5,7 @@
 //@sel Z_jm__visit_1
 //@sel Z_jm__getType_0
 const X_JcWorkWaypoint_f_ID: u64 = 0
+const XK_JcWorkWaypoint_f_ID: bool = false
 fn jsd_JcWorkWaypoint(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,23 +42,37 @@ fn jdisp_JcWorkWaypoint(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWorkWaypoint_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWorkWaypoint(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcWaypoint_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(25)])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcWorkWaypoint][X_JcWorkWaypoint_f_ID] = jt2
+    JNULL
+}
+fn s_JcWorkWaypoint_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWorkWaypoint] {
+        let d: u64 = jdesc_JcWorkWaypoint(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWorkWaypoint] {
         rt.ci[K_JcWorkWaypoint] = true
-        jt1 = s_JcWaypoint_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcWorkWaypoint(mut rt)
         if rt.xp {
+            rt.cf[K_JcWorkWaypoint] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(25)])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcWorkWaypoint][X_JcWorkWaypoint_f_ID] = jt2
     }
     JNULL
 }

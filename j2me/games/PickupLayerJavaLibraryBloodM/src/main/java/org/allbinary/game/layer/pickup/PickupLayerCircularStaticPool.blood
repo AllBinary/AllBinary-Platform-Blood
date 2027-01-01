@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPickupLayerCircularStaticPool_0
 //@sel Z_jm__getInstanceXYZ_4
 const X_JcPickupLayerCircularStaticPool_f_SINGLETON: u64 = 0
+const XK_JcPickupLayerCircularStaticPool_f_SINGLETON: bool = false
 fn jsd_JcPickupLayerCircularStaticPool(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,19 +42,33 @@ fn jdisp_JcPickupLayerCircularStaticPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPickupLayerCircularStaticPool_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPickupLayerCircularStaticPool(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcPickupLayerCircularStaticPool_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPickupLayerCircularStaticPool][X_JcPickupLayerCircularStaticPool_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcPickupLayerCircularStaticPool_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPickupLayerCircularStaticPool] {
+        let d: u64 = jdesc_JcPickupLayerCircularStaticPool(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPickupLayerCircularStaticPool] {
         rt.ci[K_JcPickupLayerCircularStaticPool] = true
-        jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcPickupLayerCircularStaticPool(mut rt)
         if rt.xp {
+            rt.cf[K_JcPickupLayerCircularStaticPool] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcPickupLayerCircularStaticPool_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcPickupLayerCircularStaticPool][X_JcPickupLayerCircularStaticPool_f_SINGLETON] = jt1
     }
     JNULL
 }

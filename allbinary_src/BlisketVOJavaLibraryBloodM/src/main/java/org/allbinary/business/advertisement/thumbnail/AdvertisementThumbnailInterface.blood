@@ -27,10 +27,24 @@ fn jhas_JcAdvertisementThumbnailInterface(s: i64) -> bool {
 fn jdisp_JcAdvertisementThumbnailInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
     jr_no_method(mut rt, jthis, s)
 }
-fn s_JcAdvertisementThumbnailInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementThumbnailInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAdvertisementThumbnailInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementThumbnailInterface] {
+        let d: u64 = jdesc_JcAdvertisementThumbnailInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementThumbnailInterface] {
         rt.ci[K_JcAdvertisementThumbnailInterface] = true
+        let jdz: JV = jcb_JcAdvertisementThumbnailInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAdvertisementThumbnailInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

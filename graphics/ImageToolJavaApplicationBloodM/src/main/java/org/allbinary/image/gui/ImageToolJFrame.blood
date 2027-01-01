@@ -66,6 +66,7 @@
 //@fld Q_f__createIconImagesJMenuItem
 //@fld Q_f__titleJLabel
 const X_JcImageToolJFrame_f_imageProcessorInputCompositeInterface: u64 = 0
+const XK_JcImageToolJFrame_f_imageProcessorInputCompositeInterface: bool = false
 fn jsd_JcImageToolJFrame(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -194,12 +195,26 @@ fn jdisp_JcImageToolJFrame(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageToolJFrame_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageToolJFrame(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJFrame_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcImageToolJFrame_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageToolJFrame] {
+        let d: u64 = jdesc_JcImageToolJFrame(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageToolJFrame] {
         rt.ci[K_JcImageToolJFrame] = true
-        jt1 = s_JcJFrame_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcImageToolJFrame(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageToolJFrame] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -709,9 +724,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt2 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt1])
@@ -726,9 +743,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt6 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt5])
@@ -739,9 +758,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt8 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt9 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt8])
@@ -788,50 +809,62 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt20 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt21 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt20])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt22 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_TRAILING]
     jt23 = jr_getf(mut rt, jthis, Q_f__minJLabel)
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt24 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt25 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt26 = jr_send(mut rt, jt21, Z_jm__add_5, [jt22, jt23, jt24, jI(58), jt25])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt27 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_TRAILING]
     jt28 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_2, [jt27, jB(false)])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt29 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt30 = jr_getf(mut rt, jthis, Q_f__minBlueJTextField)
@@ -842,9 +875,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt32 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt33 = jr_getf(mut rt, jthis, Q_f__minGreenJTextField)
@@ -855,32 +890,40 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt35 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt36 = jr_getf(mut rt, jthis, Q_f__minRedJTextField)
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt37 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt38 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt39 = jr_send(mut rt, jt34, Z_jm__add_5, [jt35, jt36, jt37, jI(42), jt38])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt40 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt41 = jr_getf(mut rt, jthis, Q_f__okJButton)
@@ -899,45 +942,55 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_RELATED {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt45 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_RELATED]
     jt46 = jr_send(mut rt, jt44, Z_jm__addPreferredGap_1, [jt45])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt47 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_TRAILING]
     jt48 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt47])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt49 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt50 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createSequentialGroup_0, [])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt51 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_TRAILING]
     jt52 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_2, [jt51, jB(false)])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt53 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt54 = jr_getf(mut rt, jthis, Q_f__maxRedJTextField)
@@ -948,9 +1001,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt56 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt57 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createSequentialGroup_0, [])
@@ -961,9 +1016,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt59 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt60 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt59])
@@ -982,14 +1039,18 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt64 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt65 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt66 = jr_send(mut rt, jt62, Z_jm__add_4, [jt63, jt64, jI(43), jt65])
@@ -1008,14 +1069,18 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_RELATED {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt70 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_RELATED]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt71 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt72 = jr_send(mut rt, jt69, Z_jm__addPreferredGap_3, [jt70, jI(17), jt71])
@@ -1026,23 +1091,29 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt74 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt75 = jr_getf(mut rt, jthis, Q_f__maxJLabel)
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt76 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt77 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt78 = jr_send(mut rt, jt73, Z_jm__add_5, [jt74, jt75, jt76, jI(61), jt77])
@@ -1061,9 +1132,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt82 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_TRAILING]
     jt83 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createSequentialGroup_0, [])
@@ -1098,9 +1171,15 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    JNULL
+}
+fn i_JcImageToolJFrame_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV, mut v_l__analysisActionJDialogLayout: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jt34, jt35, jt36, jt37, jt38, jt39, jt40, jt41, jt42, jt43, jt44, jt45, jt46, jt47, jt48, jt49, jt50, jt51, jt52, jt53, jt54, jt55, jt56, jt57, jt58, jt59, jt60, jt61, jt62, jt63, jt64, jt65, jt66, jt67, jt68, jt69, jt70, jt71, jt72, jt73, jt74, jt75, jt76, jt77, jt78, jt79, jt80, jt81, jt82, jt83, jt84, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt2 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt1])
@@ -1119,18 +1198,22 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_RELATED {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_RELATED]
     jt7 = jr_send(mut rt, jt5, Z_jm__addPreferredGap_1, [jt6])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_BASELINE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt8 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_BASELINE]
     jt9 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt8])
@@ -1165,18 +1248,22 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_RELATED {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt17 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_RELATED]
     jt18 = jr_send(mut rt, jt16, Z_jm__addPreferredGap_1, [jt17])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt19 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_TRAILING]
     jt20 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt19])
@@ -1191,9 +1278,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_BASELINE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt23 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_BASELINE]
     jt24 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt23])
@@ -1204,19 +1293,25 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt26 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt27 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt28 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt29 = jr_send(mut rt, jt24, Z_jm__add_4, [jt25, jt26, jt27, jt28])
@@ -1227,19 +1322,25 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt31 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt32 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt33 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt34 = jr_send(mut rt, jt29, Z_jm__add_4, [jt30, jt31, jt32, jt33])
@@ -1254,18 +1355,22 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_RELATED {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt37 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_RELATED]
     jt38 = jr_send(mut rt, jt36, Z_jm__addPreferredGap_1, [jt37])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt39 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_TRAILING]
     jt40 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt39])
@@ -1280,9 +1385,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_BASELINE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt43 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_BASELINE]
     jt44 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt43])
@@ -1293,19 +1400,25 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt46 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt47 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt48 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt49 = jr_send(mut rt, jt44, Z_jm__add_4, [jt45, jt46, jt47, jt48])
@@ -1316,19 +1429,25 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt51 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt52 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt53 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt54 = jr_send(mut rt, jt49, Z_jm__add_4, [jt50, jt51, jt52, jt53])
@@ -1343,18 +1462,22 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_RELATED {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt57 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_RELATED]
     jt58 = jr_send(mut rt, jt56, Z_jm__addPreferredGap_1, [jt57])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt59 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_TRAILING]
     jt60 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt59])
@@ -1369,9 +1492,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_BASELINE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt63 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_BASELINE]
     jt64 = jr_send(mut rt, v_l__analysisActionJDialogLayout, Z_jm__createParallelGroup_1, [jt63])
@@ -1382,19 +1507,25 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt66 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt67 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt68 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt69 = jr_send(mut rt, jt64, Z_jm__add_4, [jt65, jt66, jt67, jt68])
@@ -1405,19 +1536,25 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt71 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt72 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt73 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt74 = jr_send(mut rt, jt69, Z_jm__add_4, [jt70, jt71, jt72, jt73])
@@ -1444,14 +1581,18 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt80 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt81 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt82 = jr_send(mut rt, jt79, Z_jm__addContainerGap_2, [jt80, jt81])
@@ -1466,13 +1607,11 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
-    JNULL
-}
-fn i_JcImageToolJFrame_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV, mut v_l__analysisActionJDialogLayout: JV) -> JV {
-    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcWindowConstants(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWindowConstants_f_EXIT__ON__CLOSE {
+        jss_JcWindowConstants(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcWindowConstants][X_JcWindowConstants_f_EXIT__ON__CLOSE]
     jt2 = jr_send(mut rt, jthis, Z_jm__setDefaultCloseOperation_1, [jt1])
@@ -1851,6 +1990,10 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV, mut v_l
     if rt.xp {
         return JNULL
     }
+    JNULL
+}
+fn i_JcImageToolJFrame_m_jm__initComponents_0_jo3(mut rt: Rt, jthis: JV, mut v_l__analysisActionJDialogLayout: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = jr_getf(mut rt, jthis, Q_f__processingJMenu)
     if rt.xp {
         return JNULL
@@ -2060,6 +2203,14 @@ fn i_JcImageToolJFrame_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
         return jt1
     }
     jt1 = i_JcImageToolJFrame_m_jm__initComponents_0_jo2(mut rt, jthis, mut v_l__analysisActionJDialogLayout)
+    if rt.xp {
+        return JNULL
+    }
+    if rt.jret {
+        rt.jret = false
+        return jt1
+    }
+    jt1 = i_JcImageToolJFrame_m_jm__initComponents_0_jo3(mut rt, jthis, mut v_l__analysisActionJDialogLayout)
     if rt.xp {
         return JNULL
     }

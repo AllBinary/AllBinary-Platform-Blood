@@ -7,6 +7,7 @@
 //@fld Q_f__listener
 //@fld Q_f__commonStrings
 const X_JcTrackballGameInputMotionEventProcessor_f_PROCESSOR: u64 = 0
+const XK_JcTrackballGameInputMotionEventProcessor_f_PROCESSOR: bool = false
 fn jsd_JcTrackballGameInputMotionEventProcessor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -47,19 +48,33 @@ fn jdisp_JcTrackballGameInputMotionEventProcessor(mut rt: Rt, s: i64, jthis: JV,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTrackballGameInputMotionEventProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTrackballGameInputMotionEventProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMotionEventProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTrackballGameInputMotionEventProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTrackballGameInputMotionEventProcessor][X_JcTrackballGameInputMotionEventProcessor_f_PROCESSOR] = jt1
+    JNULL
+}
+fn s_JcTrackballGameInputMotionEventProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTrackballGameInputMotionEventProcessor] {
+        let d: u64 = jdesc_JcTrackballGameInputMotionEventProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTrackballGameInputMotionEventProcessor] {
         rt.ci[K_JcTrackballGameInputMotionEventProcessor] = true
-        jt1 = s_JcMotionEventProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTrackballGameInputMotionEventProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcTrackballGameInputMotionEventProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcTrackballGameInputMotionEventProcessor_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcTrackballGameInputMotionEventProcessor][X_JcTrackballGameInputMotionEventProcessor_f_PROCESSOR] = jt1
     }
     JNULL
 }

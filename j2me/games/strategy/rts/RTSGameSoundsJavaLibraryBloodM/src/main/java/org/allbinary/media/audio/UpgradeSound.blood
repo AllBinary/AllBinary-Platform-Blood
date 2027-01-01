@@ -3,6 +3,7 @@
 //@class JcUpgradeSound class
 //@sel Z_jinit__JcUpgradeSound_0
 const X_JcUpgradeSound_f_soundInterface: u64 = 0
+const XK_JcUpgradeSound_f_soundInterface: bool = false
 fn jsd_JcUpgradeSound(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,19 +39,33 @@ fn jdisp_JcUpgradeSound(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUpgradeSound_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUpgradeSound(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCompositeSound_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcUpgradeSound_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcUpgradeSound][X_JcUpgradeSound_f_soundInterface] = jt1
+    JNULL
+}
+fn s_JcUpgradeSound_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUpgradeSound] {
+        let d: u64 = jdesc_JcUpgradeSound(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUpgradeSound] {
         rt.ci[K_JcUpgradeSound] = true
-        jt1 = s_JcCompositeSound_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUpgradeSound(mut rt)
         if rt.xp {
+            rt.cf[K_JcUpgradeSound] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcUpgradeSound_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcUpgradeSound][X_JcUpgradeSound_f_soundInterface] = jt1
     }
     JNULL
 }

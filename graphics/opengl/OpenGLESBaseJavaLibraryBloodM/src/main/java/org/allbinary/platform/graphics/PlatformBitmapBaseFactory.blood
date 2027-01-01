@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPlatformBitmapBaseFactory_0
 //@sel Z_jm__createBitmap_1
 const X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY: u64 = 0
+const XK_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY: bool = false
 fn jsd_JcPlatformBitmapBaseFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,15 +42,29 @@ fn jdisp_JcPlatformBitmapBaseFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPlatformBitmapBaseFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPlatformBitmapBaseFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPlatformBitmapBaseFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPlatformBitmapBaseFactory][X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY] = jt1
+    JNULL
+}
+fn s_JcPlatformBitmapBaseFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPlatformBitmapBaseFactory] {
+        let d: u64 = jdesc_JcPlatformBitmapBaseFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPlatformBitmapBaseFactory] {
         rt.ci[K_JcPlatformBitmapBaseFactory] = true
-        jt1 = s_JcPlatformBitmapBaseFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcPlatformBitmapBaseFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcPlatformBitmapBaseFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcPlatformBitmapBaseFactory][X_JcPlatformBitmapBaseFactory_f_NULL__PLATFORM__BITMAP__BASE__FACTORY] = jt1
     }
     JNULL
 }
@@ -82,9 +97,11 @@ fn i_JcPlatformBitmapBaseFactory_m_jinit__JcPlatformBitmapBaseFactory_0(mut rt: 
 fn i_JcPlatformBitmapBaseFactory_m_jm__createBitmap_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__image: JV = a1
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcPlatformBitmapBase(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPlatformBitmapBase_f_NULL__PLATFORM__BITMAP__BASE {
+        jss_JcPlatformBitmapBase(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPlatformBitmapBase][X_JcPlatformBitmapBase_f_NULL__PLATFORM__BITMAP__BASE]
     return jt1

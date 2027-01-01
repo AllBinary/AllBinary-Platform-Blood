@@ -14,10 +14,12 @@
 //@fld Q_f__genericProfileActionJPanel
 //@fld Q_f__profileActionConditionInterfaceVector
 const X_JcGenericProfileActionScript_f_NAME: u64 = 0
+const XK_JcGenericProfileActionScript_f_NAME: bool = true
 fn jsd_JcGenericProfileActionScript(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Root")
+    jsv.push(jsd)
     rt.sv[K_JcGenericProfileActionScript] = jsv
 }
 fn jdesc_JcGenericProfileActionScript(mut rt: Rt) -> u64 {
@@ -65,16 +67,30 @@ fn jdisp_JcGenericProfileActionScript(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericProfileActionScript_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericProfileActionScript(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDefaultMutableTreeNode_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Root")
+    rt.sv[K_JcGenericProfileActionScript][X_JcGenericProfileActionScript_f_NAME] = jt1
+    JNULL
+}
+fn s_JcGenericProfileActionScript_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericProfileActionScript] {
+        let d: u64 = jdesc_JcGenericProfileActionScript(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGenericProfileActionScript] {
         rt.ci[K_JcGenericProfileActionScript] = true
-        jt1 = s_JcDefaultMutableTreeNode_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGenericProfileActionScript(mut rt)
         if rt.xp {
+            rt.cf[K_JcGenericProfileActionScript] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Root")
-        rt.sv[K_JcGenericProfileActionScript][X_JcGenericProfileActionScript_f_NAME] = jt1
     }
     JNULL
 }
@@ -135,9 +151,11 @@ fn i_JcGenericProfileActionScript_m_jinit__JcGenericProfileActionScript_2(mut rt
     if rt.xp {
         return JNULL
     }
-    jss_JcGenericProfileActionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionData_f_SCRIPT {
+        jss_JcGenericProfileActionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_SCRIPT]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -178,9 +196,11 @@ fn i_JcGenericProfileActionScript_m_jinit__JcGenericProfileActionScript_2(mut rt
             if rt.xp {
                 return JNULL
             }
-            jss_JcNode(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcNode_f_ELEMENT__NODE {
+                jss_JcNode(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcNode][X_JcNode_f_ELEMENT__NODE]
             if jr_jeq(mut rt, jt1, jt2) {
@@ -396,9 +416,11 @@ fn i_JcGenericProfileActionScript_m_jm__setProfileActionConditionInterfaceVector
 fn i_JcGenericProfileActionScript_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, v_l__vector, v_l__size, v_l__index, v_l__profileActionConditionInterface, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcGenericProfileActionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionData_f_SCRIPT {
+        jss_JcGenericProfileActionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_SCRIPT]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])

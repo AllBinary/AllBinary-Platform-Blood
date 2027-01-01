@@ -73,12 +73,26 @@ fn jdisp_JcGenericProfileActionScriptJPanel(mut rt: Rt, s: i64, jthis: JV, a: Ve
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericProfileActionScriptJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericProfileActionScriptJPanel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcGenericProfileActionScriptJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericProfileActionScriptJPanel] {
+        let d: u64 = jdesc_JcGenericProfileActionScriptJPanel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGenericProfileActionScriptJPanel] {
         rt.ci[K_JcGenericProfileActionScriptJPanel] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGenericProfileActionScriptJPanel(mut rt)
         if rt.xp {
+            rt.cf[K_JcGenericProfileActionScriptJPanel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -321,9 +335,11 @@ fn i_JcGenericProfileActionScriptJPanel_m_jm__actionScriptJTreeMouseReleased_1(m
         return JNULL
     }
     v_l__button = jt1
-    jss_JcMouseEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMouseEvent_f_BUTTON3 {
+        jss_JcMouseEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMouseEvent][X_JcMouseEvent_f_BUTTON3]
     if jr_jeq(mut rt, v_l__button, jt1) {

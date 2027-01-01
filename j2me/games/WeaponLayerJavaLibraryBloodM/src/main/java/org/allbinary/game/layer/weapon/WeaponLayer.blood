@@ -145,12 +145,26 @@ fn jdisp_JcWeaponLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWeaponLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWeaponLayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcWeaponLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWeaponLayer] {
+        let d: u64 = jdesc_JcWeaponLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWeaponLayer] {
         rt.ci[K_JcWeaponLayer] = true
-        jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcWeaponLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcWeaponLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -216,9 +230,11 @@ fn i_JcWeaponLayer_m_jinit__JcWeaponLayer_8(mut rt: Rt, jthis: JV, a1: JV, a2: J
     if rt.xp {
         return JNULL
     }
-    jss_JcAllBinaryLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
     jdz = jr_setf(mut rt, jthis, Q_f__sourceLayerInterface, jt1)
@@ -237,9 +253,11 @@ fn i_JcWeaponLayer_m_jinit__JcWeaponLayer_8(mut rt: Rt, jthis: JV, a1: JV, a2: J
     if rt.xp {
         return JNULL
     }
-    jss_JcWeaponProperties(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES {
+        jss_JcWeaponProperties(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES]
     jdz = jr_setf(mut rt, jthis, Q_f__weaponProperties, jt1)

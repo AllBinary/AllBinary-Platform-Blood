@@ -63,10 +63,24 @@ fn jdisp_JcTransformInfoDomNode(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformInfoDomNode_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformInfoDomNode(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTransformInfoDomNode_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformInfoDomNode] {
+        let d: u64 = jdesc_JcTransformInfoDomNode(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformInfoDomNode] {
         rt.ci[K_JcTransformInfoDomNode] = true
+        let jdz: JV = jcb_JcTransformInfoDomNode(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTransformInfoDomNode] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -114,9 +128,11 @@ fn i_JcTransformInfoDomNode_m_jinit__JcTransformInfoDomNode____1_1(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -197,9 +213,11 @@ fn i_JcTransformInfoDomNode_m_jinit__JcTransformInfoDomNode____1_1(mut rt: Rt, j
         return JNULL
     }
     if jb1 {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -330,9 +348,11 @@ fn i_JcTransformInfoDomNode_m_jinit__JcTransformInfoDomNode____1_1(mut rt: Rt, j
             return JNULL
         }
     } else {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -602,9 +622,11 @@ fn i_JcTransformInfoDomNode_m_jm__getReplaceKey_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__key = jt1
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

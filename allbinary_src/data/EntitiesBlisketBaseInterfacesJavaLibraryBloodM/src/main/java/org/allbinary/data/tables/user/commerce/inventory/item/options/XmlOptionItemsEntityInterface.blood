@@ -40,10 +40,24 @@ fn jdisp_JcXmlOptionItemsEntityInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcXmlOptionItemsEntityInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcXmlOptionItemsEntityInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcXmlOptionItemsEntityInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcXmlOptionItemsEntityInterface] {
+        let d: u64 = jdesc_JcXmlOptionItemsEntityInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcXmlOptionItemsEntityInterface] {
         rt.ci[K_JcXmlOptionItemsEntityInterface] = true
+        let jdz: JV = jcb_JcXmlOptionItemsEntityInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcXmlOptionItemsEntityInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

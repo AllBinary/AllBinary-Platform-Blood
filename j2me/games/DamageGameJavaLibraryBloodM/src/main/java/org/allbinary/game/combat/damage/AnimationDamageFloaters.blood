@@ -51,12 +51,26 @@ fn jdisp_JcAnimationDamageFloaters(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAnimationDamageFloaters_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAnimationDamageFloaters(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDamageFloaters_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAnimationDamageFloaters_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAnimationDamageFloaters] {
+        let d: u64 = jdesc_JcAnimationDamageFloaters(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAnimationDamageFloaters] {
         rt.ci[K_JcAnimationDamageFloaters] = true
-        jt1 = s_JcDamageFloaters_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAnimationDamageFloaters(mut rt)
         if rt.xp {
+            rt.cf[K_JcAnimationDamageFloaters] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

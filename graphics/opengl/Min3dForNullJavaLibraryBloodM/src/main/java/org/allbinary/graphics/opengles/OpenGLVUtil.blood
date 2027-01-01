@@ -3,6 +3,7 @@
 //@class JcOpenGLVUtil class
 //@sel Z_jinit__JcOpenGLVUtil_0
 const X_JcOpenGLVUtil_f_instance: u64 = 0
+const XK_JcOpenGLVUtil_f_instance: bool = false
 fn jsd_JcOpenGLVUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,19 +39,33 @@ fn jdisp_JcOpenGLVUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLVUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLVUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcOpenGLVUtilBase_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcOpenGLVUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcOpenGLVUtil][X_JcOpenGLVUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcOpenGLVUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLVUtil] {
+        let d: u64 = jdesc_JcOpenGLVUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLVUtil] {
         rt.ci[K_JcOpenGLVUtil] = true
-        jt1 = s_JcOpenGLVUtilBase_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcOpenGLVUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcOpenGLVUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcOpenGLVUtil_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcOpenGLVUtil][X_JcOpenGLVUtil_f_instance] = jt1
     }
     JNULL
 }

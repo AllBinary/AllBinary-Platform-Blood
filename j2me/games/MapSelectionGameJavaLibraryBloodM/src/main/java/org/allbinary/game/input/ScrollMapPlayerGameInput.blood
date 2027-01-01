@@ -100,12 +100,26 @@ fn jdisp_JcScrollMapPlayerGameInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcScrollMapPlayerGameInput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcScrollMapPlayerGameInput(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPlayerGameInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcScrollMapPlayerGameInput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcScrollMapPlayerGameInput] {
+        let d: u64 = jdesc_JcScrollMapPlayerGameInput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcScrollMapPlayerGameInput] {
         rt.ci[K_JcScrollMapPlayerGameInput] = true
-        jt1 = s_JcPlayerGameInput_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcScrollMapPlayerGameInput(mut rt)
         if rt.xp {
+            rt.cf[K_JcScrollMapPlayerGameInput] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -414,9 +428,11 @@ fn i_JcScrollMapPlayerGameInput_m_jm__scrollY_1(mut rt: Rt, jthis: JV, a1: JV) -
         return JNULL
     }
     v_l__displayInfo = jt1
-    jss_JcGraphics(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGraphics_f_TOP {
+        jss_JcGraphics(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_TOP]
     if jr_jeq(mut rt, v_l__anchor, jt1) {
@@ -431,9 +447,11 @@ fn i_JcScrollMapPlayerGameInput_m_jm__scrollY_1(mut rt: Rt, jthis: JV, a1: JV) -
             return JNULL
         }
     } else {
-        jss_JcGraphics(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGraphics_f_BOTTOM {
+            jss_JcGraphics(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_BOTTOM]
         if jr_jeq(mut rt, v_l__anchor, jt1) {
@@ -465,9 +483,11 @@ fn i_JcScrollMapPlayerGameInput_m_jm__scrollY_1(mut rt: Rt, jthis: JV, a1: JV) -
                 return JNULL
             }
         } else {
-            jss_JcGraphics(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGraphics_f_VCENTER {
+                jss_JcGraphics(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_VCENTER]
             if jr_jeq(mut rt, v_l__anchor, jt1) {
@@ -663,9 +683,11 @@ fn i_JcScrollMapPlayerGameInput_m_jm__initInputProcessors_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_UP {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
     jt3 = s_JcScrollMapUpGameInputProcessor_m_jnew_1(mut rt, jthis)
@@ -680,9 +702,11 @@ fn i_JcScrollMapPlayerGameInput_m_jm__initInputProcessors_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_DOWN {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
     jt3 = s_JcScrollMapDownGameInputProcessor_m_jnew_1(mut rt, jthis)
@@ -697,9 +721,11 @@ fn i_JcScrollMapPlayerGameInput_m_jm__initInputProcessors_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
     jt3 = s_JcScrollMapRightGameInputProcessor_m_jnew_1(mut rt, jthis)
@@ -714,9 +740,11 @@ fn i_JcScrollMapPlayerGameInput_m_jm__initInputProcessors_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM7]
     jt3 = s_JcScrollMapLeftGameInputProcessor_m_jnew_1(mut rt, jthis)
@@ -752,9 +780,11 @@ fn i_JcScrollMapPlayerGameInput_m_jm__processInputKey_1(mut rt: Rt, jthis: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcGameKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcGameKeyEvent][X_JcGameKeyEvent_f_NONE]
     jt5 = jr_send(mut rt, jt2, Z_jm__processEvent_2, [jt3, jt4])

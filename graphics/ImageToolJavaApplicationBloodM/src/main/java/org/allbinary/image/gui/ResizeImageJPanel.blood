@@ -95,12 +95,26 @@ fn jdisp_JcResizeImageJPanel(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcResizeImageJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcResizeImageJPanel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcResizeImageJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcResizeImageJPanel] {
+        let d: u64 = jdesc_JcResizeImageJPanel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcResizeImageJPanel] {
         rt.ci[K_JcResizeImageJPanel] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcResizeImageJPanel(mut rt)
         if rt.xp {
+            rt.cf[K_JcResizeImageJPanel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -618,9 +632,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -639,9 +655,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt7 = jr_getf(mut rt, jt6, Q_f__LEADING)
@@ -680,9 +698,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt16 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt17 = jr_getf(mut rt, jt16, Q_f__RELATED)
@@ -693,9 +713,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt19 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt20 = jr_getf(mut rt, jt19, Q_f__LEADING)
@@ -710,14 +732,18 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt23 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt24 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt25 = jr_send(mut rt, jt21, Z_jm__addComponent_4, [jt22, jI(0), jt23, jt24])
@@ -744,9 +770,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt31 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt32 = jr_getf(mut rt, jt31, Q_f__UNRELATED)
@@ -757,9 +785,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt34 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt35 = jr_getf(mut rt, jt34, Q_f__LEADING)
@@ -774,19 +804,25 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt38 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt39 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt40 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt41 = jr_send(mut rt, jt36, Z_jm__addComponent_4, [jt37, jt38, jt39, jt40])
@@ -813,14 +849,18 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt47 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt48 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt49 = jr_send(mut rt, jt46, Z_jm__addContainerGap_2, [jt47, jt48])
@@ -843,9 +883,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt54 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt55 = jr_getf(mut rt, jt54, Q_f__RELATED)
@@ -864,9 +906,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt59 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt60 = jr_send(mut rt, jt58, Z_jm__addGap_3, [jI(0), jI(250), jt59])
@@ -881,9 +925,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -902,9 +948,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt7 = jr_getf(mut rt, jt6, Q_f__BASELINE)
@@ -927,19 +975,25 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt12 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt13 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt14 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt15 = jr_send(mut rt, jt10, Z_jm__addComponent_4, [jt11, jt12, jt13, jt14])
@@ -950,19 +1004,25 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt17 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt18 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt19 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt20 = jr_send(mut rt, jt15, Z_jm__addComponent_4, [jt16, jt17, jt18, jt19])
@@ -973,9 +1033,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt22 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt23 = jr_getf(mut rt, jt22, Q_f__RELATED)
@@ -986,9 +1048,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt25 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt26 = jr_getf(mut rt, jt25, Q_f__BASELINE)
@@ -1003,19 +1067,25 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt29 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt30 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt31 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt32 = jr_send(mut rt, jt27, Z_jm__addComponent_4, [jt28, jt29, jt30, jt31])
@@ -1042,9 +1112,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt38 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt39 = jr_getf(mut rt, jt38, Q_f__RELATED)
@@ -1055,9 +1127,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt41 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt42 = jr_getf(mut rt, jt41, Q_f__BASELINE)
@@ -1080,19 +1154,25 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt47 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt48 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt49 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt50 = jr_send(mut rt, jt45, Z_jm__addComponent_4, [jt46, jt47, jt48, jt49])
@@ -1115,9 +1195,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt55 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt56 = jr_getf(mut rt, jt55, Q_f__BASELINE)
@@ -1148,9 +1230,11 @@ fn i_JcResizeImageJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt63 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt64 = jr_send(mut rt, jt62, Z_jm__addContainerGap_2, [jI(175), jt63])

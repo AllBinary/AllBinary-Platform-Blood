@@ -3,12 +3,16 @@
 //@class JcUserEmailEventConfigurationData class
 //@sel Z_jinit__JcUserEmailEventConfigurationData_0
 const X_JcUserEmailEventConfigurationData_f_NAME: u64 = 0
+const XK_JcUserEmailEventConfigurationData_f_NAME: bool = true
 const X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH: u64 = 1
+const XK_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH: bool = true
 fn jsd_JcUserEmailEventConfigurationData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "EMAIL_EVENT_CONFIGURATION_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH")
+    jsv.push(jsd)
     rt.sv[K_JcUserEmailEventConfigurationData] = jsv
 }
 fn jdesc_JcUserEmailEventConfigurationData(mut rt: Rt) -> u64 {
@@ -40,14 +44,28 @@ fn jdisp_JcUserEmailEventConfigurationData(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserEmailEventConfigurationData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserEmailEventConfigurationData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "EMAIL_EVENT_CONFIGURATION_NAME")
+    rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH")
+    rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH] = jt1
+    JNULL
+}
+fn s_JcUserEmailEventConfigurationData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserEmailEventConfigurationData] {
+        let d: u64 = jdesc_JcUserEmailEventConfigurationData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserEmailEventConfigurationData] {
         rt.ci[K_JcUserEmailEventConfigurationData] = true
-        jt1 = jr_s(mut rt, "EMAIL_EVENT_CONFIGURATION_NAME")
-        rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH")
-        rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH] = jt1
+        let jdz: JV = jcb_JcUserEmailEventConfigurationData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserEmailEventConfigurationData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

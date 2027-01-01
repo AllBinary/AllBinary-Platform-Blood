@@ -3,10 +3,12 @@
 //@class JcMultipartRequestParamsData class
 //@sel Z_jinit__JcMultipartRequestParamsData_0
 const X_JcMultipartRequestParamsData_f_HASHMAP: u64 = 0
+const XK_JcMultipartRequestParamsData_f_HASHMAP: bool = true
 fn jsd_JcMultipartRequestParamsData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "MULTIPART_REQUEST_HASHMAP")
+    jsv.push(jsd)
     rt.sv[K_JcMultipartRequestParamsData] = jsv
 }
 fn jdesc_JcMultipartRequestParamsData(mut rt: Rt) -> u64 {
@@ -38,12 +40,26 @@ fn jdisp_JcMultipartRequestParamsData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMultipartRequestParamsData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMultipartRequestParamsData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "MULTIPART_REQUEST_HASHMAP")
+    rt.sv[K_JcMultipartRequestParamsData][X_JcMultipartRequestParamsData_f_HASHMAP] = jt1
+    JNULL
+}
+fn s_JcMultipartRequestParamsData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMultipartRequestParamsData] {
+        let d: u64 = jdesc_JcMultipartRequestParamsData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMultipartRequestParamsData] {
         rt.ci[K_JcMultipartRequestParamsData] = true
-        jt1 = jr_s(mut rt, "MULTIPART_REQUEST_HASHMAP")
-        rt.sv[K_JcMultipartRequestParamsData][X_JcMultipartRequestParamsData_f_HASHMAP] = jt1
+        let jdz: JV = jcb_JcMultipartRequestParamsData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMultipartRequestParamsData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

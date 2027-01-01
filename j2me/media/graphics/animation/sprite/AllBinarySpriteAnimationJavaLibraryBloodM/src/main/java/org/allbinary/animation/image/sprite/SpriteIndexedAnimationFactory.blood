@@ -47,12 +47,26 @@ fn jdisp_JcSpriteIndexedAnimationFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSpriteIndexedAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSpriteIndexedAnimationFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSpriteIndexedAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSpriteIndexedAnimationFactory] {
+        let d: u64 = jdesc_JcSpriteIndexedAnimationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSpriteIndexedAnimationFactory] {
         rt.ci[K_JcSpriteIndexedAnimationFactory] = true
-        jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSpriteIndexedAnimationFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcSpriteIndexedAnimationFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

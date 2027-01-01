@@ -11,7 +11,9 @@
 //@fld Q_f__pleaseWaitPaintable
 //@fld Q_f__paintable
 const X_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND: u64 = 0
+const XK_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND: bool = false
 const X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND: u64 = 1
+const XK_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND: bool = false
 fn jsd_JcLicenseRegistrationTextBox(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -58,52 +60,70 @@ fn jdisp_JcLicenseRegistrationTextBox(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLicenseRegistrationTextBox_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLicenseRegistrationTextBox(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcCustomTextBox_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Register")
+    jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+    jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLicenseRegistrationTextBox][X_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND] = jt5
+    jt1 = jr_s(mut rt, "Submit")
+    jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+    jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLicenseRegistrationTextBox][X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND] = jt5
+    JNULL
+}
+fn s_JcLicenseRegistrationTextBox_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLicenseRegistrationTextBox] {
+        let d: u64 = jdesc_JcLicenseRegistrationTextBox(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLicenseRegistrationTextBox] {
         rt.ci[K_JcLicenseRegistrationTextBox] = true
-        jt1 = s_JcCustomTextBox_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcLicenseRegistrationTextBox(mut rt)
         if rt.xp {
+            rt.cf[K_JcLicenseRegistrationTextBox] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Register")
-        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        jss_JcCommand(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
-        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLicenseRegistrationTextBox][X_JcLicenseRegistrationTextBox_f_DISPLAY__COMMAND] = jt5
-        jt1 = jr_s(mut rt, "Submit")
-        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        jss_JcCommand(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
-        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLicenseRegistrationTextBox][X_JcLicenseRegistrationTextBox_f_SUBMIT__COMMAND] = jt5
     }
     JNULL
 }
@@ -142,9 +162,11 @@ fn i_JcLicenseRegistrationTextBox_m_jinit__JcLicenseRegistrationTextBox_3(mut rt
     if rt.xp {
         return JNULL
     }
-    jss_JcTextField(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTextField_f_ANY {
+        jss_JcTextField(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcTextField][X_JcTextField_f_ANY]
     jt5 = s_JcFont_m_jm__getDefaultFont_0(mut rt)

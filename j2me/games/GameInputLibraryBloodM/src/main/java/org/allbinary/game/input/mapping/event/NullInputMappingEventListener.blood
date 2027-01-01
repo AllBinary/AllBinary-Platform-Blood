@@ -5,6 +5,7 @@
 //@sel Z_jm__onInputMappingEvent_1
 //@sel Z_jm__onEvent_1
 const X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER: u64 = 0
+const XK_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER: bool = false
 fn jsd_JcNullInputMappingEventListener(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -45,15 +46,29 @@ fn jdisp_JcNullInputMappingEventListener(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullInputMappingEventListener_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullInputMappingEventListener(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullInputMappingEventListener_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullInputMappingEventListener][X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER] = jt1
+    JNULL
+}
+fn s_JcNullInputMappingEventListener_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullInputMappingEventListener] {
+        let d: u64 = jdesc_JcNullInputMappingEventListener(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullInputMappingEventListener] {
         rt.ci[K_JcNullInputMappingEventListener] = true
-        jt1 = s_JcNullInputMappingEventListener_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNullInputMappingEventListener(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullInputMappingEventListener] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullInputMappingEventListener][X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER] = jt1
     }
     JNULL
 }

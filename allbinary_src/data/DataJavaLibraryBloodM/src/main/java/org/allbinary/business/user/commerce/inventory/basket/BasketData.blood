@@ -3,30 +3,52 @@
 //@class JcBasketData class
 //@sel Z_jinit__JcBasketData_0
 const X_JcBasketData_f_BASKET: u64 = 0
+const XK_JcBasketData_f_BASKET: bool = true
 const X_JcBasketData_f_NAME: u64 = 1
+const XK_JcBasketData_f_NAME: bool = true
 const X_JcBasketData_f_BASKETREVIEW: u64 = 2
+const XK_JcBasketData_f_BASKETREVIEW: bool = true
 const X_JcBasketData_f_TOTALWEIGHT: u64 = 3
+const XK_JcBasketData_f_TOTALWEIGHT: bool = true
 const X_JcBasketData_f_ITEMTOTAL: u64 = 4
+const XK_JcBasketData_f_ITEMTOTAL: bool = true
 const X_JcBasketData_f_ITEMTOTALINBASKET: u64 = 5
+const XK_JcBasketData_f_ITEMTOTALINBASKET: bool = true
 const X_JcBasketData_f_SUBTOTAL: u64 = 6
+const XK_JcBasketData_f_SUBTOTAL: bool = true
 const X_JcBasketData_f_ISEMPTY: u64 = 7
+const XK_JcBasketData_f_ISEMPTY: bool = true
 const X_JcBasketData_f_INSERT: u64 = 8
+const XK_JcBasketData_f_INSERT: bool = true
 const X_JcBasketData_f_DELETE: u64 = 9
+const XK_JcBasketData_f_DELETE: bool = true
 const X_JcBasketData_f_ADJUST: u64 = 10
+const XK_JcBasketData_f_ADJUST: bool = true
 fn jsd_JcBasketData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "BASKET")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASKET_REVIEW")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASKET_TOTALWEIGTH")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASKET_ITEMTOTAL")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASKET_ITEMTOTALINBASKET")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASKET_SUBTOTAL")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASKET_ISEMPTY")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASKET_INSERT")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASKET_DELETE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BASKET_ADJUST")
+    jsv.push(jsd)
     rt.sv[K_JcBasketData] = jsv
 }
 fn jdesc_JcBasketData(mut rt: Rt) -> u64 {
@@ -58,32 +80,46 @@ fn jdisp_JcBasketData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasketData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasketData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "BASKET")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_BASKET] = jt1
+    jt1 = jr_s(mut rt, "NAME")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "BASKET_REVIEW")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_BASKETREVIEW] = jt1
+    jt1 = jr_s(mut rt, "BASKET_TOTALWEIGTH")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_TOTALWEIGHT] = jt1
+    jt1 = jr_s(mut rt, "BASKET_ITEMTOTAL")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_ITEMTOTAL] = jt1
+    jt1 = jr_s(mut rt, "BASKET_ITEMTOTALINBASKET")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_ITEMTOTALINBASKET] = jt1
+    jt1 = jr_s(mut rt, "BASKET_SUBTOTAL")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_SUBTOTAL] = jt1
+    jt1 = jr_s(mut rt, "BASKET_ISEMPTY")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_ISEMPTY] = jt1
+    jt1 = jr_s(mut rt, "BASKET_INSERT")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_INSERT] = jt1
+    jt1 = jr_s(mut rt, "BASKET_DELETE")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_DELETE] = jt1
+    jt1 = jr_s(mut rt, "BASKET_ADJUST")
+    rt.sv[K_JcBasketData][X_JcBasketData_f_ADJUST] = jt1
+    JNULL
+}
+fn s_JcBasketData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasketData] {
+        let d: u64 = jdesc_JcBasketData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasketData] {
         rt.ci[K_JcBasketData] = true
-        jt1 = jr_s(mut rt, "BASKET")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_BASKET] = jt1
-        jt1 = jr_s(mut rt, "NAME")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "BASKET_REVIEW")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_BASKETREVIEW] = jt1
-        jt1 = jr_s(mut rt, "BASKET_TOTALWEIGTH")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_TOTALWEIGHT] = jt1
-        jt1 = jr_s(mut rt, "BASKET_ITEMTOTAL")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_ITEMTOTAL] = jt1
-        jt1 = jr_s(mut rt, "BASKET_ITEMTOTALINBASKET")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_ITEMTOTALINBASKET] = jt1
-        jt1 = jr_s(mut rt, "BASKET_SUBTOTAL")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_SUBTOTAL] = jt1
-        jt1 = jr_s(mut rt, "BASKET_ISEMPTY")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_ISEMPTY] = jt1
-        jt1 = jr_s(mut rt, "BASKET_INSERT")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_INSERT] = jt1
-        jt1 = jr_s(mut rt, "BASKET_DELETE")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_DELETE] = jt1
-        jt1 = jr_s(mut rt, "BASKET_ADJUST")
-        rt.sv[K_JcBasketData][X_JcBasketData_f_ADJUST] = jt1
+        let jdz: JV = jcb_JcBasketData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasketData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

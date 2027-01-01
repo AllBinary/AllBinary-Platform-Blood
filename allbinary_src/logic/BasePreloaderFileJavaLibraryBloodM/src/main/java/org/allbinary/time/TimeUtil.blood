@@ -7,7 +7,9 @@
 //@sel Z_jm__setExpirationCalendar_7
 //@sel Z_jm__getTotalTime_6
 const X_JcTimeUtil_f_instance: u64 = 0
+const XK_JcTimeUtil_f_instance: bool = false
 const X_JcTimeUtil_f_calendar: u64 = 1
+const XK_JcTimeUtil_f_calendar: bool = false
 fn jsd_JcTimeUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -52,20 +54,34 @@ fn jdisp_JcTimeUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTimeUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTimeUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTimeUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_instance] = jt1
+    jt1 = s_JcCalendar_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_calendar] = jt1
+    JNULL
+}
+fn s_JcTimeUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTimeUtil] {
+        let d: u64 = jdesc_JcTimeUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTimeUtil] {
         rt.ci[K_JcTimeUtil] = true
-        jt1 = s_JcTimeUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcTimeUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcTimeUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_instance] = jt1
-        jt1 = s_JcCalendar_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcTimeUtil][X_JcTimeUtil_f_calendar] = jt1
     }
     JNULL
 }
@@ -192,9 +208,11 @@ fn i_JcTimeUtil_m_jm__setExpirationCalendar_7(mut rt: Rt, jthis: JV, a1: JV, a2:
     let v_l__minutesString: JV = a6
     let v_l__secondsString: JV = a7
     let (v_l__year, v_l__month, v_l__day, v_l__hour, v_l__minute, v_l__second, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_YEAR {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_YEAR]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -210,9 +228,11 @@ fn i_JcTimeUtil_m_jm__setExpirationCalendar_7(mut rt: Rt, jthis: JV, a1: JV, a2:
         return JNULL
     }
     v_l__year = jt4
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_MONTH {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_MONTH]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -228,9 +248,11 @@ fn i_JcTimeUtil_m_jm__setExpirationCalendar_7(mut rt: Rt, jthis: JV, a1: JV, a2:
         return JNULL
     }
     v_l__month = jt4
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_DAY__OF__MONTH {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_DAY__OF__MONTH]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -246,9 +268,11 @@ fn i_JcTimeUtil_m_jm__setExpirationCalendar_7(mut rt: Rt, jthis: JV, a1: JV, a2:
         return JNULL
     }
     v_l__day = jt4
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_HOUR {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_HOUR]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -264,9 +288,11 @@ fn i_JcTimeUtil_m_jm__setExpirationCalendar_7(mut rt: Rt, jthis: JV, a1: JV, a2:
         return JNULL
     }
     v_l__hour = jt4
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_MINUTE {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_MINUTE]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -282,9 +308,11 @@ fn i_JcTimeUtil_m_jm__setExpirationCalendar_7(mut rt: Rt, jthis: JV, a1: JV, a2:
         return JNULL
     }
     v_l__minute = jt4
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_SECOND {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_SECOND]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])

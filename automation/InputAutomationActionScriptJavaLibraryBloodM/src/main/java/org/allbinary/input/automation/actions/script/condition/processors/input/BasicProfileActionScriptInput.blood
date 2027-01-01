@@ -64,12 +64,26 @@ fn jdisp_JcBasicProfileActionScriptInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicProfileActionScriptInput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicProfileActionScriptInput(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicProfileActionScriptProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasicProfileActionScriptInput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicProfileActionScriptInput] {
+        let d: u64 = jdesc_JcBasicProfileActionScriptInput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicProfileActionScriptInput] {
         rt.ci[K_JcBasicProfileActionScriptInput] = true
-        jt1 = s_JcBasicProfileActionScriptProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicProfileActionScriptInput(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicProfileActionScriptInput] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -147,9 +161,11 @@ fn i_JcBasicProfileActionScriptInput_m_jinit__JcBasicProfileActionScriptInput_2(
     if rt.xp {
         return JNULL
     }
-    jss_JcGenericProfileActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionScriptInputData_f_TYPE {
+        jss_JcGenericProfileActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionScriptInputData][X_JcGenericProfileActionScriptInputData_f_TYPE]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -166,9 +182,11 @@ fn i_JcBasicProfileActionScriptInput_m_jinit__JcBasicProfileActionScriptInput_2(
         return JNULL
     }
     v_l__inputTypeString = jt1
-    jss_JcGenericProfileActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionScriptInputData_f_DELAY {
+        jss_JcGenericProfileActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionScriptInputData][X_JcGenericProfileActionScriptInputData_f_DELAY]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -355,9 +373,11 @@ fn i_JcBasicProfileActionScriptInput_m_jm__BasicProfileActionScriptInput__toHash
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcGenericProfileActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionScriptInputData_f_TYPE {
+        jss_JcGenericProfileActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionScriptInputData][X_JcGenericProfileActionScriptInputData_f_TYPE]
     jt2 = jr_send(mut rt, jthis, Z_jm__getInputRobotInterface_0, [])
@@ -372,9 +392,11 @@ fn i_JcBasicProfileActionScriptInput_m_jm__BasicProfileActionScriptInput__toHash
     if rt.xp {
         return JNULL
     }
-    jss_JcGenericProfileActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionScriptInputData_f_DELAY {
+        jss_JcGenericProfileActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionScriptInputData][X_JcGenericProfileActionScriptInputData_f_DELAY]
     jt2 = jr_send(mut rt, jthis, Z_jm__getTime_0, [])
@@ -428,9 +450,11 @@ fn i_JcBasicProfileActionScriptInput_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1
         }
         return jt1
     }
-    jss_JcGenericProfileActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionScriptInputData_f_NAME {
+        jss_JcGenericProfileActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionScriptInputData][X_JcGenericProfileActionScriptInputData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__BasicProfileActionScriptInput__toHashMap_0, [])

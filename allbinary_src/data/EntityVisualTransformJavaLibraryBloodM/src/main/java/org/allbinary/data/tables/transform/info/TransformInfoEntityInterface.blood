@@ -49,10 +49,24 @@ fn jdisp_JcTransformInfoEntityInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformInfoEntityInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformInfoEntityInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTransformInfoEntityInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformInfoEntityInterface] {
+        let d: u64 = jdesc_JcTransformInfoEntityInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformInfoEntityInterface] {
         rt.ci[K_JcTransformInfoEntityInterface] = true
+        let jdz: JV = jcb_JcTransformInfoEntityInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTransformInfoEntityInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

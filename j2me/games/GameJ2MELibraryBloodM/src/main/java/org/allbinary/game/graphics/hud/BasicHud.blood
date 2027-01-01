@@ -147,10 +147,24 @@ fn jdisp_JcBasicHud(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicHud_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicHud(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicHud_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicHud] {
+        let d: u64 = jdesc_JcBasicHud(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicHud] {
         rt.ci[K_JcBasicHud] = true
+        let jdz: JV = jcb_JcBasicHud(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicHud] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -242,9 +256,11 @@ fn i_JcBasicHud_m_jinit__JcBasicHud_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3:
     if rt.xp {
         return JNULL
     }
-    jss_JcHudGraphicsPosition(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcHudGraphicsPosition_f_NULL__HUD__GRAPHICS__POSITION {
+        jss_JcHudGraphicsPosition(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcHudGraphicsPosition][X_JcHudGraphicsPosition_f_NULL__HUD__GRAPHICS__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__hudGraphicsPosition, jt1)
@@ -479,14 +495,18 @@ fn i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4(mut rt: Rt, jthis: JV, a1: JV, 
             return JNULL
         }
         v_l__y = jt3
-        jss_JcGraphics(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGraphics_f_BOTTOM {
+            jss_JcGraphics(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_BOTTOM]
-        jss_JcGraphics(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGraphics_f_LEFT {
+            jss_JcGraphics(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcGraphics][X_JcGraphics_f_LEFT]
         jt3 = jr_op_and_i(mut rt, jt1, jt2)
@@ -522,14 +542,18 @@ fn i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4(mut rt: Rt, jthis: JV, a1: JV, 
                 return JNULL
             }
             v_l__y = jt3
-            jss_JcGraphics(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGraphics_f_BOTTOM {
+                jss_JcGraphics(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_BOTTOM]
-            jss_JcGraphics(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGraphics_f_RIGHT {
+                jss_JcGraphics(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcGraphics][X_JcGraphics_f_RIGHT]
             jt3 = jr_op_and_i(mut rt, jt1, jt2)
@@ -561,9 +585,11 @@ fn i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4(mut rt: Rt, jthis: JV, a1: JV, 
                     return JNULL
                 }
                 v_l__y = jt1
-                jss_JcAnchor(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcAnchor_f_TOP__LEFT {
+                    jss_JcAnchor(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
                 v_l__anchor = jt1
@@ -587,14 +613,18 @@ fn i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4(mut rt: Rt, jthis: JV, a1: JV, 
                         return JNULL
                     }
                     v_l__y = jt1
-                    jss_JcGraphics(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcGraphics_f_TOP {
+                        jss_JcGraphics(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_TOP]
-                    jss_JcGraphics(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcGraphics_f_RIGHT {
+                        jss_JcGraphics(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt2 = rt.sv[K_JcGraphics][X_JcGraphics_f_RIGHT]
                     jt3 = jr_op_and_i(mut rt, jt1, jt2)
@@ -626,14 +656,18 @@ fn i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4(mut rt: Rt, jthis: JV, a1: JV, 
                             return JNULL
                         }
                         v_l__y = jt1
-                        jss_JcGraphics(mut rt)
-                        if rt.xp {
-                            return JNULL
+                        if !XK_JcGraphics_f_TOP {
+                            jss_JcGraphics(mut rt)
+                            if rt.xp {
+                                return JNULL
+                            }
                         }
                         jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_TOP]
-                        jss_JcGraphics(mut rt)
-                        if rt.xp {
-                            return JNULL
+                        if !XK_JcGraphics_f_HCENTER {
+                            jss_JcGraphics(mut rt)
+                            if rt.xp {
+                                return JNULL
+                            }
                         }
                         jt2 = rt.sv[K_JcGraphics][X_JcGraphics_f_HCENTER]
                         jt3 = jr_op_and_i(mut rt, jt1, jt2)
@@ -673,14 +707,18 @@ fn i_JcBasicHud_m_jm__getHudGraphicsPositionWH_4(mut rt: Rt, jthis: JV, a1: JV, 
                                 return JNULL
                             }
                             v_l__y = jt3
-                            jss_JcGraphics(mut rt)
-                            if rt.xp {
-                                return JNULL
+                            if !XK_JcGraphics_f_BOTTOM {
+                                jss_JcGraphics(mut rt)
+                                if rt.xp {
+                                    return JNULL
+                                }
                             }
                             jt1 = rt.sv[K_JcGraphics][X_JcGraphics_f_BOTTOM]
-                            jss_JcGraphics(mut rt)
-                            if rt.xp {
-                                return JNULL
+                            if !XK_JcGraphics_f_HCENTER {
+                                jss_JcGraphics(mut rt)
+                                if rt.xp {
+                                    return JNULL
+                                }
                             }
                             jt2 = rt.sv[K_JcGraphics][X_JcGraphics_f_HCENTER]
                             jt3 = jr_op_and_i(mut rt, jt1, jt2)

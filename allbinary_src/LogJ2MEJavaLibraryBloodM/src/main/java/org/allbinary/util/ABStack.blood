@@ -36,12 +36,26 @@ fn jdisp_JcABStack(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcABStack_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcABStack(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcStack_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcABStack_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcABStack] {
+        let d: u64 = jdesc_JcABStack(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcABStack] {
         rt.ci[K_JcABStack] = true
-        jt1 = s_JcStack_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcABStack(mut rt)
         if rt.xp {
+            rt.cf[K_JcABStack] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

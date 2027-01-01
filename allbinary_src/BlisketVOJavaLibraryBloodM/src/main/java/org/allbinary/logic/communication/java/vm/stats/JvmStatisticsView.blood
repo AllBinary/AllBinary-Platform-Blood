@@ -40,12 +40,26 @@ fn jdisp_JcJvmStatisticsView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcJvmStatisticsView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcJvmStatisticsView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJvmStatisticsMapping_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcJvmStatisticsView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcJvmStatisticsView] {
+        let d: u64 = jdesc_JcJvmStatisticsView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcJvmStatisticsView] {
         rt.ci[K_JcJvmStatisticsView] = true
-        jt1 = s_JcJvmStatisticsMapping_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcJvmStatisticsView(mut rt)
         if rt.xp {
+            rt.cf[K_JcJvmStatisticsView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -85,9 +99,11 @@ fn i_JcJvmStatisticsView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
         return JNULL
     }
     v_l__hashMap = jt1
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_NAME {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_NAME]
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, v_l__hashMap)

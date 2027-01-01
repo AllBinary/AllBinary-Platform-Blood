@@ -43,10 +43,24 @@ fn jdisp_JcWizardWebStoreAdminUserFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWizardWebStoreAdminUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWizardWebStoreAdminUserFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcWizardWebStoreAdminUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWizardWebStoreAdminUserFactory] {
+        let d: u64 = jdesc_JcWizardWebStoreAdminUserFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWizardWebStoreAdminUserFactory] {
         rt.ci[K_JcWizardWebStoreAdminUserFactory] = true
+        let jdz: JV = jcb_JcWizardWebStoreAdminUserFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcWizardWebStoreAdminUserFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

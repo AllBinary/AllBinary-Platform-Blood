@@ -3,10 +3,12 @@
 //@class JcBasicUserRoleData class
 //@sel Z_jinit__JcBasicUserRoleData_0
 const X_JcBasicUserRoleData_f_NAME: u64 = 0
+const XK_JcBasicUserRoleData_f_NAME: bool = true
 fn jsd_JcBasicUserRoleData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "BASIC_USER_ROLE_NAME")
+    jsv.push(jsd)
     rt.sv[K_JcBasicUserRoleData] = jsv
 }
 fn jdesc_JcBasicUserRoleData(mut rt: Rt) -> u64 {
@@ -38,12 +40,26 @@ fn jdisp_JcBasicUserRoleData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicUserRoleData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicUserRoleData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "BASIC_USER_ROLE_NAME")
+    rt.sv[K_JcBasicUserRoleData][X_JcBasicUserRoleData_f_NAME] = jt1
+    JNULL
+}
+fn s_JcBasicUserRoleData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicUserRoleData] {
+        let d: u64 = jdesc_JcBasicUserRoleData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicUserRoleData] {
         rt.ci[K_JcBasicUserRoleData] = true
-        jt1 = jr_s(mut rt, "BASIC_USER_ROLE_NAME")
-        rt.sv[K_JcBasicUserRoleData][X_JcBasicUserRoleData_f_NAME] = jt1
+        let jdz: JV = jcb_JcBasicUserRoleData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicUserRoleData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

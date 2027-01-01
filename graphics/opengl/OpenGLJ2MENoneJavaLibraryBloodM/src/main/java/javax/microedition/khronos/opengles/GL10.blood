@@ -27,10 +27,24 @@ fn jhas_JcGL10(s: i64) -> bool {
 fn jdisp_JcGL10(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
     jr_no_method(mut rt, jthis, s)
 }
-fn s_JcGL10_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGL10(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGL10_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGL10] {
+        let d: u64 = jdesc_JcGL10(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGL10] {
         rt.ci[K_JcGL10] = true
+        let jdz: JV = jcb_JcGL10(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGL10] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

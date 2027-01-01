@@ -39,12 +39,26 @@ fn jdisp_JcAllCommandsVisitor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllCommandsVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllCommandsVisitor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcVisitor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAllCommandsVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllCommandsVisitor] {
+        let d: u64 = jdesc_JcAllCommandsVisitor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllCommandsVisitor] {
         rt.ci[K_JcAllCommandsVisitor] = true
-        jt1 = s_JcVisitor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllCommandsVisitor(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllCommandsVisitor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

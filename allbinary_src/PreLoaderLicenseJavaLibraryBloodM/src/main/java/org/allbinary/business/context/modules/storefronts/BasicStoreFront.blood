@@ -192,10 +192,24 @@ fn jdisp_JcBasicStoreFront(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicStoreFront_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicStoreFront(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicStoreFront_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicStoreFront] {
+        let d: u64 = jdesc_JcBasicStoreFront(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicStoreFront] {
         rt.ci[K_JcBasicStoreFront] = true
+        let jdz: JV = jcb_JcBasicStoreFront(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicStoreFront] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -268,9 +282,11 @@ fn i_JcBasicStoreFront_m_jinit__JcBasicStoreFront_1(mut rt: Rt, jthis: JV, a1: J
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_send(mut rt, v_l__storeHashMap, Z_jm__get_1, [jt1])

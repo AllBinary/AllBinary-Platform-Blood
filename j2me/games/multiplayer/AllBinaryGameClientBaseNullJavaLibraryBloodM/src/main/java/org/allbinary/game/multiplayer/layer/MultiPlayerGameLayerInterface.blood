@@ -33,10 +33,24 @@ fn jdisp_JcMultiPlayerGameLayerInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMultiPlayerGameLayerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMultiPlayerGameLayerInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMultiPlayerGameLayerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMultiPlayerGameLayerInterface] {
+        let d: u64 = jdesc_JcMultiPlayerGameLayerInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMultiPlayerGameLayerInterface] {
         rt.ci[K_JcMultiPlayerGameLayerInterface] = true
+        let jdz: JV = jcb_JcMultiPlayerGameLayerInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMultiPlayerGameLayerInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

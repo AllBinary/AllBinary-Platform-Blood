@@ -3,10 +3,15 @@
 //@class JcKeyboardActionScriptInputData class
 //@sel Z_jinit__JcKeyboardActionScriptInputData_0
 const X_JcKeyboardActionScriptInputData_f_NAME: u64 = 0
+const XK_JcKeyboardActionScriptInputData_f_NAME: bool = false
 const X_JcKeyboardActionScriptInputData_f_KEY: u64 = 1
+const XK_JcKeyboardActionScriptInputData_f_KEY: bool = false
 const X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS: u64 = 2
+const XK_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS: bool = false
 const X_JcKeyboardActionScriptInputData_f_PRESS: u64 = 3
+const XK_JcKeyboardActionScriptInputData_f_PRESS: bool = false
 const X_JcKeyboardActionScriptInputData_f_RELEASE: u64 = 4
+const XK_JcKeyboardActionScriptInputData_f_RELEASE: bool = false
 fn jsd_JcKeyboardActionScriptInputData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,20 +51,34 @@ fn jdisp_JcKeyboardActionScriptInputData(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcKeyboardActionScriptInputData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcKeyboardActionScriptInputData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_NAME")
+    rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_KEY")
+    rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_KEY] = jt1
+    jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_DELAY_BETWEEN_KEYS")
+    rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS] = jt1
+    jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_PRESS")
+    rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_PRESS] = jt1
+    jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_RELEASE")
+    rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_RELEASE] = jt1
+    JNULL
+}
+fn s_JcKeyboardActionScriptInputData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcKeyboardActionScriptInputData] {
+        let d: u64 = jdesc_JcKeyboardActionScriptInputData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcKeyboardActionScriptInputData] {
         rt.ci[K_JcKeyboardActionScriptInputData] = true
-        jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_NAME")
-        rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_KEY")
-        rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_KEY] = jt1
-        jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_DELAY_BETWEEN_KEYS")
-        rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS] = jt1
-        jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_PRESS")
-        rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_PRESS] = jt1
-        jt1 = jr_s(mut rt, "KEY_ACTION_INPUT_RELEASE")
-        rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_RELEASE] = jt1
+        let jdz: JV = jcb_JcKeyboardActionScriptInputData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcKeyboardActionScriptInputData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

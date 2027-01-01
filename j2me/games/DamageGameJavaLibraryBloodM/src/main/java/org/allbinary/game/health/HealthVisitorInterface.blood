@@ -33,10 +33,24 @@ fn jdisp_JcHealthVisitorInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHealthVisitorInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHealthVisitorInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcHealthVisitorInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHealthVisitorInterface] {
+        let d: u64 = jdesc_JcHealthVisitorInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHealthVisitorInterface] {
         rt.ci[K_JcHealthVisitorInterface] = true
+        let jdz: JV = jcb_JcHealthVisitorInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcHealthVisitorInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

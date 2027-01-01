@@ -41,10 +41,24 @@ fn jdisp_JcTransactionType(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransactionType_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransactionType(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTransactionType_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransactionType] {
+        let d: u64 = jdesc_JcTransactionType(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransactionType] {
         rt.ci[K_JcTransactionType] = true
+        let jdz: JV = jcb_JcTransactionType(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTransactionType] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

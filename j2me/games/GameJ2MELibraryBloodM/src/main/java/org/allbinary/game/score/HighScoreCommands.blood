@@ -6,6 +6,7 @@
 //@fld Q_f__PERSONAL
 //@fld Q_f__WORLD
 const X_JcHighScoreCommands_f_instance: u64 = 0
+const XK_JcHighScoreCommands_f_instance: bool = false
 fn jsd_JcHighScoreCommands(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,15 +45,29 @@ fn jdisp_JcHighScoreCommands(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHighScoreCommands_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHighScoreCommands(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHighScoreCommands_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcHighScoreCommands][X_JcHighScoreCommands_f_instance] = jt1
+    JNULL
+}
+fn s_JcHighScoreCommands_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHighScoreCommands] {
+        let d: u64 = jdesc_JcHighScoreCommands(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHighScoreCommands] {
         rt.ci[K_JcHighScoreCommands] = true
-        jt1 = s_JcHighScoreCommands_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcHighScoreCommands(mut rt)
         if rt.xp {
+            rt.cf[K_JcHighScoreCommands] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcHighScoreCommands][X_JcHighScoreCommands_f_instance] = jt1
     }
     JNULL
 }
@@ -89,9 +104,11 @@ fn i_JcHighScoreCommands_m_jinit__JcHighScoreCommands_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -111,9 +128,11 @@ fn i_JcHighScoreCommands_m_jinit__JcHighScoreCommands_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -133,9 +152,11 @@ fn i_JcHighScoreCommands_m_jinit__JcHighScoreCommands_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))

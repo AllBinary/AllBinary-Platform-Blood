@@ -46,10 +46,24 @@ fn jdisp_JcOrderItemsEntityInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOrderItemsEntityInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOrderItemsEntityInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcOrderItemsEntityInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOrderItemsEntityInterface] {
+        let d: u64 = jdesc_JcOrderItemsEntityInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOrderItemsEntityInterface] {
         rt.ci[K_JcOrderItemsEntityInterface] = true
+        let jdz: JV = jcb_JcOrderItemsEntityInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcOrderItemsEntityInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

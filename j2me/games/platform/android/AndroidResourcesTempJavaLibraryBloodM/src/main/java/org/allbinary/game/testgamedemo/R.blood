@@ -36,10 +36,24 @@ fn jdisp_JcR(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcR_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcR(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcR_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcR] {
+        let d: u64 = jdesc_JcR(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcR] {
         rt.ci[K_JcR] = true
+        let jdz: JV = jcb_JcR(mut rt)
+        if rt.xp {
+            rt.cf[K_JcR] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -106,10 +120,24 @@ fn jdisp_JcR__attr(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcR__attr_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcR__attr(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcR__attr_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcR__attr] {
+        let d: u64 = jdesc_JcR__attr(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcR__attr] {
         rt.ci[K_JcR__attr] = true
+        let jdz: JV = jcb_JcR__attr(mut rt)
+        if rt.xp {
+            rt.cf[K_JcR__attr] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -176,10 +204,24 @@ fn jdisp_JcR__drawable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcR__drawable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcR__drawable(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcR__drawable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcR__drawable] {
+        let d: u64 = jdesc_JcR__drawable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcR__drawable] {
         rt.ci[K_JcR__drawable] = true
+        let jdz: JV = jcb_JcR__drawable(mut rt)
+        if rt.xp {
+            rt.cf[K_JcR__drawable] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -213,18 +255,23 @@ fn i_JcR__drawable_m_jinit__JcR__drawable_0(mut rt: Rt, jthis: JV) -> JV {
 //@class JcR_id class
 //@sel Z_jinit__JcR__id_0
 const X_JcR__id_f_custom__web__view: u64 = 0
+const XK_JcR__id_f_custom__web__view: bool = true
 const X_JcR__id_f_ad__area__bottom: u64 = 1
+const XK_JcR__id_f_ad__area__bottom: bool = true
 const X_JcR__id_f_ad__area__left: u64 = 2
+const XK_JcR__id_f_ad__area__left: bool = true
 const X_JcR__id_f_ad__area__right: u64 = 3
+const XK_JcR__id_f_ad__area__right: bool = true
 const X_JcR__id_f_ad__area__top: u64 = 4
+const XK_JcR__id_f_ad__area__top: bool = true
 fn jsd_JcR__id(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
+    jsv.push(jI(2131034112))
+    jsv.push(jI(2131099650))
+    jsv.push(jI(2131099651))
+    jsv.push(jI(2131099652))
+    jsv.push(jI(2131099649))
     rt.sv[K_JcR__id] = jsv
 }
 fn jdesc_JcR__id(mut rt: Rt) -> u64 {
@@ -256,35 +303,49 @@ fn jdisp_JcR__id(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcR__id_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcR__id(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_conv(mut rt, jI(2131034112), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__id][X_JcR__id_f_custom__web__view] = jt1
+    jt1 = jr_conv(mut rt, jI(2131099650), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__id][X_JcR__id_f_ad__area__bottom] = jt1
+    jt1 = jr_conv(mut rt, jI(2131099651), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__id][X_JcR__id_f_ad__area__left] = jt1
+    jt1 = jr_conv(mut rt, jI(2131099652), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__id][X_JcR__id_f_ad__area__right] = jt1
+    jt1 = jr_conv(mut rt, jI(2131099649), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__id][X_JcR__id_f_ad__area__top] = jt1
+    JNULL
+}
+fn s_JcR__id_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcR__id] {
+        let d: u64 = jdesc_JcR__id(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcR__id] {
         rt.ci[K_JcR__id] = true
-        jt1 = jr_conv(mut rt, jI(2131034112), 'i')
+        let jdz: JV = jcb_JcR__id(mut rt)
         if rt.xp {
+            rt.cf[K_JcR__id] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcR__id][X_JcR__id_f_custom__web__view] = jt1
-        jt1 = jr_conv(mut rt, jI(2131099650), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__id][X_JcR__id_f_ad__area__bottom] = jt1
-        jt1 = jr_conv(mut rt, jI(2131099651), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__id][X_JcR__id_f_ad__area__left] = jt1
-        jt1 = jr_conv(mut rt, jI(2131099652), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__id][X_JcR__id_f_ad__area__right] = jt1
-        jt1 = jr_conv(mut rt, jI(2131099649), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__id][X_JcR__id_f_ad__area__top] = jt1
     }
     JNULL
 }
@@ -318,10 +379,11 @@ fn i_JcR__id_m_jinit__JcR__id_0(mut rt: Rt, jthis: JV) -> JV {
 //@class JcR_layout class
 //@sel Z_jinit__JcR__layout_0
 const X_JcR__layout_f_webview__layout: u64 = 0
+const XK_JcR__layout_f_webview__layout: bool = true
 fn jsd_JcR__layout(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
+    jsv.push(jI(2130837504))
     rt.sv[K_JcR__layout] = jsv
 }
 fn jdesc_JcR__layout(mut rt: Rt) -> u64 {
@@ -353,15 +415,29 @@ fn jdisp_JcR__layout(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcR__layout_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcR__layout(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_conv(mut rt, jI(2130837504), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__layout][X_JcR__layout_f_webview__layout] = jt1
+    JNULL
+}
+fn s_JcR__layout_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcR__layout] {
+        let d: u64 = jdesc_JcR__layout(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcR__layout] {
         rt.ci[K_JcR__layout] = true
-        jt1 = jr_conv(mut rt, jI(2130837504), 'i')
+        let jdz: JV = jcb_JcR__layout(mut rt)
         if rt.xp {
+            rt.cf[K_JcR__layout] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcR__layout][X_JcR__layout_f_webview__layout] = jt1
     }
     JNULL
 }
@@ -395,72 +471,104 @@ fn i_JcR__layout_m_jinit__JcR__layout_0(mut rt: Rt, jthis: JV) -> JV {
 //@class JcR_raw class
 //@sel Z_jinit__JcR__raw_0
 const X_JcR__raw_f_about: u64 = 0
+const XK_JcR__raw_f_about: bool = true
 const X_JcR__raw_f_privacy__policy: u64 = 1
+const XK_JcR__raw_f_privacy__policy: bool = true
 const X_JcR__raw_f_error: u64 = 2
+const XK_JcR__raw_f_error: bool = true
 const X_JcR__raw_f_licenseinitdata: u64 = 3
+const XK_JcR__raw_f_licenseinitdata: bool = true
 const X_JcR__raw_f_partner: u64 = 4
+const XK_JcR__raw_f_partner: bool = true
 const X_JcR__raw_f_select: u64 = 5
+const XK_JcR__raw_f_select: bool = true
 const X_JcR__raw_f_test: u64 = 6
+const XK_JcR__raw_f_test: bool = true
 const X_JcR__raw_f_testgamedemo__wait__256__by__256: u64 = 7
+const XK_JcR__raw_f_testgamedemo__wait__256__by__256: bool = true
 const X_JcR__raw_f_touch__button__128__by__128: u64 = 8
+const XK_JcR__raw_f_touch__button__128__by__128: bool = true
 const X_JcR__raw_f_touch__button__64__by__64: u64 = 9
+const XK_JcR__raw_f_touch__button__64__by__64: bool = true
 const X_JcR__raw_f_touch__button__down__arrow__128__by__128: u64 = 10
+const XK_JcR__raw_f_touch__button__down__arrow__128__by__128: bool = true
 const X_JcR__raw_f_touch__button__down__arrow__64__by__64: u64 = 11
+const XK_JcR__raw_f_touch__button__down__arrow__64__by__64: bool = true
 const X_JcR__raw_f_touch__button__generic__action__128__by__128: u64 = 12
+const XK_JcR__raw_f_touch__button__generic__action__128__by__128: bool = true
 const X_JcR__raw_f_touch__button__generic__action__64__by__64: u64 = 13
+const XK_JcR__raw_f_touch__button__generic__action__64__by__64: bool = true
 const X_JcR__raw_f_touch__button__start__128__by__128: u64 = 14
+const XK_JcR__raw_f_touch__button__start__128__by__128: bool = true
 const X_JcR__raw_f_touch__button__start__64__by__64: u64 = 15
+const XK_JcR__raw_f_touch__button__start__64__by__64: bool = true
 const X_JcR__raw_f_touch__button__strafe__left__arrow__128__by__128: u64 = 16
+const XK_JcR__raw_f_touch__button__strafe__left__arrow__128__by__128: bool = true
 const X_JcR__raw_f_touch__button__strafe__left__arrow__64__by__64: u64 = 17
+const XK_JcR__raw_f_touch__button__strafe__left__arrow__64__by__64: bool = true
 const X_JcR__raw_f_touch__button__strafe__right__arrow__128__by__128: u64 = 18
+const XK_JcR__raw_f_touch__button__strafe__right__arrow__128__by__128: bool = true
 const X_JcR__raw_f_touch__button__strafe__right__arrow__64__by__64: u64 = 19
+const XK_JcR__raw_f_touch__button__strafe__right__arrow__64__by__64: bool = true
 const X_JcR__raw_f_touch__button__turn__left__arrow__128__by__128: u64 = 20
+const XK_JcR__raw_f_touch__button__turn__left__arrow__128__by__128: bool = true
 const X_JcR__raw_f_touch__button__turn__left__arrow__64__by__64: u64 = 21
+const XK_JcR__raw_f_touch__button__turn__left__arrow__64__by__64: bool = true
 const X_JcR__raw_f_touch__button__turn__right__arrow__128__by__128: u64 = 22
+const XK_JcR__raw_f_touch__button__turn__right__arrow__128__by__128: bool = true
 const X_JcR__raw_f_touch__button__turn__right__arrow__64__by__64: u64 = 23
+const XK_JcR__raw_f_touch__button__turn__right__arrow__64__by__64: bool = true
 const X_JcR__raw_f_touch__button__up__arrow__128__by__128: u64 = 24
+const XK_JcR__raw_f_touch__button__up__arrow__128__by__128: bool = true
 const X_JcR__raw_f_touch__button__up__arrow__64__by__64: u64 = 25
+const XK_JcR__raw_f_touch__button__up__arrow__64__by__64: bool = true
 const X_JcR__raw_f_ouya__a: u64 = 26
+const XK_JcR__raw_f_ouya__a: bool = true
 const X_JcR__raw_f_ouya__o: u64 = 27
+const XK_JcR__raw_f_ouya__o: bool = true
 const X_JcR__raw_f_ouya__u: u64 = 28
+const XK_JcR__raw_f_ouya__u: bool = true
 const X_JcR__raw_f_ouya__y: u64 = 29
+const XK_JcR__raw_f_ouya__y: bool = true
 const X_JcR__raw_f_ouya__key: u64 = 30
+const XK_JcR__raw_f_ouya__key: bool = true
 const X_JcR__raw_f_google__key: u64 = 31
+const XK_JcR__raw_f_google__key: bool = true
 fn jsd_JcR__raw(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
+    jsv.push(jI(2130903040))
+    jsv.push(jI(2130903041))
+    jsv.push(jI(2130968576))
+    jsv.push(jI(2130968577))
+    jsv.push(jI(2130968578))
+    jsv.push(jI(2130968579))
+    jsv.push(jI(2130968580))
+    jsv.push(jI(2130968581))
+    jsv.push(jI(2130968614))
+    jsv.push(jI(2130968615))
+    jsv.push(jI(2130968618))
+    jsv.push(jI(2130968619))
+    jsv.push(jI(2130968620))
+    jsv.push(jI(2130968621))
+    jsv.push(jI(2130968632))
+    jsv.push(jI(2130968633))
+    jsv.push(jI(2130968634))
+    jsv.push(jI(2130968635))
+    jsv.push(jI(2130968636))
+    jsv.push(jI(2130968637))
+    jsv.push(jI(2130968638))
+    jsv.push(jI(2130968639))
+    jsv.push(jI(2130968640))
+    jsv.push(jI(2130968641))
+    jsv.push(jI(2130968642))
+    jsv.push(jI(2130968643))
+    jsv.push(jI(2130968594))
+    jsv.push(jI(2130968596))
+    jsv.push(jI(2130968597))
+    jsv.push(jI(2130968598))
+    jsv.push(jI(2130968595))
+    jsv.push(jI(2130968595))
     rt.sv[K_JcR__raw] = jsv
 }
 fn jdesc_JcR__raw(mut rt: Rt) -> u64 {
@@ -492,170 +600,184 @@ fn jdisp_JcR__raw(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcR__raw_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcR__raw(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_conv(mut rt, jI(2130903040), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_about] = jt1
+    jt1 = jr_conv(mut rt, jI(2130903041), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_privacy__policy] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968576), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_error] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968577), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_licenseinitdata] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968578), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_partner] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968579), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_select] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968580), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_test] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968581), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_testgamedemo__wait__256__by__256] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968614), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__128__by__128] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968615), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__64__by__64] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968618), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__down__arrow__128__by__128] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968619), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__down__arrow__64__by__64] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968620), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__generic__action__128__by__128] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968621), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__generic__action__64__by__64] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968632), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__start__128__by__128] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968633), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__start__64__by__64] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968634), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__strafe__left__arrow__128__by__128] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968635), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__strafe__left__arrow__64__by__64] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968636), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__strafe__right__arrow__128__by__128] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968637), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__strafe__right__arrow__64__by__64] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968638), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__turn__left__arrow__128__by__128] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968639), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__turn__left__arrow__64__by__64] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968640), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__turn__right__arrow__128__by__128] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968641), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__turn__right__arrow__64__by__64] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968642), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__up__arrow__128__by__128] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968643), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__up__arrow__64__by__64] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968594), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__a] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968596), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__o] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968597), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__u] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968598), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__y] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968595), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__key] = jt1
+    jt1 = jr_conv(mut rt, jI(2130968595), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__raw][X_JcR__raw_f_google__key] = jt1
+    JNULL
+}
+fn s_JcR__raw_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcR__raw] {
+        let d: u64 = jdesc_JcR__raw(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcR__raw] {
         rt.ci[K_JcR__raw] = true
-        jt1 = jr_conv(mut rt, jI(2130903040), 'i')
+        let jdz: JV = jcb_JcR__raw(mut rt)
         if rt.xp {
+            rt.cf[K_JcR__raw] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_about] = jt1
-        jt1 = jr_conv(mut rt, jI(2130903041), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_privacy__policy] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968576), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_error] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968577), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_licenseinitdata] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968578), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_partner] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968579), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_select] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968580), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_test] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968581), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_testgamedemo__wait__256__by__256] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968614), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__128__by__128] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968615), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__64__by__64] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968618), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__down__arrow__128__by__128] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968619), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__down__arrow__64__by__64] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968620), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__generic__action__128__by__128] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968621), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__generic__action__64__by__64] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968632), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__start__128__by__128] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968633), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__start__64__by__64] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968634), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__strafe__left__arrow__128__by__128] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968635), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__strafe__left__arrow__64__by__64] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968636), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__strafe__right__arrow__128__by__128] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968637), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__strafe__right__arrow__64__by__64] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968638), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__turn__left__arrow__128__by__128] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968639), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__turn__left__arrow__64__by__64] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968640), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__turn__right__arrow__128__by__128] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968641), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__turn__right__arrow__64__by__64] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968642), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__up__arrow__128__by__128] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968643), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_touch__button__up__arrow__64__by__64] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968594), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__a] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968596), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__o] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968597), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__u] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968598), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__y] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968595), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_ouya__key] = jt1
-        jt1 = jr_conv(mut rt, jI(2130968595), 'i')
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcR__raw][X_JcR__raw_f_google__key] = jt1
     }
     JNULL
 }
@@ -689,10 +811,11 @@ fn i_JcR__raw_m_jinit__JcR__raw_0(mut rt: Rt, jthis: JV) -> JV {
 //@class JcR_string class
 //@sel Z_jinit__JcR__string_0
 const X_JcR__string_f_progressbar__in__title__string: u64 = 0
+const XK_JcR__string_f_progressbar__in__title__string: bool = true
 fn jsd_JcR__string(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
+    jsv.push(jI(2131034113))
     rt.sv[K_JcR__string] = jsv
 }
 fn jdesc_JcR__string(mut rt: Rt) -> u64 {
@@ -724,15 +847,29 @@ fn jdisp_JcR__string(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcR__string_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcR__string(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_conv(mut rt, jI(2131034113), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcR__string][X_JcR__string_f_progressbar__in__title__string] = jt1
+    JNULL
+}
+fn s_JcR__string_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcR__string] {
+        let d: u64 = jdesc_JcR__string(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcR__string] {
         rt.ci[K_JcR__string] = true
-        jt1 = jr_conv(mut rt, jI(2131034113), 'i')
+        let jdz: JV = jcb_JcR__string(mut rt)
         if rt.xp {
+            rt.cf[K_JcR__string] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcR__string][X_JcR__string_f_progressbar__in__title__string] = jt1
     }
     JNULL
 }

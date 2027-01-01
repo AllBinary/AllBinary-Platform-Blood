@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNotificationBuilder_0
 //@sel Z_jm__build_5
 const X_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER: u64 = 0
+const XK_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER: bool = false
 fn jsd_JcNotificationBuilder(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,15 +42,29 @@ fn jdisp_JcNotificationBuilder(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNotificationBuilder_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNotificationBuilder(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNotificationBuilder_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNotificationBuilder][X_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER] = jt1
+    JNULL
+}
+fn s_JcNotificationBuilder_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNotificationBuilder] {
+        let d: u64 = jdesc_JcNotificationBuilder(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNotificationBuilder] {
         rt.ci[K_JcNotificationBuilder] = true
-        jt1 = s_JcNotificationBuilder_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNotificationBuilder(mut rt)
         if rt.xp {
+            rt.cf[K_JcNotificationBuilder] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNotificationBuilder][X_JcNotificationBuilder_f_NULL__NOTIFICATION__BUILDER] = jt1
     }
     JNULL
 }
@@ -86,9 +101,11 @@ fn i_JcNotificationBuilder_m_jm__build_5(mut rt: Rt, jthis: JV, a1: JV, a2: JV, 
     let v_l__integer: JV = a4
     let v_l__pendingIntent: JV = a5
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcNullParcelable(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullParcelable_f_NULL__PARCELABLE {
+        jss_JcNullParcelable(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullParcelable][X_JcNullParcelable_f_NULL__PARCELABLE]
     return jt1

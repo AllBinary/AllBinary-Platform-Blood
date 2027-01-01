@@ -5,6 +5,7 @@
 //@sel Z_jm__notify_3
 //@fld Q_f__notificationManager
 const X_JcNotificationUtil_f_SINGLETON: u64 = 0
+const XK_JcNotificationUtil_f_SINGLETON: bool = false
 fn jsd_JcNotificationUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,15 +44,29 @@ fn jdisp_JcNotificationUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNotificationUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNotificationUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNotificationUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNotificationUtil][X_JcNotificationUtil_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcNotificationUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNotificationUtil] {
+        let d: u64 = jdesc_JcNotificationUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNotificationUtil] {
         rt.ci[K_JcNotificationUtil] = true
-        jt1 = s_JcNotificationUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNotificationUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcNotificationUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNotificationUtil][X_JcNotificationUtil_f_SINGLETON] = jt1
     }
     JNULL
 }
@@ -87,9 +102,11 @@ fn i_JcNotificationUtil_m_jinit__JcNotificationUtil_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcContext(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcContext_f_NOTIFICATION__SERVICE {
+        jss_JcContext(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcContext][X_JcContext_f_NOTIFICATION__SERVICE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getSystemService_1, [jt3])

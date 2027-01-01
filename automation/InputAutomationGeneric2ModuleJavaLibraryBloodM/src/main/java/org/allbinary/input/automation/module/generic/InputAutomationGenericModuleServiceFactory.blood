@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcInputAutomationGenericModuleServiceFactory_0
 //@fld Q_f__logUtil__InputAutomationGenericModuleServiceFactory
 const X_JcInputAutomationGenericModuleServiceFactory_f_inputAutomationGenericModuleServiceFactory: u64 = 0
+const XK_JcInputAutomationGenericModuleServiceFactory_f_inputAutomationGenericModuleServiceFactory: bool = false
 fn jsd_JcInputAutomationGenericModuleServiceFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,19 +41,33 @@ fn jdisp_JcInputAutomationGenericModuleServiceFactory(mut rt: Rt, s: i64, jthis:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputAutomationGenericModuleServiceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputAutomationGenericModuleServiceFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcInputAutomationModuleServiceFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcInputAutomationGenericModuleServiceFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInputAutomationGenericModuleServiceFactory][X_JcInputAutomationGenericModuleServiceFactory_f_inputAutomationGenericModuleServiceFactory] = jt1
+    JNULL
+}
+fn s_JcInputAutomationGenericModuleServiceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputAutomationGenericModuleServiceFactory] {
+        let d: u64 = jdesc_JcInputAutomationGenericModuleServiceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputAutomationGenericModuleServiceFactory] {
         rt.ci[K_JcInputAutomationGenericModuleServiceFactory] = true
-        jt1 = s_JcInputAutomationModuleServiceFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcInputAutomationGenericModuleServiceFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcInputAutomationGenericModuleServiceFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcInputAutomationGenericModuleServiceFactory_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInputAutomationGenericModuleServiceFactory][X_JcInputAutomationGenericModuleServiceFactory_f_inputAutomationGenericModuleServiceFactory] = jt1
     }
     JNULL
 }

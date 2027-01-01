@@ -48,12 +48,26 @@ fn jdisp_JcMyGraphicItemEvent(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMyGraphicItemEvent_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMyGraphicItemEvent(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcEventObject_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcMyGraphicItemEvent_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMyGraphicItemEvent] {
+        let d: u64 = jdesc_JcMyGraphicItemEvent(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMyGraphicItemEvent] {
         rt.ci[K_JcMyGraphicItemEvent] = true
-        jt1 = s_JcEventObject_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcMyGraphicItemEvent(mut rt)
         if rt.xp {
+            rt.cf[K_JcMyGraphicItemEvent] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

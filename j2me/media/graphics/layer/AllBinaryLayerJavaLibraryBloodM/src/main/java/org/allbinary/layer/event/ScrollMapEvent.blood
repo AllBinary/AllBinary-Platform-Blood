@@ -52,12 +52,26 @@ fn jdisp_JcScrollMapEvent(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcScrollMapEvent_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcScrollMapEvent(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcScrollMapEvent_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcScrollMapEvent] {
+        let d: u64 = jdesc_JcScrollMapEvent(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcScrollMapEvent] {
         rt.ci[K_JcScrollMapEvent] = true
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcScrollMapEvent(mut rt)
         if rt.xp {
+            rt.cf[K_JcScrollMapEvent] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

@@ -36,10 +36,24 @@ fn jdisp_JcNewUserFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNewUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNewUserFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcNewUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNewUserFactory] {
+        let d: u64 = jdesc_JcNewUserFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNewUserFactory] {
         rt.ci[K_JcNewUserFactory] = true
+        let jdz: JV = jcb_JcNewUserFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcNewUserFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -112,9 +126,11 @@ fn s_JcNewUserFactory_m_jm__getInstance_1(mut rt: Rt, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserRoleData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
     jt3 = jr_send(mut rt, jt2, Z_jm__toString_0, [])
@@ -126,9 +142,11 @@ fn s_JcNewUserFactory_m_jm__getInstance_1(mut rt: Rt, a1: JV) -> JV {
         return JNULL
     }
     v_l__role = jt4
-    jss_JcUserRoleData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -164,9 +182,11 @@ fn s_JcNewUserFactory_m_jm__getInstance_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
             return JNULL
         }
         v_l__requestHashMap = jt2
-        jss_JcUserRoleData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcUserRoleData_f_NAME {
+            jss_JcUserRoleData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
         jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -178,9 +198,11 @@ fn s_JcNewUserFactory_m_jm__getInstance_2(mut rt: Rt, a1: JV, a2: JV) -> JV {
             return JNULL
         }
         v_l__roleString = jt3
-        jss_JcUserRoleData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcUserRoleData_f_NAME {
+            jss_JcUserRoleData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
         jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])

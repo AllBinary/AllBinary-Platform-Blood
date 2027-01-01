@@ -5,6 +5,7 @@
 //@sel Z_jm__getSpeed_0
 //@sel Z_jm__getDelay_0
 const X_JcGameSpeed_f_instance: u64 = 0
+const XK_JcGameSpeed_f_instance: bool = false
 fn jsd_JcGameSpeed(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,15 +45,29 @@ fn jdisp_JcGameSpeed(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameSpeed_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameSpeed(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGameSpeed_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameSpeed][X_JcGameSpeed_f_instance] = jt1
+    JNULL
+}
+fn s_JcGameSpeed_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameSpeed] {
+        let d: u64 = jdesc_JcGameSpeed(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameSpeed] {
         rt.ci[K_JcGameSpeed] = true
-        jt1 = s_JcGameSpeed_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcGameSpeed(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameSpeed] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGameSpeed][X_JcGameSpeed_f_instance] = jt1
     }
     JNULL
 }

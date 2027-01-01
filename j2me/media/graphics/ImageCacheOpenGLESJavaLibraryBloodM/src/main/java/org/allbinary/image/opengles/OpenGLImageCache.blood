@@ -66,12 +66,26 @@ fn jdisp_JcOpenGLImageCache(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLImageCache_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLImageCache(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageCache_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcOpenGLImageCache_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLImageCache] {
+        let d: u64 = jdesc_JcOpenGLImageCache(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLImageCache] {
         rt.ci[K_JcOpenGLImageCache] = true
-        jt1 = s_JcImageCache_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcOpenGLImageCache(mut rt)
         if rt.xp {
+            rt.cf[K_JcOpenGLImageCache] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -117,9 +131,11 @@ fn i_JcOpenGLImageCache_m_jinit__JcOpenGLImageCache_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcNullGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullGL10_f_NULL__GL10 {
+        jss_JcNullGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullGL10][X_JcNullGL10_f_NULL__GL10]
     jdz = jr_setf(mut rt, jthis, Q_f__gl, jt1)
@@ -207,9 +223,11 @@ fn i_JcOpenGLImageCache_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             return JNULL
         }
         v_l__openGLESImage = jt3
-        jss_JcOpenGLESImage(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+            jss_JcOpenGLESImage(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE]
         if !jr_jeq(mut rt, v_l__openGLESImage, jt1) {
@@ -276,9 +294,11 @@ fn i_JcOpenGLImageCache_m_jm__createImage_3(mut rt: Rt, jthis: JV, a1: JV, a2: J
     if rt.xp {
         return JNULL
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     if !jr_jeq(mut rt, v_l__image, jt1) {
@@ -327,9 +347,11 @@ fn i_JcOpenGLImageCache_m_jm__createImageFromInputStream_2(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     if !jr_jeq(mut rt, v_l__image, jt1) {

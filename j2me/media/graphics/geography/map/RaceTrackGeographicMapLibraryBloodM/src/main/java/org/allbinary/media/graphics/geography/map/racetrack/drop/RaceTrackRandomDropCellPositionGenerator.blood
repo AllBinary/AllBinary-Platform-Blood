@@ -12,6 +12,7 @@
 //@fld Q_f__cellWidth
 //@fld Q_f__cellHeight
 const X_JcRaceTrackRandomDropCellPositionGenerator_f_SINGLETON: u64 = 0
+const XK_JcRaceTrackRandomDropCellPositionGenerator_f_SINGLETON: bool = false
 fn jsd_JcRaceTrackRandomDropCellPositionGenerator(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -58,19 +59,33 @@ fn jdisp_JcRaceTrackRandomDropCellPositionGenerator(mut rt: Rt, s: i64, jthis: J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRaceTrackRandomDropCellPositionGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRaceTrackRandomDropCellPositionGenerator(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRaceTrackDropCellPositionGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcRaceTrackRandomDropCellPositionGenerator_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRaceTrackRandomDropCellPositionGenerator][X_JcRaceTrackRandomDropCellPositionGenerator_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcRaceTrackRandomDropCellPositionGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRaceTrackRandomDropCellPositionGenerator] {
+        let d: u64 = jdesc_JcRaceTrackRandomDropCellPositionGenerator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRaceTrackRandomDropCellPositionGenerator] {
         rt.ci[K_JcRaceTrackRandomDropCellPositionGenerator] = true
-        jt1 = s_JcRaceTrackDropCellPositionGenerator_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcRaceTrackRandomDropCellPositionGenerator(mut rt)
         if rt.xp {
+            rt.cf[K_JcRaceTrackRandomDropCellPositionGenerator] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcRaceTrackRandomDropCellPositionGenerator_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcRaceTrackRandomDropCellPositionGenerator][X_JcRaceTrackRandomDropCellPositionGenerator_f_SINGLETON] = jt1
     }
     JNULL
 }

@@ -11,10 +11,12 @@
 //@fld Q_f__angle
 //@fld Q_f__frameUtil
 const X_JcAngleInfo_f_ANGLE: u64 = 0
+const XK_JcAngleInfo_f_ANGLE: bool = true
 fn jsd_JcAngleInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Angle: ")
+    jsv.push(jsd)
     rt.sv[K_JcAngleInfo] = jsv
 }
 fn jdesc_JcAngleInfo(mut rt: Rt) -> u64 {
@@ -56,12 +58,26 @@ fn jdisp_JcAngleInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAngleInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAngleInfo(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "Angle: ")
+    rt.sv[K_JcAngleInfo][X_JcAngleInfo_f_ANGLE] = jt1
+    JNULL
+}
+fn s_JcAngleInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAngleInfo] {
+        let d: u64 = jdesc_JcAngleInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAngleInfo] {
         rt.ci[K_JcAngleInfo] = true
-        jt1 = jr_s(mut rt, "Angle: ")
-        rt.sv[K_JcAngleInfo][X_JcAngleInfo_f_ANGLE] = jt1
+        let jdz: JV = jcb_JcAngleInfo(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAngleInfo] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

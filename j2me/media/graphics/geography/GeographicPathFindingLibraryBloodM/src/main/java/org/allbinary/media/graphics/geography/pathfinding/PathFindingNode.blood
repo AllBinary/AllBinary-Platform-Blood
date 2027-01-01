@@ -46,10 +46,24 @@ fn jdisp_JcPathFindingNode(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPathFindingNode_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPathFindingNode(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcPathFindingNode_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPathFindingNode] {
+        let d: u64 = jdesc_JcPathFindingNode(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPathFindingNode] {
         rt.ci[K_JcPathFindingNode] = true
+        let jdz: JV = jcb_JcPathFindingNode(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPathFindingNode] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -93,9 +107,11 @@ fn i_JcPathFindingNode_m_jinit__JcPathFindingNode_2(mut rt: Rt, jthis: JV, a1: J
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__geographicMapCellPosition, jt1)
@@ -114,9 +130,11 @@ fn i_JcPathFindingNode_m_jinit__JcPathFindingNode_2(mut rt: Rt, jthis: JV, a1: J
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     if jr_jeq(mut rt, jt1, jt2) {

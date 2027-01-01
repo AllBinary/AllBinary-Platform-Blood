@@ -3,7 +3,9 @@
 //@class JcProcessingFrameIndexFactory class
 //@sel Z_jinit__JcProcessingFrameIndexFactory_0
 const X_JcProcessingFrameIndexFactory_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcProcessingFrameIndexFactory_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcProcessingFrameIndexFactory_f_currentFrame: u64 = 1
+const XK_JcProcessingFrameIndexFactory_f_currentFrame: bool = false
 fn jsd_JcProcessingFrameIndexFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,16 +42,30 @@ fn jdisp_JcProcessingFrameIndexFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcProcessingFrameIndexFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcProcessingFrameIndexFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcProcessingFrameIndexFactory][X_JcProcessingFrameIndexFactory_f_CLASS__LOCK__OBJECT] = jt1
+    rt.sv[K_JcProcessingFrameIndexFactory][X_JcProcessingFrameIndexFactory_f_currentFrame] = jI(0)
+    JNULL
+}
+fn s_JcProcessingFrameIndexFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcProcessingFrameIndexFactory] {
+        let d: u64 = jdesc_JcProcessingFrameIndexFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcProcessingFrameIndexFactory] {
         rt.ci[K_JcProcessingFrameIndexFactory] = true
-        jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcProcessingFrameIndexFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcProcessingFrameIndexFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcProcessingFrameIndexFactory][X_JcProcessingFrameIndexFactory_f_CLASS__LOCK__OBJECT] = jt1
-        rt.sv[K_JcProcessingFrameIndexFactory][X_JcProcessingFrameIndexFactory_f_currentFrame] = jI(0)
     }
     JNULL
 }

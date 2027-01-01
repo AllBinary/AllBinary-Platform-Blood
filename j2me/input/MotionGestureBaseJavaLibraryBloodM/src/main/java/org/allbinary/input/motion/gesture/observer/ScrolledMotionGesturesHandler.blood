@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcScrolledMotionGesturesHandler_0
 //@sel Z_jm__process_2
 const X_JcScrolledMotionGesturesHandler_f_SINGLETON: u64 = 0
+const XK_JcScrolledMotionGesturesHandler_f_SINGLETON: bool = false
 fn jsd_JcScrolledMotionGesturesHandler(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,19 +42,33 @@ fn jdisp_JcScrolledMotionGesturesHandler(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcScrolledMotionGesturesHandler_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcScrolledMotionGesturesHandler(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcScrolledMotionGesturesHandler_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcScrolledMotionGesturesHandler][X_JcScrolledMotionGesturesHandler_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcScrolledMotionGesturesHandler_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcScrolledMotionGesturesHandler] {
+        let d: u64 = jdesc_JcScrolledMotionGesturesHandler(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcScrolledMotionGesturesHandler] {
         rt.ci[K_JcScrolledMotionGesturesHandler] = true
-        jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcScrolledMotionGesturesHandler(mut rt)
         if rt.xp {
+            rt.cf[K_JcScrolledMotionGesturesHandler] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcScrolledMotionGesturesHandler_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcScrolledMotionGesturesHandler][X_JcScrolledMotionGesturesHandler_f_SINGLETON] = jt1
     }
     JNULL
 }

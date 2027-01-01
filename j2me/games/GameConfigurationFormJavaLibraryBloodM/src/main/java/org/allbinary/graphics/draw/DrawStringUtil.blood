@@ -7,6 +7,7 @@
 //@fld Q_f__EMPTY__STRING
 //@fld Q_f__anchor
 const X_JcDrawStringUtil_f_instance: u64 = 0
+const XK_JcDrawStringUtil_f_instance: bool = false
 fn jsd_JcDrawStringUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcDrawStringUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDrawStringUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDrawStringUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDrawStringUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcDrawStringUtil][X_JcDrawStringUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcDrawStringUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDrawStringUtil] {
+        let d: u64 = jdesc_JcDrawStringUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDrawStringUtil] {
         rt.ci[K_JcDrawStringUtil] = true
-        jt1 = s_JcDrawStringUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcDrawStringUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcDrawStringUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcDrawStringUtil][X_JcDrawStringUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -96,9 +111,11 @@ fn i_JcDrawStringUtil_m_jinit__JcDrawStringUtil_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)

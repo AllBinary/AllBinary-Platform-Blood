@@ -67,10 +67,24 @@ fn jdisp_JcTestInputForMotionRectanglesResultsWorker(mut rt: Rt, s: i64, jthis: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTestInputForMotionRectanglesResultsWorker_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTestInputForMotionRectanglesResultsWorker(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTestInputForMotionRectanglesResultsWorker_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTestInputForMotionRectanglesResultsWorker] {
+        let d: u64 = jdesc_JcTestInputForMotionRectanglesResultsWorker(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTestInputForMotionRectanglesResultsWorker] {
         rt.ci[K_JcTestInputForMotionRectanglesResultsWorker] = true
+        let jdz: JV = jcb_JcTestInputForMotionRectanglesResultsWorker(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTestInputForMotionRectanglesResultsWorker] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -316,9 +330,11 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                 if rt.xp {
                     break
                 }
-                jss_JcTempInputRobotNames(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcTempInputRobotNames_f_DX__NAME {
+                    jss_JcTempInputRobotNames(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt2 = rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_DX__NAME]
                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -326,9 +342,11 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                     break
                 }
                 if jr_jeq(mut rt, jt3, jI(0)) {
-                    jss_JcInputEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcInputEvent_f_BUTTON1__MASK {
+                        jss_JcInputEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON1__MASK]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__mousePress_1, [jt1])
@@ -339,18 +357,22 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                     if rt.xp {
                         break
                     }
-                    jss_JcInputEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcInputEvent_f_BUTTON1__MASK {
+                        jss_JcInputEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON1__MASK]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__mouseRelease_1, [jt1])
                     if rt.xp {
                         break
                     }
-                    jss_JcInputEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcInputEvent_f_BUTTON2__MASK {
+                        jss_JcInputEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON2__MASK]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__mousePress_1, [jt1])
@@ -361,18 +383,22 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                     if rt.xp {
                         break
                     }
-                    jss_JcInputEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcInputEvent_f_BUTTON2__MASK {
+                        jss_JcInputEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON2__MASK]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__mouseRelease_1, [jt1])
                     if rt.xp {
                         break
                     }
-                    jss_JcInputEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcInputEvent_f_BUTTON3__MASK {
+                        jss_JcInputEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON3__MASK]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__mousePress_1, [jt1])
@@ -383,18 +409,22 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                     if rt.xp {
                         break
                     }
-                    jss_JcInputEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcInputEvent_f_BUTTON3__MASK {
+                        jss_JcInputEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON3__MASK]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__mouseRelease_1, [jt1])
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__1 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__1]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyPress_1, [jt1])
@@ -405,18 +435,22 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__1 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__1]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyRelease_1, [jt1])
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__2 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__2]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyPress_1, [jt1])
@@ -427,18 +461,22 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__2 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__2]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyRelease_1, [jt1])
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__3 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__3]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyPress_1, [jt1])
@@ -449,18 +487,22 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__3 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__3]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyRelease_1, [jt1])
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__4 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__4]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyPress_1, [jt1])
@@ -471,18 +513,22 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__4 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__4]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyRelease_1, [jt1])
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__F1 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F1]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyPress_1, [jt1])
@@ -493,9 +539,11 @@ fn i_JcTestInputForMotionRectanglesResultsWorker_m_jm__run_0(mut rt: Rt, jthis: 
                     if rt.xp {
                         break
                     }
-                    jss_JcKeyEvent(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcKeyEvent_f_VK__F1 {
+                        jss_JcKeyEvent(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F1]
                     jt2 = jr_send(mut rt, v_l__inputRobotInterface, Z_jm__keyRelease_1, [jt1])

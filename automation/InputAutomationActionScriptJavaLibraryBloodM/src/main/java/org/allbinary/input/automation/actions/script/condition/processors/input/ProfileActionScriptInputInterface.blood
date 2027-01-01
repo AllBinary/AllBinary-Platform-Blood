@@ -43,10 +43,24 @@ fn jdisp_JcProfileActionScriptInputInterface(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcProfileActionScriptInputInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcProfileActionScriptInputInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcProfileActionScriptInputInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcProfileActionScriptInputInterface] {
+        let d: u64 = jdesc_JcProfileActionScriptInputInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcProfileActionScriptInputInterface] {
         rt.ci[K_JcProfileActionScriptInputInterface] = true
+        let jdz: JV = jcb_JcProfileActionScriptInputInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcProfileActionScriptInputInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

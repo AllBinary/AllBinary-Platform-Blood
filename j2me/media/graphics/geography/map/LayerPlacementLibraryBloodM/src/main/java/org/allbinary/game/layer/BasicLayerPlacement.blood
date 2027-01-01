@@ -51,10 +51,24 @@ fn jdisp_JcBasicLayerPlacement(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicLayerPlacement_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicLayerPlacement(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicLayerPlacement_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicLayerPlacement] {
+        let d: u64 = jdesc_JcBasicLayerPlacement(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicLayerPlacement] {
         rt.ci[K_JcBasicLayerPlacement] = true
+        let jdz: JV = jcb_JcBasicLayerPlacement(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicLayerPlacement] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

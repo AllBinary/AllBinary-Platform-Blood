@@ -92,10 +92,24 @@ fn jdisp_JcImageCacheBase(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageCacheBase_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageCacheBase(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcImageCacheBase_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageCacheBase] {
+        let d: u64 = jdesc_JcImageCacheBase(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageCacheBase] {
         rt.ci[K_JcImageCacheBase] = true
+        let jdz: JV = jcb_JcImageCacheBase(mut rt)
+        if rt.xp {
+            rt.cf[K_JcImageCacheBase] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -304,9 +318,11 @@ fn i_JcImageCacheBase_m_jm__getImage_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     }
     v_l__imageCanBeNull = jt2
     if jr_jeq(mut rt, v_l__imageCanBeNull, JNULL) {
-        jss_JcNullImage(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcNullImage_f_NULL__IMAGE {
+            jss_JcNullImage(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
         return jt1
@@ -518,9 +534,11 @@ fn i_JcImageCacheBase_m_jm__getFromAvailable_3(mut rt: Rt, jthis: JV, a1: JV, a2
             return jt3
         }
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     return jt1

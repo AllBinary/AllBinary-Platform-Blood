@@ -59,12 +59,26 @@ fn jdisp_JcGameNotificationEvent(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameNotificationEvent_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameNotificationEvent(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcGameNotificationEvent_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameNotificationEvent] {
+        let d: u64 = jdesc_JcGameNotificationEvent(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameNotificationEvent] {
         rt.ci[K_JcGameNotificationEvent] = true
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameNotificationEvent(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameNotificationEvent] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

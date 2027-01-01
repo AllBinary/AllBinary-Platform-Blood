@@ -19,6 +19,7 @@
 //@fld Q_f__IIOIMAGE__POOL__NAME
 //@fld Q_f__CREATE__BUFFERED__IMAGE
 const X_JcImageUtil_f_instance: u64 = 0
+const XK_JcImageUtil_f_instance: bool = false
 fn jsd_JcImageUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -82,15 +83,29 @@ fn jdisp_JcImageUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageUtil][X_JcImageUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcImageUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageUtil] {
+        let d: u64 = jdesc_JcImageUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageUtil] {
         rt.ci[K_JcImageUtil] = true
-        jt1 = s_JcImageUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcImageUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcImageUtil][X_JcImageUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -184,9 +199,11 @@ fn i_JcImageUtil_m_jm__create_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
         return JNULL
     }
     v_l__graphicsConfiguration = jt1
-    jss_JcTransparency(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTransparency_f_TRANSLUCENT {
+        jss_JcTransparency(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcTransparency][X_JcTransparency_f_TRANSLUCENT]
     jt2 = jr_send(mut rt, v_l__graphicsConfiguration, Z_jm__createCompatibleImage_3, [v_l__width, v_l__height, jt1])
@@ -509,9 +526,11 @@ fn i_JcImageUtil_m_jm__createBufferedImageAllowTranslate_5(mut rt: Rt, jthis: JV
             return JNULL
         }
     }
-    jss_JcBufferedImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBufferedImage_f_TYPE__INT__ARGB__PRE {
+        jss_JcBufferedImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBufferedImage][X_JcBufferedImage_f_TYPE__INT__ARGB__PRE]
     jt2 = s_JcBufferedImage_m_jnew_3(mut rt, v_l__newWidth, v_l__newHeight, jt1)
@@ -620,9 +639,11 @@ fn i_JcImageUtil_m_jm__createBufferedImageWithLargerCanvas_3(mut rt: Rt, jthis: 
         return JNULL
     }
     v_l__dy4 = jt1
-    jss_JcBufferedImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBufferedImage_f_TYPE__INT__ARGB__PRE {
+        jss_JcBufferedImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBufferedImage][X_JcBufferedImage_f_TYPE__INT__ARGB__PRE]
     jt2 = s_JcBufferedImage_m_jnew_3(mut rt, v_l__newWidth, v_l__newHeight, jt1)
@@ -656,9 +677,11 @@ fn i_JcImageUtil_m_jm__convertToBufferedImage_1(mut rt: Rt, jthis: JV, a1: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBufferedImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBufferedImage_f_TYPE__INT__ARGB {
+        jss_JcBufferedImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBufferedImage][X_JcBufferedImage_f_TYPE__INT__ARGB]
     jt4 = s_JcBufferedImage_m_jnew_3(mut rt, jt1, jt2, jt3)
@@ -710,7 +733,7 @@ fn i_JcImageUtil_m_jm__getBufferedImage_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
 }
 fn i_JcImageUtil_m_jm__toString_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__bufferedImage: JV = a1
-    let (v_l__commonLabels, v_l__stringBuffer, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    let (v_l__commonLabels, v_l__stringBuffer, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = s_JcCommonLabels_m_jm__getInstance_0(mut rt)
     if rt.xp {
         return JNULL
@@ -767,7 +790,11 @@ fn i_JcImageUtil_m_jm__toString_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
+    jt2 = jr_conv(mut rt, jt1, 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt2])
     if rt.xp {
         return JNULL
     }

@@ -3,6 +3,7 @@
 //@class JcNoMotionEventProcessor class
 //@sel Z_jinit__JcNoMotionEventProcessor_0
 const X_JcNoMotionEventProcessor_f_SINGLETON: u64 = 0
+const XK_JcNoMotionEventProcessor_f_SINGLETON: bool = false
 fn jsd_JcNoMotionEventProcessor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,19 +39,33 @@ fn jdisp_JcNoMotionEventProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNoMotionEventProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNoMotionEventProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMotionEventProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcMotionEventProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNoMotionEventProcessor][X_JcNoMotionEventProcessor_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcNoMotionEventProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNoMotionEventProcessor] {
+        let d: u64 = jdesc_JcNoMotionEventProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNoMotionEventProcessor] {
         rt.ci[K_JcNoMotionEventProcessor] = true
-        jt1 = s_JcMotionEventProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNoMotionEventProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcNoMotionEventProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcMotionEventProcessor_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNoMotionEventProcessor][X_JcNoMotionEventProcessor_f_SINGLETON] = jt1
     }
     JNULL
 }

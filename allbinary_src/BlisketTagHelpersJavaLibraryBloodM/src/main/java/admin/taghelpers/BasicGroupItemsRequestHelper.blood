@@ -80,12 +80,26 @@ fn jdisp_JcBasicGroupItemsRequestHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicGroupItemsRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicGroupItemsRequestHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasicGroupItemsRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicGroupItemsRequestHelper] {
+        let d: u64 = jdesc_JcBasicGroupItemsRequestHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicGroupItemsRequestHelper] {
         rt.ci[K_JcBasicGroupItemsRequestHelper] = true
-        jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicGroupItemsRequestHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicGroupItemsRequestHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -175,9 +189,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__ONE {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__ONE]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -192,9 +208,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__TWO {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__TWO]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -209,9 +227,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__THREE {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__THREE]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -226,9 +246,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__FOUR {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__FOUR]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -243,9 +265,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__FIVE {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__FIVE]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -260,9 +284,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__SIX {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__SIX]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -277,9 +303,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__SEVEN {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__SEVEN]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -294,9 +322,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__EIGHT {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__EIGHT]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -311,9 +341,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__NINE {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__NINE]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -328,9 +360,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__TEN {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__TEN]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -410,9 +444,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__ONE {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__ONE]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemOne)
@@ -423,9 +459,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__TWO {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__TWO]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemTwo)
@@ -436,9 +474,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__THREE {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__THREE]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemThree)
@@ -449,9 +489,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__FOUR {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__FOUR]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemFour)
@@ -462,9 +504,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__FIVE {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__FIVE]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemFive)
@@ -475,9 +519,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__SIX {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__SIX]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemSix)
@@ -488,9 +534,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__SEVEN {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__SEVEN]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemSeven)
@@ -501,9 +549,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__EIGHT {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__EIGHT]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemEight)
@@ -514,9 +564,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__NINE {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__NINE]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemNine)
@@ -527,9 +579,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGroupItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGroupItemData_f_ITEM__TEN {
+        jss_JcBasicGroupItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGroupItemData][X_JcBasicGroupItemData_f_ITEM__TEN]
     jt2 = jr_getf(mut rt, jthis, Q_f__itemTen)
@@ -738,9 +792,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV 
             break
         }
         v_l__success = jt9
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -805,9 +861,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV 
                 return JNULL
             }
             v_l__error = jt9
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -869,9 +927,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV 
             break
         }
         v_l__success = jr_s(mut rt, "Successfully deleted")
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -906,9 +966,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV 
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to delete")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -971,9 +1033,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1057,9 +1121,11 @@ fn i_JcBasicGroupItemsRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV 
                 return JNULL
             }
             v_l__error = jt5
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

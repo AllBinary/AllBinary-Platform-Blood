@@ -4,10 +4,12 @@
 //@sel Z_jinit__JcUserDbInitInfo_0
 //@sel Z_jinit__JcUserDbInitInfo_1
 const X_JcUserDbInitInfo_f_INITFILE: u64 = 0
+const XK_JcUserDbInitInfo_f_INITFILE: bool = true
 fn jsd_JcUserDbInitInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "userdbinitdata.dat")
+    jsv.push(jsd)
     rt.sv[K_JcUserDbInitInfo] = jsv
 }
 fn jdesc_JcUserDbInitInfo(mut rt: Rt) -> u64 {
@@ -41,16 +43,30 @@ fn jdisp_JcUserDbInitInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserDbInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserDbInitInfo(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDbInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "userdbinitdata.dat")
+    rt.sv[K_JcUserDbInitInfo][X_JcUserDbInitInfo_f_INITFILE] = jt1
+    JNULL
+}
+fn s_JcUserDbInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserDbInitInfo] {
+        let d: u64 = jdesc_JcUserDbInitInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserDbInitInfo] {
         rt.ci[K_JcUserDbInitInfo] = true
-        jt1 = s_JcDbInitInfo_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUserDbInitInfo(mut rt)
         if rt.xp {
+            rt.cf[K_JcUserDbInitInfo] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "userdbinitdata.dat")
-        rt.sv[K_JcUserDbInitInfo][X_JcUserDbInitInfo_f_INITFILE] = jt1
     }
     JNULL
 }

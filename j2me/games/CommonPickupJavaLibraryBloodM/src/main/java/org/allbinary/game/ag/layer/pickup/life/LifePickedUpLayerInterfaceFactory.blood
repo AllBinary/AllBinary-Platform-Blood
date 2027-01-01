@@ -6,6 +6,7 @@
 //@sel Z_jm__process_1
 //@fld Q_f__pool
 const X_JcLifePickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface: u64 = 0
+const XK_JcLifePickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface: bool = false
 fn jsd_JcLifePickedUpLayerInterfaceFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -47,20 +48,36 @@ fn jdisp_JcLifePickedUpLayerInterfaceFactory(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLifePickedUpLayerInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLifePickedUpLayerInterfaceFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    if !rt.ci[K_JcLifePickedUpLayerInterfaceFactory] {
-        rt.ci[K_JcLifePickedUpLayerInterfaceFactory] = true
-        jt1 = s_JcPickedUpLayerInterfaceFactory_m_jclinit_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
+    jt1 = s_JcPickedUpLayerInterfaceFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
         jss_JcCountedPickedUpLayerInterfaceFactory(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcCountedPickedUpLayerInterfaceFactory][X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY]
-        rt.sv[K_JcLifePickedUpLayerInterfaceFactory][X_JcLifePickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface] = jt1
+    }
+    jt1 = rt.sv[K_JcCountedPickedUpLayerInterfaceFactory][X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY]
+    rt.sv[K_JcLifePickedUpLayerInterfaceFactory][X_JcLifePickedUpLayerInterfaceFactory_f_pickedUpLayerInterfaceFactoryInterface] = jt1
+    JNULL
+}
+fn s_JcLifePickedUpLayerInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLifePickedUpLayerInterfaceFactory] {
+        let d: u64 = jdesc_JcLifePickedUpLayerInterfaceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcLifePickedUpLayerInterfaceFactory] {
+        rt.ci[K_JcLifePickedUpLayerInterfaceFactory] = true
+        let jdz: JV = jcb_JcLifePickedUpLayerInterfaceFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcLifePickedUpLayerInterfaceFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

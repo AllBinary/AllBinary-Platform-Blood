@@ -20,7 +20,9 @@
 //@fld Q_f__abeClientInformation
 //@fld Q_f__recordComparatorInterface
 const X_JcRecordStoreHighScores_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcRecordStoreHighScores_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcRecordStoreHighScores_f_hashTable: u64 = 1
+const XK_JcRecordStoreHighScores_f_hashTable: bool = false
 fn jsd_JcRecordStoreHighScores(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -78,28 +80,42 @@ fn jdisp_JcRecordStoreHighScores(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRecordStoreHighScores_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRecordStoreHighScores(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcHighScores_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRecordStoreHighScores][X_JcRecordStoreHighScores_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashtable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRecordStoreHighScores][X_JcRecordStoreHighScores_f_hashTable] = jt2
+    JNULL
+}
+fn s_JcRecordStoreHighScores_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRecordStoreHighScores] {
+        let d: u64 = jdesc_JcRecordStoreHighScores(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRecordStoreHighScores] {
         rt.ci[K_JcRecordStoreHighScores] = true
-        jt1 = s_JcHighScores_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcRecordStoreHighScores(mut rt)
         if rt.xp {
+            rt.cf[K_JcRecordStoreHighScores] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcSynchObject_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcRecordStoreHighScores][X_JcRecordStoreHighScores_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_send(mut rt, jt1, Z_jm__createHashtable_0, [])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcRecordStoreHighScores][X_JcRecordStoreHighScores_f_hashTable] = jt2
     }
     JNULL
 }
@@ -309,9 +325,11 @@ fn i_JcRecordStoreHighScores_m_jm__addHighScore_1(mut rt: Rt, jthis: JV, a1: JV)
     if rt.xp {
         return JNULL
     }
-    jss_JcNullRecordStore(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullRecordStore][X_JcNullRecordStore_f_NULL__RECORD__STORE]
     v_l__recordStore = jt1
@@ -572,9 +590,11 @@ fn i_JcRecordStoreHighScores_m_jm__addHighScore_1(mut rt: Rt, jthis: JV, a1: JV)
 }
 fn i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__recordStore, v_l__recordEnum, v_l__scoreComparator, v_l__bestHighScore, v_l__recordAsBytes, v_l__byteArrayInputStream, v_l__inputStream, v_l__id, v_l__name, v_l__nextScore, v_l__nextCurrentHighScore, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2, jex4): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL, JNULL, JNULL)
-    jss_JcNullRecordStore(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullRecordStore][X_JcNullRecordStore_f_NULL__RECORD__STORE]
     v_l__recordStore = jt1
@@ -594,14 +614,18 @@ fn i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0(mut rt: Rt, jthis: JV
                 break
             }
             v_l__recordStore = jt3
-            jss_JcNullRecordFilter(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcNullRecordFilter_f_NULL__RECORD__FILTER {
+                jss_JcNullRecordFilter(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcNullRecordFilter][X_JcNullRecordFilter_f_NULL__RECORD__FILTER]
-            jss_JcNullRecordComparator(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR {
+                jss_JcNullRecordComparator(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcNullRecordComparator][X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR]
             jt3 = jr_send(mut rt, v_l__recordStore, Z_jm__enumerateRecords_3, [jt1, jt2, jB(true)])
@@ -619,9 +643,11 @@ fn i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0(mut rt: Rt, jthis: JV
                 break
             }
             jt2 = jr_s(mut rt, "none")
-            jss_JcGameInfo(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGameInfo_f_NONE {
+                jss_JcGameInfo(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt3 = rt.sv[K_JcGameInfo][X_JcGameInfo_f_NONE]
             jt4 = jr_send(mut rt, v_l__scoreComparator, Z_jm__getBestScore_0, [])
@@ -679,9 +705,11 @@ fn i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0(mut rt: Rt, jthis: JV
                         break
                     }
                     v_l__nextScore = jt1
-                    jss_JcGameInfo(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcGameInfo_f_NONE {
+                        jss_JcGameInfo(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcGameInfo][X_JcGameInfo_f_NONE]
                     jt2 = s_JcHighScore_m_jnew_4(mut rt, v_l__id, v_l__name, jt1, v_l__nextScore)
@@ -705,9 +733,11 @@ fn i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0(mut rt: Rt, jthis: JV
                     if rt.xp {
                         break
                     }
-                    jss_JcRecordComparator(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcRecordComparator_f_FOLLOWS {
+                        jss_JcRecordComparator(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt5 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_FOLLOWS]
                     if jr_jeq(mut rt, jt4, jt5) {
@@ -877,9 +907,11 @@ fn i_JcRecordStoreHighScores_m_jm__removeLowestHighScore_0(mut rt: Rt, jthis: JV
 }
 fn i_JcRecordStoreHighScores_m_jm__load_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__recordStore, v_l__recordEnum, v_l__recordAsBytes, v_l__byteArrayInputStream, v_l__inputStream, v_l__id, v_l__name, v_l__score, v_l__newHighScore, v_l__list, v_l__size, v_l__lastIndex, v_l__index, v_l__highScore, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2, jex4, jex6): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, i64, JV, bool, JV, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, 0, JNULL, false, JNULL, JNULL, JNULL, JNULL)
-    jss_JcNullRecordStore(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullRecordStore][X_JcNullRecordStore_f_NULL__RECORD__STORE]
     v_l__recordStore = jt1
@@ -907,14 +939,18 @@ fn i_JcRecordStoreHighScores_m_jm__load_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcNullRecordFilter(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcNullRecordFilter_f_NULL__RECORD__FILTER {
+                jss_JcNullRecordFilter(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcNullRecordFilter][X_JcNullRecordFilter_f_NULL__RECORD__FILTER]
-            jss_JcNullRecordComparator(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR {
+                jss_JcNullRecordComparator(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcNullRecordComparator][X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR]
             jt3 = jr_send(mut rt, v_l__recordStore, Z_jm__enumerateRecords_3, [jt1, jt2, jB(true)])
@@ -969,9 +1005,11 @@ fn i_JcRecordStoreHighScores_m_jm__load_0(mut rt: Rt, jthis: JV) -> JV {
                             break
                         }
                         v_l__score = jt1
-                        jss_JcGameInfo(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcGameInfo_f_NONE {
+                            jss_JcGameInfo(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt1 = rt.sv[K_JcGameInfo][X_JcGameInfo_f_NONE]
                         jt2 = s_JcHighScore_m_jnew_4(mut rt, v_l__id, v_l__name, jt1, v_l__score)
@@ -1025,9 +1063,11 @@ fn i_JcRecordStoreHighScores_m_jm__load_0(mut rt: Rt, jthis: JV) -> JV {
                             if rt.xp {
                                 break
                             }
-                            jss_JcRecordComparator(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcRecordComparator_f_PRECEDES {
+                                jss_JcRecordComparator(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt5 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_PRECEDES]
                             if jr_jeq(mut rt, jt4, jt5) {
@@ -1401,9 +1441,11 @@ fn i_JcRecordStoreHighScores_m_jm__isBestScore_1(mut rt: Rt, jthis: JV, a1: JV) 
                 if rt.xp {
                     break
                 }
-                jss_JcRecordComparator(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcRecordComparator_f_FOLLOWS {
+                    jss_JcRecordComparator(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt5 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_FOLLOWS]
                 if jr_jeq(mut rt, jt4, jt5) {

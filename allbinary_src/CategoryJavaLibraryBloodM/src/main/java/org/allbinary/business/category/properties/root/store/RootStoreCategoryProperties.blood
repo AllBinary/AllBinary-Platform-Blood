@@ -120,10 +120,24 @@ fn jdisp_JcRootStoreCategoryProperties(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRootStoreCategoryProperties_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRootStoreCategoryProperties(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcRootStoreCategoryProperties_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRootStoreCategoryProperties] {
+        let d: u64 = jdesc_JcRootStoreCategoryProperties(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRootStoreCategoryProperties] {
         rt.ci[K_JcRootStoreCategoryProperties] = true
+        let jdz: JV = jcb_JcRootStoreCategoryProperties(mut rt)
+        if rt.xp {
+            rt.cf[K_JcRootStoreCategoryProperties] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -859,9 +873,11 @@ fn i_JcRootStoreCategoryProperties_m_jm__validationInfo_0(mut rt: Rt, jthis: JV)
 }
 fn i_JcRootStoreCategoryProperties_m_jm__log_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

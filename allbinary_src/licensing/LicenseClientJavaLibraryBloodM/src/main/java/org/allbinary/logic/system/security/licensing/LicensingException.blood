@@ -4,10 +4,11 @@
 //@sel Z_jinit__JcLicensingException_0
 //@sel Z_jinit__JcLicensingException_1
 const X_JcLicensingException_f_serialVersionUID: u64 = 0
+const XK_JcLicensingException_f_serialVersionUID: bool = true
 fn jsd_JcLicensingException(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
+    jsv.push(jI(1))
     rt.sv[K_JcLicensingException] = jsv
 }
 fn jdesc_JcLicensingException(mut rt: Rt) -> u64 {
@@ -41,15 +42,29 @@ fn jdisp_JcLicensingException(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLicensingException_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLicensingException(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcException_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLicensingException][X_JcLicensingException_f_serialVersionUID] = jI(1)
+    JNULL
+}
+fn s_JcLicensingException_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLicensingException] {
+        let d: u64 = jdesc_JcLicensingException(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLicensingException] {
         rt.ci[K_JcLicensingException] = true
-        jt1 = s_JcException_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcLicensingException(mut rt)
         if rt.xp {
+            rt.cf[K_JcLicensingException] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcLicensingException][X_JcLicensingException_f_serialVersionUID] = jI(1)
     }
     JNULL
 }

@@ -33,12 +33,26 @@ fn jdisp_JcAllBinaryPlatformImageRotationAnimationFactory(mut rt: Rt, s: i64, jt
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryPlatformImageRotationAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryPlatformImageRotationAnimationFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryAndroidImageRotationAnimationFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAllBinaryPlatformImageRotationAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryPlatformImageRotationAnimationFactory] {
+        let d: u64 = jdesc_JcAllBinaryPlatformImageRotationAnimationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryPlatformImageRotationAnimationFactory] {
         rt.ci[K_JcAllBinaryPlatformImageRotationAnimationFactory] = true
-        jt1 = s_JcAllBinaryAndroidImageRotationAnimationFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryPlatformImageRotationAnimationFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryPlatformImageRotationAnimationFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

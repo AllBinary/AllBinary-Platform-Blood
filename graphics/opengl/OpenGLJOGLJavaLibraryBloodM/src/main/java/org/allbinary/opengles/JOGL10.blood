@@ -349,10 +349,24 @@ fn jdisp_JcJOGL10(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcJOGL10_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcJOGL10(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcJOGL10_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcJOGL10] {
+        let d: u64 = jdesc_JcJOGL10(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcJOGL10] {
         rt.ci[K_JcJOGL10] = true
+        let jdz: JV = jcb_JcJOGL10(mut rt)
+        if rt.xp {
+            rt.cf[K_JcJOGL10] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -455,18 +469,22 @@ fn i_JcJOGL10_m_jinit__JcJOGL10_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGL2(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL2_f_GL__LINE {
+        jss_JcGL2(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL2][X_JcGL2_f_GL__LINE]
     jdz = jr_setf(mut rt, jthis, Q_f__GL__LINE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcGL2(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL2_f_GL__QUAD__STRIP {
+        jss_JcGL2(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL2][X_JcGL2_f_GL__QUAD__STRIP]
     jdz = jr_setf(mut rt, jthis, Q_f__GL__QUAD__STRIP, jt1)

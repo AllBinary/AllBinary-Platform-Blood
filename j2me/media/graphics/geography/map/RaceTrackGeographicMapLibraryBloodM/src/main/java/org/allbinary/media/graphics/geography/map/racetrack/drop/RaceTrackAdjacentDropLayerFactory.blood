@@ -9,6 +9,7 @@
 //@fld Q_f__list
 //@fld Q_f__basicArrayListUtil
 const X_JcRaceTrackAdjacentDropLayerFactory_f_DROP__LAYER__FACTORY: u64 = 0
+const XK_JcRaceTrackAdjacentDropLayerFactory_f_DROP__LAYER__FACTORY: bool = false
 fn jsd_JcRaceTrackAdjacentDropLayerFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -54,15 +55,29 @@ fn jdisp_JcRaceTrackAdjacentDropLayerFactory(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRaceTrackAdjacentDropLayerFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRaceTrackAdjacentDropLayerFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRaceTrackAdjacentDropLayerFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRaceTrackAdjacentDropLayerFactory][X_JcRaceTrackAdjacentDropLayerFactory_f_DROP__LAYER__FACTORY] = jt1
+    JNULL
+}
+fn s_JcRaceTrackAdjacentDropLayerFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRaceTrackAdjacentDropLayerFactory] {
+        let d: u64 = jdesc_JcRaceTrackAdjacentDropLayerFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRaceTrackAdjacentDropLayerFactory] {
         rt.ci[K_JcRaceTrackAdjacentDropLayerFactory] = true
-        jt1 = s_JcRaceTrackAdjacentDropLayerFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcRaceTrackAdjacentDropLayerFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcRaceTrackAdjacentDropLayerFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcRaceTrackAdjacentDropLayerFactory][X_JcRaceTrackAdjacentDropLayerFactory_f_DROP__LAYER__FACTORY] = jt1
     }
     JNULL
 }

@@ -11,10 +11,12 @@
 //@sel Z_jm__toString_0
 //@fld Q_f__index
 const X_JcSequenceAI_f_SEQUENCE__AI: u64 = 0
+const XK_JcSequenceAI_f_SEQUENCE__AI: bool = true
 fn jsd_JcSequenceAI(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Sequence AI")
+    jsv.push(jsd)
     rt.sv[K_JcSequenceAI] = jsv
 }
 fn jdesc_JcSequenceAI(mut rt: Rt) -> u64 {
@@ -58,16 +60,30 @@ fn jdisp_JcSequenceAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSequenceAI_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSequenceAI(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcArrayAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Sequence AI")
+    rt.sv[K_JcSequenceAI][X_JcSequenceAI_f_SEQUENCE__AI] = jt1
+    JNULL
+}
+fn s_JcSequenceAI_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSequenceAI] {
+        let d: u64 = jdesc_JcSequenceAI(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSequenceAI] {
         rt.ci[K_JcSequenceAI] = true
-        jt1 = s_JcArrayAI_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSequenceAI(mut rt)
         if rt.xp {
+            rt.cf[K_JcSequenceAI] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Sequence AI")
-        rt.sv[K_JcSequenceAI][X_JcSequenceAI_f_SEQUENCE__AI] = jt1
     }
     JNULL
 }
@@ -146,9 +162,11 @@ fn i_JcSequenceAI_m_jm__next_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcArtificialIntelligence(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcArtificialIntelligence_f_AI__ID {
+        jss_JcArtificialIntelligence(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcArtificialIntelligence][X_JcArtificialIntelligence_f_AI__ID]
     if jr_jeq(mut rt, jt1, jt2) {

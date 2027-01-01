@@ -102,10 +102,24 @@ fn jdisp_JcQuoteRequest(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcQuoteRequest_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcQuoteRequest(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcQuoteRequest_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcQuoteRequest] {
+        let d: u64 = jdesc_JcQuoteRequest(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcQuoteRequest] {
         rt.ci[K_JcQuoteRequest] = true
+        let jdz: JV = jcb_JcQuoteRequest(mut rt)
+        if rt.xp {
+            rt.cf[K_JcQuoteRequest] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -234,9 +248,11 @@ fn i_JcQuoteRequest_m_jinit__JcQuoteRequest_2(mut rt: Rt, jthis: JV, a1: JV, a2:
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -347,9 +363,11 @@ fn i_JcQuoteRequest_m_jinit__JcQuoteRequest_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -420,9 +438,11 @@ fn i_JcQuoteRequest_m_jinit__JcQuoteRequest_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -547,9 +567,11 @@ fn i_JcQuoteRequest_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -591,9 +613,11 @@ fn i_JcQuoteRequest_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -635,9 +659,11 @@ fn i_JcQuoteRequest_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -679,9 +705,11 @@ fn i_JcQuoteRequest_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -723,9 +751,11 @@ fn i_JcQuoteRequest_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -745,9 +775,11 @@ fn i_JcQuoteRequest_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -870,9 +902,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -887,9 +921,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jt4 = jr_str(mut rt, jt3)
@@ -948,9 +984,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -965,9 +1003,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jt4 = jr_str(mut rt, jt3)
@@ -1026,9 +1066,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -1043,9 +1085,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jt4 = jr_str(mut rt, jt3)
@@ -1104,9 +1148,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -1121,9 +1167,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jt4 = jr_str(mut rt, jt3)
@@ -1182,9 +1230,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt6 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt5, jt6)
@@ -1199,9 +1249,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jt4 = jr_str(mut rt, jt3)
@@ -1242,9 +1294,11 @@ fn i_JcQuoteRequest_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1387,9 +1441,11 @@ fn i_JcQuoteRequest_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__values = jt2
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__userName)

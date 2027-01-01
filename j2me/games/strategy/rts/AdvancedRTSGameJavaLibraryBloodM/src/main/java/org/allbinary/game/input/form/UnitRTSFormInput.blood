@@ -8,6 +8,7 @@
 //@fld Q_f__noMoneyGameNotificationEvent
 //@fld Q_f__newUnitGameNotificationEvent
 const X_JcUnitRTSFormInput_f_DECAL__ID: u64 = 0
+const XK_JcUnitRTSFormInput_f_DECAL__ID: bool = false
 fn jsd_JcUnitRTSFormInput(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,23 +49,37 @@ fn jdisp_JcUnitRTSFormInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUnitRTSFormInput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUnitRTSFormInput(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcRTSFormInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(23)])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcUnitRTSFormInput][X_JcUnitRTSFormInput_f_DECAL__ID] = jt2
+    JNULL
+}
+fn s_JcUnitRTSFormInput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUnitRTSFormInput] {
+        let d: u64 = jdesc_JcUnitRTSFormInput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUnitRTSFormInput] {
         rt.ci[K_JcUnitRTSFormInput] = true
-        jt1 = s_JcRTSFormInput_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUnitRTSFormInput(mut rt)
         if rt.xp {
+            rt.cf[K_JcUnitRTSFormInput] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(23)])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcUnitRTSFormInput][X_JcUnitRTSFormInput_f_DECAL__ID] = jt2
     }
     JNULL
 }
@@ -172,9 +187,11 @@ fn i_JcUnitRTSFormInput_m_jinit__JcUnitRTSFormInput_1(mut rt: Rt, jthis: JV, a1:
     if rt.xp {
         return JNULL
     }
-    jss_JcWorkWaypoint(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWorkWaypoint_f_ID {
+        jss_JcWorkWaypoint(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWorkWaypoint][X_JcWorkWaypoint_f_ID]
     jt3 = jr_send(mut rt, v_l__smallIntegerSingletonFactory, Z_jm__getAt_1, [jI(50)])
@@ -270,9 +287,11 @@ fn i_JcUnitRTSFormInput_m_jm__processGameSpecific_5(mut rt: Rt, jthis: JV, a1: J
     if rt.xp {
         return JNULL
     }
-    jss_JcLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayer_f_ID {
+        jss_JcLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcLayer][X_JcLayer_f_ID]
     jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__associatedRtsLayer])
@@ -538,9 +557,11 @@ fn i_JcUnitRTSFormInput_m_jm__attemptBuild_5(mut rt: Rt, jthis: JV, a1: JV, a2: 
         if rt.xp {
             return JNULL
         }
-        jss_JcPlayersSingletonFactory(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayersSingletonFactory_f_total {
+            jss_JcPlayersSingletonFactory(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcPlayersSingletonFactory][X_JcPlayersSingletonFactory_f_total]
         jt2 = jr_send(mut rt, v_l__layerManager, Z_jm__appendAt_2, [v_l__layerInterface, jt1])

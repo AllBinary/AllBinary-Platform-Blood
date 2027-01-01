@@ -38,12 +38,26 @@ fn jdisp_JcNumberOnOwnGroupSequenceAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNumberOnOwnGroupSequenceAI_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNumberOnOwnGroupSequenceAI(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSequenceAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcNumberOnOwnGroupSequenceAI_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNumberOnOwnGroupSequenceAI] {
+        let d: u64 = jdesc_JcNumberOnOwnGroupSequenceAI(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNumberOnOwnGroupSequenceAI] {
         rt.ci[K_JcNumberOnOwnGroupSequenceAI] = true
-        jt1 = s_JcSequenceAI_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNumberOnOwnGroupSequenceAI(mut rt)
         if rt.xp {
+            rt.cf[K_JcNumberOnOwnGroupSequenceAI] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

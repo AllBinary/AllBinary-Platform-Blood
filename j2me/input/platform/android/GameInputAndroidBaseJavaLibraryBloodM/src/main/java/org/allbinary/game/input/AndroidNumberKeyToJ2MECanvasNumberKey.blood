@@ -3,6 +3,7 @@
 //@class JcAndroidNumberKeyToJ2MECanvasNumberKey class
 //@sel Z_jinit__JcAndroidNumberKeyToJ2MECanvasNumberKey_0
 const X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap: u64 = 0
+const XK_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap: bool = false
 fn jsd_JcAndroidNumberKeyToJ2MECanvasNumberKey(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,15 +39,29 @@ fn jdisp_JcAndroidNumberKeyToJ2MECanvasNumberKey(mut rt: Rt, s: i64, jthis: JV, 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidNumberKeyToJ2MECanvasNumberKey(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_newarr(mut rt, [jI(17)], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap] = jt1
+    JNULL
+}
+fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidNumberKeyToJ2MECanvasNumberKey] {
+        let d: u64 = jdesc_JcAndroidNumberKeyToJ2MECanvasNumberKey(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidNumberKeyToJ2MECanvasNumberKey] {
         rt.ci[K_JcAndroidNumberKeyToJ2MECanvasNumberKey] = true
-        jt1 = jr_newarr(mut rt, [jI(17)], jI(0))
+        let jdz: JV = jcb_JcAndroidNumberKeyToJ2MECanvasNumberKey(mut rt)
         if rt.xp {
+            rt.cf[K_JcAndroidNumberKeyToJ2MECanvasNumberKey] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap] = jt1
     }
     JNULL
 }
@@ -57,14 +72,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__0 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__0]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM0 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM0]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)
@@ -72,14 +91,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__1 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__1]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM1]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)
@@ -87,14 +110,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__2 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__2]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM2 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM2]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)
@@ -102,14 +129,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__3 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__3]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM3 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM3]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)
@@ -117,14 +148,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__4 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__4]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM4 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM4]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)
@@ -132,14 +167,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__5 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__5]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM5 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM5]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)
@@ -147,14 +186,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__6 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__6]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM6 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM6]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)
@@ -162,14 +205,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__7 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__7]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM7]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)
@@ -177,14 +224,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__8 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__8]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM8 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM8]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)
@@ -192,14 +243,18 @@ fn s_JcAndroidNumberKeyToJ2MECanvasNumberKey_m_jm__init_0(mut rt: Rt) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcAndroidNumberKeyToJ2MECanvasNumberKey][X_JcAndroidNumberKeyToJ2MECanvasNumberKey_f_androidtoJavaMicroEditionKeyMap]
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__9 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__9]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
     jdz = jr_aset(mut rt, jt1, jt2, jt3)

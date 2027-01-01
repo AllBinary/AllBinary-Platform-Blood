@@ -52,12 +52,26 @@ fn jdisp_JcTopToBottomImageAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTopToBottomImageAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTopToBottomImageAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageSegmentAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcTopToBottomImageAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTopToBottomImageAnimation] {
+        let d: u64 = jdesc_JcTopToBottomImageAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTopToBottomImageAnimation] {
         rt.ci[K_JcTopToBottomImageAnimation] = true
-        jt1 = s_JcImageSegmentAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTopToBottomImageAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcTopToBottomImageAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -93,9 +107,11 @@ fn i_JcTopToBottomImageAnimation_m_jinit__JcTopToBottomImageAnimation_3(mut rt: 
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor__TopToBottomImageAnimation, jt1)
@@ -269,9 +285,11 @@ fn i_JcTopToBottomImageAnimation_m_jm__paintXY_3(mut rt: Rt, jthis: JV, a1: JV, 
     if rt.xp {
         return JNULL
     }
-    jss_JcSprite(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSprite_f_TRANS__NONE {
+        jss_JcSprite(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcSprite][X_JcSprite_f_TRANS__NONE]
     jt7 = jr_getf(mut rt, jthis, Q_f__anchor__TopToBottomImageAnimation)

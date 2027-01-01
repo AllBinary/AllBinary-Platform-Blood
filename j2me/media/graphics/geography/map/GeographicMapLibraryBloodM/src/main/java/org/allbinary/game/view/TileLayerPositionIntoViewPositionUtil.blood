@@ -36,10 +36,24 @@ fn jdisp_JcTileLayerPositionIntoViewPositionUtil(mut rt: Rt, s: i64, jthis: JV, 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTileLayerPositionIntoViewPositionUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTileLayerPositionIntoViewPositionUtil(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTileLayerPositionIntoViewPositionUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTileLayerPositionIntoViewPositionUtil] {
+        let d: u64 = jdesc_JcTileLayerPositionIntoViewPositionUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTileLayerPositionIntoViewPositionUtil] {
         rt.ci[K_JcTileLayerPositionIntoViewPositionUtil] = true
+        let jdz: JV = jcb_JcTileLayerPositionIntoViewPositionUtil(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTileLayerPositionIntoViewPositionUtil] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -57,10 +57,24 @@ fn jdisp_JcSound(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSound_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSound(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcSound_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSound] {
+        let d: u64 = jdesc_JcSound(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSound] {
         rt.ci[K_JcSound] = true
+        let jdz: JV = jcb_JcSound(mut rt)
+        if rt.xp {
+            rt.cf[K_JcSound] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -90,9 +104,11 @@ fn i_JcSound_m_jinit__JcSound_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcNoPlayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNoPlayer_f_NO__PLAYER {
+        jss_JcNoPlayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNoPlayer][X_JcNoPlayer_f_NO__PLAYER]
     jdz = jr_setf(mut rt, jthis, Q_f__player, jt1)

@@ -65,10 +65,24 @@ fn jdisp_JcInventoryUploadMediaUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInventoryUploadMediaUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInventoryUploadMediaUtil(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcInventoryUploadMediaUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInventoryUploadMediaUtil] {
+        let d: u64 = jdesc_JcInventoryUploadMediaUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInventoryUploadMediaUtil] {
         rt.ci[K_JcInventoryUploadMediaUtil] = true
+        let jdz: JV = jcb_JcInventoryUploadMediaUtil(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInventoryUploadMediaUtil] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -170,9 +184,11 @@ fn i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3(mut rt: Rt, jthis: JV, a1: JV,
     let v_l__fileName: JV = a2
     let v_l__mediaData: JV = a3
     let (v_l__fileUtil, v_l__stringBuffer, v_l__fullPath, v_l__imageDirectoryFile, v_l__originalImageFile, v_l__uploadMedia, v_l__isMediaSupported, v_l__defaultMediaData, v_l__isMediaResizable, v_l__isConvertable, v_l__smallImageFile, v_l__mediumImageFile, v_l__largeImageFile, v_l__commonStrings, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -342,9 +358,11 @@ fn i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3(mut rt: Rt, jthis: JV, a1: JV,
         return JNULL
     }
     v_l__originalImageFile = jt2
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -421,9 +439,11 @@ fn i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3(mut rt: Rt, jthis: JV, a1: JV,
         jb1 = jr_tb(mut rt, jt4)
     }
     v_l__isMediaSupported = jB(jb1)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -510,9 +530,11 @@ fn i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3(mut rt: Rt, jthis: JV, a1: JV,
             return JNULL
         }
         v_l__isMediaResizable = jt4
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -590,9 +612,11 @@ fn i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3(mut rt: Rt, jthis: JV, a1: JV,
             }
         }
         if jr_tb(mut rt, v_l__isMediaResizable) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -717,9 +741,11 @@ fn i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3(mut rt: Rt, jthis: JV, a1: JV,
                 return JNULL
             }
             v_l__isConvertable = jt1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -793,9 +819,11 @@ fn i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3(mut rt: Rt, jthis: JV, a1: JV,
                 }
             }
             if jr_tb(mut rt, v_l__isConvertable) {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -993,9 +1021,11 @@ fn i_JcInventoryUploadMediaUtil_m_jm__saveFiles_3(mut rt: Rt, jthis: JV, a1: JV,
             }
         }
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

@@ -139,10 +139,24 @@ fn jdisp_JcOrder(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOrder_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOrder(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcOrder_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOrder] {
+        let d: u64 = jdesc_JcOrder(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOrder] {
         rt.ci[K_JcOrder] = true
+        let jdz: JV = jcb_JcOrder(mut rt)
+        if rt.xp {
+            rt.cf[K_JcOrder] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -292,9 +306,11 @@ fn i_JcOrder_m_jm__isIdValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcOrderHistoryData_f_MAXIDLEN {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt8 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_MAXIDLEN]
         jb2 = jr_gt(mut rt, jt7, jt8)
@@ -367,9 +383,11 @@ fn i_JcOrder_m_jm__getIdValidationInfo_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcOrderHistoryData_f_MAXIDLEN {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt6 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_MAXIDLEN]
         jb2 = jr_gt(mut rt, jt5, jt6)
@@ -400,9 +418,11 @@ fn i_JcOrder_m_jm__getIdValidationInfo_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcOrderHistoryData_f_MAXIDLEN {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_MAXIDLEN]
         jt4 = jr_str(mut rt, jt3)
@@ -633,9 +653,11 @@ fn i_JcOrder_m_jm__toHashMapOrder_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_METHOD {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_METHOD]
     jt2 = jr_getf(mut rt, jthis, Q_f__paymentMethod)
@@ -646,9 +668,11 @@ fn i_JcOrder_m_jm__toHashMapOrder_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingMethodData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingMethodData_f_NAME {
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__shippingType)
@@ -691,9 +715,11 @@ fn i_JcOrder_m_jm__toHashMapOrder_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_ID {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_ID]
     jt2 = jr_getf(mut rt, jthis, Q_f__id)
@@ -704,9 +730,11 @@ fn i_JcOrder_m_jm__toHashMapOrder_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_CUSTOMERCOMMENT {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_CUSTOMERCOMMENT]
     jt2 = jr_getf(mut rt, jthis, Q_f__userComment)
@@ -717,9 +745,11 @@ fn i_JcOrder_m_jm__toHashMapOrder_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_CUSTOMERCANCELCOMMENT {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_CUSTOMERCANCELCOMMENT]
     jt2 = jr_getf(mut rt, jthis, Q_f__userCancelComment)
@@ -730,9 +760,11 @@ fn i_JcOrder_m_jm__toHashMapOrder_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_STORECOMMENT {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_STORECOMMENT]
     jt2 = jr_getf(mut rt, jthis, Q_f__storeComment)
@@ -743,9 +775,11 @@ fn i_JcOrder_m_jm__toHashMapOrder_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_STORECANCELCOMMENT {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_STORECANCELCOMMENT]
     jt2 = jr_getf(mut rt, jthis, Q_f__storeCancelComment)
@@ -782,9 +816,11 @@ fn i_JcOrder_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__size = jt1
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_ORDER {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_ORDER]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])

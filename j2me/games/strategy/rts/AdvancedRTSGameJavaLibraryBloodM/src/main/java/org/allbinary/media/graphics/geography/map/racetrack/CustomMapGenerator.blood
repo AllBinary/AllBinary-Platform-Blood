@@ -50,12 +50,26 @@ fn jdisp_JcCustomMapGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCustomMapGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCustomMapGenerator(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCustomMapGeneratorBase_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcCustomMapGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCustomMapGenerator] {
+        let d: u64 = jdesc_JcCustomMapGenerator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCustomMapGenerator] {
         rt.ci[K_JcCustomMapGenerator] = true
-        jt1 = s_JcCustomMapGeneratorBase_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcCustomMapGenerator(mut rt)
         if rt.xp {
+            rt.cf[K_JcCustomMapGenerator] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -328,9 +342,11 @@ fn i_JcCustomMapGenerator_m_jm__getCustomType_3(mut rt: Rt, jthis: JV, a1: JV, a
             return JNULL
         }
         v_l__layer = jt2
-        jss_JcAllBinaryLayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+            jss_JcAllBinaryLayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
         if jr_jeq(mut rt, v_l__layer, jt1) {

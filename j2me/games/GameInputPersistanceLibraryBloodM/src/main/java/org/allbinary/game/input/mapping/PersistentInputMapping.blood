@@ -22,6 +22,7 @@
 //@fld Q_f__inputPersistance
 //@fld Q_f__inputMappingEvent
 const X_JcPersistentInputMapping_f_instance: u64 = 0
+const XK_JcPersistentInputMapping_f_instance: bool = false
 fn jsd_JcPersistentInputMapping(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -85,19 +86,33 @@ fn jdisp_JcPersistentInputMapping(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPersistentInputMapping_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPersistentInputMapping(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPersistentInputMapping][X_JcPersistentInputMapping_f_instance] = jt2
+    JNULL
+}
+fn s_JcPersistentInputMapping_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPersistentInputMapping] {
+        let d: u64 = jdesc_JcPersistentInputMapping(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPersistentInputMapping] {
         rt.ci[K_JcPersistentInputMapping] = true
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcPersistentInputMapping(mut rt)
         if rt.xp {
+            rt.cf[K_JcPersistentInputMapping] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcPersistentInputMapping][X_JcPersistentInputMapping_f_instance] = jt2
     }
     JNULL
 }
@@ -193,9 +208,11 @@ fn i_JcPersistentInputMapping_m_jinit__JcPersistentInputMapping_1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcNullInputMappingEventListener(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER {
+        jss_JcNullInputMappingEventListener(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullInputMappingEventListener][X_JcNullInputMappingEventListener_f_NULL__INPUT__MAPPING__EVENT__LISTENER]
     jdz = jr_setf(mut rt, jthis, Q_f__inputMappingEventListenerInterface, jt1)

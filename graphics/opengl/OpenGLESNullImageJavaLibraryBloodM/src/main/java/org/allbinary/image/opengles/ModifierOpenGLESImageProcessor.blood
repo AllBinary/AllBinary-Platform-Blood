@@ -3,6 +3,7 @@
 //@class JcModifierOpenGLESImageProcessor class
 //@sel Z_jinit__JcModifierOpenGLESImageProcessor_0
 const X_JcModifierOpenGLESImageProcessor_f_instanceC: u64 = 0
+const XK_JcModifierOpenGLESImageProcessor_f_instanceC: bool = false
 fn jsd_JcModifierOpenGLESImageProcessor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,19 +39,33 @@ fn jdisp_JcModifierOpenGLESImageProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcModifierOpenGLESImageProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcModifierOpenGLESImageProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcOpenGLESImageProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcModifierOpenGLESImageProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcModifierOpenGLESImageProcessor][X_JcModifierOpenGLESImageProcessor_f_instanceC] = jt1
+    JNULL
+}
+fn s_JcModifierOpenGLESImageProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcModifierOpenGLESImageProcessor] {
+        let d: u64 = jdesc_JcModifierOpenGLESImageProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcModifierOpenGLESImageProcessor] {
         rt.ci[K_JcModifierOpenGLESImageProcessor] = true
-        jt1 = s_JcOpenGLESImageProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcModifierOpenGLESImageProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcModifierOpenGLESImageProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcModifierOpenGLESImageProcessor_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcModifierOpenGLESImageProcessor][X_JcModifierOpenGLESImageProcessor_f_instanceC] = jt1
     }
     JNULL
 }

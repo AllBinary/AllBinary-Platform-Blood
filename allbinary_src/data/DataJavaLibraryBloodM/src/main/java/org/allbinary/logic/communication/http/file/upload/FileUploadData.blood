@@ -6,6 +6,7 @@
 //@fld Q_f__UPLOAD__TO__FILE__PATH
 //@fld Q_f__FILE__DATA
 const X_JcFileUploadData_f_instance: u64 = 0
+const XK_JcFileUploadData_f_instance: bool = false
 fn jsd_JcFileUploadData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,15 +45,29 @@ fn jdisp_JcFileUploadData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFileUploadData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFileUploadData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcFileUploadData_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileUploadData][X_JcFileUploadData_f_instance] = jt1
+    JNULL
+}
+fn s_JcFileUploadData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFileUploadData] {
+        let d: u64 = jdesc_JcFileUploadData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFileUploadData] {
         rt.ci[K_JcFileUploadData] = true
-        jt1 = s_JcFileUploadData_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcFileUploadData(mut rt)
         if rt.xp {
+            rt.cf[K_JcFileUploadData] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcFileUploadData][X_JcFileUploadData_f_instance] = jt1
     }
     JNULL
 }

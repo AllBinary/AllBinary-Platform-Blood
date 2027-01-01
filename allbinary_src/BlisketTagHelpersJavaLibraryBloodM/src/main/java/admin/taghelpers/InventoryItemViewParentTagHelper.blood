@@ -7,6 +7,7 @@
 //@sel Z_jm__getRequestMapInterface_1
 //@sel Z_jm__checkForValidationViewHelper_1
 const X_JcInventoryItemViewParentTagHelper_f_instance: u64 = 0
+const XK_JcInventoryItemViewParentTagHelper_f_instance: bool = false
 fn jsd_JcInventoryItemViewParentTagHelper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -50,15 +51,29 @@ fn jdisp_JcInventoryItemViewParentTagHelper(mut rt: Rt, s: i64, jthis: JV, a: Ve
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInventoryItemViewParentTagHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInventoryItemViewParentTagHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcInventoryItemViewParentTagHelper_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInventoryItemViewParentTagHelper][X_JcInventoryItemViewParentTagHelper_f_instance] = jt1
+    JNULL
+}
+fn s_JcInventoryItemViewParentTagHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInventoryItemViewParentTagHelper] {
+        let d: u64 = jdesc_JcInventoryItemViewParentTagHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInventoryItemViewParentTagHelper] {
         rt.ci[K_JcInventoryItemViewParentTagHelper] = true
-        jt1 = s_JcInventoryItemViewParentTagHelper_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcInventoryItemViewParentTagHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcInventoryItemViewParentTagHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcInventoryItemViewParentTagHelper][X_JcInventoryItemViewParentTagHelper_f_instance] = jt1
     }
     JNULL
 }
@@ -124,9 +139,11 @@ fn i_JcInventoryItemViewParentTagHelper_m_jm__getInventoryItemView_1(mut rt: Rt,
         if rt.xp {
             return JNULL
         }
-        jss_JcInventoryItemView(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInventoryItemView_f_TYPE__ID {
+            jss_JcInventoryItemView(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcInventoryItemView][X_JcInventoryItemView_f_TYPE__ID]
         if !jr_jeq(mut rt, jt1, jt2) {
@@ -214,9 +231,11 @@ fn i_JcInventoryItemViewParentTagHelper_m_jm__getDownloadableInventoryItemView_1
         if rt.xp {
             return JNULL
         }
-        jss_JcDownloadableInventoryItemView(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDownloadableInventoryItemView_f_TYPE__ID {
+            jss_JcDownloadableInventoryItemView(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcDownloadableInventoryItemView][X_JcDownloadableInventoryItemView_f_TYPE__ID]
         if !jr_jeq(mut rt, jt1, jt2) {
@@ -304,9 +323,11 @@ fn i_JcInventoryItemViewParentTagHelper_m_jm__getRequestMapInterface_1(mut rt: R
         if rt.xp {
             return JNULL
         }
-        jss_JcInventoryItemView(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInventoryItemView_f_TYPE__ID {
+            jss_JcInventoryItemView(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcInventoryItemView][X_JcInventoryItemView_f_TYPE__ID]
         jb1 = !jr_jeq(mut rt, jt1, jt2)
@@ -315,9 +336,11 @@ fn i_JcInventoryItemViewParentTagHelper_m_jm__getRequestMapInterface_1(mut rt: R
             if rt.xp {
                 return JNULL
             }
-            jss_JcDownloadableInventoryItemView(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcDownloadableInventoryItemView_f_TYPE__ID {
+                jss_JcDownloadableInventoryItemView(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt4 = rt.sv[K_JcDownloadableInventoryItemView][X_JcDownloadableInventoryItemView_f_TYPE__ID]
             jb1 = !jr_jeq(mut rt, jt3, jt4)

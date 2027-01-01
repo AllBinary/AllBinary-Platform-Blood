@@ -40,10 +40,24 @@ fn jdisp_JcBasicRandomAIFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicRandomAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicRandomAIFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicRandomAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicRandomAIFactory] {
+        let d: u64 = jdesc_JcBasicRandomAIFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicRandomAIFactory] {
         rt.ci[K_JcBasicRandomAIFactory] = true
+        let jdz: JV = jcb_JcBasicRandomAIFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicRandomAIFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -78,9 +92,11 @@ fn i_JcBasicRandomAIFactory_m_jm__getInstance_3(mut rt: Rt, jthis: JV, a1: JV, a
     let v_l__ownerLayerInterface: JV = a2
     let v_l__gameInput: JV = a3
     let (v_l__visitor, v_l__inputProbability, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcBasicAI(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicAI_f_AI__VISITOR {
+        jss_JcBasicAI(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicAI][X_JcBasicAI_f_AI__VISITOR]
     jt2 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [jt1])
@@ -99,9 +115,11 @@ fn i_JcBasicRandomAIFactory_m_jm__getInstance_3(mut rt: Rt, jthis: JV, a1: JV, a
             return JNULL
         }
     }
-    jss_JcInputProbability(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputProbability_f_INPUT__PROBABILITY {
+        jss_JcInputProbability(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInputProbability][X_JcInputProbability_f_INPUT__PROBABILITY]
     jt2 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [jt1])

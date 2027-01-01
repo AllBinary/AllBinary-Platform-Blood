@@ -36,10 +36,24 @@ fn jdisp_JcIdGeneratorEntityFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcIdGeneratorEntityFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcIdGeneratorEntityFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcIdGeneratorEntityFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcIdGeneratorEntityFactory] {
+        let d: u64 = jdesc_JcIdGeneratorEntityFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcIdGeneratorEntityFactory] {
         rt.ci[K_JcIdGeneratorEntityFactory] = true
+        let jdz: JV = jcb_JcIdGeneratorEntityFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcIdGeneratorEntityFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

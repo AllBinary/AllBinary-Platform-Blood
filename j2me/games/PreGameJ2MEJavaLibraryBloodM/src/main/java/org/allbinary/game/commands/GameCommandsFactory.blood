@@ -30,6 +30,7 @@
 //@fld Q_f__FEATURE__UPDATE
 //@fld Q_f__BUY__COMMAND
 const X_JcGameCommandsFactory_f_instance: u64 = 0
+const XK_JcGameCommandsFactory_f_instance: bool = false
 fn jsd_JcGameCommandsFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -92,19 +93,33 @@ fn jdisp_JcGameCommandsFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameCommandsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameCommandsFactory(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameCommandsFactory][X_JcGameCommandsFactory_f_instance] = jt2
+    JNULL
+}
+fn s_JcGameCommandsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameCommandsFactory] {
+        let d: u64 = jdesc_JcGameCommandsFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameCommandsFactory] {
         rt.ci[K_JcGameCommandsFactory] = true
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcGameCommandsFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameCommandsFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameCommandsFactory][X_JcGameCommandsFactory_f_instance] = jt2
     }
     JNULL
 }
@@ -167,9 +182,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -189,9 +206,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -211,9 +230,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -240,9 +261,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt6 = s_JcCommand_m_jnew_4(mut rt, jt2, jt4, jt5, jI(1))
@@ -269,9 +292,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt6 = s_JcCommand_m_jnew_4(mut rt, jt2, jt4, jt5, jI(2))
@@ -291,9 +316,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(2))
@@ -313,9 +340,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -342,9 +371,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt6 = s_JcCommand_m_jnew_4(mut rt, jt2, jt4, jt5, jI(2))
@@ -364,9 +395,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -386,9 +419,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -408,9 +443,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -430,9 +467,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -452,9 +491,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -474,9 +515,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_STOP {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_STOP]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -496,9 +539,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(0))
@@ -518,9 +563,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
@@ -540,9 +587,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
@@ -562,9 +611,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
@@ -584,9 +635,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(3))
@@ -606,9 +659,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -628,9 +683,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_EXIT {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_EXIT]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(2))
@@ -650,9 +707,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_EXIT {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_EXIT]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(2))
@@ -679,9 +738,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt6 = s_JcCommand_m_jnew_4(mut rt, jt2, jt4, jt5, jI(1))
@@ -701,9 +762,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -723,9 +786,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -745,9 +810,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -767,9 +834,11 @@ fn i_JcGameCommandsFactory_m_jinit__JcGameCommandsFactory_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))

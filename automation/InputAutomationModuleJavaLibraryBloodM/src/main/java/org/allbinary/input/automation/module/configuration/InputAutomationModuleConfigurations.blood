@@ -64,10 +64,24 @@ fn jdisp_JcInputAutomationModuleConfigurations(mut rt: Rt, s: i64, jthis: JV, a:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputAutomationModuleConfigurations_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputAutomationModuleConfigurations(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcInputAutomationModuleConfigurations_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputAutomationModuleConfigurations] {
+        let d: u64 = jdesc_JcInputAutomationModuleConfigurations(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputAutomationModuleConfigurations] {
         rt.ci[K_JcInputAutomationModuleConfigurations] = true
+        let jdz: JV = jcb_JcInputAutomationModuleConfigurations(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInputAutomationModuleConfigurations] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -164,9 +178,11 @@ fn i_JcInputAutomationModuleConfigurations_m_jinit__JcInputAutomationModuleConfi
         return JNULL
     }
     v_l__document = jt3
-    jss_JcNewInputAutomationModulesData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNewInputAutomationModulesData_f_NAME {
+        jss_JcNewInputAutomationModulesData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNewInputAutomationModulesData][X_JcNewInputAutomationModulesData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__getElementsByTagName_1, [jt1])
@@ -183,9 +199,11 @@ fn i_JcInputAutomationModuleConfigurations_m_jinit__JcInputAutomationModuleConfi
         return JNULL
     }
     if jb1 {
-        jss_JcInputAutomationModuleData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInputAutomationModuleData_f_NAME {
+            jss_JcInputAutomationModuleData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcInputAutomationModuleData][X_JcInputAutomationModuleData_f_NAME]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__getElementsByTagName_1, [jt1])
@@ -278,9 +296,11 @@ fn i_JcInputAutomationModuleConfigurations_m_jinit__JcInputAutomationModuleConfi
     if rt.xp {
         return JNULL
     }
-    jss_JcInputAutomationModuleData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputAutomationModuleData_f_NAME {
+        jss_JcInputAutomationModuleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInputAutomationModuleData][X_JcInputAutomationModuleData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__getElementsByTagName_1, [jt1])

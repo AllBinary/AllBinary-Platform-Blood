@@ -61,12 +61,26 @@ fn jdisp_JcPermissionItemsEntity(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPermissionItemsEntity_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPermissionItemsEntity(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPermissionItemsEntity_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPermissionItemsEntity] {
+        let d: u64 = jdesc_JcPermissionItemsEntity(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPermissionItemsEntity] {
         rt.ci[K_JcPermissionItemsEntity] = true
-        jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcPermissionItemsEntity(mut rt)
         if rt.xp {
+            rt.cf[K_JcPermissionItemsEntity] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -139,9 +153,11 @@ fn i_JcPermissionItemsEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -185,9 +201,11 @@ fn i_JcPermissionItemsEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -247,9 +265,11 @@ fn i_JcPermissionItemsEntity_m_jm__delete_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -297,9 +317,11 @@ fn i_JcPermissionItemsEntity_m_jm__delete_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -458,9 +480,11 @@ fn i_JcPermissionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV)
     if rt.xp {
         return JNULL
     }
-    jss_JcPermissionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPermissionItemData_f_WHO {
+        jss_JcPermissionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPermissionItemData][X_JcPermissionItemData_f_WHO]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -479,9 +503,11 @@ fn i_JcPermissionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV)
     if rt.xp {
         return JNULL
     }
-    jss_JcPermissionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPermissionItemData_f_WHAT {
+        jss_JcPermissionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcPermissionItemData][X_JcPermissionItemData_f_WHAT]
     jt7 = jr_send(mut rt, jt5, Z_jm__append_1, [jt6])
@@ -500,9 +526,11 @@ fn i_JcPermissionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV)
     if rt.xp {
         return JNULL
     }
-    jss_JcPermissionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPermissionItemData_f_TYPE {
+        jss_JcPermissionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt11 = rt.sv[K_JcPermissionItemData][X_JcPermissionItemData_f_TYPE]
     jt12 = jr_send(mut rt, jt10, Z_jm__append_1, [jt11])
@@ -521,9 +549,11 @@ fn i_JcPermissionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV)
     if rt.xp {
         return JNULL
     }
-    jss_JcPermissionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPermissionItemData_f_REMOTE__ADDR {
+        jss_JcPermissionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt16 = rt.sv[K_JcPermissionItemData][X_JcPermissionItemData_f_REMOTE__ADDR]
     jt17 = jr_send(mut rt, jt15, Z_jm__append_1, [jt16])
@@ -542,9 +572,11 @@ fn i_JcPermissionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV)
     if rt.xp {
         return JNULL
     }
-    jss_JcPermissionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPermissionItemData_f_START__TIME {
+        jss_JcPermissionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt21 = rt.sv[K_JcPermissionItemData][X_JcPermissionItemData_f_START__TIME]
     jt22 = jr_send(mut rt, jt20, Z_jm__append_1, [jt21])
@@ -563,9 +595,11 @@ fn i_JcPermissionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV)
     if rt.xp {
         return JNULL
     }
-    jss_JcPermissionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPermissionItemData_f_END__TIME {
+        jss_JcPermissionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt26 = rt.sv[K_JcPermissionItemData][X_JcPermissionItemData_f_END__TIME]
     jt27 = jr_send(mut rt, jt25, Z_jm__append_1, [jt26])

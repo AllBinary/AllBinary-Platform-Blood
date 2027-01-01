@@ -3,6 +3,7 @@
 //@class JcRemoteHighScoresSubmissionProcessorFactory class
 //@sel Z_jinit__JcRemoteHighScoresSubmissionProcessorFactory_0
 const X_JcRemoteHighScoresSubmissionProcessorFactory_f_SINGLETON: u64 = 0
+const XK_JcRemoteHighScoresSubmissionProcessorFactory_f_SINGLETON: bool = false
 fn jsd_JcRemoteHighScoresSubmissionProcessorFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,15 +39,29 @@ fn jdisp_JcRemoteHighScoresSubmissionProcessorFactory(mut rt: Rt, s: i64, jthis:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRemoteHighScoresSubmissionProcessorFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRemoteHighScoresSubmissionProcessorFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRemoteHighScoresSubmissionProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRemoteHighScoresSubmissionProcessorFactory][X_JcRemoteHighScoresSubmissionProcessorFactory_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcRemoteHighScoresSubmissionProcessorFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRemoteHighScoresSubmissionProcessorFactory] {
+        let d: u64 = jdesc_JcRemoteHighScoresSubmissionProcessorFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRemoteHighScoresSubmissionProcessorFactory] {
         rt.ci[K_JcRemoteHighScoresSubmissionProcessorFactory] = true
-        jt1 = s_JcRemoteHighScoresSubmissionProcessor_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcRemoteHighScoresSubmissionProcessorFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcRemoteHighScoresSubmissionProcessorFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcRemoteHighScoresSubmissionProcessorFactory][X_JcRemoteHighScoresSubmissionProcessorFactory_f_SINGLETON] = jt1
     }
     JNULL
 }

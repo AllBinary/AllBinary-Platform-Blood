@@ -36,10 +36,24 @@ fn jdisp_JcProfileActionScriptInputFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcProfileActionScriptInputFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcProfileActionScriptInputFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcProfileActionScriptInputFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcProfileActionScriptInputFactory] {
+        let d: u64 = jdesc_JcProfileActionScriptInputFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcProfileActionScriptInputFactory] {
         rt.ci[K_JcProfileActionScriptInputFactory] = true
+        let jdz: JV = jcb_JcProfileActionScriptInputFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcProfileActionScriptInputFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -77,9 +91,11 @@ fn s_JcProfileActionScriptInputFactory_m_jm__getInstance_1(mut rt: Rt, a1: JV) -
         return JNULL
     }
     v_l__profileActionScriptInputInterface = JNULL
-    jss_JcKeyboardActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyboardActionScriptInputData_f_NAME {
+        jss_JcKeyboardActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -97,9 +113,11 @@ fn s_JcProfileActionScriptInputFactory_m_jm__getInstance_1(mut rt: Rt, a1: JV) -
         }
         v_l__profileActionScriptInputInterface = jt1
     } else {
-        jss_JcMouseActionScriptInputData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcMouseActionScriptInputData_f_NAME {
+            jss_JcMouseActionScriptInputData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_NAME]
         jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])

@@ -5,6 +5,7 @@
 //@fld Q_f__MULTI__PLAYER__SERVER
 //@fld Q_f__SINGLE__PLAYER__SERVER
 const X_JcBasicHighScoresGameInfoFactory_f_SINGLETON: u64 = 0
+const XK_JcBasicHighScoresGameInfoFactory_f_SINGLETON: bool = false
 fn jsd_JcBasicHighScoresGameInfoFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -42,15 +43,29 @@ fn jdisp_JcBasicHighScoresGameInfoFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicHighScoresGameInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicHighScoresGameInfoFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicHighScoresGameInfoFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcBasicHighScoresGameInfoFactory][X_JcBasicHighScoresGameInfoFactory_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcBasicHighScoresGameInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicHighScoresGameInfoFactory] {
+        let d: u64 = jdesc_JcBasicHighScoresGameInfoFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicHighScoresGameInfoFactory] {
         rt.ci[K_JcBasicHighScoresGameInfoFactory] = true
-        jt1 = s_JcBasicHighScoresGameInfoFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcBasicHighScoresGameInfoFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicHighScoresGameInfoFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcBasicHighScoresGameInfoFactory][X_JcBasicHighScoresGameInfoFactory_f_SINGLETON] = jt1
     }
     JNULL
 }
@@ -86,9 +101,11 @@ fn i_JcBasicHighScoresGameInfoFactory_m_jinit__JcBasicHighScoresGameInfoFactory_
     if rt.xp {
         return JNULL
     }
-    jss_JcGameMode(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameMode_f_SERVER {
+        jss_JcGameMode(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcGameMode][X_JcGameMode_f_SERVER]
     jt4 = s_JcPlayerTypesFactory_m_jm__getInstance_0(mut rt)
@@ -115,9 +132,11 @@ fn i_JcBasicHighScoresGameInfoFactory_m_jinit__JcBasicHighScoresGameInfoFactory_
     if rt.xp {
         return JNULL
     }
-    jss_JcGameMode(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameMode_f_SERVER {
+        jss_JcGameMode(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcGameMode][X_JcGameMode_f_SERVER]
     jt4 = s_JcPlayerTypesFactory_m_jm__getInstance_0(mut rt)

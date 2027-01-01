@@ -7,8 +7,11 @@
 //@sel Z_jm__toString_0
 //@fld Q_f__name
 const X_JcGameMode_f_NONE: u64 = 0
+const XK_JcGameMode_f_NONE: bool = false
 const X_JcGameMode_f_SERVER: u64 = 1
+const XK_JcGameMode_f_SERVER: bool = false
 const X_JcGameMode_f_CLIENT: u64 = 2
+const XK_JcGameMode_f_CLIENT: bool = false
 fn jsd_JcGameMode(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -50,35 +53,49 @@ fn jdisp_JcGameMode(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameMode_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameMode(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcGameMode_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameMode][X_JcGameMode_f_NONE] = jt3
+    jt1 = jr_s(mut rt, "Server")
+    jt2 = s_JcGameMode_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameMode][X_JcGameMode_f_SERVER] = jt2
+    jt1 = jr_s(mut rt, "Client")
+    jt2 = s_JcGameMode_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameMode][X_JcGameMode_f_CLIENT] = jt2
+    JNULL
+}
+fn s_JcGameMode_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameMode] {
+        let d: u64 = jdesc_JcGameMode(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameMode] {
         rt.ci[K_JcGameMode] = true
-        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcGameMode(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameMode] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = s_JcGameMode_m_jnew_1(mut rt, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameMode][X_JcGameMode_f_NONE] = jt3
-        jt1 = jr_s(mut rt, "Server")
-        jt2 = s_JcGameMode_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameMode][X_JcGameMode_f_SERVER] = jt2
-        jt1 = jr_s(mut rt, "Client")
-        jt2 = s_JcGameMode_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameMode][X_JcGameMode_f_CLIENT] = jt2
     }
     JNULL
 }

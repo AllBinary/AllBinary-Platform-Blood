@@ -3,6 +3,7 @@
 //@class JcGenericProfilesData class
 //@sel Z_jinit__JcGenericProfilesData_0
 const X_JcGenericProfilesData_f_NAME: u64 = 0
+const XK_JcGenericProfilesData_f_NAME: bool = false
 fn jsd_JcGenericProfilesData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,12 +39,26 @@ fn jdisp_JcGenericProfilesData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericProfilesData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericProfilesData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "GENERIC_PROFILES_NAME")
+    rt.sv[K_JcGenericProfilesData][X_JcGenericProfilesData_f_NAME] = jt1
+    JNULL
+}
+fn s_JcGenericProfilesData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericProfilesData] {
+        let d: u64 = jdesc_JcGenericProfilesData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGenericProfilesData] {
         rt.ci[K_JcGenericProfilesData] = true
-        jt1 = jr_s(mut rt, "GENERIC_PROFILES_NAME")
-        rt.sv[K_JcGenericProfilesData][X_JcGenericProfilesData_f_NAME] = jt1
+        let jdz: JV = jcb_JcGenericProfilesData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGenericProfilesData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -15,6 +15,7 @@
 //@fld Q_f__ON__SAVE__INSTANCE__STATE
 //@fld Q_f__ON__START__COMMAND
 const X_JcCommonStateStrings_f_instance: u64 = 0
+const XK_JcCommonStateStrings_f_instance: bool = false
 fn jsd_JcCommonStateStrings(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -62,15 +63,29 @@ fn jdisp_JcCommonStateStrings(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCommonStateStrings_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCommonStateStrings(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCommonStateStrings_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCommonStateStrings][X_JcCommonStateStrings_f_instance] = jt1
+    JNULL
+}
+fn s_JcCommonStateStrings_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCommonStateStrings] {
+        let d: u64 = jdesc_JcCommonStateStrings(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCommonStateStrings] {
         rt.ci[K_JcCommonStateStrings] = true
-        jt1 = s_JcCommonStateStrings_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcCommonStateStrings(mut rt)
         if rt.xp {
+            rt.cf[K_JcCommonStateStrings] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcCommonStateStrings][X_JcCommonStateStrings_f_instance] = jt1
     }
     JNULL
 }

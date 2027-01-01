@@ -33,10 +33,24 @@ fn jdisp_JcLayerInterfaceVisitor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLayerInterfaceVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLayerInterfaceVisitor(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcLayerInterfaceVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLayerInterfaceVisitor] {
+        let d: u64 = jdesc_JcLayerInterfaceVisitor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLayerInterfaceVisitor] {
         rt.ci[K_JcLayerInterfaceVisitor] = true
+        let jdz: JV = jcb_JcLayerInterfaceVisitor(mut rt)
+        if rt.xp {
+            rt.cf[K_JcLayerInterfaceVisitor] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -106,10 +106,24 @@ fn jdisp_JcClientInformation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcClientInformation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcClientInformation(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcClientInformation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcClientInformation] {
+        let d: u64 = jdesc_JcClientInformation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcClientInformation] {
         rt.ci[K_JcClientInformation] = true
+        let jdz: JV = jcb_JcClientInformation(mut rt)
+        if rt.xp {
+            rt.cf[K_JcClientInformation] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -145,9 +159,11 @@ fn i_JcClientInformation_m_jinit__JcClientInformation_4(mut rt: Rt, jthis: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcNoOperatingSystem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM {
+        jss_JcNoOperatingSystem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNoOperatingSystem][X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM]
     jdz = jr_setf(mut rt, jthis, Q_f__operatingSystemInterface, jt1)

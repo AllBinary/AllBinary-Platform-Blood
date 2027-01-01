@@ -3,18 +3,28 @@
 //@class JcDisplayInBrowserContraintsData class
 //@sel Z_jinit__JcDisplayInBrowserContraintsData_0
 const X_JcDisplayInBrowserContraintsData_f_NAME: u64 = 0
+const XK_JcDisplayInBrowserContraintsData_f_NAME: bool = true
 const X_JcDisplayInBrowserContraintsData_f_FRAMEABLE: u64 = 1
+const XK_JcDisplayInBrowserContraintsData_f_FRAMEABLE: bool = true
 const X_JcDisplayInBrowserContraintsData_f_MOUNTABLE: u64 = 2
+const XK_JcDisplayInBrowserContraintsData_f_MOUNTABLE: bool = true
 const X_JcDisplayInBrowserContraintsData_f_QUICKFRAMEABLE: u64 = 3
+const XK_JcDisplayInBrowserContraintsData_f_QUICKFRAMEABLE: bool = true
 const X_JcDisplayInBrowserContraintsData_f_MOUNTABLELINK: u64 = 4
+const XK_JcDisplayInBrowserContraintsData_f_MOUNTABLELINK: bool = true
 fn jsd_JcDisplayInBrowserContraintsData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_FRAMEABLE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK")
+    jsv.push(jsd)
     rt.sv[K_JcDisplayInBrowserContraintsData] = jsv
 }
 fn jdesc_JcDisplayInBrowserContraintsData(mut rt: Rt) -> u64 {
@@ -46,20 +56,34 @@ fn jdisp_JcDisplayInBrowserContraintsData(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDisplayInBrowserContraintsData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDisplayInBrowserContraintsData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_NAME")
+    rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_FRAMEABLE")
+    rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_FRAMEABLE] = jt1
+    jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLE")
+    rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_MOUNTABLE] = jt1
+    jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE")
+    rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_QUICKFRAMEABLE] = jt1
+    jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK")
+    rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_MOUNTABLELINK] = jt1
+    JNULL
+}
+fn s_JcDisplayInBrowserContraintsData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDisplayInBrowserContraintsData] {
+        let d: u64 = jdesc_JcDisplayInBrowserContraintsData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDisplayInBrowserContraintsData] {
         rt.ci[K_JcDisplayInBrowserContraintsData] = true
-        jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_NAME")
-        rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_FRAMEABLE")
-        rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_FRAMEABLE] = jt1
-        jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLE")
-        rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_MOUNTABLE] = jt1
-        jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_QUICKFRAMEABLE")
-        rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_QUICKFRAMEABLE] = jt1
-        jt1 = jr_s(mut rt, "DISPLAYBROWSERCONSTRAINTS_MOUNTABLELINK")
-        rt.sv[K_JcDisplayInBrowserContraintsData][X_JcDisplayInBrowserContraintsData_f_MOUNTABLELINK] = jt1
+        let jdz: JV = jcb_JcDisplayInBrowserContraintsData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDisplayInBrowserContraintsData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

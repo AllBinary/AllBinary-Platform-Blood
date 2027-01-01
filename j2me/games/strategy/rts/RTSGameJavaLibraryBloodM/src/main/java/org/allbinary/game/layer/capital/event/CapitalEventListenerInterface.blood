@@ -34,10 +34,24 @@ fn jdisp_JcCapitalEventListenerInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCapitalEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCapitalEventListenerInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCapitalEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCapitalEventListenerInterface] {
+        let d: u64 = jdesc_JcCapitalEventListenerInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCapitalEventListenerInterface] {
         rt.ci[K_JcCapitalEventListenerInterface] = true
+        let jdz: JV = jcb_JcCapitalEventListenerInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCapitalEventListenerInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -19,6 +19,7 @@
 //@fld Q_f__imgRadioOn
 //@fld Q_f__imageArray
 const X_JcChoiceGroupImageFactory_f_instance: u64 = 0
+const XK_JcChoiceGroupImageFactory_f_instance: bool = false
 fn jsd_JcChoiceGroupImageFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -72,15 +73,29 @@ fn jdisp_JcChoiceGroupImageFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcChoiceGroupImageFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcChoiceGroupImageFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcChoiceGroupImageFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcChoiceGroupImageFactory][X_JcChoiceGroupImageFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcChoiceGroupImageFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcChoiceGroupImageFactory] {
+        let d: u64 = jdesc_JcChoiceGroupImageFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcChoiceGroupImageFactory] {
         rt.ci[K_JcChoiceGroupImageFactory] = true
-        jt1 = s_JcChoiceGroupImageFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcChoiceGroupImageFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcChoiceGroupImageFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcChoiceGroupImageFactory][X_JcChoiceGroupImageFactory_f_instance] = jt1
     }
     JNULL
 }

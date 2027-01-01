@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcBasicBuildGameInitializerFactory_0
 //@sel Z_jm__getInstance_0
 const X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY: u64 = 0
+const XK_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY: bool = false
 fn jsd_JcBasicBuildGameInitializerFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -42,15 +43,29 @@ fn jdisp_JcBasicBuildGameInitializerFactory(mut rt: Rt, s: i64, jthis: JV, a: Ve
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicBuildGameInitializerFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicBuildGameInitializerFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicBuildGameInitializerFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcBasicBuildGameInitializerFactory][X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY] = jt1
+    JNULL
+}
+fn s_JcBasicBuildGameInitializerFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicBuildGameInitializerFactory] {
+        let d: u64 = jdesc_JcBasicBuildGameInitializerFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicBuildGameInitializerFactory] {
         rt.ci[K_JcBasicBuildGameInitializerFactory] = true
-        jt1 = s_JcBasicBuildGameInitializerFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcBasicBuildGameInitializerFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicBuildGameInitializerFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcBasicBuildGameInitializerFactory][X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY] = jt1
     }
     JNULL
 }
@@ -82,9 +97,11 @@ fn i_JcBasicBuildGameInitializerFactory_m_jinit__JcBasicBuildGameInitializerFact
 }
 fn i_JcBasicBuildGameInitializerFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBaseGameInitialization(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBaseGameInitialization_f_NULL__BASE__GAME__INITIALIZATION {
+        jss_JcBaseGameInitialization(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBaseGameInitialization][X_JcBaseGameInitialization_f_NULL__BASE__GAME__INITIALIZATION]
     return jt1

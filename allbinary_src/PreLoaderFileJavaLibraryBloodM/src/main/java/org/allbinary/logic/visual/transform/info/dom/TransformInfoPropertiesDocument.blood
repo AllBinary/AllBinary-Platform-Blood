@@ -40,10 +40,24 @@ fn jdisp_JcTransformInfoPropertiesDocument(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformInfoPropertiesDocument_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformInfoPropertiesDocument(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTransformInfoPropertiesDocument_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformInfoPropertiesDocument] {
+        let d: u64 = jdesc_JcTransformInfoPropertiesDocument(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformInfoPropertiesDocument] {
         rt.ci[K_JcTransformInfoPropertiesDocument] = true
+        let jdz: JV = jcb_JcTransformInfoPropertiesDocument(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTransformInfoPropertiesDocument] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -147,9 +161,11 @@ fn i_JcTransformInfoPropertiesDocument_m_jm__toTransformInfoPropertiesHashMap_0(
             break
         }
         v_l__transformInfoNodeVector = jt3
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -247,9 +263,11 @@ fn i_JcTransformInfoPropertiesDocument_m_jm__toTransformInfoPropertiesHashMap_0(
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

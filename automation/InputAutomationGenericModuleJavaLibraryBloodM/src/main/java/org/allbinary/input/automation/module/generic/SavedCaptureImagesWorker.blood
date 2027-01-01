@@ -12,6 +12,7 @@
 //@fld Q_f__screenScavangerRobot
 //@fld Q_f__savedCaptureGenericProfileDataWorkerType
 const X_JcSavedCaptureImagesWorker_f_index: u64 = 0
+const XK_JcSavedCaptureImagesWorker_f_index: bool = false
 fn jsd_JcSavedCaptureImagesWorker(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -58,12 +59,26 @@ fn jdisp_JcSavedCaptureImagesWorker(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSavedCaptureImagesWorker_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSavedCaptureImagesWorker(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSavedCaptureImagesWorker_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSavedCaptureImagesWorker] {
+        let d: u64 = jdesc_JcSavedCaptureImagesWorker(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSavedCaptureImagesWorker] {
         rt.ci[K_JcSavedCaptureImagesWorker] = true
-        jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSavedCaptureImagesWorker(mut rt)
         if rt.xp {
+            rt.cf[K_JcSavedCaptureImagesWorker] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

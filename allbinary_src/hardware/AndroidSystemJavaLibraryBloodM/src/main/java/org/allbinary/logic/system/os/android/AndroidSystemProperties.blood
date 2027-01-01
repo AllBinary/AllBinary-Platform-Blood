@@ -31,6 +31,7 @@
 //@sel Z_jm__getUser_0
 //@fld Q_f__commonStrings
 const X_JcAndroidSystemProperties_f_SINGLETON: u64 = 0
+const XK_JcAndroidSystemProperties_f_SINGLETON: bool = false
 fn jsd_JcAndroidSystemProperties(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -118,23 +119,37 @@ fn jdisp_JcAndroidSystemProperties(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidSystemProperties_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidSystemProperties(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcResourceUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getContext_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcAndroidSystemProperties_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAndroidSystemProperties][X_JcAndroidSystemProperties_f_SINGLETON] = jt3
+    JNULL
+}
+fn s_JcAndroidSystemProperties_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidSystemProperties] {
+        let d: u64 = jdesc_JcAndroidSystemProperties(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidSystemProperties] {
         rt.ci[K_JcAndroidSystemProperties] = true
-        jt1 = s_JcResourceUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcAndroidSystemProperties(mut rt)
         if rt.xp {
+            rt.cf[K_JcAndroidSystemProperties] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_send(mut rt, jt1, Z_jm__getContext_0, [])
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = s_JcAndroidSystemProperties_m_jnew_1(mut rt, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcAndroidSystemProperties][X_JcAndroidSystemProperties_f_SINGLETON] = jt3
     }
     JNULL
 }
@@ -373,9 +388,11 @@ fn i_JcAndroidSystemProperties_m_jm__getPhoneType_0(mut rt: Rt, jthis: JV) -> JV
 }
 fn i_JcAndroidSystemProperties_m_jm__getBoard_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_BOARD {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_BOARD]
     return jt1
@@ -383,9 +400,11 @@ fn i_JcAndroidSystemProperties_m_jm__getBoard_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getBrand_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_BRAND {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_BRAND]
     return jt1
@@ -393,9 +412,11 @@ fn i_JcAndroidSystemProperties_m_jm__getBrand_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getDevice_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_DEVICE {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_DEVICE]
     return jt1
@@ -403,9 +424,11 @@ fn i_JcAndroidSystemProperties_m_jm__getDevice_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getFingerprint_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_FINGERPRINT {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_FINGERPRINT]
     return jt1
@@ -413,9 +436,11 @@ fn i_JcAndroidSystemProperties_m_jm__getFingerprint_0(mut rt: Rt, jthis: JV) -> 
 }
 fn i_JcAndroidSystemProperties_m_jm__getHost_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_HOST {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_HOST]
     return jt1
@@ -423,9 +448,11 @@ fn i_JcAndroidSystemProperties_m_jm__getHost_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getId_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_ID {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_ID]
     return jt1
@@ -433,9 +460,11 @@ fn i_JcAndroidSystemProperties_m_jm__getId_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getModel_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_MODEL {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_MODEL]
     return jt1
@@ -443,9 +472,11 @@ fn i_JcAndroidSystemProperties_m_jm__getModel_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getProduct_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_PRODUCT {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_PRODUCT]
     return jt1
@@ -453,9 +484,11 @@ fn i_JcAndroidSystemProperties_m_jm__getProduct_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getTags_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_TAGS {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_TAGS]
     return jt1
@@ -463,9 +496,11 @@ fn i_JcAndroidSystemProperties_m_jm__getTags_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getTime_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_TIME {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_TIME]
     return jt1
@@ -473,9 +508,11 @@ fn i_JcAndroidSystemProperties_m_jm__getTime_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getType_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_TYPE {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_TYPE]
     return jt1
@@ -483,9 +520,11 @@ fn i_JcAndroidSystemProperties_m_jm__getType_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcAndroidSystemProperties_m_jm__getUser_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_USER {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_USER]
     return jt1

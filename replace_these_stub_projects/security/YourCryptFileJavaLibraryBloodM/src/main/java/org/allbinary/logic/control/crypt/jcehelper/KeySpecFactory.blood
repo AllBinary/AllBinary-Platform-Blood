@@ -3,12 +3,16 @@
 //@class JcKeySpecFactory class
 //@sel Z_jinit__JcKeySpecFactory_0
 const X_JcKeySpecFactory_f_DES: u64 = 0
+const XK_JcKeySpecFactory_f_DES: bool = true
 const X_JcKeySpecFactory_f_DESEDE: u64 = 1
+const XK_JcKeySpecFactory_f_DESEDE: bool = true
 fn jsd_JcKeySpecFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "DES")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "DESede")
+    jsv.push(jsd)
     rt.sv[K_JcKeySpecFactory] = jsv
 }
 fn jdesc_JcKeySpecFactory(mut rt: Rt) -> u64 {
@@ -40,14 +44,28 @@ fn jdisp_JcKeySpecFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcKeySpecFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcKeySpecFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "DES")
+    rt.sv[K_JcKeySpecFactory][X_JcKeySpecFactory_f_DES] = jt1
+    jt1 = jr_s(mut rt, "DESede")
+    rt.sv[K_JcKeySpecFactory][X_JcKeySpecFactory_f_DESEDE] = jt1
+    JNULL
+}
+fn s_JcKeySpecFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcKeySpecFactory] {
+        let d: u64 = jdesc_JcKeySpecFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcKeySpecFactory] {
         rt.ci[K_JcKeySpecFactory] = true
-        jt1 = jr_s(mut rt, "DES")
-        rt.sv[K_JcKeySpecFactory][X_JcKeySpecFactory_f_DES] = jt1
-        jt1 = jr_s(mut rt, "DESede")
-        rt.sv[K_JcKeySpecFactory][X_JcKeySpecFactory_f_DESEDE] = jt1
+        let jdz: JV = jcb_JcKeySpecFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcKeySpecFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

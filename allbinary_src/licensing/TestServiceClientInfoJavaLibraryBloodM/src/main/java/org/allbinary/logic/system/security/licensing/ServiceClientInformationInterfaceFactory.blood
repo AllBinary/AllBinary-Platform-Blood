@@ -3,6 +3,7 @@
 //@class JcServiceClientInformationInterfaceFactory class
 //@sel Z_jinit__JcServiceClientInformationInterfaceFactory_0
 const X_JcServiceClientInformationInterfaceFactory_f_instance: u64 = 0
+const XK_JcServiceClientInformationInterfaceFactory_f_instance: bool = false
 fn jsd_JcServiceClientInformationInterfaceFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,15 +39,29 @@ fn jdisp_JcServiceClientInformationInterfaceFactory(mut rt: Rt, s: i64, jthis: J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcServiceClientInformationInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcServiceClientInformationInterfaceFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTestClientInformation_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcServiceClientInformationInterfaceFactory][X_JcServiceClientInformationInterfaceFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcServiceClientInformationInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcServiceClientInformationInterfaceFactory] {
+        let d: u64 = jdesc_JcServiceClientInformationInterfaceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcServiceClientInformationInterfaceFactory] {
         rt.ci[K_JcServiceClientInformationInterfaceFactory] = true
-        jt1 = s_JcTestClientInformation_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcServiceClientInformationInterfaceFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcServiceClientInformationInterfaceFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcServiceClientInformationInterfaceFactory][X_JcServiceClientInformationInterfaceFactory_f_instance] = jt1
     }
     JNULL
 }

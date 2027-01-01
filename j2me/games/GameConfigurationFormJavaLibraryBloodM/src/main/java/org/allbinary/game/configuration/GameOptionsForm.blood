@@ -53,12 +53,26 @@ fn jdisp_JcGameOptionsForm(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameOptionsForm_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameOptionsForm(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCommandForm_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcGameOptionsForm_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameOptionsForm] {
+        let d: u64 = jdesc_JcGameOptionsForm(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameOptionsForm] {
         rt.ci[K_JcGameOptionsForm] = true
-        jt1 = s_JcCommandForm_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameOptionsForm(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameOptionsForm] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -145,9 +159,11 @@ fn i_JcGameOptionsForm_m_jinit__JcGameOptionsForm_4(mut rt: Rt, jthis: JV, a1: J
     if rt.xp {
         return JNULL
     }
-    jss_JcChoice(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcChoice_f_EXCLUSIVE {
+        jss_JcChoice(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcChoice][X_JcChoice_f_EXCLUSIVE]
     jt4 = jr_send(mut rt, v_l__gameFeatureFormUtil, Z_jm__addChoiceGroup_3, [jthis, jt2, jt3])
@@ -162,9 +178,11 @@ fn i_JcGameOptionsForm_m_jinit__JcGameOptionsForm_4(mut rt: Rt, jthis: JV, a1: J
     if rt.xp {
         return JNULL
     }
-    jss_JcChoice(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcChoice_f_MULTIPLE {
+        jss_JcChoice(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcChoice][X_JcChoice_f_MULTIPLE]
     jt4 = jr_send(mut rt, v_l__gameFeatureFormUtil, Z_jm__addChoiceGroup_3, [jthis, jt2, jt3])
@@ -302,9 +320,11 @@ fn i_JcGameOptionsForm_m_jm__addTextFields_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcTextField(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcTextField_f_ANY {
+            jss_JcTextField(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcTextField][X_JcTextField_f_ANY]
         jt4 = s_JcTextField_m_jnew_4(mut rt, jt1, jt2, jI(30), jt3)

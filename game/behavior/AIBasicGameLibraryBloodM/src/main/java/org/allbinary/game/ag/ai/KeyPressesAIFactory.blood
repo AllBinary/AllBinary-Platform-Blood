@@ -40,10 +40,24 @@ fn jdisp_JcKeyPressesAIFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcKeyPressesAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcKeyPressesAIFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcKeyPressesAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcKeyPressesAIFactory] {
+        let d: u64 = jdesc_JcKeyPressesAIFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcKeyPressesAIFactory] {
         rt.ci[K_JcKeyPressesAIFactory] = true
+        let jdz: JV = jcb_JcKeyPressesAIFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcKeyPressesAIFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

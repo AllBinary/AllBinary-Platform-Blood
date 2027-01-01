@@ -19,6 +19,7 @@
 //@fld Q_f__OWNER
 //@fld Q_f__PARTIAL
 const X_JcTransformInfoData_f_instance: u64 = 0
+const XK_JcTransformInfoData_f_instance: bool = false
 fn jsd_JcTransformInfoData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -70,15 +71,29 @@ fn jdisp_JcTransformInfoData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformInfoData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformInfoData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTransformInfoData_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTransformInfoData][X_JcTransformInfoData_f_instance] = jt1
+    JNULL
+}
+fn s_JcTransformInfoData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformInfoData] {
+        let d: u64 = jdesc_JcTransformInfoData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformInfoData] {
         rt.ci[K_JcTransformInfoData] = true
-        jt1 = s_JcTransformInfoData_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcTransformInfoData(mut rt)
         if rt.xp {
+            rt.cf[K_JcTransformInfoData] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcTransformInfoData][X_JcTransformInfoData_f_instance] = jt1
     }
     JNULL
 }

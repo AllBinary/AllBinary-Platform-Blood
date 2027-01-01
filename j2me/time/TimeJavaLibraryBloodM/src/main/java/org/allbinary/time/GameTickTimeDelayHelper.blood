@@ -48,10 +48,24 @@ fn jdisp_JcGameTickTimeDelayHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameTickTimeDelayHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameTickTimeDelayHelper(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGameTickTimeDelayHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameTickTimeDelayHelper] {
+        let d: u64 = jdesc_JcGameTickTimeDelayHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameTickTimeDelayHelper] {
         rt.ci[K_JcGameTickTimeDelayHelper] = true
+        let jdz: JV = jcb_JcGameTickTimeDelayHelper(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGameTickTimeDelayHelper] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -114,9 +128,11 @@ fn i_JcGameTickTimeDelayHelper_m_jm__loop_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLong(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLong_f_MIN__VALUE {
+        jss_JcLong(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcLong][X_JcLong_f_MIN__VALUE]
     if jr_jeq(mut rt, jt1, jt2) {

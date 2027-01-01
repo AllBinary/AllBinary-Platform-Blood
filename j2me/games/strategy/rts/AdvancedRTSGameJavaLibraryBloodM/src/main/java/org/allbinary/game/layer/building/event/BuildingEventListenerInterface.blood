@@ -34,10 +34,24 @@ fn jdisp_JcBuildingEventListenerInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBuildingEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBuildingEventListenerInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBuildingEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBuildingEventListenerInterface] {
+        let d: u64 = jdesc_JcBuildingEventListenerInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBuildingEventListenerInterface] {
         rt.ci[K_JcBuildingEventListenerInterface] = true
+        let jdz: JV = jcb_JcBuildingEventListenerInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBuildingEventListenerInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

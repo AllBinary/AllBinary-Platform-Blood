@@ -52,10 +52,24 @@ fn jdisp_JcBasicDirectionAIHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicDirectionAIHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicDirectionAIHelper(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicDirectionAIHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicDirectionAIHelper] {
+        let d: u64 = jdesc_JcBasicDirectionAIHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicDirectionAIHelper] {
         rt.ci[K_JcBasicDirectionAIHelper] = true
+        let jdz: JV = jcb_JcBasicDirectionAIHelper(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicDirectionAIHelper] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -154,9 +168,11 @@ fn i_JcBasicDirectionAIHelper_m_jm__turnAI_1(mut rt: Rt, jthis: JV, a1: JV) -> J
             return JNULL
         }
         if jb1 {
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_LEFT {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
             v_l__keyDirection = jt1
@@ -170,9 +186,11 @@ fn i_JcBasicDirectionAIHelper_m_jm__turnAI_1(mut rt: Rt, jthis: JV, a1: JV) -> J
                 return JNULL
             }
             if jb1 {
-                jss_JcCanvas(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcCanvas_f_RIGHT {
+                    jss_JcCanvas(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
                 v_l__keyDirection = jt1
@@ -188,9 +206,11 @@ fn i_JcBasicDirectionAIHelper_m_jm__turnAI_1(mut rt: Rt, jthis: JV, a1: JV) -> J
             return JNULL
         }
         if jb1 {
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_RIGHT {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
             v_l__keyDirection = jt1
@@ -204,9 +224,11 @@ fn i_JcBasicDirectionAIHelper_m_jm__turnAI_1(mut rt: Rt, jthis: JV, a1: JV) -> J
                 return JNULL
             }
             if jb1 {
-                jss_JcCanvas(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcCanvas_f_LEFT {
+                    jss_JcCanvas(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
                 v_l__keyDirection = jt1
@@ -259,9 +281,11 @@ fn i_JcBasicDirectionAIHelper_m_jm__getAIKeyPressed_1(mut rt: Rt, jthis: JV, a1:
         }
         return jt2
     } else {
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_UP {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
         return jt1

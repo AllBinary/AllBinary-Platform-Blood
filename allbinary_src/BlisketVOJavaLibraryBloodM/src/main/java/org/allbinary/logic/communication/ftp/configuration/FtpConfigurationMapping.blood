@@ -45,10 +45,24 @@ fn jdisp_JcFtpConfigurationMapping(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFtpConfigurationMapping_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFtpConfigurationMapping(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcFtpConfigurationMapping_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFtpConfigurationMapping] {
+        let d: u64 = jdesc_JcFtpConfigurationMapping(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFtpConfigurationMapping] {
         rt.ci[K_JcFtpConfigurationMapping] = true
+        let jdz: JV = jcb_JcFtpConfigurationMapping(mut rt)
+        if rt.xp {
+            rt.cf[K_JcFtpConfigurationMapping] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -95,9 +109,11 @@ fn i_JcFtpConfigurationMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcFtpConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFtpConfigurationData_f_SERVER {
+        jss_JcFtpConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFtpConfigurationData][X_JcFtpConfigurationData_f_SERVER]
     jt2 = jr_getf(mut rt, jthis, Q_f__ftpConfigurationInterface)
@@ -112,9 +128,11 @@ fn i_JcFtpConfigurationMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcFtpConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFtpConfigurationData_f_USERNAME {
+        jss_JcFtpConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFtpConfigurationData][X_JcFtpConfigurationData_f_USERNAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__ftpConfigurationInterface)
@@ -129,9 +147,11 @@ fn i_JcFtpConfigurationMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcFtpConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFtpConfigurationData_f_PASSWORD {
+        jss_JcFtpConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFtpConfigurationData][X_JcFtpConfigurationData_f_PASSWORD]
     jt2 = jr_getf(mut rt, jthis, Q_f__ftpConfigurationInterface)
@@ -146,9 +166,11 @@ fn i_JcFtpConfigurationMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcFtpConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFtpConfigurationData_f_PATH {
+        jss_JcFtpConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFtpConfigurationData][X_JcFtpConfigurationData_f_PATH]
     jt2 = jr_getf(mut rt, jthis, Q_f__ftpConfigurationInterface)
@@ -168,9 +190,11 @@ fn i_JcFtpConfigurationMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcFtpConfigurationMapping_m_jm__getKey_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcFtpConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFtpConfigurationData_f_NAME {
+        jss_JcFtpConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFtpConfigurationData][X_JcFtpConfigurationData_f_NAME]
     return jt1

@@ -126,10 +126,24 @@ fn jdisp_JcBasicStoreFrontInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicStoreFrontInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicStoreFrontInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicStoreFrontInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicStoreFrontInterface] {
+        let d: u64 = jdesc_JcBasicStoreFrontInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicStoreFrontInterface] {
         rt.ci[K_JcBasicStoreFrontInterface] = true
+        let jdz: JV = jcb_JcBasicStoreFrontInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicStoreFrontInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

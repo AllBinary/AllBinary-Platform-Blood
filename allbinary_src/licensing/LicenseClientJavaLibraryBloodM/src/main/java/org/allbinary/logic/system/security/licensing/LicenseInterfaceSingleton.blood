@@ -3,6 +3,7 @@
 //@class JcLicenseInterfaceSingleton class
 //@sel Z_jinit__JcLicenseInterfaceSingleton_0
 const X_JcLicenseInterfaceSingleton_f_licenseInterface: u64 = 0
+const XK_JcLicenseInterfaceSingleton_f_licenseInterface: bool = false
 fn jsd_JcLicenseInterfaceSingleton(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,15 +39,29 @@ fn jdisp_JcLicenseInterfaceSingleton(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLicenseInterfaceSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLicenseInterfaceSingleton(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbeNoLicense_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLicenseInterfaceSingleton][X_JcLicenseInterfaceSingleton_f_licenseInterface] = jt1
+    JNULL
+}
+fn s_JcLicenseInterfaceSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLicenseInterfaceSingleton] {
+        let d: u64 = jdesc_JcLicenseInterfaceSingleton(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLicenseInterfaceSingleton] {
         rt.ci[K_JcLicenseInterfaceSingleton] = true
-        jt1 = s_JcAbeNoLicense_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcLicenseInterfaceSingleton(mut rt)
         if rt.xp {
+            rt.cf[K_JcLicenseInterfaceSingleton] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcLicenseInterfaceSingleton][X_JcLicenseInterfaceSingleton_f_licenseInterface] = jt1
     }
     JNULL
 }

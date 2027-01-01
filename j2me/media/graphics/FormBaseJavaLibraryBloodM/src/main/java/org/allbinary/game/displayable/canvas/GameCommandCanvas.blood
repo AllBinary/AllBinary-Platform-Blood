@@ -44,6 +44,7 @@
 //@fld Q_f__isSingleKeyRepeatableProcessing
 //@fld Q_f__fontHeight
 const X_JcGameCommandCanvas_f_id: u64 = 0
+const XK_JcGameCommandCanvas_f_id: bool = true
 fn jsd_JcGameCommandCanvas(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -142,15 +143,29 @@ fn jdisp_JcGameCommandCanvas(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameCommandCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameCommandCanvas(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMyCanvas_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameCommandCanvas][X_JcGameCommandCanvas_f_id] = jI(0)
+    JNULL
+}
+fn s_JcGameCommandCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameCommandCanvas] {
+        let d: u64 = jdesc_JcGameCommandCanvas(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameCommandCanvas] {
         rt.ci[K_JcGameCommandCanvas] = true
-        jt1 = s_JcMyCanvas_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameCommandCanvas(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameCommandCanvas] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGameCommandCanvas][X_JcGameCommandCanvas_f_id] = jI(0)
     }
     JNULL
 }
@@ -370,9 +385,11 @@ fn i_JcGameCommandCanvas_m_jinit__JcGameCommandCanvas_4(mut rt: Rt, jthis: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcNullCommandListener(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+        jss_JcNullCommandListener(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullCommandListener][X_JcNullCommandListener_f_NULL__COMMAND__LISTENER]
     if !jr_jeq(mut rt, v_l__cmdListener, jt1) {

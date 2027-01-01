@@ -294,7 +294,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- Blood: TsUtil of J2MEOnlyJavaLibraryBlood (getRecord, getByteArray) is used by KeyValuePersistance of GameConfigurationJ2MEJavaLibraryBlood, which has it as an optional dependency (not transitive); the TsUtil of TempBaseJavaLibraryBlood lacks those methods, so the strict check reports jm_getRecord_2__hOI and jm_getByteArray_1__hS unresolved without it -->
+        <!-- Blood (as GNU Awk): TsUtil of J2MEOnlyJavaLibraryBlood (getRecord, getByteArray) is used by KeyValuePersistance of GameConfigurationJ2MEJavaLibraryBlood, which has it as an optional dependency (not transitive); the TsUtil of TempBaseJavaLibraryBlood lacks those methods, so the strict check reports jm_getRecord_2__hOI and jm_getByteArray_1__hS unresolved without it -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>J2MEOnlyJavaLibraryBlood</artifactId>
@@ -354,6 +354,8 @@
                                 <argument>${planned.compiler.flags}</argument>
                                 <argument>${project.artifactId}</argument>
                                 <argument>${planned.fail.on.error}</argument>
+                                <argument>--maven-classpath</argument>
+                                <classpath/>
                             </arguments>
                         </configuration>
                     </execution>

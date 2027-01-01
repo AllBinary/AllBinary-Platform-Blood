@@ -3,6 +3,7 @@
 //@class JcInputAutomationClientInformationFactory class
 //@sel Z_jinit__JcInputAutomationClientInformationFactory_0
 const X_JcInputAutomationClientInformationFactory_f_instance: u64 = 0
+const XK_JcInputAutomationClientInformationFactory_f_instance: bool = false
 fn jsd_JcInputAutomationClientInformationFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,15 +39,29 @@ fn jdisp_JcInputAutomationClientInformationFactory(mut rt: Rt, s: i64, jthis: JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputAutomationClientInformationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputAutomationClientInformationFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcInputAutomationClientInformation_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInputAutomationClientInformationFactory][X_JcInputAutomationClientInformationFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcInputAutomationClientInformationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputAutomationClientInformationFactory] {
+        let d: u64 = jdesc_JcInputAutomationClientInformationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputAutomationClientInformationFactory] {
         rt.ci[K_JcInputAutomationClientInformationFactory] = true
-        jt1 = s_JcInputAutomationClientInformation_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcInputAutomationClientInformationFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcInputAutomationClientInformationFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcInputAutomationClientInformationFactory][X_JcInputAutomationClientInformationFactory_f_instance] = jt1
     }
     JNULL
 }

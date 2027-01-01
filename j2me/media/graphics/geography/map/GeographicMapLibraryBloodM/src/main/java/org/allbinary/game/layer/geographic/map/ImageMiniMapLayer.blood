@@ -43,12 +43,26 @@ fn jdisp_JcImageMiniMapLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageMiniMapLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageMiniMapLayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMiniMapLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcImageMiniMapLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageMiniMapLayer] {
+        let d: u64 = jdesc_JcImageMiniMapLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageMiniMapLayer] {
         rt.ci[K_JcImageMiniMapLayer] = true
-        jt1 = s_JcMiniMapLayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcImageMiniMapLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageMiniMapLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -82,18 +96,22 @@ fn i_JcImageMiniMapLayer_m_jinit__JcImageMiniMapLayer_2(mut rt: Rt, jthis: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     jdz = jr_setf(mut rt, jthis, Q_f__image__ImageMiniMapLayer, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)

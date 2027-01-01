@@ -39,10 +39,24 @@ fn jdisp_JcHealthBarFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHealthBarFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHealthBarFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcHealthBarFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHealthBarFactory] {
+        let d: u64 = jdesc_JcHealthBarFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHealthBarFactory] {
         rt.ci[K_JcHealthBarFactory] = true
+        let jdz: JV = jcb_JcHealthBarFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcHealthBarFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -92,9 +106,11 @@ fn i_JcHealthBarFactory_m_jm__getInstance_4(mut rt: Rt, jthis: JV, a1: JV, a2: J
             return JNULL
         }
         v_l__featuredAnimationInterfaceFactoryInterfaceFactory = jt1
-        jss_JcHealth(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcHealth_f_NAME {
+            jss_JcHealth(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcHealth][X_JcHealth_f_NAME]
         jt2 = jr_send(mut rt, v_l__featuredAnimationInterfaceFactoryInterfaceFactory, Z_jm__get_1, [jt1])

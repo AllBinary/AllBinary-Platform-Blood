@@ -3,7 +3,9 @@
 //@class JcColorChangeEventHandler class
 //@sel Z_jinit__JcColorChangeEventHandler_0
 const X_JcColorChangeEventHandler_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcColorChangeEventHandler_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcColorChangeEventHandler_f_eventHandler: u64 = 1
+const XK_JcColorChangeEventHandler_f_eventHandler: bool = false
 fn jsd_JcColorChangeEventHandler(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,24 +42,38 @@ fn jdisp_JcColorChangeEventHandler(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcColorChangeEventHandler_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcColorChangeEventHandler(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcColorChangeEventHandler][X_JcColorChangeEventHandler_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = s_JcColorChangeEventHandler_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcColorChangeEventHandler][X_JcColorChangeEventHandler_f_eventHandler] = jt1
+    JNULL
+}
+fn s_JcColorChangeEventHandler_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcColorChangeEventHandler] {
+        let d: u64 = jdesc_JcColorChangeEventHandler(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcColorChangeEventHandler] {
         rt.ci[K_JcColorChangeEventHandler] = true
-        jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcColorChangeEventHandler(mut rt)
         if rt.xp {
+            rt.cf[K_JcColorChangeEventHandler] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JObject_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcColorChangeEventHandler][X_JcColorChangeEventHandler_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = s_JcColorChangeEventHandler_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcColorChangeEventHandler][X_JcColorChangeEventHandler_f_eventHandler] = jt1
     }
     JNULL
 }

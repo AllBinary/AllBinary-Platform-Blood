@@ -7,6 +7,7 @@
 //@sel Z_jm__isTime_1
 //@sel Z_jm__isTimeSince_2
 const X_JcNoTimeDelayHelper_f_SINGLETON: u64 = 0
+const XK_JcNoTimeDelayHelper_f_SINGLETON: bool = false
 fn jsd_JcNoTimeDelayHelper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -50,19 +51,33 @@ fn jdisp_JcNoTimeDelayHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNoTimeDelayHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNoTimeDelayHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTimeDelayHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNoTimeDelayHelper_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNoTimeDelayHelper][X_JcNoTimeDelayHelper_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcNoTimeDelayHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNoTimeDelayHelper] {
+        let d: u64 = jdesc_JcNoTimeDelayHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNoTimeDelayHelper] {
         rt.ci[K_JcNoTimeDelayHelper] = true
-        jt1 = s_JcTimeDelayHelper_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNoTimeDelayHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcNoTimeDelayHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNoTimeDelayHelper_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNoTimeDelayHelper][X_JcNoTimeDelayHelper_f_SINGLETON] = jt1
     }
     JNULL
 }

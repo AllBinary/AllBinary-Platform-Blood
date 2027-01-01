@@ -39,10 +39,24 @@ fn jdisp_JcFrictionProperties(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFrictionProperties_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFrictionProperties(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcFrictionProperties_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFrictionProperties] {
+        let d: u64 = jdesc_JcFrictionProperties(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFrictionProperties] {
         rt.ci[K_JcFrictionProperties] = true
+        let jdz: JV = jcb_JcFrictionProperties(mut rt)
+        if rt.xp {
+            rt.cf[K_JcFrictionProperties] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -76,9 +90,11 @@ fn i_JcFrictionProperties_m_jm__friction_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV
     let v_l__velocityProperties: JV = a1
     let v_l__nominator: JV = a2
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcDragVelocityBehavior(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDragVelocityBehavior_f_instance {
+        jss_JcDragVelocityBehavior(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDragVelocityBehavior][X_JcDragVelocityBehavior_f_instance]
     jt2 = s_JcFrictionData_m_jm__getFrictionDenominator_0(mut rt)

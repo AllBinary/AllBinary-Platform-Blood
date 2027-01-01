@@ -37,10 +37,12 @@
 //@fld Q_f__PROPERTIES
 //@fld Q_f__CATEGORY
 const X_JcCategory_f_NOT__ROOT: u64 = 0
+const XK_JcCategory_f_NOT__ROOT: bool = true
 fn jsd_JcCategory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "This is not the root so it has no file path.")
+    jsv.push(jsd)
     rt.sv[K_JcCategory] = jsv
 }
 fn jdesc_JcCategory(mut rt: Rt) -> u64 {
@@ -129,12 +131,26 @@ fn jdisp_JcCategory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCategory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCategory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "This is not the root so it has no file path.")
+    rt.sv[K_JcCategory][X_JcCategory_f_NOT__ROOT] = jt1
+    JNULL
+}
+fn s_JcCategory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCategory] {
+        let d: u64 = jdesc_JcCategory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCategory] {
         rt.ci[K_JcCategory] = true
-        jt1 = jr_s(mut rt, "This is not the root so it has no file path.")
-        rt.sv[K_JcCategory][X_JcCategory_f_NOT__ROOT] = jt1
+        let jdz: JV = jcb_JcCategory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCategory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -212,9 +228,11 @@ fn i_JcCategory_m_jinit__JcCategory_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -662,9 +680,11 @@ fn i_JcCategory_m_jm__addChild_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1267,9 +1287,11 @@ fn i_JcCategory_m_jm__toVector_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcCategory_m_jm__log_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__stringBuffer, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

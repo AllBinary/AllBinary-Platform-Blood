@@ -16,10 +16,12 @@
 //@fld Q_f__offset
 //@fld Q_f__animationInterface
 const X_JcBasicPopupMenuPaintable_f_NAME: u64 = 0
+const XK_JcBasicPopupMenuPaintable_f_NAME: bool = true
 fn jsd_JcBasicPopupMenuPaintable(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "MENU")
+    jsv.push(jsd)
     rt.sv[K_JcBasicPopupMenuPaintable] = jsv
 }
 fn jdesc_JcBasicPopupMenuPaintable(mut rt: Rt) -> u64 {
@@ -65,16 +67,30 @@ fn jdisp_JcBasicPopupMenuPaintable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicPopupMenuPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicPopupMenuPaintable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "MENU")
+    rt.sv[K_JcBasicPopupMenuPaintable][X_JcBasicPopupMenuPaintable_f_NAME] = jt1
+    JNULL
+}
+fn s_JcBasicPopupMenuPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicPopupMenuPaintable] {
+        let d: u64 = jdesc_JcBasicPopupMenuPaintable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicPopupMenuPaintable] {
         rt.ci[K_JcBasicPopupMenuPaintable] = true
-        jt1 = s_JcPaintable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicPopupMenuPaintable(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicPopupMenuPaintable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "MENU")
-        rt.sv[K_JcBasicPopupMenuPaintable][X_JcBasicPopupMenuPaintable_f_NAME] = jt1
     }
     JNULL
 }
@@ -253,7 +269,19 @@ fn i_JcBasicPopupMenuPaintable_m_jm__updateMeasurement_1(mut rt: Rt, jthis: JV, 
     if rt.xp {
         return JNULL
     }
-    if (jr_tb(mut rt, jt1) || jr_tb(mut rt, v_l__isOpenGL)) {
+    jb1 = (jr_tb(mut rt, jt1) || jr_tb(mut rt, v_l__isOpenGL))
+    if !jb1 {
+        jt2 = s_JcMyFontProcessor_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jt2, Z_jm__isFontLoaded_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_tb(mut rt, jt3)
+    }
+    if jb1 {
         jt1 = s_JcMyFontProcessor_m_jm__defaultCharWidth_1(mut rt, v_l__font)
         if rt.xp {
             return JNULL
@@ -278,9 +306,11 @@ fn i_JcBasicPopupMenuPaintable_m_jm__updateMeasurement_1(mut rt: Rt, jthis: JV, 
         }
         jb2 = jb1
         if !jb2 {
-            jss_JcSWTUtil(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcSWTUtil_f_isSWT {
+                jss_JcSWTUtil(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt3 = rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_isSWT]
             jb2 = jr_tb(mut rt, jt3)

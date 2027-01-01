@@ -67,12 +67,26 @@ fn jdisp_JcBasicConstantVelocityMovement(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicConstantVelocityMovement(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMovement_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicConstantVelocityMovement] {
+        let d: u64 = jdesc_JcBasicConstantVelocityMovement(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicConstantVelocityMovement] {
         rt.ci[K_JcBasicConstantVelocityMovement] = true
-        jt1 = s_JcMovement_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicConstantVelocityMovement(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicConstantVelocityMovement] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -106,9 +120,11 @@ fn i_JcBasicConstantVelocityMovement_m_jinit__JcBasicConstantVelocityMovement_2(
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicDecimal(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicDecimal_f_ZERO__BIGDECIMAL {
+        jss_JcBasicDecimal(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicDecimal][X_JcBasicDecimal_f_ZERO__BIGDECIMAL]
     jdz = jr_setf(mut rt, jthis, Q_f__speedBasicDecimal, jt1)

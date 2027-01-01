@@ -3,6 +3,7 @@
 //@class JcRaceTrackRoadsGeographicMapCellHistoryFactory class
 //@sel Z_jinit__JcRaceTrackRoadsGeographicMapCellHistoryFactory_0
 const X_JcRaceTrackRoadsGeographicMapCellHistoryFactory_f_geographicMapCellHistory: u64 = 0
+const XK_JcRaceTrackRoadsGeographicMapCellHistoryFactory_f_geographicMapCellHistory: bool = false
 fn jsd_JcRaceTrackRoadsGeographicMapCellHistoryFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,15 +39,29 @@ fn jdisp_JcRaceTrackRoadsGeographicMapCellHistoryFactory(mut rt: Rt, s: i64, jth
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRaceTrackRoadsGeographicMapCellHistoryFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRaceTrackRoadsGeographicMapCellHistoryFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGeographicMapCellHistory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRaceTrackRoadsGeographicMapCellHistoryFactory][X_JcRaceTrackRoadsGeographicMapCellHistoryFactory_f_geographicMapCellHistory] = jt1
+    JNULL
+}
+fn s_JcRaceTrackRoadsGeographicMapCellHistoryFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRaceTrackRoadsGeographicMapCellHistoryFactory] {
+        let d: u64 = jdesc_JcRaceTrackRoadsGeographicMapCellHistoryFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRaceTrackRoadsGeographicMapCellHistoryFactory] {
         rt.ci[K_JcRaceTrackRoadsGeographicMapCellHistoryFactory] = true
-        jt1 = s_JcGeographicMapCellHistory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcRaceTrackRoadsGeographicMapCellHistoryFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcRaceTrackRoadsGeographicMapCellHistoryFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcRaceTrackRoadsGeographicMapCellHistoryFactory][X_JcRaceTrackRoadsGeographicMapCellHistoryFactory_f_geographicMapCellHistory] = jt1
     }
     JNULL
 }

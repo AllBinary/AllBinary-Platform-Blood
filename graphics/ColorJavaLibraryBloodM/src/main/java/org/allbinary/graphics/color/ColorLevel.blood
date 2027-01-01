@@ -3,18 +3,23 @@
 //@class JcColorLevel class
 //@sel Z_jinit__JcColorLevel_0
 const X_JcColorLevel_f_COLOR__MASK: u64 = 0
+const XK_JcColorLevel_f_COLOR__MASK: bool = true
 const X_JcColorLevel_f_MIN: u64 = 1
+const XK_JcColorLevel_f_MIN: bool = true
 const X_JcColorLevel_f_AVG: u64 = 2
+const XK_JcColorLevel_f_AVG: bool = true
 const X_JcColorLevel_f_LIGHT: u64 = 3
+const XK_JcColorLevel_f_LIGHT: bool = true
 const X_JcColorLevel_f_HIGH: u64 = 4
+const XK_JcColorLevel_f_HIGH: bool = true
 fn jsd_JcColorLevel(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
+    jsv.push(jI(16777215))
+    jsv.push(jI(68))
+    jsv.push(jI(119))
+    jsv.push(jI(170))
+    jsv.push(jI(238))
     rt.sv[K_JcColorLevel] = jsv
 }
 fn jdesc_JcColorLevel(mut rt: Rt) -> u64 {
@@ -46,19 +51,33 @@ fn jdisp_JcColorLevel(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcColorLevel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcColorLevel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_conv(mut rt, jI(16777215), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcColorLevel][X_JcColorLevel_f_COLOR__MASK] = jt1
+    rt.sv[K_JcColorLevel][X_JcColorLevel_f_MIN] = jI(68)
+    rt.sv[K_JcColorLevel][X_JcColorLevel_f_AVG] = jI(119)
+    rt.sv[K_JcColorLevel][X_JcColorLevel_f_LIGHT] = jI(170)
+    rt.sv[K_JcColorLevel][X_JcColorLevel_f_HIGH] = jI(238)
+    JNULL
+}
+fn s_JcColorLevel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcColorLevel] {
+        let d: u64 = jdesc_JcColorLevel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcColorLevel] {
         rt.ci[K_JcColorLevel] = true
-        jt1 = jr_conv(mut rt, jI(16777215), 'i')
+        let jdz: JV = jcb_JcColorLevel(mut rt)
         if rt.xp {
+            rt.cf[K_JcColorLevel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcColorLevel][X_JcColorLevel_f_COLOR__MASK] = jt1
-        rt.sv[K_JcColorLevel][X_JcColorLevel_f_MIN] = jI(68)
-        rt.sv[K_JcColorLevel][X_JcColorLevel_f_AVG] = jI(119)
-        rt.sv[K_JcColorLevel][X_JcColorLevel_f_LIGHT] = jI(170)
-        rt.sv[K_JcColorLevel][X_JcColorLevel_f_HIGH] = jI(238)
     }
     JNULL
 }

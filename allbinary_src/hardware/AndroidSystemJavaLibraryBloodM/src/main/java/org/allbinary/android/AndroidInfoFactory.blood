@@ -5,6 +5,7 @@
 //@sel Z_jm__getVersion_0
 //@fld Q_f__version
 const X_JcAndroidInfoFactory_f_instance: u64 = 0
+const XK_JcAndroidInfoFactory_f_instance: bool = false
 fn jsd_JcAndroidInfoFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,15 +44,29 @@ fn jdisp_JcAndroidInfoFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidInfoFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAndroidInfoFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAndroidInfoFactory][X_JcAndroidInfoFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcAndroidInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidInfoFactory] {
+        let d: u64 = jdesc_JcAndroidInfoFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidInfoFactory] {
         rt.ci[K_JcAndroidInfoFactory] = true
-        jt1 = s_JcAndroidInfoFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcAndroidInfoFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcAndroidInfoFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAndroidInfoFactory][X_JcAndroidInfoFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -79,9 +94,11 @@ fn i_JcAndroidInfoFactory_m_jinit__JcAndroidInfoFactory_0(mut rt: Rt, jthis: JV)
     if rt.xp {
         return JNULL
     }
-    jss_JcBuild(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBuild_f_VERSION {
+        jss_JcBuild(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBuild][X_JcBuild_f_VERSION]
     jt2 = jr_getf(mut rt, jt1, Q_f__SDK)

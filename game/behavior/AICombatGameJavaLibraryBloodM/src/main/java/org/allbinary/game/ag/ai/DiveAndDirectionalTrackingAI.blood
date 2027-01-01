@@ -130,12 +130,26 @@ fn jdisp_JcDiveAndDirectionalTrackingAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDiveAndDirectionalTrackingAI_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDiveAndDirectionalTrackingAI(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcDiveAndDirectionalTrackingAI_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDiveAndDirectionalTrackingAI] {
+        let d: u64 = jdesc_JcDiveAndDirectionalTrackingAI(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDiveAndDirectionalTrackingAI] {
         rt.ci[K_JcDiveAndDirectionalTrackingAI] = true
-        jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcDiveAndDirectionalTrackingAI(mut rt)
         if rt.xp {
+            rt.cf[K_JcDiveAndDirectionalTrackingAI] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -213,24 +227,32 @@ fn i_JcDiveAndDirectionalTrackingAI_m_jinit__JcDiveAndDirectionalTrackingAI_4(mu
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_LEFT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_DOWN {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_UP {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_RIGHT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
     jt5 = jr_arr(mut rt, [jt1, jt2, jt3, jt4])
@@ -250,9 +272,11 @@ fn i_JcDiveAndDirectionalTrackingAI_m_jinit__JcDiveAndDirectionalTrackingAI_4(mu
     if rt.xp {
         return JNULL
     }
-    jss_JcAllBinaryLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
     jdz = jr_setf(mut rt, jthis, Q_f__lastTrackingLayerInterface, jt1)
@@ -1050,9 +1074,11 @@ fn i_JcDiveAndDirectionalTrackingAI_m_jm__dive_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcDiveAndDirectionalTrackingAI_m_jm__attack_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM1 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM1]
     jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processKeyAI_1, [jt1])
@@ -1408,9 +1434,11 @@ fn i_JcDiveAndDirectionalTrackingAI_m_jm__setLastKey_1(mut rt: Rt, jthis: JV, a1
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_LEFT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
     if jr_jeq(mut rt, jt1, jt2) {
@@ -1431,9 +1459,11 @@ fn i_JcDiveAndDirectionalTrackingAI_m_jm__setLastKey_1(mut rt: Rt, jthis: JV, a1
         if rt.xp {
             return JNULL
         }
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_DOWN {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
         if jr_jeq(mut rt, jt1, jt2) {
@@ -1454,9 +1484,11 @@ fn i_JcDiveAndDirectionalTrackingAI_m_jm__setLastKey_1(mut rt: Rt, jthis: JV, a1
             if rt.xp {
                 return JNULL
             }
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_UP {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
             if jr_jeq(mut rt, jt1, jt2) {
@@ -1477,9 +1509,11 @@ fn i_JcDiveAndDirectionalTrackingAI_m_jm__setLastKey_1(mut rt: Rt, jthis: JV, a1
                 if rt.xp {
                     return JNULL
                 }
-                jss_JcCanvas(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcCanvas_f_RIGHT {
+                    jss_JcCanvas(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
                 if jr_jeq(mut rt, jt1, jt2) {

@@ -41,12 +41,26 @@ fn jdisp_JcBlankModuleConfigurationJPanel(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBlankModuleConfigurationJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBlankModuleConfigurationJPanel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBlankModuleConfigurationJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBlankModuleConfigurationJPanel] {
+        let d: u64 = jdesc_JcBlankModuleConfigurationJPanel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBlankModuleConfigurationJPanel] {
         rt.ci[K_JcBlankModuleConfigurationJPanel] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBlankModuleConfigurationJPanel(mut rt)
         if rt.xp {
+            rt.cf[K_JcBlankModuleConfigurationJPanel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -110,9 +124,11 @@ fn i_JcBlankModuleConfigurationJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: 
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -123,9 +139,11 @@ fn i_JcBlankModuleConfigurationJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: 
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt5 = jr_getf(mut rt, jt4, Q_f__TRAILING)
@@ -136,9 +154,11 @@ fn i_JcBlankModuleConfigurationJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: 
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt7 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt8 = jr_send(mut rt, jt6, Z_jm__addContainerGap_2, [jI(231), jt7])
@@ -165,9 +185,11 @@ fn i_JcBlankModuleConfigurationJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: 
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -194,9 +216,11 @@ fn i_JcBlankModuleConfigurationJPanel_m_jm__initComponents_0(mut rt: Rt, jthis: 
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt8 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt9 = jr_send(mut rt, jt7, Z_jm__addContainerGap_2, [jI(362), jt8])

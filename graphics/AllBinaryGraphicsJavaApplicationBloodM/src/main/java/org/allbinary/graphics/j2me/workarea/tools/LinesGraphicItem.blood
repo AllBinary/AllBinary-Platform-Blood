@@ -52,22 +52,35 @@
 //@fld Q_f__color
 //@fld Q_f__points
 const X_JcLinesGraphicItem_f_RECT: u64 = 0
+const XK_JcLinesGraphicItem_f_RECT: bool = true
 const X_JcLinesGraphicItem_f_ARC: u64 = 1
+const XK_JcLinesGraphicItem_f_ARC: bool = true
 const X_JcLinesGraphicItem_f_STRING: u64 = 2
+const XK_JcLinesGraphicItem_f_STRING: bool = true
 const X_JcLinesGraphicItem_f_CHAR: u64 = 3
+const XK_JcLinesGraphicItem_f_CHAR: bool = true
 const X_JcLinesGraphicItem_f_IMAGE: u64 = 4
+const XK_JcLinesGraphicItem_f_IMAGE: bool = true
 const X_JcLinesGraphicItem_f_item: u64 = 5
+const XK_JcLinesGraphicItem_f_item: bool = false
 const X_JcLinesGraphicItem_f_NAME: u64 = 6
+const XK_JcLinesGraphicItem_f_NAME: bool = true
 fn jsd_JcLinesGraphicItem(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "rect")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "arc")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "string")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "char")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "image")
+    jsv.push(jsd)
     jsv.push(jI(0))
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Line Tool")
+    jsv.push(jsd)
     rt.sv[K_JcLinesGraphicItem] = jsv
 }
 fn jdesc_JcLinesGraphicItem(mut rt: Rt) -> u64 {
@@ -186,23 +199,37 @@ fn jdisp_JcLinesGraphicItem(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLinesGraphicItem_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLinesGraphicItem(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "rect")
+    rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_RECT] = jt1
+    jt1 = jr_s(mut rt, "arc")
+    rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_ARC] = jt1
+    jt1 = jr_s(mut rt, "string")
+    rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_STRING] = jt1
+    jt1 = jr_s(mut rt, "char")
+    rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_CHAR] = jt1
+    jt1 = jr_s(mut rt, "image")
+    rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_IMAGE] = jt1
+    rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_item] = jI(0)
+    jt1 = jr_s(mut rt, "Line Tool")
+    rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_NAME] = jt1
+    JNULL
+}
+fn s_JcLinesGraphicItem_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLinesGraphicItem] {
+        let d: u64 = jdesc_JcLinesGraphicItem(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLinesGraphicItem] {
         rt.ci[K_JcLinesGraphicItem] = true
-        jt1 = jr_s(mut rt, "rect")
-        rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_RECT] = jt1
-        jt1 = jr_s(mut rt, "arc")
-        rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_ARC] = jt1
-        jt1 = jr_s(mut rt, "string")
-        rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_STRING] = jt1
-        jt1 = jr_s(mut rt, "char")
-        rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_CHAR] = jt1
-        jt1 = jr_s(mut rt, "image")
-        rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_IMAGE] = jt1
-        rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_item] = jI(0)
-        jt1 = jr_s(mut rt, "Line Tool")
-        rt.sv[K_JcLinesGraphicItem][X_JcLinesGraphicItem_f_NAME] = jt1
+        let jdz: JV = jcb_JcLinesGraphicItem(mut rt)
+        if rt.xp {
+            rt.cf[K_JcLinesGraphicItem] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -708,9 +735,11 @@ fn i_JcLinesGraphicItem_m_jm__setRotate_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__theta: JV = a1
     let (jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, false, 0, JNULL)
     while true {
-        jss_JcMath(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcMath_f_PI {
+            jss_JcMath(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcMath][X_JcMath_f_PI]
         jt2 = jr_op_mul_d(mut rt, jD(2.0), jt1)
@@ -724,9 +753,11 @@ fn i_JcLinesGraphicItem_m_jm__setRotate_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if !(jb1) {
             break
         }
-        jss_JcMath(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcMath_f_PI {
+            jss_JcMath(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcMath][X_JcMath_f_PI]
         jt2 = jr_op_mul_d(mut rt, jD(2.0), jt1)
@@ -747,9 +778,11 @@ fn i_JcLinesGraphicItem_m_jm__setRotate_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if !(jb1) {
             break
         }
-        jss_JcMath(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcMath_f_PI {
+            jss_JcMath(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcMath][X_JcMath_f_PI]
         jt2 = jr_op_mul_d(mut rt, jD(2.0), jt1)

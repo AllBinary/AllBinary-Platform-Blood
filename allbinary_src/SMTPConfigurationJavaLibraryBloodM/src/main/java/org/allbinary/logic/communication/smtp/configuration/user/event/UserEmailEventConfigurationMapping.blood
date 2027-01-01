@@ -45,10 +45,24 @@ fn jdisp_JcUserEmailEventConfigurationMapping(mut rt: Rt, s: i64, jthis: JV, a: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserEmailEventConfigurationMapping_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserEmailEventConfigurationMapping(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcUserEmailEventConfigurationMapping_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserEmailEventConfigurationMapping] {
+        let d: u64 = jdesc_JcUserEmailEventConfigurationMapping(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserEmailEventConfigurationMapping] {
         rt.ci[K_JcUserEmailEventConfigurationMapping] = true
+        let jdz: JV = jcb_JcUserEmailEventConfigurationMapping(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserEmailEventConfigurationMapping] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -95,9 +109,11 @@ fn i_JcUserEmailEventConfigurationMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: J
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcUserEmailEventConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_NAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__userEmailEventConfigurationInterface)
@@ -112,9 +128,11 @@ fn i_JcUserEmailEventConfigurationMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH {
+        jss_JcUserEmailEventConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH]
     jt2 = jr_getf(mut rt, jthis, Q_f__userEmailEventConfigurationInterface)
@@ -134,9 +152,11 @@ fn i_JcUserEmailEventConfigurationMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: J
 }
 fn i_JcUserEmailEventConfigurationMapping_m_jm__getKey_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcUserEmailEventConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_NAME]
     return jt1

@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcBillingAddressHelperFactory_0
 //@sel Z_jm__getInstance_2
 const X_JcBillingAddressHelperFactory_f_CLASSNAME: u64 = 0
+const XK_JcBillingAddressHelperFactory_f_CLASSNAME: bool = true
 const X_JcBillingAddressHelperFactory_f_FACTORYNAME: u64 = 1
+const XK_JcBillingAddressHelperFactory_f_FACTORYNAME: bool = true
 fn jsd_JcBillingAddressHelperFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "admin.taghelpers.BillingAddressHelper")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BillingAddressHelperFactory")
+    jsv.push(jsd)
     rt.sv[K_JcBillingAddressHelperFactory] = jsv
 }
 fn jdesc_JcBillingAddressHelperFactory(mut rt: Rt) -> u64 {
@@ -44,14 +48,28 @@ fn jdisp_JcBillingAddressHelperFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBillingAddressHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBillingAddressHelperFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "admin.taghelpers.BillingAddressHelper")
+    rt.sv[K_JcBillingAddressHelperFactory][X_JcBillingAddressHelperFactory_f_CLASSNAME] = jt1
+    jt1 = jr_s(mut rt, "BillingAddressHelperFactory")
+    rt.sv[K_JcBillingAddressHelperFactory][X_JcBillingAddressHelperFactory_f_FACTORYNAME] = jt1
+    JNULL
+}
+fn s_JcBillingAddressHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBillingAddressHelperFactory] {
+        let d: u64 = jdesc_JcBillingAddressHelperFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBillingAddressHelperFactory] {
         rt.ci[K_JcBillingAddressHelperFactory] = true
-        jt1 = jr_s(mut rt, "admin.taghelpers.BillingAddressHelper")
-        rt.sv[K_JcBillingAddressHelperFactory][X_JcBillingAddressHelperFactory_f_CLASSNAME] = jt1
-        jt1 = jr_s(mut rt, "BillingAddressHelperFactory")
-        rt.sv[K_JcBillingAddressHelperFactory][X_JcBillingAddressHelperFactory_f_FACTORYNAME] = jt1
+        let jdz: JV = jcb_JcBillingAddressHelperFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBillingAddressHelperFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -27,12 +27,16 @@
 //@fld Q_f__selectedInput
 //@fld Q_f__inputFactory
 const X_JcGameInputMappingCanvas_f_NAME: u64 = 0
+const XK_JcGameInputMappingCanvas_f_NAME: bool = true
 const X_JcGameInputMappingCanvas_f_DISPLAY: u64 = 1
+const XK_JcGameInputMappingCanvas_f_DISPLAY: bool = false
 const X_JcGameInputMappingCanvas_f_DEFAULT: u64 = 2
+const XK_JcGameInputMappingCanvas_f_DEFAULT: bool = false
 fn jsd_JcGameInputMappingCanvas(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "GameInputMappingCanvas")
+    jsv.push(jsd)
     jsv.push(JNULL)
     jsv.push(JNULL)
     rt.sv[K_JcGameInputMappingCanvas] = jsv
@@ -103,54 +107,72 @@ fn jdisp_JcGameInputMappingCanvas(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameInputMappingCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameInputMappingCanvas(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcGameCommandCanvas_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "GameInputMappingCanvas")
+    rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "Controls")
+    jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+    jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DISPLAY] = jt5
+    jt1 = jr_s(mut rt, "Default")
+    jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+    jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DEFAULT] = jt5
+    JNULL
+}
+fn s_JcGameInputMappingCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameInputMappingCanvas] {
+        let d: u64 = jdesc_JcGameInputMappingCanvas(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameInputMappingCanvas] {
         rt.ci[K_JcGameInputMappingCanvas] = true
-        jt1 = s_JcGameCommandCanvas_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameInputMappingCanvas(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameInputMappingCanvas] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "GameInputMappingCanvas")
-        rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "Controls")
-        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        jss_JcCommand(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
-        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(2))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DISPLAY] = jt5
-        jt1 = jr_s(mut rt, "Default")
-        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        jss_JcCommand(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
-        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(2))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DEFAULT] = jt5
     }
     JNULL
 }
@@ -372,9 +394,11 @@ fn i_JcGameInputMappingCanvas_m_jm__initCommands_1(mut rt: Rt, jthis: JV, a1: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcGameInputMappingInstructionsCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameInputMappingInstructionsCanvas_f_DISPLAY {
+        jss_JcGameInputMappingInstructionsCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGameInputMappingInstructionsCanvas][X_JcGameInputMappingInstructionsCanvas_f_DISPLAY]
     jt2 = jr_send(mut rt, jthis, Z_jm__addCommand_1, [jt1])

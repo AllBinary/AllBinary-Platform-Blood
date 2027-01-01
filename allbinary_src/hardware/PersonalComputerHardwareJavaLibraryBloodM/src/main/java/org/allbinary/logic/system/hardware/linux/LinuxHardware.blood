@@ -38,10 +38,12 @@
 //@fld Q_f__NAME
 //@fld Q_f__MINHARDWARE
 const X_JcLinuxHardware_f_PCIFILE: u64 = 0
+const XK_JcLinuxHardware_f_PCIFILE: bool = true
 fn jsd_JcLinuxHardware(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "/proc/pci")
+    jsv.push(jsd)
     rt.sv[K_JcLinuxHardware] = jsv
 }
 fn jdesc_JcLinuxHardware(mut rt: Rt) -> u64 {
@@ -128,12 +130,26 @@ fn jdisp_JcLinuxHardware(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLinuxHardware_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLinuxHardware(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "/proc/pci")
+    rt.sv[K_JcLinuxHardware][X_JcLinuxHardware_f_PCIFILE] = jt1
+    JNULL
+}
+fn s_JcLinuxHardware_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLinuxHardware] {
+        let d: u64 = jdesc_JcLinuxHardware(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLinuxHardware] {
         rt.ci[K_JcLinuxHardware] = true
-        jt1 = jr_s(mut rt, "/proc/pci")
-        rt.sv[K_JcLinuxHardware][X_JcLinuxHardware_f_PCIFILE] = jt1
+        let jdz: JV = jcb_JcLinuxHardware(mut rt)
+        if rt.xp {
+            rt.cf[K_JcLinuxHardware] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -298,9 +314,11 @@ fn i_JcLinuxHardware_m_jinit__JcLinuxHardware_0(mut rt: Rt, jthis: JV) -> JV {
             return JNULL
         }
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -368,9 +386,11 @@ fn i_JcLinuxHardware_m_jm__init_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -602,9 +622,11 @@ fn i_JcLinuxHardware_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
             }
         }
         if !jr_jeq(mut rt, v_l__lineNumberReader, JNULL) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -676,9 +698,11 @@ fn i_JcLinuxHardware_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                     break
                 }
                 v_l__componentData = jt1
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -827,9 +851,11 @@ fn i_JcLinuxHardware_m_jm__init_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                 break
             }
         } else {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

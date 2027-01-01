@@ -36,12 +36,26 @@ fn jdisp_JcBoundsChangeEvent(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBoundsChangeEvent_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBoundsChangeEvent(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBoundsChangeEvent_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBoundsChangeEvent] {
+        let d: u64 = jdesc_JcBoundsChangeEvent(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBoundsChangeEvent] {
         rt.ci[K_JcBoundsChangeEvent] = true
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBoundsChangeEvent(mut rt)
         if rt.xp {
+            rt.cf[K_JcBoundsChangeEvent] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

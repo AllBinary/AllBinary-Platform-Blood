@@ -49,12 +49,26 @@ fn jdisp_JcUserTag(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserTag_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserTag(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTableTag_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcUserTag_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserTag] {
+        let d: u64 = jdesc_JcUserTag(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserTag] {
         rt.ci[K_JcUserTag] = true
-        jt1 = s_JcTableTag_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUserTag(mut rt)
         if rt.xp {
+            rt.cf[K_JcUserTag] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -113,9 +127,11 @@ fn i_JcUserTag_m_jm__setRole_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserRoleData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
     jt3 = jr_getf(mut rt, jthis, Q_f__role)
@@ -171,9 +187,11 @@ fn i_JcUserTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
             }
             return jt1
         }
-        jss_JcTableTag(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcTableTag_f_SKIP__BODY {
+            jss_JcTableTag(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
         return jt1
@@ -192,9 +210,11 @@ fn i_JcUserTag_m_jm__doStartTag_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 return JNULL
             }
-            jss_JcTableTag(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcTableTag_f_SKIP__BODY {
+                jss_JcTableTag(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcTableTag][X_JcTableTag_f_SKIP__BODY]
             return jt1

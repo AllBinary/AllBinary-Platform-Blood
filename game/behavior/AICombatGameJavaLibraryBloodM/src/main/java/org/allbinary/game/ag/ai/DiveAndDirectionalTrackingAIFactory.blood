@@ -40,10 +40,24 @@ fn jdisp_JcDiveAndDirectionalTrackingAIFactory(mut rt: Rt, s: i64, jthis: JV, a:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDiveAndDirectionalTrackingAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDiveAndDirectionalTrackingAIFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcDiveAndDirectionalTrackingAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDiveAndDirectionalTrackingAIFactory] {
+        let d: u64 = jdesc_JcDiveAndDirectionalTrackingAIFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDiveAndDirectionalTrackingAIFactory] {
         rt.ci[K_JcDiveAndDirectionalTrackingAIFactory] = true
+        let jdz: JV = jcb_JcDiveAndDirectionalTrackingAIFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDiveAndDirectionalTrackingAIFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -78,9 +92,11 @@ fn i_JcDiveAndDirectionalTrackingAIFactory_m_jm__getInstance_3(mut rt: Rt, jthis
     let v_l__ownerLayerInterface: JV = a2
     let v_l__gameInput: JV = a3
     let (v_l__visitorCanBeNull, v_l__hashtable2, v_l__artificialIntelligenceInterface, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcBasicAI(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicAI_f_AI__VISITOR {
+        jss_JcBasicAI(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicAI][X_JcBasicAI_f_AI__VISITOR]
     jt2 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [jt1])
@@ -104,9 +120,11 @@ fn i_JcDiveAndDirectionalTrackingAIFactory_m_jm__getInstance_3(mut rt: Rt, jthis
         return JNULL
     }
     v_l__hashtable2 = jt2
-    jss_JcBasicAI(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicAI_f_AI__VISITOR {
+        jss_JcBasicAI(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicAI][X_JcBasicAI_f_AI__VISITOR]
     jt2 = s_JcLastKeyAIVisitorFactory_m_jm__getInstance_0(mut rt)

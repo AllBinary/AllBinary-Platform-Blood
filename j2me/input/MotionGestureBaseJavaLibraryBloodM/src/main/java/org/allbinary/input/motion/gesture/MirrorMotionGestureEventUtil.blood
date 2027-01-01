@@ -6,6 +6,7 @@
 //@sel Z_jm__getNewX_2
 //@fld Q_f__motionEventCircularPool
 const X_JcMirrorMotionGestureEventUtil_f_instance: u64 = 0
+const XK_JcMirrorMotionGestureEventUtil_f_instance: bool = false
 fn jsd_JcMirrorMotionGestureEventUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,15 +47,29 @@ fn jdisp_JcMirrorMotionGestureEventUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMirrorMotionGestureEventUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMirrorMotionGestureEventUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMirrorMotionGestureEventUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMirrorMotionGestureEventUtil][X_JcMirrorMotionGestureEventUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcMirrorMotionGestureEventUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMirrorMotionGestureEventUtil] {
+        let d: u64 = jdesc_JcMirrorMotionGestureEventUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMirrorMotionGestureEventUtil] {
         rt.ci[K_JcMirrorMotionGestureEventUtil] = true
-        jt1 = s_JcMirrorMotionGestureEventUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcMirrorMotionGestureEventUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcMirrorMotionGestureEventUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcMirrorMotionGestureEventUtil][X_JcMirrorMotionGestureEventUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -82,9 +97,11 @@ fn i_JcMirrorMotionGestureEventUtil_m_jinit__JcMirrorMotionGestureEventUtil_0(mu
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jt2 = s_JcMotionEventCircularPool_m_jm__createPool_1(mut rt, jt1)

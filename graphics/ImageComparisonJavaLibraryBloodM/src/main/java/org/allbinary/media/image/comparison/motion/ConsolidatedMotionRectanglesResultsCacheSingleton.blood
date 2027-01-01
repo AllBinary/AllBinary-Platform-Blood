@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcConsolidatedMotionRectanglesResultsCacheSingleton_0
 //@fld Q_f__logUtil
 const X_JcConsolidatedMotionRectanglesResultsCacheSingleton_f_cacheInterface: u64 = 0
+const XK_JcConsolidatedMotionRectanglesResultsCacheSingleton_f_cacheInterface: bool = false
 fn jsd_JcConsolidatedMotionRectanglesResultsCacheSingleton(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,13 +41,27 @@ fn jdisp_JcConsolidatedMotionRectanglesResultsCacheSingleton(mut rt: Rt, s: i64,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcConsolidatedMotionRectanglesResultsCacheSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcConsolidatedMotionRectanglesResultsCacheSingleton(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    rt.sv[K_JcConsolidatedMotionRectanglesResultsCacheSingleton][X_JcConsolidatedMotionRectanglesResultsCacheSingleton_f_cacheInterface] = JNULL
+    jt1 = s_JcConsolidatedMotionRectanglesResultsCacheSingleton_m_jclinitBlock1_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcConsolidatedMotionRectanglesResultsCacheSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcConsolidatedMotionRectanglesResultsCacheSingleton] {
+        let d: u64 = jdesc_JcConsolidatedMotionRectanglesResultsCacheSingleton(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcConsolidatedMotionRectanglesResultsCacheSingleton] {
         rt.ci[K_JcConsolidatedMotionRectanglesResultsCacheSingleton] = true
-        rt.sv[K_JcConsolidatedMotionRectanglesResultsCacheSingleton][X_JcConsolidatedMotionRectanglesResultsCacheSingleton_f_cacheInterface] = JNULL
-        jt1 = s_JcConsolidatedMotionRectanglesResultsCacheSingleton_m_jclinitBlock1_0(mut rt)
+        let jdz: JV = jcb_JcConsolidatedMotionRectanglesResultsCacheSingleton(mut rt)
         if rt.xp {
+            rt.cf[K_JcConsolidatedMotionRectanglesResultsCacheSingleton] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

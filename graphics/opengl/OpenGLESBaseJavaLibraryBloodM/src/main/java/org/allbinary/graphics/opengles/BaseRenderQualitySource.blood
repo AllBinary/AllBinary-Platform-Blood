@@ -43,10 +43,24 @@ fn jdisp_JcBaseRenderQualitySource(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBaseRenderQualitySource_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBaseRenderQualitySource(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBaseRenderQualitySource_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBaseRenderQualitySource] {
+        let d: u64 = jdesc_JcBaseRenderQualitySource(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBaseRenderQualitySource] {
         rt.ci[K_JcBaseRenderQualitySource] = true
+        let jdz: JV = jcb_JcBaseRenderQualitySource(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBaseRenderQualitySource] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -78,9 +92,11 @@ fn i_JcBaseRenderQualitySource_m_jinit__JcBaseRenderQualitySource_0(mut rt: Rt, 
 }
 fn i_JcBaseRenderQualitySource_m_jm__scene_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcFrameQuality(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFrameQuality_f_NONE {
+        jss_JcFrameQuality(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NONE]
     return jt1

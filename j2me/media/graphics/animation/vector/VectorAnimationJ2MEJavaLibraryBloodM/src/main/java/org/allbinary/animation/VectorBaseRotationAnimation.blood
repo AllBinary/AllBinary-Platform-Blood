@@ -75,12 +75,26 @@ fn jdisp_JcVectorBaseRotationAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcVectorBaseRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcVectorBaseRotationAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcVectorBaseRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcVectorBaseRotationAnimation] {
+        let d: u64 = jdesc_JcVectorBaseRotationAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcVectorBaseRotationAnimation] {
         rt.ci[K_JcVectorBaseRotationAnimation] = true
-        jt1 = s_JcRotationAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcVectorBaseRotationAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcVectorBaseRotationAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

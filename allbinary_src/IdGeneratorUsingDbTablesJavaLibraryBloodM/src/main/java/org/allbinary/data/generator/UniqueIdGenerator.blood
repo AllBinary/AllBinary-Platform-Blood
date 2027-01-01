@@ -10,10 +10,12 @@
 //@fld Q_f__idGeneratorEntity
 //@fld Q_f__name
 const X_JcUniqueIdGenerator_f_EXT: u64 = 0
+const XK_JcUniqueIdGenerator_f_EXT: bool = true
 fn jsd_JcUniqueIdGenerator(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, ".unq")
+    jsv.push(jsd)
     rt.sv[K_JcUniqueIdGenerator] = jsv
 }
 fn jdesc_JcUniqueIdGenerator(mut rt: Rt) -> u64 {
@@ -56,12 +58,26 @@ fn jdisp_JcUniqueIdGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUniqueIdGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUniqueIdGenerator(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, ".unq")
+    rt.sv[K_JcUniqueIdGenerator][X_JcUniqueIdGenerator_f_EXT] = jt1
+    JNULL
+}
+fn s_JcUniqueIdGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUniqueIdGenerator] {
+        let d: u64 = jdesc_JcUniqueIdGenerator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUniqueIdGenerator] {
         rt.ci[K_JcUniqueIdGenerator] = true
-        jt1 = jr_s(mut rt, ".unq")
-        rt.sv[K_JcUniqueIdGenerator][X_JcUniqueIdGenerator_f_EXT] = jt1
+        let jdz: JV = jcb_JcUniqueIdGenerator(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUniqueIdGenerator] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -155,9 +171,11 @@ fn i_JcUniqueIdGenerator_m_jm__initialize_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -266,9 +284,11 @@ fn i_JcUniqueIdGenerator_m_jm__getNext_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

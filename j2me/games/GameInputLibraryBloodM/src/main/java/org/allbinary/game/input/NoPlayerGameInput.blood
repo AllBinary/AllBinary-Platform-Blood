@@ -5,6 +5,7 @@
 //@sel Z_jm__onDownGameKeyEvent_1
 //@sel Z_jm__onUpGameKeyEvent_1
 const X_JcNoPlayerGameInput_f_SINGLETON: u64 = 0
+const XK_JcNoPlayerGameInput_f_SINGLETON: bool = false
 fn jsd_JcNoPlayerGameInput(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,19 +45,33 @@ fn jdisp_JcNoPlayerGameInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNoPlayerGameInput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNoPlayerGameInput(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPlayerGameInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNoPlayerGameInput_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNoPlayerGameInput][X_JcNoPlayerGameInput_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcNoPlayerGameInput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNoPlayerGameInput] {
+        let d: u64 = jdesc_JcNoPlayerGameInput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNoPlayerGameInput] {
         rt.ci[K_JcNoPlayerGameInput] = true
-        jt1 = s_JcPlayerGameInput_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNoPlayerGameInput(mut rt)
         if rt.xp {
+            rt.cf[K_JcNoPlayerGameInput] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNoPlayerGameInput_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNoPlayerGameInput][X_JcNoPlayerGameInput_f_SINGLETON] = jt1
     }
     JNULL
 }

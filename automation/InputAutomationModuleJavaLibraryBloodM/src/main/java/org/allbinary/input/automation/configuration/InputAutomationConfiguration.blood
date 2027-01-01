@@ -10,10 +10,12 @@
 //@fld Q_f__installed
 //@fld Q_f__inputAutomationModuleConfigurationList
 const X_JcInputAutomationConfiguration_f_FILENAME: u64 = 0
+const XK_JcInputAutomationConfiguration_f_FILENAME: bool = true
 fn jsd_JcInputAutomationConfiguration(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "InputAutomationConfig.xml")
+    jsv.push(jsd)
     rt.sv[K_JcInputAutomationConfiguration] = jsv
 }
 fn jdesc_JcInputAutomationConfiguration(mut rt: Rt) -> u64 {
@@ -56,12 +58,26 @@ fn jdisp_JcInputAutomationConfiguration(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputAutomationConfiguration_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputAutomationConfiguration(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "InputAutomationConfig.xml")
+    rt.sv[K_JcInputAutomationConfiguration][X_JcInputAutomationConfiguration_f_FILENAME] = jt1
+    JNULL
+}
+fn s_JcInputAutomationConfiguration_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputAutomationConfiguration] {
+        let d: u64 = jdesc_JcInputAutomationConfiguration(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputAutomationConfiguration] {
         rt.ci[K_JcInputAutomationConfiguration] = true
-        jt1 = jr_s(mut rt, "InputAutomationConfig.xml")
-        rt.sv[K_JcInputAutomationConfiguration][X_JcInputAutomationConfiguration_f_FILENAME] = jt1
+        let jdz: JV = jcb_JcInputAutomationConfiguration(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInputAutomationConfiguration] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -239,9 +255,11 @@ fn i_JcInputAutomationConfiguration_m_jm__save_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__marshaller = jt1
-    jss_JcMarshaller(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMarshaller_f_JAXB__FORMATTED__OUTPUT {
+        jss_JcMarshaller(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMarshaller][X_JcMarshaller_f_JAXB__FORMATTED__OUTPUT]
     jt2 = jr_send(mut rt, v_l__marshaller, Z_jm__setProperty_2, [jt1, jB(true)])

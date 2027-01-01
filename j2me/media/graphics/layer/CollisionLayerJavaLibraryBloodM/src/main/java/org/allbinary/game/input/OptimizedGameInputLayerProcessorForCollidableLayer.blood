@@ -42,12 +42,26 @@ fn jdisp_JcOptimizedGameInputLayerProcessorForCollidableLayer(mut rt: Rt, s: i64
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOptimizedGameInputLayerProcessorForCollidableLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOptimizedGameInputLayerProcessorForCollidableLayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcLayerProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcOptimizedGameInputLayerProcessorForCollidableLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOptimizedGameInputLayerProcessorForCollidableLayer] {
+        let d: u64 = jdesc_JcOptimizedGameInputLayerProcessorForCollidableLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOptimizedGameInputLayerProcessorForCollidableLayer] {
         rt.ci[K_JcOptimizedGameInputLayerProcessorForCollidableLayer] = true
-        jt1 = s_JcLayerProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcOptimizedGameInputLayerProcessorForCollidableLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcOptimizedGameInputLayerProcessorForCollidableLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

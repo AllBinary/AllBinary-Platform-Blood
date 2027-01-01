@@ -3,6 +3,7 @@
 //@class JcEchoResponseTypeTwoData class
 //@sel Z_jinit__JcEchoResponseTypeTwoData_0
 const X_JcEchoResponseTypeTwoData_f_NAME: u64 = 0
+const XK_JcEchoResponseTypeTwoData_f_NAME: bool = false
 fn jsd_JcEchoResponseTypeTwoData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,12 +39,26 @@ fn jdisp_JcEchoResponseTypeTwoData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcEchoResponseTypeTwoData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcEchoResponseTypeTwoData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "ECHOTYPE2")
+    rt.sv[K_JcEchoResponseTypeTwoData][X_JcEchoResponseTypeTwoData_f_NAME] = jt1
+    JNULL
+}
+fn s_JcEchoResponseTypeTwoData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcEchoResponseTypeTwoData] {
+        let d: u64 = jdesc_JcEchoResponseTypeTwoData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcEchoResponseTypeTwoData] {
         rt.ci[K_JcEchoResponseTypeTwoData] = true
-        jt1 = jr_s(mut rt, "ECHOTYPE2")
-        rt.sv[K_JcEchoResponseTypeTwoData][X_JcEchoResponseTypeTwoData_f_NAME] = jt1
+        let jdz: JV = jcb_JcEchoResponseTypeTwoData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcEchoResponseTypeTwoData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

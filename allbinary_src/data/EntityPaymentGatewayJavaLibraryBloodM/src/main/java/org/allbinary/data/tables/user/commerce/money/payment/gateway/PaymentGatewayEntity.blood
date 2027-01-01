@@ -65,12 +65,26 @@ fn jdisp_JcPaymentGatewayEntity(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPaymentGatewayEntity_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPaymentGatewayEntity(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPaymentGatewayEntity_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPaymentGatewayEntity] {
+        let d: u64 = jdesc_JcPaymentGatewayEntity(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPaymentGatewayEntity] {
         rt.ci[K_JcPaymentGatewayEntity] = true
-        jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcPaymentGatewayEntity(mut rt)
         if rt.xp {
+            rt.cf[K_JcPaymentGatewayEntity] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -125,9 +139,11 @@ fn i_JcPaymentGatewayEntity_m_jinit__JcPaymentGatewayEntity_0(mut rt: Rt, jthis:
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -174,9 +190,11 @@ fn i_JcPaymentGatewayEntity_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__paymentGatewayInterface: JV = a1
     let (v_l__vector, v_l__calendar, v_l__time, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -269,9 +287,11 @@ fn i_JcPaymentGatewayEntity_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -312,9 +332,11 @@ fn i_JcPaymentGatewayEntity_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -410,9 +432,11 @@ fn i_JcPaymentGatewayEntity_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
         if rt.xp {
             break
         }
-        jss_JcPaymentGatewayData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcPaymentGatewayData_f_NAME {
+            jss_JcPaymentGatewayData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
         jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -463,9 +487,11 @@ fn i_JcPaymentGatewayEntity_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -506,9 +532,11 @@ fn i_JcPaymentGatewayEntity_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -588,9 +616,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
         if rt.xp {
             break
         }
-        jss_JcPaymentGatewayData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcPaymentGatewayData_f_NAME {
+            jss_JcPaymentGatewayData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
         jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -611,9 +641,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
         }
         v_l__paymentGatewayHashMap = jt1
         if !jr_jeq(mut rt, v_l__paymentGatewayHashMap, JNULL) {
-            jss_JcUserData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcUserData_f_USERNAME {
+                jss_JcUserData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -625,9 +657,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__userName = jt3
-            jss_JcUserData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcUserData_f_PASSWORD {
+                jss_JcUserData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -639,9 +673,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__password = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL1 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL1]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -653,9 +689,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__special1 = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL2 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL2]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -667,9 +705,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__special2 = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL3 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL3]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -681,9 +721,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__special3 = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL4 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL4]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -695,9 +737,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__special4 = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL5 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL5]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -709,9 +753,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__special5 = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL6 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL6]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -723,9 +769,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__special6 = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL7 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL7]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -737,9 +785,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__special7 = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL8 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL8]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -751,9 +801,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__special8 = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL9 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL9]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -765,9 +817,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__special9 = jt3
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_CRYPTNUM {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_CRYPTNUM]
             jt2 = s_JcSuperCrypt_m_jnew_1(mut rt, jt1)
@@ -775,9 +829,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__superCrypt = jt2
-            jss_JcUserData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcUserData_f_USERNAME {
+                jss_JcUserData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -792,9 +848,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcUserData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcUserData_f_PASSWORD {
+                jss_JcUserData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -809,9 +867,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL1 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL1]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -826,9 +886,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL2 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL2]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -843,9 +905,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL3 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL3]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -860,9 +924,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL4 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL4]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -877,9 +943,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL5 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL5]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -894,9 +962,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL6 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL6]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -911,9 +981,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL7 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL7]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -928,9 +1000,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL8 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL8]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -945,9 +1019,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
             if rt.xp {
                 break
             }
-            jss_JcPaymentGatewayData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcPaymentGatewayData_f_SPECIAL9 {
+                jss_JcPaymentGatewayData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL9]
             jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -971,9 +1047,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
                 break
             }
             v_l__paymentGatewayInterface = jt2
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1026,9 +1104,11 @@ fn i_JcPaymentGatewayEntity_m_jm__getPaymentGatewayInterface_2(mut rt: Rt, jthis
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1088,9 +1168,11 @@ fn i_JcPaymentGatewayEntity_m_jm__findPaymentTypeVectorByStore_1(mut rt: Rt, jth
             break
         }
         v_l__paymentGatewayNameVector = jt1
-        jss_JcPaymentGatewayData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcPaymentGatewayData_f_NAME {
+            jss_JcPaymentGatewayData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
         jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1161,9 +1243,11 @@ fn i_JcPaymentGatewayEntity_m_jm__findPaymentTypeVectorByStore_1(mut rt: Rt, jth
             if rt.xp {
                 break
             }
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1212,9 +1296,11 @@ fn i_JcPaymentGatewayEntity_m_jm__findPaymentTypeVectorByStore_1(mut rt: Rt, jth
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1286,9 +1372,11 @@ fn i_JcPaymentGatewayEntity_m_jm__remove_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV
         if rt.xp {
             break
         }
-        jss_JcPaymentGatewayData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcPaymentGatewayData_f_NAME {
+            jss_JcPaymentGatewayData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
         jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1307,9 +1395,11 @@ fn i_JcPaymentGatewayEntity_m_jm__remove_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1350,9 +1440,11 @@ fn i_JcPaymentGatewayEntity_m_jm__remove_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1432,9 +1524,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_ID {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_ID]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1505,9 +1599,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1530,9 +1626,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_METHOD {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_METHOD]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1551,9 +1649,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_MODE {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_MODE]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1576,9 +1676,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_TESTPROTOCOL {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_TESTPROTOCOL]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1601,9 +1703,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_TESTSERVER {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_TESTSERVER]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1626,9 +1730,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_TESTPORT {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_TESTPORT]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1651,9 +1757,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_TESTPATH {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_TESTPATH]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1676,9 +1784,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SERVERPROTOCOL {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SERVERPROTOCOL]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1701,9 +1811,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SERVER {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SERVER]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1726,9 +1838,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SERVERPORT {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SERVERPORT]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1751,9 +1865,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SERVERPATH {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SERVERPATH]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1776,9 +1892,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1797,9 +1915,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_PASSWORD {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1818,9 +1938,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_TIMEOUT {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_TIMEOUT]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1843,9 +1965,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_PROXYPROTOCOL {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_PROXYPROTOCOL]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1868,9 +1992,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_PROXYSERVER {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_PROXYSERVER]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1893,9 +2019,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_PROXYPORT {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_PROXYPORT]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1918,9 +2046,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_PROXYPATH {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_PROXYPATH]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1943,9 +2073,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_PROXYUSERNAME {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_PROXYUSERNAME]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1968,9 +2100,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_PROXYPASSWORD {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_PROXYPASSWORD]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -1993,9 +2127,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_PROXYTIMEOUT {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_PROXYTIMEOUT]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2018,9 +2154,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SPECIAL1 {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL1]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2043,9 +2181,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SPECIAL2 {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL2]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2068,9 +2208,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SPECIAL3 {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL3]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2093,9 +2235,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SPECIAL4 {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL4]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2118,9 +2262,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SPECIAL5 {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL5]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2143,9 +2289,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SPECIAL6 {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL6]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2168,9 +2316,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SPECIAL7 {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL7]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2193,9 +2343,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SPECIAL8 {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL8]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2218,9 +2370,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_SPECIAL9 {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_SPECIAL9]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2303,9 +2457,11 @@ fn i_JcPaymentGatewayEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_ID {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_ID]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])

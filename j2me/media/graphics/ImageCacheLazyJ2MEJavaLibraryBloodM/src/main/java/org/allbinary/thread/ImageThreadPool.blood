@@ -7,6 +7,7 @@
 //@sel Z_jm__completedTask_1
 //@fld Q_f__logUtil__ImageThreadPool
 const X_JcImageThreadPool_f_instance: u64 = 0
+const XK_JcImageThreadPool_f_instance: bool = false
 fn jsd_JcImageThreadPool(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,25 +47,41 @@ fn jdisp_JcImageThreadPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageThreadPool_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageThreadPool(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
-    if !rt.ci[K_JcImageThreadPool] {
-        rt.ci[K_JcImageThreadPool] = true
-        jt1 = s_JcThreadPool_m_jclinit_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt1 = jr_s(mut rt, "ImageLoader")
+    jt1 = s_JcThreadPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "ImageLoader")
+    if !XK_JcThreadPool_f_NORMAL__PRIORITY {
         jss_JcThreadPool(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt2 = rt.sv[K_JcThreadPool][X_JcThreadPool_f_NORMAL__PRIORITY]
-        jt3 = s_JcImageThreadPool_m_jnew_3(mut rt, jt1, jI(1), jt2)
+    }
+    jt2 = rt.sv[K_JcThreadPool][X_JcThreadPool_f_NORMAL__PRIORITY]
+    jt3 = s_JcImageThreadPool_m_jnew_3(mut rt, jt1, jI(1), jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageThreadPool][X_JcImageThreadPool_f_instance] = jt3
+    JNULL
+}
+fn s_JcImageThreadPool_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageThreadPool] {
+        let d: u64 = jdesc_JcImageThreadPool(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcImageThreadPool] {
+        rt.ci[K_JcImageThreadPool] = true
+        let jdz: JV = jcb_JcImageThreadPool(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageThreadPool] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcImageThreadPool][X_JcImageThreadPool_f_instance] = jt3
     }
     JNULL
 }

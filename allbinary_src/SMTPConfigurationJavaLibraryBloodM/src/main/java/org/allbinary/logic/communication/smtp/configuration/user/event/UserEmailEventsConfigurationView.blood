@@ -52,10 +52,24 @@ fn jdisp_JcUserEmailEventsConfigurationView(mut rt: Rt, s: i64, jthis: JV, a: Ve
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserEmailEventsConfigurationView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserEmailEventsConfigurationView(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcUserEmailEventsConfigurationView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserEmailEventsConfigurationView] {
+        let d: u64 = jdesc_JcUserEmailEventsConfigurationView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserEmailEventsConfigurationView] {
         rt.ci[K_JcUserEmailEventsConfigurationView] = true
+        let jdz: JV = jcb_JcUserEmailEventsConfigurationView(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserEmailEventsConfigurationView] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -124,9 +138,11 @@ fn i_JcUserEmailEventsConfigurationView_m_jinit__JcUserEmailEventsConfigurationV
         return JNULL
     }
     v_l__childNodeList = jt1
-    jss_JcUserEmailEventConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_NAME]
     jt2 = s_JcDomSearchHelper_m_jm__getAllNodesNoThrow_2(mut rt, jt1, v_l__childNodeList)
@@ -228,9 +244,11 @@ fn i_JcUserEmailEventsConfigurationView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV,
         return JNULL
     }
     v_l__userEmailConfigurationMapping = jt2
-    jss_JcUserEmailEventsConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventsConfigurationData_f_NAME {
+        jss_JcUserEmailEventsConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventsConfigurationData][X_JcUserEmailEventsConfigurationData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -252,9 +270,11 @@ fn i_JcUserEmailEventsConfigurationView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV,
         return JNULL
     }
     v_l__set = jt1
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

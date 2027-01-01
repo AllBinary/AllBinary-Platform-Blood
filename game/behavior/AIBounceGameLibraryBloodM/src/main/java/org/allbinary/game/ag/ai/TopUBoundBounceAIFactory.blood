@@ -40,10 +40,24 @@ fn jdisp_JcTopUBoundBounceAIFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTopUBoundBounceAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTopUBoundBounceAIFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTopUBoundBounceAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTopUBoundBounceAIFactory] {
+        let d: u64 = jdesc_JcTopUBoundBounceAIFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTopUBoundBounceAIFactory] {
         rt.ci[K_JcTopUBoundBounceAIFactory] = true
+        let jdz: JV = jcb_JcTopUBoundBounceAIFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTopUBoundBounceAIFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

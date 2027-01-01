@@ -3,18 +3,28 @@
 //@class JcDomData class
 //@sel Z_jinit__JcDomData_0
 const X_JcDomData_f_ID: u64 = 0
+const XK_JcDomData_f_ID: bool = true
 const X_JcDomData_f_CHILD: u64 = 1
+const XK_JcDomData_f_CHILD: bool = true
 const X_JcDomData_f_NAME: u64 = 2
+const XK_JcDomData_f_NAME: bool = true
 const X_JcDomData_f_VALUE: u64 = 3
+const XK_JcDomData_f_VALUE: bool = true
 const X_JcDomData_f_INDEX: u64 = 4
+const XK_JcDomData_f_INDEX: bool = true
 fn jsd_JcDomData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "id")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "child")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "name")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "value")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "index")
+    jsv.push(jsd)
     rt.sv[K_JcDomData] = jsv
 }
 fn jdesc_JcDomData(mut rt: Rt) -> u64 {
@@ -46,20 +56,34 @@ fn jdisp_JcDomData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDomData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDomData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "id")
+    rt.sv[K_JcDomData][X_JcDomData_f_ID] = jt1
+    jt1 = jr_s(mut rt, "child")
+    rt.sv[K_JcDomData][X_JcDomData_f_CHILD] = jt1
+    jt1 = jr_s(mut rt, "name")
+    rt.sv[K_JcDomData][X_JcDomData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "value")
+    rt.sv[K_JcDomData][X_JcDomData_f_VALUE] = jt1
+    jt1 = jr_s(mut rt, "index")
+    rt.sv[K_JcDomData][X_JcDomData_f_INDEX] = jt1
+    JNULL
+}
+fn s_JcDomData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDomData] {
+        let d: u64 = jdesc_JcDomData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDomData] {
         rt.ci[K_JcDomData] = true
-        jt1 = jr_s(mut rt, "id")
-        rt.sv[K_JcDomData][X_JcDomData_f_ID] = jt1
-        jt1 = jr_s(mut rt, "child")
-        rt.sv[K_JcDomData][X_JcDomData_f_CHILD] = jt1
-        jt1 = jr_s(mut rt, "name")
-        rt.sv[K_JcDomData][X_JcDomData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "value")
-        rt.sv[K_JcDomData][X_JcDomData_f_VALUE] = jt1
-        jt1 = jr_s(mut rt, "index")
-        rt.sv[K_JcDomData][X_JcDomData_f_INDEX] = jt1
+        let jdz: JV = jcb_JcDomData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDomData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -36,10 +36,24 @@ fn jdisp_JcUrlGlobalsViewFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUrlGlobalsViewFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUrlGlobalsViewFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcUrlGlobalsViewFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUrlGlobalsViewFactory] {
+        let d: u64 = jdesc_JcUrlGlobalsViewFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUrlGlobalsViewFactory] {
         rt.ci[K_JcUrlGlobalsViewFactory] = true
+        let jdz: JV = jcb_JcUrlGlobalsViewFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUrlGlobalsViewFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -98,9 +112,11 @@ fn s_JcUrlGlobalsViewFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
                 return JNULL
             }
             v_l__commonStrings = jt1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

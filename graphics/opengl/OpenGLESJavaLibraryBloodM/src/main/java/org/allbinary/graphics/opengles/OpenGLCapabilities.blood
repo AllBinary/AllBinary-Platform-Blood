@@ -48,6 +48,7 @@
 //@fld Q_f__glExtensionGPUShader100
 //@fld Q_f__vertexBufferObjectSupport
 const X_JcOpenGLCapabilities_f_instance: u64 = 0
+const XK_JcOpenGLCapabilities_f_instance: bool = false
 fn jsd_JcOpenGLCapabilities(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -143,15 +144,29 @@ fn jdisp_JcOpenGLCapabilities(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLCapabilities_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLCapabilities(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcOpenGLCapabilities_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcOpenGLCapabilities][X_JcOpenGLCapabilities_f_instance] = jt1
+    JNULL
+}
+fn s_JcOpenGLCapabilities_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLCapabilities] {
+        let d: u64 = jdesc_JcOpenGLCapabilities(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLCapabilities] {
         rt.ci[K_JcOpenGLCapabilities] = true
-        jt1 = s_JcOpenGLCapabilities_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcOpenGLCapabilities(mut rt)
         if rt.xp {
+            rt.cf[K_JcOpenGLCapabilities] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcOpenGLCapabilities][X_JcOpenGLCapabilities_f_instance] = jt1
     }
     JNULL
 }
@@ -399,9 +414,11 @@ fn i_JcOpenGLCapabilities_m_jm__initCapabilities_1(mut rt: Rt, jthis: JV, a1: JV
             break
         }
         v_l__stringBuffer = jt1
-        jss_JcGL10(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcGL10_f_GL__VERSION {
+            jss_JcGL10(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__VERSION]
         jt2 = jr_send(mut rt, v_l__gl, Z_jm__glGetString_1, [jt1])
@@ -603,9 +620,11 @@ fn i_JcOpenGLCapabilities_m_jm__initCapabilities_1(mut rt: Rt, jthis: JV, a1: JV
         if rt.xp {
             break
         }
-        jss_JcGL10(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcGL10_f_GL__RENDERER {
+            jss_JcGL10(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__RENDERER]
         jt2 = jr_send(mut rt, v_l__gl, Z_jm__glGetString_1, [jt1])
@@ -616,9 +635,11 @@ fn i_JcOpenGLCapabilities_m_jm__initCapabilities_1(mut rt: Rt, jthis: JV, a1: JV
         if rt.xp {
             break
         }
-        jss_JcGL10(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcGL10_f_GL__VENDOR {
+            jss_JcGL10(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__VENDOR]
         jt2 = jr_send(mut rt, v_l__gl, Z_jm__glGetString_1, [jt1])
@@ -629,9 +650,11 @@ fn i_JcOpenGLCapabilities_m_jm__initCapabilities_1(mut rt: Rt, jthis: JV, a1: JV
         if rt.xp {
             break
         }
-        jss_JcGL10(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcGL10_f_GL__EXTENSIONS {
+            jss_JcGL10(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__EXTENSIONS]
         jt2 = jr_send(mut rt, v_l__gl, Z_jm__glGetString_1, [jt1])
@@ -1205,9 +1228,11 @@ fn i_JcOpenGLCapabilities_m_jm__initCapabilities_1(mut rt: Rt, jthis: JV, a1: JV
             break
         }
         v_l__maxTextureSizeArray = jt1
-        jss_JcGL10(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcGL10_f_GL__MAX__TEXTURE__SIZE {
+            jss_JcGL10(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__MAX__TEXTURE__SIZE]
         jt2 = jr_send(mut rt, v_l__gl, Z_jm__glGetIntegerv_3, [jt1, v_l__maxTextureSizeArray, jI(0)])

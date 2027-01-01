@@ -19,6 +19,7 @@
 //@fld Q_f__MAXDOWNLOADABLEFILESIZE
 //@fld Q_f__MINDOWNLOADABLEFILESIZE
 const X_JcFileData_f_instance: u64 = 0
+const XK_JcFileData_f_instance: bool = false
 fn jsd_JcFileData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -70,15 +71,29 @@ fn jdisp_JcFileData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFileData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFileData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcFileData_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileData][X_JcFileData_f_instance] = jt1
+    JNULL
+}
+fn s_JcFileData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFileData] {
+        let d: u64 = jdesc_JcFileData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFileData] {
         rt.ci[K_JcFileData] = true
-        jt1 = s_JcFileData_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcFileData(mut rt)
         if rt.xp {
+            rt.cf[K_JcFileData] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcFileData][X_JcFileData_f_instance] = jt1
     }
     JNULL
 }

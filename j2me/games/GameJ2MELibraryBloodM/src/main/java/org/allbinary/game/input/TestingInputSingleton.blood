@@ -12,6 +12,7 @@
 //@fld Q_f__inputProcessorArray
 //@fld Q_f__testInputPaintable
 const X_JcTestingInputSingleton_f_instance: u64 = 0
+const XK_JcTestingInputSingleton_f_instance: bool = false
 fn jsd_JcTestingInputSingleton(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -63,19 +64,33 @@ fn jdisp_JcTestingInputSingleton(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTestingInputSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTestingInputSingleton(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryGameLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTestingInputSingleton_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTestingInputSingleton][X_JcTestingInputSingleton_f_instance] = jt1
+    JNULL
+}
+fn s_JcTestingInputSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTestingInputSingleton] {
+        let d: u64 = jdesc_JcTestingInputSingleton(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTestingInputSingleton] {
         rt.ci[K_JcTestingInputSingleton] = true
-        jt1 = s_JcAllBinaryGameLayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTestingInputSingleton(mut rt)
         if rt.xp {
+            rt.cf[K_JcTestingInputSingleton] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcTestingInputSingleton_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcTestingInputSingleton][X_JcTestingInputSingleton_f_instance] = jt1
     }
     JNULL
 }
@@ -117,9 +132,11 @@ fn i_JcTestingInputSingleton_m_jinit__JcTestingInputSingleton_0(mut rt: Rt, jthi
     if rt.xp {
         return JNULL
     }
-    jss_JcRectangleFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcRectangleFactory][X_JcRectangleFactory_f_SINGLETON]
     jt4 = s_JcViewPosition_m_jm__getInstanceD_0(mut rt)
@@ -188,9 +205,11 @@ fn i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1(mut rt: Rt,
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_UP {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
     jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
@@ -212,9 +231,11 @@ fn i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1(mut rt: Rt,
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_DOWN {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
     jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
@@ -236,9 +257,11 @@ fn i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1(mut rt: Rt,
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_LEFT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
     jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
@@ -260,9 +283,11 @@ fn i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1(mut rt: Rt,
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_RIGHT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
     jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
@@ -284,9 +309,11 @@ fn i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1(mut rt: Rt,
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM7 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM7]
     jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
@@ -308,9 +335,11 @@ fn i_JcTestingInputSingleton_m_jm__initInputProcessorsForTestInput_1(mut rt: Rt,
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM9 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM9]
     jdz = s_JcGameInputProcessor_m_jclinit_0(mut rt)
@@ -385,9 +414,11 @@ fn i_JcTestingInputSingleton_m_jm__processInputList_2(mut rt: Rt, jthis: JV, a1:
         if rt.xp {
             return JNULL
         }
-        jss_JcGameKeyEvent(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGameKeyEvent_f_NONE {
+            jss_JcGameKeyEvent(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcGameKeyEvent][X_JcGameKeyEvent_f_NONE]
         jt4 = jr_send(mut rt, jt2, Z_jm__processEvent_2, [v_l__allbinaryLayerManager, jt3])

@@ -32,18 +32,26 @@
 //@fld Q_f__paintable
 //@fld Q_f__adjustedExtraBorder
 const X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__FORM: u64 = 0
+const XK_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__FORM: bool = false
 const X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__HORIZONTAL__FORM: u64 = 1
+const XK_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__HORIZONTAL__FORM: bool = false
 const X_JcScrollSelectionForm_f_INSIDE__FORM: u64 = 2
+const XK_JcScrollSelectionForm_f_INSIDE__FORM: bool = true
 const X_JcScrollSelectionForm_f_IS__IN__FORM: u64 = 3
+const XK_JcScrollSelectionForm_f_IS__IN__FORM: bool = true
 const X_JcScrollSelectionForm_f_GET__SELECTED__INDEX: u64 = 4
+const XK_JcScrollSelectionForm_f_GET__SELECTED__INDEX: bool = true
 fn jsd_JcScrollSelectionForm(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
     jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, " inside form")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "isInForm")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "getSelectedIndexForPoint")
+    jsv.push(jsd)
     rt.sv[K_JcScrollSelectionForm] = jsv
 }
 fn jdesc_JcScrollSelectionForm(mut rt: Rt) -> u64 {
@@ -122,38 +130,52 @@ fn jdisp_JcScrollSelectionForm(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcScrollSelectionForm_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcScrollSelectionForm(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcPaintableForm_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__FORM] = jt2
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__HORIZONTAL__FORM] = jt2
+    jt1 = jr_s(mut rt, " inside form")
+    rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_INSIDE__FORM] = jt1
+    jt1 = jr_s(mut rt, "isInForm")
+    rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_IS__IN__FORM] = jt1
+    jt1 = jr_s(mut rt, "getSelectedIndexForPoint")
+    rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_GET__SELECTED__INDEX] = jt1
+    JNULL
+}
+fn s_JcScrollSelectionForm_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcScrollSelectionForm] {
+        let d: u64 = jdesc_JcScrollSelectionForm(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcScrollSelectionForm] {
         rt.ci[K_JcScrollSelectionForm] = true
-        jt1 = s_JcPaintableForm_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcScrollSelectionForm(mut rt)
         if rt.xp {
+            rt.cf[K_JcScrollSelectionForm] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__FORM] = jt2
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_NULL__SCROLL__SELECTION__HORIZONTAL__FORM] = jt2
-        jt1 = jr_s(mut rt, " inside form")
-        rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_INSIDE__FORM] = jt1
-        jt1 = jr_s(mut rt, "isInForm")
-        rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_IS__IN__FORM] = jt1
-        jt1 = jr_s(mut rt, "getSelectedIndexForPoint")
-        rt.sv[K_JcScrollSelectionForm][X_JcScrollSelectionForm_f_GET__SELECTED__INDEX] = jt1
     }
     JNULL
 }
@@ -1175,9 +1197,11 @@ fn i_JcScrollSelectionForm_m_jm__processInputKey_1(mut rt: Rt, jthis: JV, a1: JV
         jb1 = jr_jeq(mut rt, jt3, jt4)
     }
     if jb1 {
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_RIGHT {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
         if jr_jeq(mut rt, v_l__gameKeyCode, jt1) {
@@ -1186,9 +1210,11 @@ fn i_JcScrollSelectionForm_m_jm__processInputKey_1(mut rt: Rt, jthis: JV, a1: JV
                 return JNULL
             }
         } else {
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_LEFT {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
             if jr_jeq(mut rt, v_l__gameKeyCode, jt1) {
@@ -1208,9 +1234,11 @@ fn i_JcScrollSelectionForm_m_jm__processInputKey_1(mut rt: Rt, jthis: JV, a1: JV
             return JNULL
         }
         if jr_jeq(mut rt, jt1, jt2) {
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_DOWN {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
             if jr_jeq(mut rt, v_l__gameKeyCode, jt1) {
@@ -1219,9 +1247,11 @@ fn i_JcScrollSelectionForm_m_jm__processInputKey_1(mut rt: Rt, jthis: JV, a1: JV
                     return JNULL
                 }
             } else {
-                jss_JcCanvas(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcCanvas_f_UP {
+                    jss_JcCanvas(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
                 if jr_jeq(mut rt, v_l__gameKeyCode, jt1) {

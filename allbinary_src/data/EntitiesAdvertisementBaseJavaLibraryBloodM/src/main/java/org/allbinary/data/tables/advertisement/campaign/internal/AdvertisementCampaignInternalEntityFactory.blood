@@ -3,10 +3,12 @@
 //@class JcAdvertisementCampaignInternalEntityFactory class
 //@sel Z_jinit__JcAdvertisementCampaignInternalEntityFactory_0
 const X_JcAdvertisementCampaignInternalEntityFactory_f_CLASSNAME: u64 = 0
+const XK_JcAdvertisementCampaignInternalEntityFactory_f_CLASSNAME: bool = true
 fn jsd_JcAdvertisementCampaignInternalEntityFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "org.allbinary.data.tables.AdvertisementCampaignEntity")
+    jsv.push(jsd)
     rt.sv[K_JcAdvertisementCampaignInternalEntityFactory] = jsv
 }
 fn jdesc_JcAdvertisementCampaignInternalEntityFactory(mut rt: Rt) -> u64 {
@@ -38,12 +40,26 @@ fn jdisp_JcAdvertisementCampaignInternalEntityFactory(mut rt: Rt, s: i64, jthis:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvertisementCampaignInternalEntityFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementCampaignInternalEntityFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "org.allbinary.data.tables.AdvertisementCampaignEntity")
+    rt.sv[K_JcAdvertisementCampaignInternalEntityFactory][X_JcAdvertisementCampaignInternalEntityFactory_f_CLASSNAME] = jt1
+    JNULL
+}
+fn s_JcAdvertisementCampaignInternalEntityFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementCampaignInternalEntityFactory] {
+        let d: u64 = jdesc_JcAdvertisementCampaignInternalEntityFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementCampaignInternalEntityFactory] {
         rt.ci[K_JcAdvertisementCampaignInternalEntityFactory] = true
-        jt1 = jr_s(mut rt, "org.allbinary.data.tables.AdvertisementCampaignEntity")
-        rt.sv[K_JcAdvertisementCampaignInternalEntityFactory][X_JcAdvertisementCampaignInternalEntityFactory_f_CLASSNAME] = jt1
+        let jdz: JV = jcb_JcAdvertisementCampaignInternalEntityFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAdvertisementCampaignInternalEntityFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -97,9 +113,11 @@ fn s_JcAdvertisementCampaignInternalEntityFactory_m_jm__getInstance_0(mut rt: Rt
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

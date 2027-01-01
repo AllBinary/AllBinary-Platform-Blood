@@ -7,6 +7,7 @@
 //@fld Q_f__lockObject
 //@fld Q_f__basicWeaponPart
 const X_JcBasicWeaponPartCircularPool_f_NULL__BASIC__WEAPON__PART__CIRCULAR__POOL: u64 = 0
+const XK_JcBasicWeaponPartCircularPool_f_NULL__BASIC__WEAPON__PART__CIRCULAR__POOL: bool = false
 fn jsd_JcBasicWeaponPartCircularPool(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcBasicWeaponPartCircularPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicWeaponPartCircularPool_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicWeaponPartCircularPool(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicWeaponPartCircularPool_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcBasicWeaponPartCircularPool][X_JcBasicWeaponPartCircularPool_f_NULL__BASIC__WEAPON__PART__CIRCULAR__POOL] = jt1
+    JNULL
+}
+fn s_JcBasicWeaponPartCircularPool_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicWeaponPartCircularPool] {
+        let d: u64 = jdesc_JcBasicWeaponPartCircularPool(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicWeaponPartCircularPool] {
         rt.ci[K_JcBasicWeaponPartCircularPool] = true
-        jt1 = s_JcBasicWeaponPartCircularPool_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcBasicWeaponPartCircularPool(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicWeaponPartCircularPool] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcBasicWeaponPartCircularPool][X_JcBasicWeaponPartCircularPool_f_NULL__BASIC__WEAPON__PART__CIRCULAR__POOL] = jt1
     }
     JNULL
 }
@@ -92,9 +107,11 @@ fn i_JcBasicWeaponPartCircularPool_m_jinit__JcBasicWeaponPartCircularPool_0(mut 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicWeaponPart(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART {
+        jss_JcBasicWeaponPart(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicWeaponPart][X_JcBasicWeaponPart_f_NULL__BASIC__WEAPON__PART]
     jdz = jr_setf(mut rt, jthis, Q_f__basicWeaponPart, jt1)

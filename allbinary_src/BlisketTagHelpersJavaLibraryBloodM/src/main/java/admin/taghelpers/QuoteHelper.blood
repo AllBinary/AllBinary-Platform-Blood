@@ -64,12 +64,26 @@ fn jdisp_JcQuoteHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcQuoteHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcQuoteHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicTable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcQuoteHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcQuoteHelper] {
+        let d: u64 = jdesc_JcQuoteHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcQuoteHelper] {
         rt.ci[K_JcQuoteHelper] = true
-        jt1 = s_JcBasicTable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcQuoteHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcQuoteHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -233,9 +247,11 @@ fn i_JcQuoteHelper_m_jm__emailUser_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_QUOTEREQUEST]
     jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_3, [jt2, jt3, v_l__user])
@@ -243,9 +259,11 @@ fn i_JcQuoteHelper_m_jm__emailUser_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__userEmailEventHandler = jt4
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_QUOTEREQUEST]
     jt2 = jr_send(mut rt, v_l__userEmailEventHandler, Z_jm__receiveEmailInfo_2, [jt1, v_l__emailInfo])
@@ -368,9 +386,11 @@ fn i_JcQuoteHelper_m_jm__emailAdmins_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_QUOTEREQUEST]
     jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
@@ -382,9 +402,11 @@ fn i_JcQuoteHelper_m_jm__emailAdmins_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_QUOTEREQUEST]
     jt3 = jr_getf(mut rt, jthis, Q_f__abeClientInformation)
@@ -400,18 +422,22 @@ fn i_JcQuoteHelper_m_jm__emailAdmins_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__adminUserEmailEventHandler = jt5
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_QUOTEREQUEST]
     jt2 = jr_send(mut rt, v_l__storeAdminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, [jt1, v_l__emailInfo])
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_QUOTEREQUEST {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_QUOTEREQUEST]
     jt2 = jr_send(mut rt, v_l__adminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, [jt1, v_l__emailInfo])
@@ -519,9 +545,11 @@ fn i_JcQuoteHelper_m_jm__email_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -579,9 +607,11 @@ fn i_JcQuoteHelper_m_jm__drop_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__success = jt3
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -623,9 +653,11 @@ fn i_JcQuoteHelper_m_jm__drop_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to drop QuoteRequest table")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -690,9 +722,11 @@ fn i_JcQuoteHelper_m_jm__create_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__success = jt3
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -727,9 +761,11 @@ fn i_JcQuoteHelper_m_jm__create_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to create new QuoteRequest table")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -796,9 +832,11 @@ fn i_JcQuoteHelper_m_jm__restore_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__result = jt5
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -833,9 +871,11 @@ fn i_JcQuoteHelper_m_jm__restore_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to restore backup")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -898,9 +938,11 @@ fn i_JcQuoteHelper_m_jm__backup_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__result = jt4
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -935,9 +977,11 @@ fn i_JcQuoteHelper_m_jm__backup_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to make backup")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

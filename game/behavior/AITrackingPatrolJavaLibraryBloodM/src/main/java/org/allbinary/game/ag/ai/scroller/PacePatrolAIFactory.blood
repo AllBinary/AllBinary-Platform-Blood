@@ -40,10 +40,24 @@ fn jdisp_JcPacePatrolAIFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPacePatrolAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPacePatrolAIFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcPacePatrolAIFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPacePatrolAIFactory] {
+        let d: u64 = jdesc_JcPacePatrolAIFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPacePatrolAIFactory] {
         rt.ci[K_JcPacePatrolAIFactory] = true
+        let jdz: JV = jcb_JcPacePatrolAIFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPacePatrolAIFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -78,9 +92,11 @@ fn i_JcPacePatrolAIFactory_m_jm__getInstance_3(mut rt: Rt, jthis: JV, a1: JV, a2
     let v_l__ownerLayerInterface: JV = a2
     let v_l__gameInput: JV = a3
     let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcBasePatrolAI(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasePatrolAI_f_MAX__DISTANCE {
+        jss_JcBasePatrolAI(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasePatrolAI][X_JcBasePatrolAI_f_MAX__DISTANCE]
     jt2 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)

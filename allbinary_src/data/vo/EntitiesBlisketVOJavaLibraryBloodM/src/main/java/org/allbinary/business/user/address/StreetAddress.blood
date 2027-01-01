@@ -141,10 +141,24 @@ fn jdisp_JcStreetAddress(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStreetAddress_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStreetAddress(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcStreetAddress_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStreetAddress] {
+        let d: u64 = jdesc_JcStreetAddress(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStreetAddress] {
         rt.ci[K_JcStreetAddress] = true
+        let jdz: JV = jcb_JcStreetAddress(mut rt)
+        if rt.xp {
+            rt.cf[K_JcStreetAddress] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -234,9 +248,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____1_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_NAME {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -256,9 +272,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____1_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STREET {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STREET]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -278,9 +296,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____1_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CITY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CITY]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -300,9 +320,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____1_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STATE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATE]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -322,9 +344,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____1_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CODE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CODE]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -344,9 +368,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____1_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_COUNTRY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_COUNTRY]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -480,9 +506,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____3_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_ID {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_ID]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -493,9 +521,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____3_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_NAME {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -506,9 +536,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____3_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STREET {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STREET]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -519,9 +551,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____3_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CITY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CITY]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -532,9 +566,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____3_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STATE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -545,9 +581,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____3_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CODE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CODE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -558,9 +596,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____3_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_COUNTRY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_COUNTRY]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -674,9 +714,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_ID {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_ID]
     jt2 = jr_send(mut rt, v_l__address, Z_jm__get_1, [jt1])
@@ -687,9 +729,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_NAME {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME]
     jt2 = jr_send(mut rt, v_l__address, Z_jm__get_1, [jt1])
@@ -700,9 +744,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STREET {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STREET]
     jt2 = jr_send(mut rt, v_l__address, Z_jm__get_1, [jt1])
@@ -713,9 +759,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CITY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CITY]
     jt2 = jr_send(mut rt, v_l__address, Z_jm__get_1, [jt1])
@@ -726,9 +774,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STATE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATE]
     jt2 = jr_send(mut rt, v_l__address, Z_jm__get_1, [jt1])
@@ -739,9 +789,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CODE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CODE]
     jt2 = jr_send(mut rt, v_l__address, Z_jm__get_1, [jt1])
@@ -752,9 +804,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_COUNTRY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_COUNTRY]
     jt2 = jr_send(mut rt, v_l__address, Z_jm__get_1, [jt1])
@@ -765,9 +819,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_DEFAULT {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_DEFAULT]
     jt2 = jr_send(mut rt, v_l__address, Z_jm__get_1, [jt1])
@@ -777,9 +833,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
     v_l__def = jt2
     jb1 = !jr_jeq(mut rt, v_l__def, JNULL)
     if jb1 {
-        jss_JcStreetAddressData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcStreetAddressData_f_DEFAULT {
+            jss_JcStreetAddressData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_DEFAULT]
         jt2 = jr_send(mut rt, v_l__def, Z_jm__compareTo_1, [jt1])
@@ -807,9 +865,11 @@ fn i_JcStreetAddress_m_jinit__JcStreetAddress____4_1(mut rt: Rt, jthis: JV, a1: 
 }
 fn i_JcStreetAddress_m_jm__log_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1276,14 +1336,18 @@ fn i_JcStreetAddress_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MIN {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MIN]
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MAX {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MAX]
     jt4 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jt2, jt3])
@@ -1306,14 +1370,18 @@ fn i_JcStreetAddress_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MIN {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MIN]
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MAX {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MAX]
     jt4 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jt2, jt3])
@@ -1336,14 +1404,18 @@ fn i_JcStreetAddress_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MIN {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MIN]
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MAX {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MAX]
     jt4 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jt2, jt3])
@@ -1366,14 +1438,18 @@ fn i_JcStreetAddress_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MIN {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MIN]
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MAX {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MAX]
     jt4 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jt2, jt3])
@@ -1396,14 +1472,18 @@ fn i_JcStreetAddress_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MIN {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MIN]
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MAX {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MAX]
     jt4 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jt2, jt3])
@@ -1426,14 +1506,18 @@ fn i_JcStreetAddress_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MIN {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MIN]
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_MAX {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_MAX]
     jt4 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jt2, jt3])
@@ -1468,9 +1552,11 @@ fn i_JcStreetAddress_m_jm__toValidationInfoNode_1(mut rt: Rt, jthis: JV, a1: JV)
     let v_l__document: JV = a1
     let (v_l__node, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
-        jss_JcStreetAddressData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcStreetAddressData_f_FORM {
+            jss_JcStreetAddressData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_FORM]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -1494,9 +1580,11 @@ fn i_JcStreetAddress_m_jm__toValidationInfoNode_1(mut rt: Rt, jthis: JV, a1: JV)
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1550,9 +1638,11 @@ fn i_JcStreetAddress_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_ID {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_ID]
     jt2 = jr_getf(mut rt, jthis, Q_f__id)
@@ -1563,9 +1653,11 @@ fn i_JcStreetAddress_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_NAME {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__name)
@@ -1576,9 +1668,11 @@ fn i_JcStreetAddress_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STREET {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STREET]
     jt2 = jr_getf(mut rt, jthis, Q_f__street)
@@ -1589,9 +1683,11 @@ fn i_JcStreetAddress_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CITY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CITY]
     jt2 = jr_getf(mut rt, jthis, Q_f__city)
@@ -1602,9 +1698,11 @@ fn i_JcStreetAddress_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STATE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATE]
     jt2 = jr_getf(mut rt, jthis, Q_f__state)
@@ -1615,9 +1713,11 @@ fn i_JcStreetAddress_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CODE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CODE]
     jt2 = jr_getf(mut rt, jthis, Q_f__code)
@@ -1628,9 +1728,11 @@ fn i_JcStreetAddress_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_COUNTRY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_COUNTRY]
     jt2 = jr_getf(mut rt, jthis, Q_f__country)
@@ -1672,9 +1774,11 @@ fn i_JcStreetAddress_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__size = jt1
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_ADDRESS {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_ADDRESS]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])

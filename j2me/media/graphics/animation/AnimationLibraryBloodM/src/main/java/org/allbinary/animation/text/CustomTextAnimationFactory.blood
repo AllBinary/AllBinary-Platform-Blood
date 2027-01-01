@@ -64,10 +64,24 @@ fn jdisp_JcCustomTextAnimationFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCustomTextAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCustomTextAnimationFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCustomTextAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCustomTextAnimationFactory] {
+        let d: u64 = jdesc_JcCustomTextAnimationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCustomTextAnimationFactory] {
         rt.ci[K_JcCustomTextAnimationFactory] = true
+        let jdz: JV = jcb_JcCustomTextAnimationFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCustomTextAnimationFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -200,14 +214,18 @@ fn i_JcCustomTextAnimationFactory_m_jinit__JcCustomTextAnimationFactory_3(mut rt
     if rt.xp {
         return JNULL
     }
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_FACE__SYSTEM {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFont][X_JcFont_f_FACE__SYSTEM]
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_STYLE__PLAIN {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcFont][X_JcFont_f_STYLE__PLAIN]
     jt3 = jr_getf(mut rt, jthis, Q_f__initScaleHeight)

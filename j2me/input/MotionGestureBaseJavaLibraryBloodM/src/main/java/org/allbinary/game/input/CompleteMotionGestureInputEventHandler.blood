@@ -9,6 +9,7 @@
 //@sel Z_jm__process_2
 //@fld Q_f__list
 const X_JcCompleteMotionGestureInputEventHandler_f_SINGLETON: u64 = 0
+const XK_JcCompleteMotionGestureInputEventHandler_f_SINGLETON: bool = false
 fn jsd_JcCompleteMotionGestureInputEventHandler(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -55,19 +56,33 @@ fn jdisp_JcCompleteMotionGestureInputEventHandler(mut rt: Rt, s: i64, jthis: JV,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCompleteMotionGestureInputEventHandler_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCompleteMotionGestureInputEventHandler(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCompleteMotionGestureInputEventHandler_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCompleteMotionGestureInputEventHandler][X_JcCompleteMotionGestureInputEventHandler_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcCompleteMotionGestureInputEventHandler_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCompleteMotionGestureInputEventHandler] {
+        let d: u64 = jdesc_JcCompleteMotionGestureInputEventHandler(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCompleteMotionGestureInputEventHandler] {
         rt.ci[K_JcCompleteMotionGestureInputEventHandler] = true
-        jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcCompleteMotionGestureInputEventHandler(mut rt)
         if rt.xp {
+            rt.cf[K_JcCompleteMotionGestureInputEventHandler] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcCompleteMotionGestureInputEventHandler_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCompleteMotionGestureInputEventHandler][X_JcCompleteMotionGestureInputEventHandler_f_SINGLETON] = jt1
     }
     JNULL
 }

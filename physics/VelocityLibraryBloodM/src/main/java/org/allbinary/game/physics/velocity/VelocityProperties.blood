@@ -26,6 +26,7 @@
 //@fld Q_f__maxForwardVelocity
 //@fld Q_f__maxReverseVelocity
 const X_JcVelocityProperties_f_NULL__VELOCITY__PROPERTIES: u64 = 0
+const XK_JcVelocityProperties_f_NULL__VELOCITY__PROPERTIES: bool = false
 fn jsd_JcVelocityProperties(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -103,19 +104,33 @@ fn jdisp_JcVelocityProperties(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcVelocityProperties_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcVelocityProperties(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicVelocityProperties_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcVelocityProperties_m_jnew_2(mut rt, jI(0), jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcVelocityProperties][X_JcVelocityProperties_f_NULL__VELOCITY__PROPERTIES] = jt1
+    JNULL
+}
+fn s_JcVelocityProperties_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcVelocityProperties] {
+        let d: u64 = jdesc_JcVelocityProperties(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcVelocityProperties] {
         rt.ci[K_JcVelocityProperties] = true
-        jt1 = s_JcBasicVelocityProperties_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcVelocityProperties(mut rt)
         if rt.xp {
+            rt.cf[K_JcVelocityProperties] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcVelocityProperties_m_jnew_2(mut rt, jI(0), jI(0))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcVelocityProperties][X_JcVelocityProperties_f_NULL__VELOCITY__PROPERTIES] = jt1
     }
     JNULL
 }

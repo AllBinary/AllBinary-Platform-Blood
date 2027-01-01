@@ -13,6 +13,7 @@
 //@sel Z_jm__isEnter_1
 //@fld Q_f__gameKeyFactory
 const X_JcJ2MEKeyFactory_f_instance: u64 = 0
+const XK_JcJ2MEKeyFactory_f_instance: bool = false
 fn jsd_JcJ2MEKeyFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -67,15 +68,29 @@ fn jdisp_JcJ2MEKeyFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcJ2MEKeyFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcJ2MEKeyFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJ2MEKeyFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJ2MEKeyFactory][X_JcJ2MEKeyFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcJ2MEKeyFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcJ2MEKeyFactory] {
+        let d: u64 = jdesc_JcJ2MEKeyFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcJ2MEKeyFactory] {
         rt.ci[K_JcJ2MEKeyFactory] = true
-        jt1 = s_JcJ2MEKeyFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcJ2MEKeyFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcJ2MEKeyFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcJ2MEKeyFactory][X_JcJ2MEKeyFactory_f_instance] = jt1
     }
     JNULL
 }

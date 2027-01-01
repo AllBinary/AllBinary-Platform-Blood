@@ -8,6 +8,7 @@
 //@fld Q_f__GIF
 //@fld Q_f__list
 const X_JcImageTypeUtil_f_SINGLETON: u64 = 0
+const XK_JcImageTypeUtil_f_SINGLETON: bool = false
 fn jsd_JcImageTypeUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -49,15 +50,29 @@ fn jdisp_JcImageTypeUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageTypeUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageTypeUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageTypeUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageTypeUtil][X_JcImageTypeUtil_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcImageTypeUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageTypeUtil] {
+        let d: u64 = jdesc_JcImageTypeUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageTypeUtil] {
         rt.ci[K_JcImageTypeUtil] = true
-        jt1 = s_JcImageTypeUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcImageTypeUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageTypeUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcImageTypeUtil][X_JcImageTypeUtil_f_SINGLETON] = jt1
     }
     JNULL
 }

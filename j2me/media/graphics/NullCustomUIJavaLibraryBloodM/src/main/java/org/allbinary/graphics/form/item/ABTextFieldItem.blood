@@ -6,6 +6,8 @@
 //@sel Z_jm__setLabel_1
 //@sel Z_jm__getString_0
 //@sel Z_jm__setString_1
+//@sel Z_jm__getCaretPosition_0
+//@sel Z_jm__setCaretPosition_1
 //@sel Z_jm__setFocus_1
 //@sel Z_jm__getFontHeight_0
 //@sel Z_jm__setBackgroundBasicColorP_1
@@ -38,6 +40,8 @@ fn jhas_JcABTextFieldItem(s: i64) -> bool {
         Z_jm__setLabel_1 => true
         Z_jm__getString_0 => true
         Z_jm__setString_1 => true
+        Z_jm__getCaretPosition_0 => true
+        Z_jm__setCaretPosition_1 => true
         Z_jm__setFocus_1 => true
         Z_jm__getFontHeight_0 => true
         Z_jm__setBackgroundBasicColorP_1 => true
@@ -52,6 +56,8 @@ fn jdisp_JcABTextFieldItem(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         Z_jm__setLabel_1 => i_JcABTextFieldItem_m_jm__setLabel_1(mut rt, jthis, a[0])
         Z_jm__getString_0 => i_JcABTextFieldItem_m_jm__getString_0(mut rt, jthis)
         Z_jm__setString_1 => i_JcABTextFieldItem_m_jm__setString_1(mut rt, jthis, a[0])
+        Z_jm__getCaretPosition_0 => i_JcABTextFieldItem_m_jm__getCaretPosition_0(mut rt, jthis)
+        Z_jm__setCaretPosition_1 => i_JcABTextFieldItem_m_jm__setCaretPosition_1(mut rt, jthis, a[0])
         Z_jm__setFocus_1 => i_JcABTextFieldItem_m_jm__setFocus_1(mut rt, jthis, a[0])
         Z_jm__getFontHeight_0 => i_JcABTextFieldItem_m_jm__getFontHeight_0(mut rt, jthis)
         Z_jm__setBackgroundBasicColorP_1 => i_JcABTextFieldItem_m_jm__setBackgroundBasicColorP_1(mut rt, jthis, a[0])
@@ -59,12 +65,26 @@ fn jdisp_JcABTextFieldItem(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcABTextFieldItem_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcABTextFieldItem(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcABTextItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcABTextFieldItem_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcABTextFieldItem] {
+        let d: u64 = jdesc_JcABTextFieldItem(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcABTextFieldItem] {
         rt.ci[K_JcABTextFieldItem] = true
-        jt1 = s_JcABTextItem_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcABTextFieldItem(mut rt)
         if rt.xp {
+            rt.cf[K_JcABTextFieldItem] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -153,6 +173,16 @@ fn i_JcABTextFieldItem_m_jm__getString_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcABTextFieldItem_m_jm__setString_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__string: JV = a1
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn i_JcABTextFieldItem_m_jm__getCaretPosition_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jbk, jdz): (i64, JV) = (0, JNULL)
+    return jI(0)
+    JNULL
+}
+fn i_JcABTextFieldItem_m_jm__setCaretPosition_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__position: JV = a1
     let (jbk, jdz): (i64, JV) = (0, JNULL)
     JNULL
 }

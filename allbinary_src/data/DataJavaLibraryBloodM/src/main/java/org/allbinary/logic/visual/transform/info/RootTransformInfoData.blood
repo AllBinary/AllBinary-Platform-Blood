@@ -3,10 +3,12 @@
 //@class JcRootTransformInfoData class
 //@sel Z_jinit__JcRootTransformInfoData_0
 const X_JcRootTransformInfoData_f_NAME: u64 = 0
+const XK_JcRootTransformInfoData_f_NAME: bool = true
 fn jsd_JcRootTransformInfoData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "ROOT_TRANSFORM_INFO_NAME")
+    jsv.push(jsd)
     rt.sv[K_JcRootTransformInfoData] = jsv
 }
 fn jdesc_JcRootTransformInfoData(mut rt: Rt) -> u64 {
@@ -38,12 +40,26 @@ fn jdisp_JcRootTransformInfoData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRootTransformInfoData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRootTransformInfoData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "ROOT_TRANSFORM_INFO_NAME")
+    rt.sv[K_JcRootTransformInfoData][X_JcRootTransformInfoData_f_NAME] = jt1
+    JNULL
+}
+fn s_JcRootTransformInfoData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRootTransformInfoData] {
+        let d: u64 = jdesc_JcRootTransformInfoData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRootTransformInfoData] {
         rt.ci[K_JcRootTransformInfoData] = true
-        jt1 = jr_s(mut rt, "ROOT_TRANSFORM_INFO_NAME")
-        rt.sv[K_JcRootTransformInfoData][X_JcRootTransformInfoData_f_NAME] = jt1
+        let jdz: JV = jcb_JcRootTransformInfoData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcRootTransformInfoData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

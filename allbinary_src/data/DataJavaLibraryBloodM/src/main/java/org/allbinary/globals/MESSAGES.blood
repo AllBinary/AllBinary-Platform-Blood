@@ -3,6 +3,7 @@
 //@class JcMESSAGES class
 //@sel Z_jinit__JcMESSAGES_0
 const X_JcMESSAGES_f_CONTACTADMIN: u64 = 0
+const XK_JcMESSAGES_f_CONTACTADMIN: bool = false
 fn jsd_JcMESSAGES(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,12 +39,26 @@ fn jdisp_JcMESSAGES(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMESSAGES_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMESSAGES(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "Please contact the administrator.")
+    rt.sv[K_JcMESSAGES][X_JcMESSAGES_f_CONTACTADMIN] = jt1
+    JNULL
+}
+fn s_JcMESSAGES_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMESSAGES] {
+        let d: u64 = jdesc_JcMESSAGES(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMESSAGES] {
         rt.ci[K_JcMESSAGES] = true
-        jt1 = jr_s(mut rt, "Please contact the administrator.")
-        rt.sv[K_JcMESSAGES][X_JcMESSAGES_f_CONTACTADMIN] = jt1
+        let jdz: JV = jcb_JcMESSAGES(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMESSAGES] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

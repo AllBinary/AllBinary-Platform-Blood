@@ -52,12 +52,26 @@ fn jdisp_JcNewWorkAreaJDialog(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNewWorkAreaJDialog_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNewWorkAreaJDialog(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJDialog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcNewWorkAreaJDialog_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNewWorkAreaJDialog] {
+        let d: u64 = jdesc_JcNewWorkAreaJDialog(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNewWorkAreaJDialog] {
         rt.ci[K_JcNewWorkAreaJDialog] = true
-        jt1 = s_JcJDialog_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNewWorkAreaJDialog(mut rt)
         if rt.xp {
+            rt.cf[K_JcNewWorkAreaJDialog] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

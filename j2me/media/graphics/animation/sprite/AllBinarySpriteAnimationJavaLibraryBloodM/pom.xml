@@ -526,7 +526,7 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- Blood: AbPathData of LogJ2SEJavaLibraryBlood (getNameFromPath, getExtension, getExtensionIndex) is used by AbFilePath of BasePreloaderFileJavaLibraryBlood, which has it as an optional dependency (not transitive); the AbPathData of LogJ2MEJavaLibraryBlood lacks those methods, so the strict check reports them unresolved without it -->
+        <!-- Blood (as GNU Awk): AbPathData of LogJ2SEJavaLibraryBlood (getNameFromPath, getExtension, getExtensionIndex) is used by AbFilePath of BasePreloaderFileJavaLibraryBlood, which has it as an optional dependency (not transitive); the AbPathData of LogJ2MEJavaLibraryBlood lacks those methods, so the strict check reports them unresolved without it -->
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>LogJ2SEJavaLibraryBlood</artifactId>
@@ -586,6 +586,8 @@
                                 <argument>${planned.compiler.flags}</argument>
                                 <argument>${project.artifactId}</argument>
                                 <argument>${planned.fail.on.error}</argument>
+                                <argument>--maven-classpath</argument>
+                                <classpath/>
                             </arguments>
                         </configuration>
                     </execution>

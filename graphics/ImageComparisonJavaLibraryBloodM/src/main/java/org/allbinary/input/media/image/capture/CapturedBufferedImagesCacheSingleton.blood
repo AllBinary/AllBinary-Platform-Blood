@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcCapturedBufferedImagesCacheSingleton_0
 //@fld Q_f__logUtil
 const X_JcCapturedBufferedImagesCacheSingleton_f_cacheInterface: u64 = 0
+const XK_JcCapturedBufferedImagesCacheSingleton_f_cacheInterface: bool = false
 fn jsd_JcCapturedBufferedImagesCacheSingleton(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,13 +41,27 @@ fn jdisp_JcCapturedBufferedImagesCacheSingleton(mut rt: Rt, s: i64, jthis: JV, a
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCapturedBufferedImagesCacheSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCapturedBufferedImagesCacheSingleton(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    rt.sv[K_JcCapturedBufferedImagesCacheSingleton][X_JcCapturedBufferedImagesCacheSingleton_f_cacheInterface] = JNULL
+    jt1 = s_JcCapturedBufferedImagesCacheSingleton_m_jclinitBlock1_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcCapturedBufferedImagesCacheSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCapturedBufferedImagesCacheSingleton] {
+        let d: u64 = jdesc_JcCapturedBufferedImagesCacheSingleton(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCapturedBufferedImagesCacheSingleton] {
         rt.ci[K_JcCapturedBufferedImagesCacheSingleton] = true
-        rt.sv[K_JcCapturedBufferedImagesCacheSingleton][X_JcCapturedBufferedImagesCacheSingleton_f_cacheInterface] = JNULL
-        jt1 = s_JcCapturedBufferedImagesCacheSingleton_m_jclinitBlock1_0(mut rt)
+        let jdz: JV = jcb_JcCapturedBufferedImagesCacheSingleton(mut rt)
         if rt.xp {
+            rt.cf[K_JcCapturedBufferedImagesCacheSingleton] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

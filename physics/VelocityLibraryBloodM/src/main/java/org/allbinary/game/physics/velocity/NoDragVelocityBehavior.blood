@@ -3,6 +3,7 @@
 //@class JcNoDragVelocityBehavior class
 //@sel Z_jinit__JcNoDragVelocityBehavior_0
 const X_JcNoDragVelocityBehavior_f_instance: u64 = 0
+const XK_JcNoDragVelocityBehavior_f_instance: bool = false
 fn jsd_JcNoDragVelocityBehavior(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,19 +39,33 @@ fn jdisp_JcNoDragVelocityBehavior(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNoDragVelocityBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNoDragVelocityBehavior(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcVelocityBehaviorBase_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNoDragVelocityBehavior_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNoDragVelocityBehavior][X_JcNoDragVelocityBehavior_f_instance] = jt1
+    JNULL
+}
+fn s_JcNoDragVelocityBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNoDragVelocityBehavior] {
+        let d: u64 = jdesc_JcNoDragVelocityBehavior(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNoDragVelocityBehavior] {
         rt.ci[K_JcNoDragVelocityBehavior] = true
-        jt1 = s_JcVelocityBehaviorBase_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNoDragVelocityBehavior(mut rt)
         if rt.xp {
+            rt.cf[K_JcNoDragVelocityBehavior] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNoDragVelocityBehavior_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNoDragVelocityBehavior][X_JcNoDragVelocityBehavior_f_instance] = jt1
     }
     JNULL
 }

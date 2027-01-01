@@ -80,12 +80,26 @@ fn jdisp_JcOrderHistoryEntity(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOrderHistoryEntity_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOrderHistoryEntity(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcOrderHistoryEntity_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOrderHistoryEntity] {
+        let d: u64 = jdesc_JcOrderHistoryEntity(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOrderHistoryEntity] {
         rt.ci[K_JcOrderHistoryEntity] = true
-        jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcOrderHistoryEntity(mut rt)
         if rt.xp {
+            rt.cf[K_JcOrderHistoryEntity] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -364,9 +378,11 @@ fn i_JcOrderHistoryEntity_m_jm__insert_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) 
         if rt.xp {
             break
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_PREPROCESSING {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_PREPROCESSING]
         jt2 = jr_send(mut rt, v_l__vector, Z_jm__add_1, [jt1])
@@ -410,9 +426,11 @@ fn i_JcOrderHistoryEntity_m_jm__insert_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) 
             if rt.xp {
                 break
             }
-            jss_JcSuperCrypt(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcSuperCrypt_f_KEYMAX {
+                jss_JcSuperCrypt(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcSuperCrypt][X_JcSuperCrypt_f_KEYMAX]
             jt3 = jr_send(mut rt, jt1, Z_jm__nextInt_1, [jt2])
@@ -700,9 +718,11 @@ fn i_JcOrderHistoryEntity_m_jm__insert_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) 
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -746,9 +766,11 @@ fn i_JcOrderHistoryEntity_m_jm__insert_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) 
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -805,9 +827,11 @@ fn i_JcOrderHistoryEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -851,9 +875,11 @@ fn i_JcOrderHistoryEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -929,18 +955,22 @@ fn i_JcOrderHistoryEntity_m_jm__setStatus_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
             break
         }
         v_l__updateHashMap = jt2
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_STATUS {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_STATUS]
         jt2 = jr_send(mut rt, v_l__updateHashMap, Z_jm__put_2, [jt1, v_l__status])
         if rt.xp {
             break
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_CANCELLED {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_CANCELLED]
         jt2 = jr_send(mut rt, v_l__status, Z_jm__compareTo_1, [jt1])
@@ -948,9 +978,11 @@ fn i_JcOrderHistoryEntity_m_jm__setStatus_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
             break
         }
         if jr_jeq(mut rt, jt2, jI(0)) {
-            jss_JcOrderHistoryData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcOrderHistoryData_f_CANCELDATE {
+                jss_JcOrderHistoryData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_CANCELDATE]
             jt2 = jr_send(mut rt, v_l__updateHashMap, Z_jm__put_2, [jt1, v_l__time])
@@ -958,9 +990,11 @@ fn i_JcOrderHistoryEntity_m_jm__setStatus_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
                 break
             }
         } else {
-            jss_JcOrderHistoryData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcOrderHistoryData_f_SHIPPED {
+                jss_JcOrderHistoryData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPED]
             jt2 = jr_send(mut rt, v_l__status, Z_jm__compareTo_1, [jt1])
@@ -968,9 +1002,11 @@ fn i_JcOrderHistoryEntity_m_jm__setStatus_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
                 break
             }
             if jr_jeq(mut rt, jt2, jI(0)) {
-                jss_JcOrderHistoryData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcOrderHistoryData_f_SHIPPEDDATE {
+                    jss_JcOrderHistoryData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPEDDATE]
                 jt2 = jr_send(mut rt, v_l__updateHashMap, Z_jm__put_2, [jt1, v_l__time])
@@ -979,9 +1015,11 @@ fn i_JcOrderHistoryEntity_m_jm__setStatus_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
                 }
             }
         }
-        jss_JcOrderData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderData_f_ID {
+            jss_JcOrderData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_ID]
         jt2 = jr_supsend(mut rt, jthis, jdesc_JcAbSqlBean, Z_jm__updateWhere_3, [jt1, v_l__orderId, v_l__updateHashMap])
@@ -995,9 +1033,11 @@ fn i_JcOrderHistoryEntity_m_jm__setStatus_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1070,27 +1110,33 @@ fn i_JcOrderHistoryEntity_m_jm__setPaymentMethod_2(mut rt: Rt, jthis: JV, a1: JV
             break
         }
         v_l__updateHashMap = jt2
-        jss_JcPaymentData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcPaymentData_f_METHOD {
+            jss_JcPaymentData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_METHOD]
         jt2 = jr_send(mut rt, v_l__updateHashMap, Z_jm__put_2, [jt1, v_l__paymentMethod])
         if rt.xp {
             break
         }
-        jss_JcOrderHistoryData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderHistoryData_f_TRANSDATE {
+            jss_JcOrderHistoryData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_TRANSDATE]
         jt2 = jr_send(mut rt, v_l__updateHashMap, Z_jm__put_2, [jt1, v_l__time])
         if rt.xp {
             break
         }
-        jss_JcOrderData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOrderData_f_ID {
+            jss_JcOrderData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_ID]
         jt2 = jr_supsend(mut rt, jthis, jdesc_JcAbSqlBean, Z_jm__updateWhere_3, [jt1, v_l__orderId, v_l__updateHashMap])
@@ -1104,9 +1150,11 @@ fn i_JcOrderHistoryEntity_m_jm__setPaymentMethod_2(mut rt: Rt, jthis: JV, a1: JV
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1243,9 +1291,11 @@ fn i_JcOrderHistoryEntity_m_jm__getOrders_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
         return JNULL
     }
     v_l__whereHashMap = jt2
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_send(mut rt, v_l__whereHashMap, Z_jm__put_2, [jt1, v_l__userName])
@@ -1317,18 +1367,22 @@ fn i_JcOrderHistoryEntity_m_jm__getOrders_3(mut rt: Rt, jthis: JV, a1: JV, a2: J
         return JNULL
     }
     v_l__whereHashMap = jt2
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_STATUS {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_STATUS]
     jt2 = jr_send(mut rt, v_l__whereHashMap, Z_jm__put_2, [jt1, v_l__status])
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_ORDERDATE {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_ORDERDATE]
     jt2 = jr_supsend(mut rt, jthis, jdesc_JcAbSqlBean, Z_jm__getRowsWhereBetween_4, [v_l__whereHashMap, jt1, v_l__fromDate, v_l__toDate])
@@ -1386,9 +1440,11 @@ fn i_JcOrderHistoryEntity_m_jm__getOrders_2(mut rt: Rt, jthis: JV, a1: JV, a2: J
         return JNULL
     }
     v_l__orderReviewVector = jt1
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_ORDERDATE {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_ORDERDATE]
     jt2 = jr_supsend(mut rt, jthis, jdesc_JcAbSqlBean, Z_jm__getRowsWhereBetween_3, [jt1, v_l__fromDate, v_l__toDate])
@@ -1449,9 +1505,11 @@ fn i_JcOrderHistoryEntity_m_jm__getOrder_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
         return JNULL
     }
     v_l__whereHashMap = jt2
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_ID {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_ID]
     jt2 = jr_send(mut rt, v_l__whereHashMap, Z_jm__put_2, [jt1, v_l__id])
@@ -1529,9 +1587,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_ID {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_ID]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1550,9 +1610,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1595,9 +1657,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_SHIPPEDDATE {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPEDDATE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1609,9 +1673,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_ORDERDATE {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_ORDERDATE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1630,9 +1696,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_TRANSDATE {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_TRANSDATE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1644,9 +1712,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_CANCELDATE {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_CANCELDATE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1658,9 +1728,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_STATUS {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_STATUS]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1679,9 +1751,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_METHOD {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_METHOD]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1700,9 +1774,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_NAME {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_NAME]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1714,9 +1790,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TYPE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1728,9 +1806,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_EXPIRATION {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_EXPIRATION]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1742,9 +1822,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_NUMBER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_NUMBER]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1769,9 +1851,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBillingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBillingAddressData_f_NAME {
+        jss_JcBillingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBillingAddressData][X_JcBillingAddressData_f_NAME]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1790,9 +1874,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBillingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBillingAddressData_f_STREET {
+        jss_JcBillingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBillingAddressData][X_JcBillingAddressData_f_STREET]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1811,9 +1897,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBillingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBillingAddressData_f_CITY {
+        jss_JcBillingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBillingAddressData][X_JcBillingAddressData_f_CITY]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1832,9 +1920,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBillingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBillingAddressData_f_STATE {
+        jss_JcBillingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBillingAddressData][X_JcBillingAddressData_f_STATE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1853,9 +1943,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBillingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBillingAddressData_f_CODE {
+        jss_JcBillingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBillingAddressData][X_JcBillingAddressData_f_CODE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1874,9 +1966,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcBillingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBillingAddressData_f_COUNTRY {
+        jss_JcBillingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBillingAddressData][X_JcBillingAddressData_f_COUNTRY]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1895,9 +1989,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_NAME {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_NAME]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1916,9 +2012,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_STREET {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STREET]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1937,9 +2035,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_CITY {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CITY]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1958,9 +2058,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_STATE {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STATE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -1979,9 +2081,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_CODE {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CODE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2000,9 +2104,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_COUNTRY {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_COUNTRY]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2021,9 +2127,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingMethodData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingMethodData_f_NAME {
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2042,9 +2150,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_SUBTOTAL {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SUBTOTAL]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2063,9 +2173,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_SHIPPINGCOST {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPINGCOST]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2084,9 +2196,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_TAX {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_TAX]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2105,9 +2219,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_TOTAL {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_TOTAL]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2139,9 +2255,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_CUSTOMERCOMMENT {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_CUSTOMERCOMMENT]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2160,9 +2278,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_CUSTOMERCANCELCOMMENT {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_CUSTOMERCANCELCOMMENT]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2181,9 +2301,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_STORECOMMENT {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_STORECOMMENT]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -2202,9 +2324,11 @@ fn i_JcOrderHistoryEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderData_f_STORECANCELCOMMENT {
+        jss_JcOrderData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderData][X_JcOrderData_f_STORECANCELCOMMENT]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])

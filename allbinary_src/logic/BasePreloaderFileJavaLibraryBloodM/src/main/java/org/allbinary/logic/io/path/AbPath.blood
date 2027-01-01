@@ -22,10 +22,12 @@
 //@fld Q_f__hasSchemaP
 //@fld Q_f__numberOfSeps
 const X_JcAbPath_f_NETWORK__SEP: u64 = 0
+const XK_JcAbPath_f_NETWORK__SEP: bool = true
 fn jsd_JcAbPath(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, ":/")
+    jsv.push(jsd)
     rt.sv[K_JcAbPath] = jsv
 }
 fn jdesc_JcAbPath(mut rt: Rt) -> u64 {
@@ -83,12 +85,26 @@ fn jdisp_JcAbPath(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAbPath_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAbPath(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, ":/")
+    rt.sv[K_JcAbPath][X_JcAbPath_f_NETWORK__SEP] = jt1
+    JNULL
+}
+fn s_JcAbPath_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAbPath] {
+        let d: u64 = jdesc_JcAbPath(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAbPath] {
         rt.ci[K_JcAbPath] = true
-        jt1 = jr_s(mut rt, ":/")
-        rt.sv[K_JcAbPath][X_JcAbPath_f_NETWORK__SEP] = jt1
+        let jdz: JV = jcb_JcAbPath(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAbPath] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

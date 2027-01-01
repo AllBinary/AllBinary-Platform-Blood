@@ -7,7 +7,9 @@
 //@sel Z_jm__setInitialScale_1
 //@fld Q_f__NULL__ANIMATION
 const X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__ARRAY: u64 = 0
+const XK_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__ARRAY: bool = false
 const X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__FACTORY: u64 = 1
+const XK_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__FACTORY: bool = false
 fn jsd_JcNullIndexedAnimationFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -53,20 +55,34 @@ fn jdisp_JcNullIndexedAnimationFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullIndexedAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullIndexedAnimationFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_newarr(mut rt, [jI(0)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullIndexedAnimationFactory][X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__ARRAY] = jt1
+    jt1 = s_JcNullIndexedAnimationFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullIndexedAnimationFactory][X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__FACTORY] = jt1
+    JNULL
+}
+fn s_JcNullIndexedAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullIndexedAnimationFactory] {
+        let d: u64 = jdesc_JcNullIndexedAnimationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullIndexedAnimationFactory] {
         rt.ci[K_JcNullIndexedAnimationFactory] = true
-        jt1 = jr_newarr(mut rt, [jI(0)], JNULL)
+        let jdz: JV = jcb_JcNullIndexedAnimationFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullIndexedAnimationFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullIndexedAnimationFactory][X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__ARRAY] = jt1
-        jt1 = s_JcNullIndexedAnimationFactory_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNullIndexedAnimationFactory][X_JcNullIndexedAnimationFactory_f_NULL__INDEXED__ANIMATION__FACTORY] = jt1
     }
     JNULL
 }

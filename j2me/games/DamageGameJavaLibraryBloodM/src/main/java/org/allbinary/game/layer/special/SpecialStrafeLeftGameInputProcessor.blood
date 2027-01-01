@@ -36,12 +36,26 @@ fn jdisp_JcSpecialStrafeLeftGameInputProcessor(mut rt: Rt, s: i64, jthis: JV, a:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSpecialStrafeLeftGameInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSpecialStrafeLeftGameInputProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSpecialStrafeLeftGameInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSpecialStrafeLeftGameInputProcessor] {
+        let d: u64 = jdesc_JcSpecialStrafeLeftGameInputProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSpecialStrafeLeftGameInputProcessor] {
         rt.ci[K_JcSpecialStrafeLeftGameInputProcessor] = true
-        jt1 = s_JcSpecialGameInputProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSpecialStrafeLeftGameInputProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcSpecialStrafeLeftGameInputProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

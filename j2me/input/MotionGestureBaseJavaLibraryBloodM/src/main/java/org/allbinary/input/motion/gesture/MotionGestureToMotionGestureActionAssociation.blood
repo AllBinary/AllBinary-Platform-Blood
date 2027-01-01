@@ -52,10 +52,24 @@ fn jdisp_JcMotionGestureToMotionGestureActionAssociation(mut rt: Rt, s: i64, jth
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMotionGestureToMotionGestureActionAssociation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMotionGestureToMotionGestureActionAssociation(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMotionGestureToMotionGestureActionAssociation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMotionGestureToMotionGestureActionAssociation] {
+        let d: u64 = jdesc_JcMotionGestureToMotionGestureActionAssociation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMotionGestureToMotionGestureActionAssociation] {
         rt.ci[K_JcMotionGestureToMotionGestureActionAssociation] = true
+        let jdz: JV = jcb_JcMotionGestureToMotionGestureActionAssociation(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMotionGestureToMotionGestureActionAssociation] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

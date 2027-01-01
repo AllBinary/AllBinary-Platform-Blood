@@ -3,6 +3,7 @@
 //@class JcURLGLOBALS class
 //@sel Z_jinit__JcURLGLOBALS_0
 const X_JcURLGLOBALS_f_urlGlobalsInterface: u64 = 0
+const XK_JcURLGLOBALS_f_urlGlobalsInterface: bool = false
 fn jsd_JcURLGLOBALS(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,16 +39,32 @@ fn jdisp_JcURLGLOBALS(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcURLGLOBALS_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcURLGLOBALS(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    if !rt.ci[K_JcURLGLOBALS] {
-        rt.ci[K_JcURLGLOBALS] = true
+    if !XK_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS {
         jss_JcAppUrlGlobals(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcAppUrlGlobals][X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS]
-        rt.sv[K_JcURLGLOBALS][X_JcURLGLOBALS_f_urlGlobalsInterface] = jt1
+    }
+    jt1 = rt.sv[K_JcAppUrlGlobals][X_JcAppUrlGlobals_f_NULL__APP__URL__GLOBALS]
+    rt.sv[K_JcURLGLOBALS][X_JcURLGLOBALS_f_urlGlobalsInterface] = jt1
+    JNULL
+}
+fn s_JcURLGLOBALS_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcURLGLOBALS] {
+        let d: u64 = jdesc_JcURLGLOBALS(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcURLGLOBALS] {
+        rt.ci[K_JcURLGLOBALS] = true
+        let jdz: JV = jcb_JcURLGLOBALS(mut rt)
+        if rt.xp {
+            rt.cf[K_JcURLGLOBALS] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcBasicTextEmailHelperFactory_0
 //@sel Z_jm__getInstance_2
 const X_JcBasicTextEmailHelperFactory_f_CLASSNAME: u64 = 0
+const XK_JcBasicTextEmailHelperFactory_f_CLASSNAME: bool = true
 const X_JcBasicTextEmailHelperFactory_f_FACTORYNAME: u64 = 1
+const XK_JcBasicTextEmailHelperFactory_f_FACTORYNAME: bool = true
 fn jsd_JcBasicTextEmailHelperFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "admin.taghelpers.BasicTextEmailHelper")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BasicTextEmailHelperFactory")
+    jsv.push(jsd)
     rt.sv[K_JcBasicTextEmailHelperFactory] = jsv
 }
 fn jdesc_JcBasicTextEmailHelperFactory(mut rt: Rt) -> u64 {
@@ -44,14 +48,28 @@ fn jdisp_JcBasicTextEmailHelperFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicTextEmailHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicTextEmailHelperFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "admin.taghelpers.BasicTextEmailHelper")
+    rt.sv[K_JcBasicTextEmailHelperFactory][X_JcBasicTextEmailHelperFactory_f_CLASSNAME] = jt1
+    jt1 = jr_s(mut rt, "BasicTextEmailHelperFactory")
+    rt.sv[K_JcBasicTextEmailHelperFactory][X_JcBasicTextEmailHelperFactory_f_FACTORYNAME] = jt1
+    JNULL
+}
+fn s_JcBasicTextEmailHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicTextEmailHelperFactory] {
+        let d: u64 = jdesc_JcBasicTextEmailHelperFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicTextEmailHelperFactory] {
         rt.ci[K_JcBasicTextEmailHelperFactory] = true
-        jt1 = jr_s(mut rt, "admin.taghelpers.BasicTextEmailHelper")
-        rt.sv[K_JcBasicTextEmailHelperFactory][X_JcBasicTextEmailHelperFactory_f_CLASSNAME] = jt1
-        jt1 = jr_s(mut rt, "BasicTextEmailHelperFactory")
-        rt.sv[K_JcBasicTextEmailHelperFactory][X_JcBasicTextEmailHelperFactory_f_FACTORYNAME] = jt1
+        let jdz: JV = jcb_JcBasicTextEmailHelperFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicTextEmailHelperFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

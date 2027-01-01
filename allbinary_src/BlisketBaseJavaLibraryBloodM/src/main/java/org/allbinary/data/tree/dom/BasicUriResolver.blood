@@ -49,10 +49,24 @@ fn jdisp_JcBasicUriResolver(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicUriResolver_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicUriResolver(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicUriResolver_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicUriResolver] {
+        let d: u64 = jdesc_JcBasicUriResolver(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicUriResolver] {
         rt.ci[K_JcBasicUriResolver] = true
+        let jdz: JV = jcb_JcBasicUriResolver(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicUriResolver] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -156,9 +170,11 @@ fn i_JcBasicUriResolver_m_jm__resolve_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -
             break
         }
         v_l__abPath = jt2
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

@@ -33,10 +33,24 @@ fn jdisp_JcStateControlledInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStateControlledInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStateControlledInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcStateControlledInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStateControlledInterface] {
+        let d: u64 = jdesc_JcStateControlledInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStateControlledInterface] {
         rt.ci[K_JcStateControlledInterface] = true
+        let jdz: JV = jcb_JcStateControlledInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcStateControlledInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

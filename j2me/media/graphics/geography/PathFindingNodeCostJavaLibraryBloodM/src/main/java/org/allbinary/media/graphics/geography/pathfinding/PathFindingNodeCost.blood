@@ -9,6 +9,7 @@
 //@fld Q_f__commonSeps
 //@fld Q_f__pathFindingNodeCostInfoP
 const X_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY: u64 = 0
+const XK_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY: bool = false
 fn jsd_JcPathFindingNodeCost(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -52,19 +53,33 @@ fn jdisp_JcPathFindingNodeCost(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPathFindingNodeCost_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPathFindingNodeCost(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPathFindingNode_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_newarr(mut rt, [jI(0), jI(0)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPathFindingNodeCost][X_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY] = jt1
+    JNULL
+}
+fn s_JcPathFindingNodeCost_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPathFindingNodeCost] {
+        let d: u64 = jdesc_JcPathFindingNodeCost(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPathFindingNodeCost] {
         rt.ci[K_JcPathFindingNodeCost] = true
-        jt1 = s_JcPathFindingNode_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcPathFindingNodeCost(mut rt)
         if rt.xp {
+            rt.cf[K_JcPathFindingNodeCost] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_newarr(mut rt, [jI(0), jI(0)], JNULL)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcPathFindingNodeCost][X_JcPathFindingNodeCost_f_NULL__PATH__FINDING__NODE__COST__ARRAY__ARRAY] = jt1
     }
     JNULL
 }

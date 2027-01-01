@@ -42,12 +42,26 @@ fn jdisp_JcStraightMultiProjectileWeaponPart(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStraightMultiProjectileWeaponPart_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStraightMultiProjectileWeaponPart(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicWeaponPart_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcStraightMultiProjectileWeaponPart_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStraightMultiProjectileWeaponPart] {
+        let d: u64 = jdesc_JcStraightMultiProjectileWeaponPart(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStraightMultiProjectileWeaponPart] {
         rt.ci[K_JcStraightMultiProjectileWeaponPart] = true
-        jt1 = s_JcBasicWeaponPart_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcStraightMultiProjectileWeaponPart(mut rt)
         if rt.xp {
+            rt.cf[K_JcStraightMultiProjectileWeaponPart] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -61,23 +75,29 @@ fn s_JcStraightMultiProjectileWeaponPart_m_jm__createStraightMultiProjectileWeap
     if rt.xp {
         return JNULL
     }
-    jss_JcAllBinaryLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
-    jss_JcWeaponProperties(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES {
+        jss_JcWeaponProperties(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES]
     jt3 = s_JcNoScoreable_m_jm__getInstance_0(mut rt)
     if rt.xp {
         return JNULL
     }
-    jss_JcRelativeRelationship(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP {
+        jss_JcRelativeRelationship(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcRelativeRelationship][X_JcRelativeRelationship_f_NULL__RELATIVE__RELATIONSHIP]
     jt5 = s_JcStraightMultiProjectileWeaponPart_m_jnew_7(mut rt, v_l__animationInterface, jt1, v_l__weaponLayerCircularStaticPool, jI(2), jt2, jt3, jt4)

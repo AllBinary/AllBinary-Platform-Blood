@@ -39,12 +39,26 @@ fn jdisp_JcCollision2DProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCollision2DProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCollision2DProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCollisionProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcCollision2DProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCollision2DProcessor] {
+        let d: u64 = jdesc_JcCollision2DProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCollision2DProcessor] {
         rt.ci[K_JcCollision2DProcessor] = true
-        jt1 = s_JcCollisionProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcCollision2DProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcCollision2DProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

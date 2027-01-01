@@ -62,12 +62,26 @@ fn jdisp_JcGameKeyCompleteMotionGestureInputEvent(mut rt: Rt, s: i64, jthis: JV,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameKeyCompleteMotionGestureInputEvent(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCompleteMotionGestureInputEvent_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameKeyCompleteMotionGestureInputEvent] {
+        let d: u64 = jdesc_JcGameKeyCompleteMotionGestureInputEvent(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameKeyCompleteMotionGestureInputEvent] {
         rt.ci[K_JcGameKeyCompleteMotionGestureInputEvent] = true
-        jt1 = s_JcCompleteMotionGestureInputEvent_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameKeyCompleteMotionGestureInputEvent(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameKeyCompleteMotionGestureInputEvent] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -123,18 +137,22 @@ fn i_JcGameKeyCompleteMotionGestureInputEvent_m_jinit__JcGameKeyCompleteMotionGe
     if rt.xp {
         return JNULL
     }
-    jss_JcGameKey(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameKey_f_NULL__GAME__KEY {
+        jss_JcGameKey(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGameKey][X_JcGameKey_f_NULL__GAME__KEY]
     jdz = jr_setf(mut rt, jthis, Q_f__gameKey, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcGameKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameKeyEvent_f_NONE {
+        jss_JcGameKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGameKeyEvent][X_JcGameKeyEvent_f_NONE]
     jdz = jr_setf(mut rt, jthis, Q_f__gameKeyEvent, jt1)

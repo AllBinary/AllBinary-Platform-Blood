@@ -46,14 +46,19 @@
 //@fld Q_f__targetWithoutCachedPathLayerInterface
 //@fld Q_f__buildingSteeringVisitor
 const X_JcUnitWaypointBehavior2_f_runningWaypointPathList: u64 = 0
+const XK_JcUnitWaypointBehavior2_f_runningWaypointPathList: bool = false
 const X_JcUnitWaypointBehavior2_f_TARGET__DISTANCE: u64 = 1
+const XK_JcUnitWaypointBehavior2_f_TARGET__DISTANCE: bool = true
 const X_JcUnitWaypointBehavior2_f_TARGET__LAYER: u64 = 2
+const XK_JcUnitWaypointBehavior2_f_TARGET__LAYER: bool = true
 fn jsd_JcUnitWaypointBehavior2(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Target Distance")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Target Layer")
+    jsv.push(jsd)
     rt.sv[K_JcUnitWaypointBehavior2] = jsv
 }
 fn jdesc_JcUnitWaypointBehavior2(mut rt: Rt) -> u64 {
@@ -152,23 +157,37 @@ fn jdisp_JcUnitWaypointBehavior2(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUnitWaypointBehavior2_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUnitWaypointBehavior2(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcUnitWaypointBehavior_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcUnitWaypointBehavior2][X_JcUnitWaypointBehavior2_f_runningWaypointPathList] = jt1
+    jt1 = jr_s(mut rt, "Target Distance")
+    rt.sv[K_JcUnitWaypointBehavior2][X_JcUnitWaypointBehavior2_f_TARGET__DISTANCE] = jt1
+    jt1 = jr_s(mut rt, "Target Layer")
+    rt.sv[K_JcUnitWaypointBehavior2][X_JcUnitWaypointBehavior2_f_TARGET__LAYER] = jt1
+    JNULL
+}
+fn s_JcUnitWaypointBehavior2_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUnitWaypointBehavior2] {
+        let d: u64 = jdesc_JcUnitWaypointBehavior2(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUnitWaypointBehavior2] {
         rt.ci[K_JcUnitWaypointBehavior2] = true
-        jt1 = s_JcUnitWaypointBehavior_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUnitWaypointBehavior2(mut rt)
         if rt.xp {
+            rt.cf[K_JcUnitWaypointBehavior2] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcUnitWaypointBehavior2][X_JcUnitWaypointBehavior2_f_runningWaypointPathList] = jt1
-        jt1 = jr_s(mut rt, "Target Distance")
-        rt.sv[K_JcUnitWaypointBehavior2][X_JcUnitWaypointBehavior2_f_TARGET__DISTANCE] = jt1
-        jt1 = jr_s(mut rt, "Target Layer")
-        rt.sv[K_JcUnitWaypointBehavior2][X_JcUnitWaypointBehavior2_f_TARGET__LAYER] = jt1
     }
     JNULL
 }
@@ -248,18 +267,22 @@ fn i_JcUnitWaypointBehavior2_m_jinit__JcUnitWaypointBehavior2_2(mut rt: Rt, jthi
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__nextUnvisitedPathGeographicMapCellPosition, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__afterNextUnvisitedPathGeographicMapCellPosition, jt1)
@@ -704,9 +727,11 @@ fn i_JcUnitWaypointBehavior2_m_jm__teleportIfNoProgress_0(mut rt: Rt, jthis: JV)
             if rt.xp {
                 return JNULL
             }
-            jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt4 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
             jb1 = !jr_jeq(mut rt, jt3, jt4)
@@ -1057,18 +1082,22 @@ fn i_JcUnitWaypointBehavior2_m_jm__setGeographicMapCellHistoryPath_1(mut rt: Rt,
         }
         return jt1
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jt2 = jr_send(mut rt, jthis, Z_jm__setCurrentPathGeographicMapCellPosition_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__nextUnvisitedPathGeographicMapCellPosition, jt1)
@@ -1517,9 +1546,11 @@ fn i_JcUnitWaypointBehavior2_m_jm__visitIfAtMidPoint_1(mut rt: Rt, jthis: JV, a1
         return JNULL
     }
     v_l__unitLayer = jt1
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jb1 = !jr_jeq(mut rt, v_l__geographicMapCellPosition, jt1)
@@ -2293,9 +2324,11 @@ fn i_JcUnitWaypointBehavior2_m_jm__setWaypointPath_1(mut rt: Rt, jthis: JV, a1: 
         if rt.xp {
             return JNULL
         }
-        jss_JcInteger(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInteger_f_MAX__VALUE {
+            jss_JcInteger(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
         v_l__MAX = jt1
@@ -2546,9 +2579,11 @@ fn i_JcUnitWaypointBehavior2_m_jm__clearTarget_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     v_l__MAX = jt1
@@ -2967,12 +3002,26 @@ fn jdisp_JcUnitWaypointBehavior2__BuildingSteeringVisitor(mut rt: Rt, s: i64, jt
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUnitWaypointBehavior2__BuildingSteeringVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUnitWaypointBehavior2__BuildingSteeringVisitor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSteeringVisitor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcUnitWaypointBehavior2__BuildingSteeringVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUnitWaypointBehavior2__BuildingSteeringVisitor] {
+        let d: u64 = jdesc_JcUnitWaypointBehavior2__BuildingSteeringVisitor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUnitWaypointBehavior2__BuildingSteeringVisitor] {
         rt.ci[K_JcUnitWaypointBehavior2__BuildingSteeringVisitor] = true
-        jt1 = s_JcSteeringVisitor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUnitWaypointBehavior2__BuildingSteeringVisitor(mut rt)
         if rt.xp {
+            rt.cf[K_JcUnitWaypointBehavior2__BuildingSteeringVisitor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

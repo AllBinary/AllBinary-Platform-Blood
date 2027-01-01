@@ -13,6 +13,7 @@
 //@fld Q_f__positionList
 //@fld Q_f__layerList
 const X_JcWaypointCellPositionHistory_f_SINGLETON: u64 = 0
+const XK_JcWaypointCellPositionHistory_f_SINGLETON: bool = false
 fn jsd_JcWaypointCellPositionHistory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -66,15 +67,29 @@ fn jdisp_JcWaypointCellPositionHistory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWaypointCellPositionHistory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWaypointCellPositionHistory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcWaypointCellPositionHistory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcWaypointCellPositionHistory][X_JcWaypointCellPositionHistory_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcWaypointCellPositionHistory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWaypointCellPositionHistory] {
+        let d: u64 = jdesc_JcWaypointCellPositionHistory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWaypointCellPositionHistory] {
         rt.ci[K_JcWaypointCellPositionHistory] = true
-        jt1 = s_JcWaypointCellPositionHistory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcWaypointCellPositionHistory(mut rt)
         if rt.xp {
+            rt.cf[K_JcWaypointCellPositionHistory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcWaypointCellPositionHistory][X_JcWaypointCellPositionHistory_f_SINGLETON] = jt1
     }
     JNULL
 }
@@ -372,9 +387,11 @@ fn i_JcWaypointCellPositionHistory_m_jm__getLayerInterface_1(mut rt: Rt, jthis: 
         }
         return jt2
     } else {
-        jss_JcAllBinaryLayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+            jss_JcAllBinaryLayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
         return jt1

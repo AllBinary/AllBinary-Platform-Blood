@@ -61,12 +61,26 @@ fn jdisp_JcBasicOptionItemsEntity(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicOptionItemsEntity_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicOptionItemsEntity(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasicOptionItemsEntity_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicOptionItemsEntity] {
+        let d: u64 = jdesc_JcBasicOptionItemsEntity(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicOptionItemsEntity] {
         rt.ci[K_JcBasicOptionItemsEntity] = true
-        jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicOptionItemsEntity(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicOptionItemsEntity] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -139,9 +153,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> J
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -185,9 +201,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> J
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -247,9 +265,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__delete_1(mut rt: Rt, jthis: JV, a1: JV) -> J
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -297,9 +317,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__delete_1(mut rt: Rt, jthis: JV, a1: JV) -> J
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -411,9 +433,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__TITLE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__TITLE]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -432,9 +456,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM]
     jt7 = jr_send(mut rt, jt5, Z_jm__append_1, [jt6])
@@ -453,9 +479,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt11 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE]
     jt12 = jr_send(mut rt, jt10, Z_jm__append_1, [jt11])
@@ -474,9 +502,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])
@@ -495,9 +525,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE]
     jt7 = jr_send(mut rt, jt5, Z_jm__append_1, [jt6])
@@ -516,9 +548,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt11 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM]
     jt12 = jr_send(mut rt, jt10, Z_jm__append_1, [jt11])
@@ -537,9 +571,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt16 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE]
     jt17 = jr_send(mut rt, jt15, Z_jm__append_1, [jt16])
@@ -558,9 +594,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt21 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM]
     jt22 = jr_send(mut rt, jt20, Z_jm__append_1, [jt21])
@@ -579,9 +617,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt26 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE]
     jt27 = jr_send(mut rt, jt25, Z_jm__append_1, [jt26])
@@ -600,9 +640,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt31 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM]
     jt32 = jr_send(mut rt, jt30, Z_jm__append_1, [jt31])
@@ -621,9 +663,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt36 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE]
     jt37 = jr_send(mut rt, jt35, Z_jm__append_1, [jt36])
@@ -642,9 +686,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt41 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM]
     jt42 = jr_send(mut rt, jt40, Z_jm__append_1, [jt41])
@@ -663,9 +709,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt46 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE]
     jt47 = jr_send(mut rt, jt45, Z_jm__append_1, [jt46])
@@ -684,9 +732,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt51 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM]
     jt52 = jr_send(mut rt, jt50, Z_jm__append_1, [jt51])
@@ -705,9 +755,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt56 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE]
     jt57 = jr_send(mut rt, jt55, Z_jm__append_1, [jt56])
@@ -726,9 +778,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt61 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM]
     jt62 = jr_send(mut rt, jt60, Z_jm__append_1, [jt61])
@@ -747,9 +801,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt66 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE]
     jt67 = jr_send(mut rt, jt65, Z_jm__append_1, [jt66])
@@ -768,9 +824,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt71 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM]
     jt72 = jr_send(mut rt, jt70, Z_jm__append_1, [jt71])
@@ -789,9 +847,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt76 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE]
     jt77 = jr_send(mut rt, jt75, Z_jm__append_1, [jt76])
@@ -810,9 +870,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt81 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM]
     jt82 = jr_send(mut rt, jt80, Z_jm__append_1, [jt81])
@@ -831,9 +893,11 @@ fn i_JcBasicOptionItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt86 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE]
     jt87 = jr_send(mut rt, jt85, Z_jm__append_1, [jt86])

@@ -17,10 +17,12 @@
 //@fld Q_f__buttons
 //@fld Q_f__mouseActionScriptInputJPanel
 const X_JcMouseActionScriptInput_f_NAME: u64 = 0
+const XK_JcMouseActionScriptInput_f_NAME: bool = true
 fn jsd_JcMouseActionScriptInput(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Mouse")
+    jsv.push(jsd)
     rt.sv[K_JcMouseActionScriptInput] = jsv
 }
 fn jdesc_JcMouseActionScriptInput(mut rt: Rt) -> u64 {
@@ -77,16 +79,30 @@ fn jdisp_JcMouseActionScriptInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMouseActionScriptInput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMouseActionScriptInput(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicProfileActionScriptInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Mouse")
+    rt.sv[K_JcMouseActionScriptInput][X_JcMouseActionScriptInput_f_NAME] = jt1
+    JNULL
+}
+fn s_JcMouseActionScriptInput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMouseActionScriptInput] {
+        let d: u64 = jdesc_JcMouseActionScriptInput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMouseActionScriptInput] {
         rt.ci[K_JcMouseActionScriptInput] = true
-        jt1 = s_JcBasicProfileActionScriptInput_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcMouseActionScriptInput(mut rt)
         if rt.xp {
+            rt.cf[K_JcMouseActionScriptInput] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Mouse")
-        rt.sv[K_JcMouseActionScriptInput][X_JcMouseActionScriptInput_f_NAME] = jt1
     }
     JNULL
 }
@@ -157,9 +173,11 @@ fn i_JcMouseActionScriptInput_m_jinit__JcMouseActionScriptInput_1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcMouseActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMouseActionScriptInputData_f_NAME {
+        jss_JcMouseActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -200,9 +218,11 @@ fn i_JcMouseActionScriptInput_m_jinit__JcMouseActionScriptInput_1(mut rt: Rt, jt
             if rt.xp {
                 return JNULL
             }
-            jss_JcMouseActionScriptInputData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcMouseActionScriptInputData_f_BUTTONS {
+                jss_JcMouseActionScriptInputData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_BUTTONS]
             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -232,9 +252,11 @@ fn i_JcMouseActionScriptInput_m_jinit__JcMouseActionScriptInput_1(mut rt: Rt, jt
                 if rt.xp {
                     return JNULL
                 }
-                jss_JcMouseActionScriptInputData(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcMouseActionScriptInputData_f_MOVE {
+                    jss_JcMouseActionScriptInputData(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt2 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_MOVE]
                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -242,9 +264,11 @@ fn i_JcMouseActionScriptInput_m_jinit__JcMouseActionScriptInput_1(mut rt: Rt, jt
                     return JNULL
                 }
                 if jr_jeq(mut rt, jt3, jI(0)) {
-                    jss_JcMouseActionScriptInputData(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcMouseActionScriptInputData_f_MOVE__X {
+                        jss_JcMouseActionScriptInputData(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt1 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_MOVE__X]
                     jt2 = jr_send(mut rt, v_l__childNode, Z_jm__getChildNodes_0, [])
@@ -266,9 +290,11 @@ fn i_JcMouseActionScriptInput_m_jinit__JcMouseActionScriptInput_1(mut rt: Rt, jt
                         return JNULL
                     }
                     v_l__mouseXInteger = jt1
-                    jss_JcMouseActionScriptInputData(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcMouseActionScriptInputData_f_MOVE__Y {
+                        jss_JcMouseActionScriptInputData(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt1 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_MOVE__Y]
                     jt2 = jr_send(mut rt, v_l__childNode, Z_jm__getChildNodes_0, [])
@@ -467,9 +493,11 @@ fn i_JcMouseActionScriptInput_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcMouseActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMouseActionScriptInputData_f_BUTTONS {
+        jss_JcMouseActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_BUTTONS]
     jt2 = jr_send(mut rt, jthis, Z_jm__getButtonClicks_0, [])
@@ -528,9 +556,11 @@ fn i_JcMouseActionScriptInput_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -
         return JNULL
     }
     v_l__node = jt1
-    jss_JcMouseActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMouseActionScriptInputData_f_NAME {
+        jss_JcMouseActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__toHashMap_0, [])
@@ -555,9 +585,11 @@ fn i_JcMouseActionScriptInput_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcMouseActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMouseActionScriptInputData_f_MOVE__X {
+        jss_JcMouseActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_MOVE__X]
     jt2 = jr_send(mut rt, jthis, Z_jm__getPoint_0, [])
@@ -576,9 +608,11 @@ fn i_JcMouseActionScriptInput_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcMouseActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMouseActionScriptInputData_f_MOVE__Y {
+        jss_JcMouseActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_MOVE__Y]
     jt2 = jr_send(mut rt, jthis, Z_jm__getPoint_0, [])
@@ -597,9 +631,11 @@ fn i_JcMouseActionScriptInput_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcMouseActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMouseActionScriptInputData_f_MOVE {
+        jss_JcMouseActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMouseActionScriptInputData][X_JcMouseActionScriptInputData_f_MOVE]
     jt2 = s_JcModDomHelper_m_jm__createNodeWithValueNodes_3(mut rt, v_l__document, jt1, v_l__hashMap)
@@ -643,9 +679,11 @@ fn i_JcMouseActionScriptInput_m_jm__log_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcInputEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputEvent_f_BUTTON1__MASK {
+        jss_JcInputEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON1__MASK]
     jt3 = jr_op_and_i(mut rt, jt1, jt2)
@@ -680,9 +718,11 @@ fn i_JcMouseActionScriptInput_m_jm__log_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcInputEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputEvent_f_BUTTON2__MASK {
+        jss_JcInputEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON2__MASK]
     jt3 = jr_op_and_i(mut rt, jt1, jt2)
@@ -717,9 +757,11 @@ fn i_JcMouseActionScriptInput_m_jm__log_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcInputEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputEvent_f_BUTTON3__MASK {
+        jss_JcInputEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcInputEvent][X_JcInputEvent_f_BUTTON3__MASK]
     jt3 = jr_op_and_i(mut rt, jt1, jt2)

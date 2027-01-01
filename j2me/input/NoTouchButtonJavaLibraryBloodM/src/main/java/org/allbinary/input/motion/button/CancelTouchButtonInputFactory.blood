@@ -5,6 +5,7 @@
 //@sel Z_jm__getCancel_1
 //@fld Q_f__cancelInputArray
 const X_JcCancelTouchButtonInputFactory_f_instance: u64 = 0
+const XK_JcCancelTouchButtonInputFactory_f_instance: bool = false
 fn jsd_JcCancelTouchButtonInputFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,19 +44,33 @@ fn jdisp_JcCancelTouchButtonInputFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCancelTouchButtonInputFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCancelTouchButtonInputFactory(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCancelTouchButtonInputFactory][X_JcCancelTouchButtonInputFactory_f_instance] = jt2
+    JNULL
+}
+fn s_JcCancelTouchButtonInputFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCancelTouchButtonInputFactory] {
+        let d: u64 = jdesc_JcCancelTouchButtonInputFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCancelTouchButtonInputFactory] {
         rt.ci[K_JcCancelTouchButtonInputFactory] = true
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcCancelTouchButtonInputFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcCancelTouchButtonInputFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCancelTouchButtonInputFactory][X_JcCancelTouchButtonInputFactory_f_instance] = jt2
     }
     JNULL
 }

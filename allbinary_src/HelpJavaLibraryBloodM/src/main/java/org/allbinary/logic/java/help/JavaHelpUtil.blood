@@ -12,6 +12,7 @@
 //@fld Q_f__contextSensitiveHelpActionEvent
 //@fld Q_f__commonStrings
 const X_JcJavaHelpUtil_f_instance: u64 = 0
+const XK_JcJavaHelpUtil_f_instance: bool = false
 fn jsd_JcJavaHelpUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -60,15 +61,29 @@ fn jdisp_JcJavaHelpUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcJavaHelpUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcJavaHelpUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJavaHelpUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJavaHelpUtil][X_JcJavaHelpUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcJavaHelpUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcJavaHelpUtil] {
+        let d: u64 = jdesc_JcJavaHelpUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcJavaHelpUtil] {
         rt.ci[K_JcJavaHelpUtil] = true
-        jt1 = s_JcJavaHelpUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcJavaHelpUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcJavaHelpUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcJavaHelpUtil][X_JcJavaHelpUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -134,9 +149,11 @@ fn i_JcJavaHelpUtil_m_jinit__JcJavaHelpUtil_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcActionEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcActionEvent_f_ACTION__FIRST {
+        jss_JcActionEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcActionEvent][X_JcActionEvent_f_ACTION__FIRST]
     jt3 = s_JcActionEvent_m_jnew_3(mut rt, jt1, jt2, JNULL)

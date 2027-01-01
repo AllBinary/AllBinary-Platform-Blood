@@ -33,6 +33,7 @@
 //@sel Z_jm__addLineListener_1
 //@sel Z_jm__removeLineListener_1
 const X_JcNullClip_f_NULL__CONTROL: u64 = 0
+const XK_JcNullClip_f_NULL__CONTROL: bool = false
 fn jsd_JcNullClip(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -129,24 +130,36 @@ fn jdisp_JcNullClip(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
+fn jcb_JcNullClip(mut rt: Rt) -> JV {
+    let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    if !XK_JcBooleanControl__Type_f_MUTE {
+        jss_JcBooleanControl__Type(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcBooleanControl__Type][X_JcBooleanControl__Type_f_MUTE]
+    jt2 = s_JcNullJ2SEControl_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullClip][X_JcNullClip_f_NULL__CONTROL] = jt2
+    JNULL
+}
 fn s_JcNullClip_m_jclinit_0(mut rt: Rt) -> JV {
-    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if rt.cf[K_JcNullClip] {
+        let d: u64 = jdesc_JcNullClip(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullClip] {
         rt.ci[K_JcNullClip] = true
-        jss_JcBooleanControl(mut rt)
+        let jdz: JV = jcb_JcNullClip(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullClip] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = rt.sv[K_JcBooleanControl][X_JcBooleanControl_f_Type]
-        jt2 = jr_getf(mut rt, jt1, Q_f__MUTE)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = s_JcNullJ2SEControl_m_jnew_1(mut rt, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNullClip][X_JcNullClip_f_NULL__CONTROL] = jt3
     }
     JNULL
 }
@@ -248,9 +261,11 @@ fn i_JcNullClip_m_jm__isActive_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcNullClip_m_jm__getFormat_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcNullAudioFormat(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullAudioFormat_f_NULL__AUDIO__FORMAT {
+        jss_JcNullAudioFormat(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullAudioFormat][X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT]
     return jt1
@@ -292,12 +307,15 @@ fn i_JcNullClip_m_jm__getLineInfo_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcNullAudioFormat(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullAudioFormat_f_NULL__AUDIO__FORMAT {
+        jss_JcNullAudioFormat(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcNullAudioFormat][X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT]
-    jt3 = s_JcInfo_m_jnew_2(mut rt, jt1, jt2)
+    jr_set_outer(mut rt, jthis)
+    jt3 = s_JcDataLine__Info_m_jnew_2(mut rt, jt1, jt2)
     if rt.xp {
         return JNULL
     }

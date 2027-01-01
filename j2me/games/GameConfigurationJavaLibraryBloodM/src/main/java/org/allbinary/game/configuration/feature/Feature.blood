@@ -6,6 +6,7 @@
 //@sel Z_jm__getName_0
 //@fld Q_f__name
 const X_JcFeature_f_hashtable: u64 = 0
+const XK_JcFeature_f_hashtable: bool = false
 fn jsd_JcFeature(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,19 +44,33 @@ fn jdisp_JcFeature(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFeature_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFeature(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashtable_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFeature][X_JcFeature_f_hashtable] = jt2
+    JNULL
+}
+fn s_JcFeature_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFeature] {
+        let d: u64 = jdesc_JcFeature(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFeature] {
         rt.ci[K_JcFeature] = true
-        jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcFeature(mut rt)
         if rt.xp {
+            rt.cf[K_JcFeature] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_send(mut rt, jt1, Z_jm__createHashtable_0, [])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFeature][X_JcFeature_f_hashtable] = jt2
     }
     JNULL
 }

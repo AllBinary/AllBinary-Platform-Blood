@@ -3,14 +3,20 @@
 //@class JcTempInputRobotNames class
 //@sel Z_jinit__JcTempInputRobotNames_0
 const X_JcTempInputRobotNames_f_LOW__NAME: u64 = 0
+const XK_JcTempInputRobotNames_f_LOW__NAME: bool = true
 const X_JcTempInputRobotNames_f_SYS__NAME: u64 = 1
+const XK_JcTempInputRobotNames_f_SYS__NAME: bool = true
 const X_JcTempInputRobotNames_f_DX__NAME: u64 = 2
+const XK_JcTempInputRobotNames_f_DX__NAME: bool = true
 fn jsd_JcTempInputRobotNames(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Low Level")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "System Drivers")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "DirectX")
+    jsv.push(jsd)
     rt.sv[K_JcTempInputRobotNames] = jsv
 }
 fn jdesc_JcTempInputRobotNames(mut rt: Rt) -> u64 {
@@ -42,16 +48,30 @@ fn jdisp_JcTempInputRobotNames(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTempInputRobotNames_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTempInputRobotNames(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "Low Level")
+    rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_LOW__NAME] = jt1
+    jt1 = jr_s(mut rt, "System Drivers")
+    rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_SYS__NAME] = jt1
+    jt1 = jr_s(mut rt, "DirectX")
+    rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_DX__NAME] = jt1
+    JNULL
+}
+fn s_JcTempInputRobotNames_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTempInputRobotNames] {
+        let d: u64 = jdesc_JcTempInputRobotNames(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTempInputRobotNames] {
         rt.ci[K_JcTempInputRobotNames] = true
-        jt1 = jr_s(mut rt, "Low Level")
-        rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_LOW__NAME] = jt1
-        jt1 = jr_s(mut rt, "System Drivers")
-        rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_SYS__NAME] = jt1
-        jt1 = jr_s(mut rt, "DirectX")
-        rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_DX__NAME] = jt1
+        let jdz: JV = jcb_JcTempInputRobotNames(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTempInputRobotNames] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

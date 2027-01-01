@@ -30,10 +30,11 @@
 //@fld Q_f__nextStartMicros
 //@fld Q_f__request
 const X_JcPCClipWavPlayer_f_NORMAL__RATE: u64 = 0
+const XK_JcPCClipWavPlayer_f_NORMAL__RATE: bool = true
 fn jsd_JcPCClipWavPlayer(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
+    jsv.push(jI(100000))
     rt.sv[K_JcPCClipWavPlayer] = jsv
 }
 fn jdesc_JcPCClipWavPlayer(mut rt: Rt) -> u64 {
@@ -111,15 +112,29 @@ fn jdisp_JcPCClipWavPlayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPCClipWavPlayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPCClipWavPlayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicPlayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPCClipWavPlayer][X_JcPCClipWavPlayer_f_NORMAL__RATE] = jI(100000)
+    JNULL
+}
+fn s_JcPCClipWavPlayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPCClipWavPlayer] {
+        let d: u64 = jdesc_JcPCClipWavPlayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPCClipWavPlayer] {
         rt.ci[K_JcPCClipWavPlayer] = true
-        jt1 = s_JcBasicPlayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcPCClipWavPlayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcPCClipWavPlayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcPCClipWavPlayer][X_JcPCClipWavPlayer_f_NORMAL__RATE] = jI(100000)
     }
     JNULL
 }
@@ -308,7 +323,7 @@ fn s_JcPCClipWavPlayer_m_jnew_1(mut rt: Rt, a1: JV) -> JV {
 }
 fn i_JcPCClipWavPlayer_m_jinit__JcPCClipWavPlayer_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__inputStream: JV = a1
-    let (v_l__bytes, v_l__buffer, v_l__count, v_l__failure, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
+    let (v_l__audio, v_l__jtwrp__N85716, v_l__bytes, v_l__buffer, v_l__count, v_l__jtwrt__N85716, v_l__jtwrx__N85716, v_l__failure, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz, jex1, jfs2, jfr2, jfe2, jfv2, jex3, jex5): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV, i64, JV, bool, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL, 0, JNULL, false, JNULL, JNULL, JNULL)
     jt1 = i_JcBasicPlayer_m_jinit__JcBasicPlayer_0(mut rt, jthis)
     if rt.xp {
         return JNULL
@@ -329,9 +344,11 @@ fn i_JcPCClipWavPlayer_m_jinit__JcPCClipWavPlayer_1(mut rt: Rt, jthis: JV, a1: J
     if rt.xp {
         return JNULL
     }
-    jss_JcNullAudioFormat(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullAudioFormat_f_NULL__AUDIO__FORMAT {
+        jss_JcNullAudioFormat(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullAudioFormat][X_JcNullAudioFormat_f_NULL__AUDIO__FORMAT]
     jdz = jr_setf(mut rt, jthis, Q_f__sourceFormat, jt1)
@@ -356,62 +373,127 @@ fn i_JcPCClipWavPlayer_m_jinit__JcPCClipWavPlayer_1(mut rt: Rt, jthis: JV, a1: J
         return JNULL
     }
     while true {
-        jt1 = jr_send(mut rt, undeclared_local_l__audio, Z_jm__getFormat_0, [])
+        jt1 = s_JcAudioSystem_m_jm__getAudioInputStream_1(mut rt, v_l__inputStream)
         if rt.xp {
             break
         }
-        jdz = jr_setf(mut rt, jthis, Q_f__sourceFormat, jt1)
-        if rt.xp {
-            break
-        }
-        jt1 = s_JcByteArrayOutputStream_m_jnew_0(mut rt)
-        if rt.xp {
-            break
-        }
-        v_l__bytes = jt1
-        jt1 = jr_newarr(mut rt, [jI(8192)], jI(0))
-        if rt.xp {
-            break
-        }
-        v_l__buffer = jt1
-        v_l__count = jI(0)
+        v_l__audio = jt1
+        v_l__jtwrp__N85716 = JNULL
+        jfs2 = 0
         while true {
-            jt1 = jr_send(mut rt, undeclared_local_l__audio, Z_jm__read_1, [v_l__buffer])
+            while true {
+                jt1 = jr_send(mut rt, v_l__audio, Z_jm__getFormat_0, [])
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__sourceFormat, jt1)
+                if rt.xp {
+                    break
+                }
+                jt1 = s_JcByteArrayOutputStream_m_jnew_0(mut rt)
+                if rt.xp {
+                    break
+                }
+                v_l__bytes = jt1
+                jt1 = jr_newarr(mut rt, [jI(8192)], jI(0))
+                if rt.xp {
+                    break
+                }
+                v_l__buffer = jt1
+                v_l__count = jI(0)
+                while true {
+                    jt1 = jr_send(mut rt, v_l__audio, Z_jm__read_1, [v_l__buffer])
+                    if rt.xp {
+                        break
+                    }
+                    v_l__count = jt1
+                    jt2 = v_l__count
+                    jt3 = jr_neg(mut rt, jI(1), 'i')
+                    if rt.xp {
+                        break
+                    }
+                    if !(!jr_jeq(mut rt, jt2, jt3)) {
+                        break
+                    }
+                    jt1 = jr_send(mut rt, v_l__bytes, Z_jm__write_3, [v_l__buffer, jI(0), v_l__count])
+                    if rt.xp {
+                        break
+                    }
+                }
+                if rt.xp {
+                    break
+                }
+                jt1 = jr_send(mut rt, v_l__bytes, Z_jm__toByteArray_0, [])
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__samples, jt1)
+                if rt.xp {
+                    break
+                }
+                jt1 = rt.sv[K_JcPCClipWavPlayer][X_JcPCClipWavPlayer_f_NORMAL__RATE]
+                jt2 = jr_send(mut rt, jthis, Z_jm__open_1, [jt1])
+                if rt.xp {
+                    break
+                }
+                jdz = jr_setf(mut rt, jthis, Q_f__clip, jt2)
+                if rt.xp {
+                    break
+                }
+                break
+            }
+            if rt.xp {
+                jex3 = rt.xv
+                if jr_catch_match(mut rt, jex3, ["JcThrowable"]) {
+                    jr_clear(mut rt)
+                    v_l__jtwrt__N85716 = jex3
+                    v_l__jtwrp__N85716 = v_l__jtwrt__N85716
+                    jr_throw(mut rt, v_l__jtwrt__N85716)
+                    if rt.xp {
+                        break
+                    }
+                }
+            }
             if rt.xp {
                 break
             }
-            v_l__count = jt1
-            jt2 = v_l__count
-            jt3 = jr_neg(mut rt, jI(1), 'i')
-            if rt.xp {
-                break
+            break
+        }
+        jfe2 = rt.xp
+        jfv2 = rt.xv
+        jr_clear(mut rt)
+        if !jr_jeq(mut rt, v_l__audio, JNULL) {
+            if !jr_jeq(mut rt, v_l__jtwrp__N85716, JNULL) {
+                while true {
+                    jt1 = jr_send(mut rt, v_l__audio, Z_jm__close_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    break
+                }
+                if rt.xp {
+                    jex5 = rt.xv
+                    if jr_catch_match(mut rt, jex5, ["JcThrowable"]) {
+                        jr_clear(mut rt)
+                        v_l__jtwrx__N85716 = jex5
+                        jt1 = jr_send(mut rt, v_l__jtwrp__N85716, Z_jm__addSuppressed_1, [v_l__jtwrx__N85716])
+                        if rt.xp {
+                            break
+                        }
+                    }
+                }
+                if rt.xp {
+                    break
+                }
+            } else {
+                jt1 = jr_send(mut rt, v_l__audio, Z_jm__close_0, [])
+                if rt.xp {
+                    break
+                }
             }
-            if !(!jr_jeq(mut rt, jt2, jt3)) {
-                break
-            }
-            jt1 = jr_send(mut rt, v_l__bytes, Z_jm__write_3, [v_l__buffer, jI(0), v_l__count])
-            if rt.xp {
-                break
-            }
         }
-        if rt.xp {
-            break
-        }
-        jt1 = jr_send(mut rt, v_l__bytes, Z_jm__toByteArray_0, [])
-        if rt.xp {
-            break
-        }
-        jdz = jr_setf(mut rt, jthis, Q_f__samples, jt1)
-        if rt.xp {
-            break
-        }
-        jt1 = rt.sv[K_JcPCClipWavPlayer][X_JcPCClipWavPlayer_f_NORMAL__RATE]
-        jt2 = jr_send(mut rt, jthis, Z_jm__open_1, [jt1])
-        if rt.xp {
-            break
-        }
-        jdz = jr_setf(mut rt, jthis, Q_f__clip, jt2)
-        if rt.xp {
+        if jfe2 {
+            jr_rethrow(mut rt, jfv2)
             break
         }
         break
@@ -454,7 +536,7 @@ fn i_JcPCClipWavPlayer_m_jinit__JcPCClipWavPlayer_1(mut rt: Rt, jthis: JV, a1: J
 }
 fn i_JcPCClipWavPlayer_m_jm__open_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__newRate: JV = a1
-    let (v_l__frequency, v_l__playback, v_l__raw, v_l__output, v_l__opened, v_l__failure, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
+    let (v_l__frequency, v_l__playback, v_l__raw, v_l__output, v_l__opened, v_l__stream, v_l__jtwrp__N86786, v_l__jtwrt__N86786, v_l__jtwrx__N86786, v_l__failure, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jb1, jbk, jdz, jex1, jfs2, jfr2, jfe2, jfv2, jex3, jex4): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV, i64, JV, bool, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL, 0, JNULL, false, JNULL, JNULL, JNULL)
     jt1 = jr_getf(mut rt, jthis, Q_f__sourceFormat)
     if rt.xp {
         return JNULL
@@ -619,63 +701,148 @@ fn i_JcPCClipWavPlayer_m_jm__open_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     }
     v_l__opened = jt1
     while true {
-        jt1 = jr_send(mut rt, v_l__opened, Z_jm__open_1, [undeclared_local_l__stream])
-        if rt.xp {
-            break
+        jt1 = rt.sv[K_JcPCClipWavPlayer][X_JcPCClipWavPlayer_f_NORMAL__RATE]
+        jb1 = jr_jeq(mut rt, v_l__newRate, jt1)
+        if jb1 {
+            jt2 = jr_getf(mut rt, jthis, Q_f__sourceFormat)
+            if rt.xp {
+                break
+            }
+            jb1 = jr_jeq(mut rt, v_l__output, jt2)
         }
-        jt1 = jr_s(mut rt, "allbinary.test.mute")
-        jt2 = s_JcBoolean_m_jm__getBoolean_1(mut rt, jt1)
-        if rt.xp {
-            break
+        if jb1 {
+            jt3 = v_l__raw
+        } else {
+            jt4 = s_JcAudioSystem_m_jm__getAudioInputStream_2(mut rt, v_l__output, v_l__raw)
+            if rt.xp {
+                break
+            }
+            jt3 = jt4
         }
-        if jr_tb(mut rt, jt2) {
-            jss_JcBooleanControl(mut rt)
-            if rt.xp {
-                break
-            }
-            jt1 = rt.sv[K_JcBooleanControl][X_JcBooleanControl_f_Type]
-            jt2 = jr_getf(mut rt, jt1, Q_f__MUTE)
-            if rt.xp {
-                break
-            }
-            jt3 = jr_send(mut rt, v_l__opened, Z_jm__isControlSupported_1, [jt2])
-            if rt.xp {
-                break
-            }
-            if !(jr_tb(mut rt, jt3)) {
-                jt1 = jr_s(mut rt, "The test requires a mute-capable mixer")
-                jt2 = s_JcIllegalStateException_m_jnew_1(mut rt, jt1)
+        v_l__stream = jt3
+        v_l__jtwrp__N86786 = JNULL
+        jfs2 = 0
+        while true {
+            while true {
+                jt1 = jr_send(mut rt, v_l__opened, Z_jm__open_1, [v_l__stream])
                 if rt.xp {
                     break
                 }
-                jr_throw(mut rt, jt2)
+                jt1 = jr_s(mut rt, "allbinary.test.mute")
+                jt2 = s_JcBoolean_m_jm__getBoolean_1(mut rt, jt1)
+                if rt.xp {
+                    break
+                }
+                if jr_tb(mut rt, jt2) {
+                    if !XK_JcBooleanControl__Type_f_MUTE {
+                        jss_JcBooleanControl__Type(mut rt)
+                        if rt.xp {
+                            break
+                        }
+                    }
+                    jt1 = rt.sv[K_JcBooleanControl__Type][X_JcBooleanControl__Type_f_MUTE]
+                    jt2 = jr_send(mut rt, v_l__opened, Z_jm__isControlSupported_1, [jt1])
+                    if rt.xp {
+                        break
+                    }
+                    if !(jr_tb(mut rt, jt2)) {
+                        jt1 = jr_s(mut rt, "The test requires a mute-capable mixer")
+                        jt2 = s_JcIllegalStateException_m_jnew_1(mut rt, jt1)
+                        if rt.xp {
+                            break
+                        }
+                        jr_throw(mut rt, jt2)
+                        if rt.xp {
+                            break
+                        }
+                    }
+                    if !XK_JcBooleanControl__Type_f_MUTE {
+                        jss_JcBooleanControl__Type(mut rt)
+                        if rt.xp {
+                            break
+                        }
+                    }
+                    jt1 = rt.sv[K_JcBooleanControl__Type][X_JcBooleanControl__Type_f_MUTE]
+                    jt2 = jr_send(mut rt, v_l__opened, Z_jm__getControl_1, [jt1])
+                    if rt.xp {
+                        break
+                    }
+                    jt3 = jr_send(mut rt, jt2, Z_jm__setValue_1, [jB(true)])
+                    if rt.xp {
+                        break
+                    }
+                }
+                jt1 = jr_send(mut rt, v_l__opened, Z_jm__addLineListener_1, [jthis])
+                if rt.xp {
+                    break
+                }
+                jfr2 = v_l__opened
+                jfs2 = 1
+                jbk = 4
+                break
+                break
+            }
+            if jbk == 4 {
+                jbk = 0
+                break
+            }
+            if rt.xp {
+                jex3 = rt.xv
+                if jr_catch_match(mut rt, jex3, ["JcThrowable"]) {
+                    jr_clear(mut rt)
+                    v_l__jtwrt__N86786 = jex3
+                    v_l__jtwrp__N86786 = v_l__jtwrt__N86786
+                    jr_throw(mut rt, v_l__jtwrt__N86786)
+                    if rt.xp {
+                        break
+                    }
+                }
+            }
+            if rt.xp {
+                break
+            }
+            break
+        }
+        jfe2 = rt.xp
+        jfv2 = rt.xv
+        jr_clear(mut rt)
+        if !jr_jeq(mut rt, v_l__stream, JNULL) {
+            if !jr_jeq(mut rt, v_l__jtwrp__N86786, JNULL) {
+                while true {
+                    jt1 = jr_send(mut rt, v_l__stream, Z_jm__close_0, [])
+                    if rt.xp {
+                        break
+                    }
+                    break
+                }
+                if rt.xp {
+                    jex4 = rt.xv
+                    if jr_catch_match(mut rt, jex4, ["JcThrowable"]) {
+                        jr_clear(mut rt)
+                        v_l__jtwrx__N86786 = jex4
+                        jt1 = jr_send(mut rt, v_l__jtwrp__N86786, Z_jm__addSuppressed_1, [v_l__jtwrx__N86786])
+                        if rt.xp {
+                            break
+                        }
+                    }
+                }
+                if rt.xp {
+                    break
+                }
+            } else {
+                jt1 = jr_send(mut rt, v_l__stream, Z_jm__close_0, [])
                 if rt.xp {
                     break
                 }
             }
-            jss_JcBooleanControl(mut rt)
-            if rt.xp {
-                break
-            }
-            jt1 = rt.sv[K_JcBooleanControl][X_JcBooleanControl_f_Type]
-            jt2 = jr_getf(mut rt, jt1, Q_f__MUTE)
-            if rt.xp {
-                break
-            }
-            jt3 = jr_send(mut rt, v_l__opened, Z_jm__getControl_1, [jt2])
-            if rt.xp {
-                break
-            }
-            jt4 = jr_send(mut rt, jt3, Z_jm__setValue_1, [jB(true)])
-            if rt.xp {
-                break
-            }
         }
-        jt1 = jr_send(mut rt, v_l__opened, Z_jm__addLineListener_1, [jthis])
-        if rt.xp {
+        if jfe2 {
+            jr_rethrow(mut rt, jfv2)
             break
         }
-        return v_l__opened
+        if jfs2 == 1 {
+            return jfr2
+        }
         break
     }
     if rt.xp {
@@ -943,9 +1110,11 @@ fn i_JcPCClipWavPlayer_m_jm__close_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPlayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPlayer_f_CLOSED {
+        jss_JcPlayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_CLOSED]
     jt2 = jr_send(mut rt, jthis, Z_jm__setState_1, [jt1])
@@ -973,9 +1142,11 @@ fn i_JcPCClipWavPlayer_m_jm__start_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPlayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPlayer_f_STARTED {
+        jss_JcPlayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_STARTED]
     jt2 = jr_send(mut rt, jthis, Z_jm__setState_1, [jt1])
@@ -1020,9 +1191,11 @@ fn i_JcPCClipWavPlayer_m_jm__clipRepeatCount_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     if jb1 {
-        jss_JcClip(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcClip_f_LOOP__CONTINUOUSLY {
+            jss_JcClip(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcClip][X_JcClip_f_LOOP__CONTINUOUSLY]
         jt1 = jt2
@@ -1057,9 +1230,11 @@ fn i_JcPCClipWavPlayer_m_jm__start2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcPlayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayer_f_CLOSED {
+            jss_JcPlayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcPlayer][X_JcPlayer_f_CLOSED]
         jb1 = jr_jeq(mut rt, jt2, jt3)
@@ -1191,38 +1366,34 @@ fn i_JcPCClipWavPlayer_m_jm__setVolume_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcFloatControl(mut rt)
+    if !XK_JcFloatControl__Type_f_BALANCE {
+        jss_JcFloatControl__Type(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt2 = rt.sv[K_JcFloatControl__Type][X_JcFloatControl__Type_f_BALANCE]
+    jt3 = jr_send(mut rt, jt1, Z_jm__isControlSupported_1, [jt2])
     if rt.xp {
         return JNULL
     }
-    jt2 = rt.sv[K_JcFloatControl][X_JcFloatControl_f_Type]
-    jt3 = jr_getf(mut rt, jt2, Q_f__BALANCE)
-    if rt.xp {
-        return JNULL
-    }
-    jt4 = jr_send(mut rt, jt1, Z_jm__isControlSupported_1, [jt3])
-    if rt.xp {
-        return JNULL
-    }
-    if jr_tb(mut rt, jt4) {
+    if jr_tb(mut rt, jt3) {
         jt1 = jr_getf(mut rt, jthis, Q_f__clip)
         if rt.xp {
             return JNULL
         }
-        jss_JcFloatControl(mut rt)
+        if !XK_JcFloatControl__Type_f_BALANCE {
+            jss_JcFloatControl__Type(mut rt)
+            if rt.xp {
+                return JNULL
+            }
+        }
+        jt2 = rt.sv[K_JcFloatControl__Type][X_JcFloatControl__Type_f_BALANCE]
+        jt3 = jr_send(mut rt, jt1, Z_jm__getControl_1, [jt2])
         if rt.xp {
             return JNULL
         }
-        jt2 = rt.sv[K_JcFloatControl][X_JcFloatControl_f_Type]
-        jt3 = jr_getf(mut rt, jt2, Q_f__BALANCE)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = jr_send(mut rt, jt1, Z_jm__getControl_1, [jt3])
-        if rt.xp {
-            return JNULL
-        }
-        v_l__balance = jt4
+        v_l__balance = jt3
         if jr_jeq(mut rt, v_l__louder, jI(0)) {
             jt1 = jI(0)
         } else {
@@ -1257,20 +1428,18 @@ fn i_JcPCClipWavPlayer_m_jm__getVolume_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcFloatControl(mut rt)
+    if !XK_JcFloatControl__Type_f_MASTER__GAIN {
+        jss_JcFloatControl__Type(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt2 = rt.sv[K_JcFloatControl__Type][X_JcFloatControl__Type_f_MASTER__GAIN]
+    jt3 = jr_send(mut rt, jt1, Z_jm__getControl_1, [jt2])
     if rt.xp {
         return JNULL
     }
-    jt2 = rt.sv[K_JcFloatControl][X_JcFloatControl_f_Type]
-    jt3 = jr_getf(mut rt, jt2, Q_f__MASTER__GAIN)
-    if rt.xp {
-        return JNULL
-    }
-    jt4 = jr_send(mut rt, jt1, Z_jm__getControl_1, [jt3])
-    if rt.xp {
-        return JNULL
-    }
-    v_l__masterGainFloatControl = jt4
+    v_l__masterGainFloatControl = jt3
     jt1 = jr_send(mut rt, v_l__masterGainFloatControl, Z_jm__getValue_0, [])
     if rt.xp {
         return JNULL
@@ -1332,20 +1501,18 @@ fn i_JcPCClipWavPlayer_m_jm__setVolumeF_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcFloatControl(mut rt)
+    if !XK_JcFloatControl__Type_f_MASTER__GAIN {
+        jss_JcFloatControl__Type(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt2 = rt.sv[K_JcFloatControl__Type][X_JcFloatControl__Type_f_MASTER__GAIN]
+    jt3 = jr_send(mut rt, jt1, Z_jm__getControl_1, [jt2])
     if rt.xp {
         return JNULL
     }
-    jt2 = rt.sv[K_JcFloatControl][X_JcFloatControl_f_Type]
-    jt3 = jr_getf(mut rt, jt2, Q_f__MASTER__GAIN)
-    if rt.xp {
-        return JNULL
-    }
-    jt4 = jr_send(mut rt, jt1, Z_jm__getControl_1, [jt3])
-    if rt.xp {
-        return JNULL
-    }
-    v_l__masterGainFloatControl = jt4
+    v_l__masterGainFloatControl = jt3
     if jr_jeq(mut rt, v_l__volume, jD(0.0)) {
         jt2 = jr_send(mut rt, v_l__masterGainFloatControl, Z_jm__getMinimum_0, [])
         if rt.xp {
@@ -1428,9 +1595,11 @@ fn i_JcPCClipWavPlayer_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcPlayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayer_f_CLOSED {
+            jss_JcPlayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt4 = rt.sv[K_JcPlayer][X_JcPlayer_f_CLOSED]
         jb1 = jr_jeq(mut rt, jt3, jt4)
@@ -1442,20 +1611,18 @@ fn i_JcPCClipWavPlayer_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLineEvent(mut rt)
+    if !XK_JcLineEvent__Type_f_STOP {
+        jss_JcLineEvent__Type(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt2 = rt.sv[K_JcLineEvent__Type][X_JcLineEvent__Type_f_STOP]
+    jt3 = jr_send(mut rt, jt1, Z_jm__equals_1, [jt2])
     if rt.xp {
         return JNULL
     }
-    jt2 = rt.sv[K_JcLineEvent][X_JcLineEvent_f_Type]
-    jt3 = jr_getf(mut rt, jt2, Q_f__STOP)
-    if rt.xp {
-        return JNULL
-    }
-    jt4 = jr_send(mut rt, jt1, Z_jm__equals_1, [jt3])
-    if rt.xp {
-        return JNULL
-    }
-    if jr_tb(mut rt, jt4) {
+    if jr_tb(mut rt, jt3) {
         jt1 = jr_getf(mut rt, jthis, Q_f__clip)
         if rt.xp {
             return JNULL
@@ -1491,9 +1658,11 @@ fn i_JcPCClipWavPlayer_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jb2 {
             return JNULL
         }
-        jss_JcPlayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayer_f_PREFETCHED {
+            jss_JcPlayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_PREFETCHED]
         jt2 = jr_send(mut rt, jthis, Z_jm__setState_1, [jt1])
@@ -1528,9 +1697,11 @@ fn i_JcPCClipWavPlayer_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 return JNULL
             }
             v_l__listener = jt2
-            jss_JcPlayerListener(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcPlayerListener_f_END__OF__MEDIA {
+                jss_JcPlayerListener(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcPlayerListener][X_JcPlayerListener_f_END__OF__MEDIA]
             jt2 = jr_send(mut rt, v_l__listener, Z_jm__playerUpdate_3, [jthis, jt1, JNULL])

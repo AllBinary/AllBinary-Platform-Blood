@@ -49,12 +49,26 @@ fn jdisp_JcSelectValidationView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSelectValidationView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSelectValidationView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcShippingAddressView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSelectValidationView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSelectValidationView] {
+        let d: u64 = jdesc_JcSelectValidationView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSelectValidationView] {
         rt.ci[K_JcSelectValidationView] = true
-        jt1 = s_JcShippingAddressView_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSelectValidationView(mut rt)
         if rt.xp {
+            rt.cf[K_JcSelectValidationView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -95,9 +109,11 @@ fn i_JcSelectValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcSelectValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcMESSAGES(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMESSAGES_f_CONTACTADMIN {
+        jss_JcMESSAGES(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMESSAGES][X_JcMESSAGES_f_CONTACTADMIN]
     return jt1

@@ -105,10 +105,24 @@ fn jdisp_JcRTSFormInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRTSFormInput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRTSFormInput(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcRTSFormInput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRTSFormInput] {
+        let d: u64 = jdesc_JcRTSFormInput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRTSFormInput] {
         rt.ci[K_JcRTSFormInput] = true
+        let jdz: JV = jcb_JcRTSFormInput(mut rt)
+        if rt.xp {
+            rt.cf[K_JcRTSFormInput] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -174,9 +188,11 @@ fn i_JcRTSFormInput_m_jinit__JcRTSFormInput_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__selectedGeographicCellPosition, jt1)
@@ -503,9 +519,11 @@ fn i_JcRTSFormInput_m_jm__getInstance_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a
         if rt.xp {
             return JNULL
         }
-        jss_JcAllBinaryGameLayerManager(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcAllBinaryGameLayerManager_f_ID {
+            jss_JcAllBinaryGameLayerManager(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcAllBinaryGameLayerManager][X_JcAllBinaryGameLayerManager_f_ID]
         jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__layerManager])

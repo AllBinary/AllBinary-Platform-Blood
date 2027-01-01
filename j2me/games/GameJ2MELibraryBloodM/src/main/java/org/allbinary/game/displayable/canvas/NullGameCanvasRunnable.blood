@@ -27,6 +27,7 @@
 //@sel Z_jm__run_0
 //@fld Q_f__gameStateFactory
 const X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE: u64 = 0
+const XK_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE: bool = false
 fn jsd_JcNullGameCanvasRunnable(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -110,15 +111,29 @@ fn jdisp_JcNullGameCanvasRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullGameCanvasRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullGameCanvasRunnable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullGameCanvasRunnable_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE] = jt1
+    JNULL
+}
+fn s_JcNullGameCanvasRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullGameCanvasRunnable] {
+        let d: u64 = jdesc_JcNullGameCanvasRunnable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullGameCanvasRunnable] {
         rt.ci[K_JcNullGameCanvasRunnable] = true
-        jt1 = s_JcNullGameCanvasRunnable_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNullGameCanvasRunnable(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullGameCanvasRunnable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE] = jt1
     }
     JNULL
 }

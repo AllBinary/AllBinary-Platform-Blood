@@ -6,6 +6,7 @@
 //@sel Z_jm__process_2
 //@fld Q_f__enabled
 const X_JcGameNotificationEventHandler_f_instance: u64 = 0
+const XK_JcGameNotificationEventHandler_f_instance: bool = false
 fn jsd_JcGameNotificationEventHandler(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,19 +47,33 @@ fn jdisp_JcGameNotificationEventHandler(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameNotificationEventHandler_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameNotificationEventHandler(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameNotificationEventHandler_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameNotificationEventHandler][X_JcGameNotificationEventHandler_f_instance] = jt1
+    JNULL
+}
+fn s_JcGameNotificationEventHandler_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameNotificationEventHandler] {
+        let d: u64 = jdesc_JcGameNotificationEventHandler(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameNotificationEventHandler] {
         rt.ci[K_JcGameNotificationEventHandler] = true
-        jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameNotificationEventHandler(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameNotificationEventHandler] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcGameNotificationEventHandler_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameNotificationEventHandler][X_JcGameNotificationEventHandler_f_instance] = jt1
     }
     JNULL
 }
@@ -98,9 +113,11 @@ fn i_JcGameNotificationEventHandler_m_jm__removeAllListeners_0(mut rt: Rt, jthis
     if rt.xp {
         return JNULL
     }
-    jss_JcNullEventListener(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullEventListener_f_NULL__EVENT__LISTENER {
+        jss_JcNullEventListener(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullEventListener][X_JcNullEventListener_f_NULL__EVENT__LISTENER]
     v_l__eventListenerInterface = jt1
@@ -132,9 +149,11 @@ fn i_JcGameNotificationEventHandler_m_jm__removeAllListeners_0(mut rt: Rt, jthis
     if rt.xp {
         return JNULL
     }
-    jss_JcNullEventListener(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullEventListener_f_NULL__EVENT__LISTENER {
+        jss_JcNullEventListener(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullEventListener][X_JcNullEventListener_f_NULL__EVENT__LISTENER]
     if !jr_jeq(mut rt, v_l__eventListenerInterface, jt1) {

@@ -59,12 +59,26 @@ fn jdisp_JcHighScoresCanvasLevelChangeInputProcessor(mut rt: Rt, s: i64, jthis: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHighScoresCanvasLevelChangeInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHighScoresCanvasLevelChangeInputProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHighScoresCanvasInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcHighScoresCanvasLevelChangeInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHighScoresCanvasLevelChangeInputProcessor] {
+        let d: u64 = jdesc_JcHighScoresCanvasLevelChangeInputProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHighScoresCanvasLevelChangeInputProcessor] {
         rt.ci[K_JcHighScoresCanvasLevelChangeInputProcessor] = true
-        jt1 = s_JcHighScoresCanvasInputProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcHighScoresCanvasLevelChangeInputProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcHighScoresCanvasLevelChangeInputProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -117,9 +131,11 @@ fn i_JcHighScoresCanvasLevelChangeInputProcessor_m_jinit__JcHighScoresCanvasLeve
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)
@@ -222,9 +238,11 @@ fn i_JcHighScoresCanvasLevelChangeInputProcessor_m_jm__update_0(mut rt: Rt, jthi
             return JNULL
         }
         v_l__key = jt1
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_RIGHT {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
         if jr_jeq(mut rt, v_l__key, jt1) {
@@ -241,9 +259,11 @@ fn i_JcHighScoresCanvasLevelChangeInputProcessor_m_jm__update_0(mut rt: Rt, jthi
                 return JNULL
             }
         } else {
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_LEFT {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
             if jr_jeq(mut rt, v_l__key, jt1) {

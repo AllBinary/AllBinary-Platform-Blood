@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAllBinaryNoVibration_0
 //@sel Z_jm__vibrate_3
 const X_JcAllBinaryNoVibration_f_NO__VIBRATION: u64 = 0
+const XK_JcAllBinaryNoVibration_f_NO__VIBRATION: bool = false
 fn jsd_JcAllBinaryNoVibration(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,19 +42,33 @@ fn jdisp_JcAllBinaryNoVibration(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryNoVibration_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryNoVibration(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryVibrationME_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAllBinaryNoVibration_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAllBinaryNoVibration][X_JcAllBinaryNoVibration_f_NO__VIBRATION] = jt1
+    JNULL
+}
+fn s_JcAllBinaryNoVibration_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryNoVibration] {
+        let d: u64 = jdesc_JcAllBinaryNoVibration(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryNoVibration] {
         rt.ci[K_JcAllBinaryNoVibration] = true
-        jt1 = s_JcAllBinaryVibrationME_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryNoVibration(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryNoVibration] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcAllBinaryNoVibration_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcAllBinaryNoVibration][X_JcAllBinaryNoVibration_f_NO__VIBRATION] = jt1
     }
     JNULL
 }

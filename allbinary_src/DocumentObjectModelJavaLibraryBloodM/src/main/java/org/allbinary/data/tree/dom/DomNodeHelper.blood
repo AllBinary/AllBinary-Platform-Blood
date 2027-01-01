@@ -36,10 +36,24 @@ fn jdisp_JcDomNodeHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDomNodeHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDomNodeHelper(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcDomNodeHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDomNodeHelper] {
+        let d: u64 = jdesc_JcDomNodeHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDomNodeHelper] {
         rt.ci[K_JcDomNodeHelper] = true
+        let jdz: JV = jcb_JcDomNodeHelper(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDomNodeHelper] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -87,9 +101,11 @@ fn s_JcDomNodeHelper_m_jm__getFirstChildElement_1(mut rt: Rt, a1: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcNode(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcNode_f_ELEMENT__NODE {
+            jss_JcNode(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcNode][X_JcNode_f_ELEMENT__NODE]
         jb1 = !jr_jeq(mut rt, jt1, jt2)
@@ -226,9 +242,11 @@ fn s_JcDomNodeHelper_m_jm__getTextNodesValue_1(mut rt: Rt, a1: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcNode(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcNode_f_TEXT__NODE {
+            jss_JcNode(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcNode][X_JcNode_f_TEXT__NODE]
         if jr_jeq(mut rt, jt1, jt2) {

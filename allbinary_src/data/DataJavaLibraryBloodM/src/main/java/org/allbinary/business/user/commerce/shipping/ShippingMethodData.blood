@@ -3,18 +3,28 @@
 //@class JcShippingMethodData class
 //@sel Z_jinit__JcShippingMethodData_0
 const X_JcShippingMethodData_f_DESCRIPTION: u64 = 0
+const XK_JcShippingMethodData_f_DESCRIPTION: bool = true
 const X_JcShippingMethodData_f_DEFAULT: u64 = 1
+const XK_JcShippingMethodData_f_DEFAULT: bool = true
 const X_JcShippingMethodData_f_NAME: u64 = 2
+const XK_JcShippingMethodData_f_NAME: bool = true
 const X_JcShippingMethodData_f_GROUP: u64 = 3
+const XK_JcShippingMethodData_f_GROUP: bool = true
 const X_JcShippingMethodData_f_COST: u64 = 4
+const XK_JcShippingMethodData_f_COST: bool = true
 fn jsd_JcShippingMethodData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "SHIPPINGMETHOD_DESCRIPTION")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGMETHOD_DEFAULT")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGMETHOD_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGMETHOD_GROUP")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "SHIPPINGMETHOD_COST")
+    jsv.push(jsd)
     rt.sv[K_JcShippingMethodData] = jsv
 }
 fn jdesc_JcShippingMethodData(mut rt: Rt) -> u64 {
@@ -46,20 +56,34 @@ fn jdisp_JcShippingMethodData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcShippingMethodData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcShippingMethodData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "SHIPPINGMETHOD_DESCRIPTION")
+    rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_DESCRIPTION] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGMETHOD_DEFAULT")
+    rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_DEFAULT] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGMETHOD_NAME")
+    rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGMETHOD_GROUP")
+    rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_GROUP] = jt1
+    jt1 = jr_s(mut rt, "SHIPPINGMETHOD_COST")
+    rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_COST] = jt1
+    JNULL
+}
+fn s_JcShippingMethodData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcShippingMethodData] {
+        let d: u64 = jdesc_JcShippingMethodData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcShippingMethodData] {
         rt.ci[K_JcShippingMethodData] = true
-        jt1 = jr_s(mut rt, "SHIPPINGMETHOD_DESCRIPTION")
-        rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_DESCRIPTION] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGMETHOD_DEFAULT")
-        rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_DEFAULT] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGMETHOD_NAME")
-        rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGMETHOD_GROUP")
-        rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_GROUP] = jt1
-        jt1 = jr_s(mut rt, "SHIPPINGMETHOD_COST")
-        rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_COST] = jt1
+        let jdz: JV = jcb_JcShippingMethodData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcShippingMethodData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

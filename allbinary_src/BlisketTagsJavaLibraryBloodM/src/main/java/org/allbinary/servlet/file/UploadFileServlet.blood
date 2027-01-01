@@ -59,12 +59,26 @@ fn jdisp_JcUploadFileServlet(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUploadFileServlet_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUploadFileServlet(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHttpServlet_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcUploadFileServlet_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUploadFileServlet] {
+        let d: u64 = jdesc_JcUploadFileServlet(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUploadFileServlet] {
         rt.ci[K_JcUploadFileServlet] = true
-        jt1 = s_JcHttpServlet_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUploadFileServlet(mut rt)
         if rt.xp {
+            rt.cf[K_JcUploadFileServlet] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -160,9 +174,11 @@ fn i_JcUploadFileServlet_m_jm__processRequest_2(mut rt: Rt, jthis: JV, a1: JV, a
             v_l__filePath = jt4
             if jr_jeq(mut rt, v_l__filePath, JNULL) {
                 v_l__isError = jB(true)
-                jss_JcHttpServletResponse(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcHttpServletResponse_f_SC__NOT__FOUND {
+                    jss_JcHttpServletResponse(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcHttpServletResponse][X_JcHttpServletResponse_f_SC__NOT__FOUND]
                 jt2 = jr_send(mut rt, v_l__response, Z_jm__sendError_1, [jt1])
@@ -230,9 +246,11 @@ fn i_JcUploadFileServlet_m_jm__processRequest_2(mut rt: Rt, jthis: JV, a1: JV, a
                     }
                 } else {
                     v_l__isError = jB(true)
-                    jss_JcHttpServletResponse(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcHttpServletResponse_f_SC__UNAUTHORIZED {
+                        jss_JcHttpServletResponse(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcHttpServletResponse][X_JcHttpServletResponse_f_SC__UNAUTHORIZED]
                     jt2 = jr_s(mut rt, "You are not Authorized")
@@ -243,9 +261,11 @@ fn i_JcUploadFileServlet_m_jm__processRequest_2(mut rt: Rt, jthis: JV, a1: JV, a
                 }
             } else {
                 v_l__isError = jB(true)
-                jss_JcHttpServletResponse(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcHttpServletResponse_f_SC__UNAUTHORIZED {
+                    jss_JcHttpServletResponse(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcHttpServletResponse][X_JcHttpServletResponse_f_SC__UNAUTHORIZED]
                 jt2 = jr_s(mut rt, "Please Login")
@@ -265,9 +285,11 @@ fn i_JcUploadFileServlet_m_jm__processRequest_2(mut rt: Rt, jthis: JV, a1: JV, a
             if jr_catch_match(mut rt, jex2, ["JcException"]) {
                 jr_clear(mut rt)
                 v_l__e = jex2
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -302,9 +324,11 @@ fn i_JcUploadFileServlet_m_jm__processRequest_2(mut rt: Rt, jthis: JV, a1: JV, a
                     }
                 }
                 v_l__isError = jB(true)
-                jss_JcHttpServletResponse(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcHttpServletResponse_f_SC__NOT__FOUND {
+                    jss_JcHttpServletResponse(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcHttpServletResponse][X_JcHttpServletResponse_f_SC__NOT__FOUND]
                 jt2 = jr_send(mut rt, v_l__response, Z_jm__sendError_1, [jt1])
@@ -460,9 +484,11 @@ fn i_JcUploadFileServlet_m_jm__saveFile_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 break
             }
             v_l__file = jt5
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

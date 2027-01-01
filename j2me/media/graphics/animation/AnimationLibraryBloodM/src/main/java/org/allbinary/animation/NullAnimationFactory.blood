@@ -8,7 +8,9 @@
 //@fld Q_f__NULL__ANIMATION
 //@fld Q_f__EMPTY__ARRAY
 const X_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY: u64 = 0
+const XK_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY: bool = false
 const X_JcNullAnimationFactory_f_NULL__ANIMATION__FACTORY: u64 = 1
+const XK_JcNullAnimationFactory_f_NULL__ANIMATION__FACTORY: bool = false
 fn jsd_JcNullAnimationFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -55,20 +57,34 @@ fn jdisp_JcNullAnimationFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullAnimationFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullAnimationFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullAnimationFactory][X_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY] = jt1
+    jt1 = s_JcNullAnimationFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullAnimationFactory][X_JcNullAnimationFactory_f_NULL__ANIMATION__FACTORY] = jt1
+    JNULL
+}
+fn s_JcNullAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullAnimationFactory] {
+        let d: u64 = jdesc_JcNullAnimationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullAnimationFactory] {
         rt.ci[K_JcNullAnimationFactory] = true
-        jt1 = s_JcNullAnimationFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNullAnimationFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullAnimationFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullAnimationFactory][X_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY] = jt1
-        jt1 = s_JcNullAnimationFactory_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNullAnimationFactory][X_JcNullAnimationFactory_f_NULL__ANIMATION__FACTORY] = jt1
     }
     JNULL
 }

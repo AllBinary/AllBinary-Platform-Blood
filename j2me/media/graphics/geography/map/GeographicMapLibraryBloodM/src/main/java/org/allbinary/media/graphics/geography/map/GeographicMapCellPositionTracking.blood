@@ -59,10 +59,24 @@ fn jdisp_JcGeographicMapCellPositionTracking(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGeographicMapCellPositionTracking_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGeographicMapCellPositionTracking(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGeographicMapCellPositionTracking_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGeographicMapCellPositionTracking] {
+        let d: u64 = jdesc_JcGeographicMapCellPositionTracking(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGeographicMapCellPositionTracking] {
         rt.ci[K_JcGeographicMapCellPositionTracking] = true
+        let jdz: JV = jcb_JcGeographicMapCellPositionTracking(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGeographicMapCellPositionTracking] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -90,36 +104,44 @@ fn i_JcGeographicMapCellPositionTracking_m_jinit__JcGeographicMapCellPositionTra
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__currentGeographicMapCellPosition, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__previousGeographicMapCellPosition, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__newGeographicMapCellPosition, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcGeographicMapCellType(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE {
+        jss_JcGeographicMapCellType(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGeographicMapCellType][X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE]
     jdz = jr_setf(mut rt, jthis, Q_f__currentCellType, jt1)
@@ -161,9 +183,11 @@ fn i_JcGeographicMapCellPositionTracking_m_jm__updateStart_2(mut rt: Rt, jthis: 
     let v_l__gameCanvasInterface: JV = a1
     let v_l__layer: JV = a2
     let (v_l__geographicMapCompositeInterface, v_l__geographicMapInterface, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     if !jr_jeq(mut rt, v_l__gameCanvasInterface, jt1) {

@@ -198,10 +198,24 @@ fn jdisp_JcPayment(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPayment_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPayment(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcPayment_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPayment] {
+        let d: u64 = jdesc_JcPayment(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPayment] {
         rt.ci[K_JcPayment] = true
+        let jdz: JV = jcb_JcPayment(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPayment] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -245,9 +259,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_NAME {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_NAME]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -258,9 +274,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TYPE]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -271,9 +289,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_EXPIRATION {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_EXPIRATION]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -312,9 +332,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_NUMBER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_NUMBER]
     jt5 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt4])
@@ -329,9 +351,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ID {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ID]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -382,9 +406,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             return JNULL
         }
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TENDERTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TENDERTYPE]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -395,9 +421,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TRANSACTIONTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TRANSACTIONTYPE]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -408,9 +436,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ABA {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ABA]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -421,9 +451,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ACCOUNT {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ACCOUNT]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -434,9 +466,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ACCOUNTTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ACCOUNTTYPE]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -447,9 +481,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_AUTHORIZATIONCODE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_AUTHORIZATIONCODE]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -460,9 +496,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_CHECKNUMBER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_CHECKNUMBER]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -473,9 +511,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_CHECKTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_CHECKTYPE]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -486,9 +526,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_DRIVERSLICENSE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_DRIVERSLICENSE]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -499,9 +541,11 @@ fn i_JcPayment_m_jinit__JcPayment____1_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_MAGNETICINKCHECKREADER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_MAGNETICINKCHECKREADER]
     jt2 = jr_send(mut rt, v_l__payment, Z_jm__get_1, [jt1])
@@ -525,9 +569,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_NAME {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_NAME]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -538,9 +584,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TYPE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -551,9 +599,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_EXPIRATION {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_EXPIRATION]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -564,9 +614,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_NUMBER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_NUMBER]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -577,9 +629,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TENDERTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TENDERTYPE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -590,9 +644,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TRANSACTIONTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TRANSACTIONTYPE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -603,9 +659,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ABA {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ABA]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -616,9 +674,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ACCOUNT {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ACCOUNT]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -629,9 +689,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ACCOUNTTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ACCOUNTTYPE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -642,9 +704,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_AUTHORIZATIONCODE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_AUTHORIZATIONCODE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -655,9 +719,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_CHECKNUMBER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_CHECKNUMBER]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -668,9 +734,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_CHECKTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_CHECKTYPE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -681,9 +749,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_DRIVERSLICENSE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_DRIVERSLICENSE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -694,9 +764,11 @@ fn i_JcPayment_m_jinit__JcPayment____2_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_MAGNETICINKCHECKREADER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_MAGNETICINKCHECKREADER]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -847,9 +919,11 @@ fn i_JcPayment_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCreditCardType(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCreditCardType_f_MAXLEN {
+        jss_JcCreditCardType(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcCreditCardType][X_JcCreditCardType_f_MAXLEN]
     jb1 = jr_gt(mut rt, jt2, jt3)
@@ -1133,9 +1207,11 @@ fn i_JcPayment_m_jm__getLastFour_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_MIN {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_MIN]
     jb1 = jr_gt(mut rt, jt2, jt3)
@@ -1152,9 +1228,11 @@ fn i_JcPayment_m_jm__getLastFour_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcPaymentData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPaymentData_f_MAX {
+            jss_JcPaymentData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt6 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_MAX]
         jb2 = jr_le(mut rt, jt5, jt6)
@@ -1210,9 +1288,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_NAME {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_NAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__name)
@@ -1223,9 +1303,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TYPE]
     jt2 = jr_getf(mut rt, jthis, Q_f__type)
@@ -1236,9 +1318,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_EXPIRATION {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_EXPIRATION]
     jt2 = jr_getf(mut rt, jthis, Q_f__expiration)
@@ -1249,9 +1333,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_NUMBER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_NUMBER]
     jt2 = jr_send(mut rt, jthis, Z_jm__getLastFour_0, [])
@@ -1262,9 +1348,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TENDERTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TENDERTYPE]
     jt2 = jr_getf(mut rt, jthis, Q_f__tenderType)
@@ -1275,9 +1363,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_TRANSACTIONTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_TRANSACTIONTYPE]
     jt2 = jr_getf(mut rt, jthis, Q_f__transactionType)
@@ -1288,9 +1378,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ABA {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ABA]
     jt2 = jr_getf(mut rt, jthis, Q_f__aba)
@@ -1301,9 +1393,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ACCOUNT {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ACCOUNT]
     jt2 = jr_getf(mut rt, jthis, Q_f__account)
@@ -1314,9 +1408,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_ACCOUNTTYPE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_ACCOUNTTYPE]
     jt2 = jr_getf(mut rt, jthis, Q_f__accountType)
@@ -1327,9 +1423,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_AUTHORIZATIONCODE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_AUTHORIZATIONCODE]
     jt2 = jr_getf(mut rt, jthis, Q_f__authorizationCode)
@@ -1340,9 +1438,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_CHECKNUMBER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_CHECKNUMBER]
     jt2 = jr_getf(mut rt, jthis, Q_f__checkNumber)
@@ -1353,9 +1453,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_DRIVERSLICENSE {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_DRIVERSLICENSE]
     jt2 = jr_getf(mut rt, jthis, Q_f__driversLicense)
@@ -1366,9 +1468,11 @@ fn i_JcPayment_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_MAGNETICINKCHECKREADER {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_MAGNETICINKCHECKREADER]
     jt2 = jr_getf(mut rt, jthis, Q_f__magneticInkCheckReader)
@@ -1437,9 +1541,11 @@ fn i_JcPayment_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt1
-    jss_JcPaymentData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentData_f_PAYMENT {
+        jss_JcPaymentData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentData][X_JcPaymentData_f_PAYMENT]
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, v_l__hashMap)

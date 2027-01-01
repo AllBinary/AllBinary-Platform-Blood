@@ -3,22 +3,36 @@
 //@class JcOrderData class
 //@sel Z_jinit__JcOrderData_0
 const X_JcOrderData_f_ORDERS: u64 = 0
+const XK_JcOrderData_f_ORDERS: bool = true
 const X_JcOrderData_f_ORDER: u64 = 1
+const XK_JcOrderData_f_ORDER: bool = true
 const X_JcOrderData_f_ID: u64 = 2
+const XK_JcOrderData_f_ID: bool = true
 const X_JcOrderData_f_CUSTOMERCOMMENT: u64 = 3
+const XK_JcOrderData_f_CUSTOMERCOMMENT: bool = true
 const X_JcOrderData_f_CUSTOMERCANCELCOMMENT: u64 = 4
+const XK_JcOrderData_f_CUSTOMERCANCELCOMMENT: bool = true
 const X_JcOrderData_f_STORECOMMENT: u64 = 5
+const XK_JcOrderData_f_STORECOMMENT: bool = true
 const X_JcOrderData_f_STORECANCELCOMMENT: u64 = 6
+const XK_JcOrderData_f_STORECANCELCOMMENT: bool = true
 fn jsd_JcOrderData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "ORDERS")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "ORDER")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "ORDER_ID")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "ORDER_CUSTOMER_COMMENT")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "ORDER_CUSTOMER_CANCEL_COMMENT")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "ORDER_STORE_COMMENT")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "ORDER_STORE_CANCEL_COMMENT")
+    jsv.push(jsd)
     rt.sv[K_JcOrderData] = jsv
 }
 fn jdesc_JcOrderData(mut rt: Rt) -> u64 {
@@ -50,24 +64,38 @@ fn jdisp_JcOrderData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOrderData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOrderData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "ORDERS")
+    rt.sv[K_JcOrderData][X_JcOrderData_f_ORDERS] = jt1
+    jt1 = jr_s(mut rt, "ORDER")
+    rt.sv[K_JcOrderData][X_JcOrderData_f_ORDER] = jt1
+    jt1 = jr_s(mut rt, "ORDER_ID")
+    rt.sv[K_JcOrderData][X_JcOrderData_f_ID] = jt1
+    jt1 = jr_s(mut rt, "ORDER_CUSTOMER_COMMENT")
+    rt.sv[K_JcOrderData][X_JcOrderData_f_CUSTOMERCOMMENT] = jt1
+    jt1 = jr_s(mut rt, "ORDER_CUSTOMER_CANCEL_COMMENT")
+    rt.sv[K_JcOrderData][X_JcOrderData_f_CUSTOMERCANCELCOMMENT] = jt1
+    jt1 = jr_s(mut rt, "ORDER_STORE_COMMENT")
+    rt.sv[K_JcOrderData][X_JcOrderData_f_STORECOMMENT] = jt1
+    jt1 = jr_s(mut rt, "ORDER_STORE_CANCEL_COMMENT")
+    rt.sv[K_JcOrderData][X_JcOrderData_f_STORECANCELCOMMENT] = jt1
+    JNULL
+}
+fn s_JcOrderData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOrderData] {
+        let d: u64 = jdesc_JcOrderData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOrderData] {
         rt.ci[K_JcOrderData] = true
-        jt1 = jr_s(mut rt, "ORDERS")
-        rt.sv[K_JcOrderData][X_JcOrderData_f_ORDERS] = jt1
-        jt1 = jr_s(mut rt, "ORDER")
-        rt.sv[K_JcOrderData][X_JcOrderData_f_ORDER] = jt1
-        jt1 = jr_s(mut rt, "ORDER_ID")
-        rt.sv[K_JcOrderData][X_JcOrderData_f_ID] = jt1
-        jt1 = jr_s(mut rt, "ORDER_CUSTOMER_COMMENT")
-        rt.sv[K_JcOrderData][X_JcOrderData_f_CUSTOMERCOMMENT] = jt1
-        jt1 = jr_s(mut rt, "ORDER_CUSTOMER_CANCEL_COMMENT")
-        rt.sv[K_JcOrderData][X_JcOrderData_f_CUSTOMERCANCELCOMMENT] = jt1
-        jt1 = jr_s(mut rt, "ORDER_STORE_COMMENT")
-        rt.sv[K_JcOrderData][X_JcOrderData_f_STORECOMMENT] = jt1
-        jt1 = jr_s(mut rt, "ORDER_STORE_CANCEL_COMMENT")
-        rt.sv[K_JcOrderData][X_JcOrderData_f_STORECANCELCOMMENT] = jt1
+        let jdz: JV = jcb_JcOrderData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcOrderData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

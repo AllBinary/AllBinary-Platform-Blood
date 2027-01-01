@@ -44,12 +44,26 @@ fn jdisp_JcInsertTemplateCustomizerTransformInfoObjectConfig(mut rt: Rt, s: i64,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInsertTemplateCustomizerTransformInfoObjectConfig(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNoTemplateTransformInfoObjectConfig_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInsertTemplateCustomizerTransformInfoObjectConfig] {
+        let d: u64 = jdesc_JcInsertTemplateCustomizerTransformInfoObjectConfig(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInsertTemplateCustomizerTransformInfoObjectConfig] {
         rt.ci[K_JcInsertTemplateCustomizerTransformInfoObjectConfig] = true
-        jt1 = s_JcNoTemplateTransformInfoObjectConfig_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcInsertTemplateCustomizerTransformInfoObjectConfig(mut rt)
         if rt.xp {
+            rt.cf[K_JcInsertTemplateCustomizerTransformInfoObjectConfig] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -196,9 +210,11 @@ fn i_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jinit__JcInsertTempla
 fn i_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jm__set_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__aParentViewName: JV = a1
     let (v_l__document, v_l__parentComponentsNodeList, v_l__componentNode, v_l__objectConfigNode, v_l__parentComponentsNode, v_l__transformInfoDomNodeView, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -268,9 +284,11 @@ fn i_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jm__set_1(mut rt: Rt,
         jb2 = jb1
     }
     if jb2 {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -333,9 +351,11 @@ fn i_JcInsertTemplateCustomizerTransformInfoObjectConfig_m_jm__set_1(mut rt: Rt,
             return JNULL
         }
     } else {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

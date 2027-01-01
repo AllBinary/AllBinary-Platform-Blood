@@ -44,12 +44,26 @@ fn jdisp_JcPaymentGatewayViewAbstract(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPaymentGatewayViewAbstract_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPaymentGatewayViewAbstract(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTransformInfoHttpComposite_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPaymentGatewayViewAbstract_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPaymentGatewayViewAbstract] {
+        let d: u64 = jdesc_JcPaymentGatewayViewAbstract(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPaymentGatewayViewAbstract] {
         rt.ci[K_JcPaymentGatewayViewAbstract] = true
-        jt1 = s_JcTransformInfoHttpComposite_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcPaymentGatewayViewAbstract(mut rt)
         if rt.xp {
+            rt.cf[K_JcPaymentGatewayViewAbstract] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -107,9 +121,11 @@ fn i_JcPaymentGatewayViewAbstract_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1:
         return JNULL
     }
     v_l__storeName = jt2
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])

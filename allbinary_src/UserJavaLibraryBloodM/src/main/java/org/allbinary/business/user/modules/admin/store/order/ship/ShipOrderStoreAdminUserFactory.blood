@@ -43,10 +43,24 @@ fn jdisp_JcShipOrderStoreAdminUserFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcShipOrderStoreAdminUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcShipOrderStoreAdminUserFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcShipOrderStoreAdminUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcShipOrderStoreAdminUserFactory] {
+        let d: u64 = jdesc_JcShipOrderStoreAdminUserFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcShipOrderStoreAdminUserFactory] {
         rt.ci[K_JcShipOrderStoreAdminUserFactory] = true
+        let jdz: JV = jcb_JcShipOrderStoreAdminUserFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcShipOrderStoreAdminUserFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

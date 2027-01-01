@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullRecordFilter_0
 //@sel Z_jm__matches_1
 const X_JcNullRecordFilter_f_NULL__RECORD__FILTER: u64 = 0
+const XK_JcNullRecordFilter_f_NULL__RECORD__FILTER: bool = false
 fn jsd_JcNullRecordFilter(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -42,15 +43,29 @@ fn jdisp_JcNullRecordFilter(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullRecordFilter_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullRecordFilter(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullRecordFilter_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullRecordFilter][X_JcNullRecordFilter_f_NULL__RECORD__FILTER] = jt1
+    JNULL
+}
+fn s_JcNullRecordFilter_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullRecordFilter] {
+        let d: u64 = jdesc_JcNullRecordFilter(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullRecordFilter] {
         rt.ci[K_JcNullRecordFilter] = true
-        jt1 = s_JcNullRecordFilter_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNullRecordFilter(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullRecordFilter] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullRecordFilter][X_JcNullRecordFilter_f_NULL__RECORD__FILTER] = jt1
     }
     JNULL
 }

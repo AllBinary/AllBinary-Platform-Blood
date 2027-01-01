@@ -8,6 +8,9 @@
 //@sel Z_jm__updateMeasurement_1
 //@sel Z_jm__setText_1
 //@sel Z_jm__getText_0
+//@sel Z_jm__getCaretPosition_0
+//@sel Z_jm__setCaretPosition_1
+//@sel Z_jm__getCaretPositionAt_1
 //@sel Z_jm__onEventRaw_3
 //@sel Z_jm__getFontHeight_0
 //@sel Z_jm__paintXY_3
@@ -52,6 +55,9 @@ fn jhas_JcCustomTextBoxIndexedAnimation(s: i64) -> bool {
         Z_jm__updateMeasurement_1 => true
         Z_jm__setText_1 => true
         Z_jm__getText_0 => true
+        Z_jm__getCaretPosition_0 => true
+        Z_jm__setCaretPosition_1 => true
+        Z_jm__getCaretPositionAt_1 => true
         Z_jm__onEventRaw_3 => true
         Z_jm__getFontHeight_0 => true
         Z_jm__paintXY_3 => true
@@ -69,6 +75,9 @@ fn jdisp_JcCustomTextBoxIndexedAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         Z_jm__updateMeasurement_1 => i_JcCustomTextBoxIndexedAnimation_m_jm__updateMeasurement_1(mut rt, jthis, a[0])
         Z_jm__setText_1 => i_JcCustomTextBoxIndexedAnimation_m_jm__setText_1(mut rt, jthis, a[0])
         Z_jm__getText_0 => i_JcCustomTextBoxIndexedAnimation_m_jm__getText_0(mut rt, jthis)
+        Z_jm__getCaretPosition_0 => i_JcCustomTextBoxIndexedAnimation_m_jm__getCaretPosition_0(mut rt, jthis)
+        Z_jm__setCaretPosition_1 => i_JcCustomTextBoxIndexedAnimation_m_jm__setCaretPosition_1(mut rt, jthis, a[0])
+        Z_jm__getCaretPositionAt_1 => i_JcCustomTextBoxIndexedAnimation_m_jm__getCaretPositionAt_1(mut rt, jthis, a[0])
         Z_jm__onEventRaw_3 => i_JcCustomTextBoxIndexedAnimation_m_jm__onEventRaw_3(mut rt, jthis, a[0], a[1], a[2])
         Z_jm__getFontHeight_0 => i_JcCustomTextBoxIndexedAnimation_m_jm__getFontHeight_0(mut rt, jthis)
         Z_jm__paintXY_3 => i_JcCustomTextBoxIndexedAnimation_m_jm__paintXY_3(mut rt, jthis, a[0], a[1], a[2])
@@ -77,12 +86,26 @@ fn jdisp_JcCustomTextBoxIndexedAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCustomTextBoxIndexedAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCustomTextBoxIndexedAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcCustomTextBoxIndexedAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCustomTextBoxIndexedAnimation] {
+        let d: u64 = jdesc_JcCustomTextBoxIndexedAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCustomTextBoxIndexedAnimation] {
         rt.ci[K_JcCustomTextBoxIndexedAnimation] = true
-        jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcCustomTextBoxIndexedAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcCustomTextBoxIndexedAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -224,12 +247,28 @@ fn i_JcCustomTextBoxIndexedAnimation_m_jm__updateMeasurement_1(mut rt: Rt, jthis
 }
 fn i_JcCustomTextBoxIndexedAnimation_m_jm__setText_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__text: JV = a1
-    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    let (jt1, jt2, jt3, jt4, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
     jt1 = jr_getf(mut rt, jthis, Q_f__lastText)
     if rt.xp {
         return JNULL
     }
-    if !jr_jeq(mut rt, jt1, v_l__text) {
+    jb2 = !jr_jeq(mut rt, jt1, v_l__text)
+    if !jb2 {
+        jb1 = !jr_jeq(mut rt, v_l__text, JNULL)
+        if jb1 {
+            jt2 = jr_send(mut rt, jthis, Z_jm__getText_0, [])
+            if rt.xp {
+                return JNULL
+            }
+            jt3 = jr_send(mut rt, v_l__text, Z_jm__equals_1, [jt2])
+            if rt.xp {
+                return JNULL
+            }
+            jb1 = !(jr_tb(mut rt, jt3))
+        }
+        jb2 = jb1
+    }
+    if jb2 {
         jdz = jr_setf(mut rt, jthis, Q_f__hasChanged, jB(true))
         if rt.xp {
             return JNULL
@@ -250,6 +289,22 @@ fn i_JcCustomTextBoxIndexedAnimation_m_jm__setText_1(mut rt: Rt, jthis: JV, a1: 
         if rt.xp {
             return JNULL
         }
+        jt1 = jr_getf(mut rt, jthis, Q_f__customTextBox)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getTextFieldItem_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_neg(mut rt, jI(1), 'i')
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt2, Z_jm__setCaretPosition_1, [jt3])
+        if rt.xp {
+            return JNULL
+        }
     }
     JNULL
 }
@@ -264,6 +319,58 @@ fn i_JcCustomTextBoxIndexedAnimation_m_jm__getText_0(mut rt: Rt, jthis: JV) -> J
         return JNULL
     }
     jt3 = jr_send(mut rt, jt2, Z_jm__getString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+fn i_JcCustomTextBoxIndexedAnimation_m_jm__getCaretPosition_0(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__customTextBox)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getTextFieldItem_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__getCaretPosition_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    return jt3
+    JNULL
+}
+fn i_JcCustomTextBoxIndexedAnimation_m_jm__setCaretPosition_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__position: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__customTextBox)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getTextFieldItem_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__setCaretPosition_1, [v_l__position])
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn i_JcCustomTextBoxIndexedAnimation_m_jm__getCaretPositionAt_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__x: JV = a1
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__customTextBox)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_i(mut rt, v_l__x, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt1, Z_jm__getCaretPositionAt_1, [jt2])
     if rt.xp {
         return JNULL
     }

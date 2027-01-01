@@ -36,10 +36,24 @@ fn jdisp_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory(mut 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory] {
+        let d: u64 = jdesc_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory] {
         rt.ci[K_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory] = true
+        let jdz: JV = jcb_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

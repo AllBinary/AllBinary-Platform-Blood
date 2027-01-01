@@ -42,10 +42,24 @@ fn jdisp_JcGeographicMapCellPositionAreaInterface(mut rt: Rt, s: i64, jthis: JV,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGeographicMapCellPositionAreaInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGeographicMapCellPositionAreaInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGeographicMapCellPositionAreaInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGeographicMapCellPositionAreaInterface] {
+        let d: u64 = jdesc_JcGeographicMapCellPositionAreaInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGeographicMapCellPositionAreaInterface] {
         rt.ci[K_JcGeographicMapCellPositionAreaInterface] = true
+        let jdz: JV = jcb_JcGeographicMapCellPositionAreaInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGeographicMapCellPositionAreaInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

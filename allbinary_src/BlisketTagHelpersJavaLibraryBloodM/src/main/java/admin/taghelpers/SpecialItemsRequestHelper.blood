@@ -70,12 +70,26 @@ fn jdisp_JcSpecialItemsRequestHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSpecialItemsRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSpecialItemsRequestHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSpecialItemsRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSpecialItemsRequestHelper] {
+        let d: u64 = jdesc_JcSpecialItemsRequestHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSpecialItemsRequestHelper] {
         rt.ci[K_JcSpecialItemsRequestHelper] = true
-        jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSpecialItemsRequestHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcSpecialItemsRequestHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -205,9 +219,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcSpecialItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSpecialItemData_f_START__TIME {
+        jss_JcSpecialItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcSpecialItemData][X_JcSpecialItemData_f_START__TIME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -222,9 +238,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcSpecialItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSpecialItemData_f_END__TIME {
+        jss_JcSpecialItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcSpecialItemData][X_JcSpecialItemData_f_END__TIME]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -356,9 +374,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -> JV
     if rt.xp {
         return JNULL
     }
-    jss_JcSpecialItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSpecialItemData_f_START__TIME {
+        jss_JcSpecialItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSpecialItemData][X_JcSpecialItemData_f_START__TIME]
     jt2 = jr_getf(mut rt, jthis, Q_f__startTime)
@@ -369,9 +389,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -> JV
     if rt.xp {
         return JNULL
     }
-    jss_JcSpecialItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSpecialItemData_f_END__TIME {
+        jss_JcSpecialItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSpecialItemData][X_JcSpecialItemData_f_END__TIME]
     jt2 = jr_getf(mut rt, jthis, Q_f__endTime)
@@ -556,9 +578,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__success = jt9
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -623,9 +647,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV {
                 return JNULL
             }
             v_l__error = jt9
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -687,9 +713,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__success = jr_s(mut rt, "Successfully deleted")
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -724,9 +752,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to delete")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -789,9 +819,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -875,9 +907,11 @@ fn i_JcSpecialItemsRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
                 return JNULL
             }
             v_l__error = jt5
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

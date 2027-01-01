@@ -52,10 +52,24 @@ fn jdisp_JcUserEmailConfigurationView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserEmailConfigurationView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserEmailConfigurationView(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcUserEmailConfigurationView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserEmailConfigurationView] {
+        let d: u64 = jdesc_JcUserEmailConfigurationView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserEmailConfigurationView] {
         rt.ci[K_JcUserEmailConfigurationView] = true
+        let jdz: JV = jcb_JcUserEmailConfigurationView(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserEmailConfigurationView] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -111,9 +125,11 @@ fn i_JcUserEmailConfigurationView_m_jinit__JcUserEmailConfigurationView____1_1(m
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -167,9 +183,11 @@ fn i_JcUserEmailConfigurationView_m_jinit__JcUserEmailConfigurationView____1_1(m
         return JNULL
     }
     v_l__childNodeList = jt1
-    jss_JcUserEmailEventsConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventsConfigurationData_f_NAME {
+        jss_JcUserEmailEventsConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventsConfigurationData][X_JcUserEmailEventsConfigurationData_f_NAME]
     jt2 = s_JcDomSearchHelper_m_jm__getNodeNoThrow_2(mut rt, jt1, v_l__childNodeList)
@@ -251,9 +269,11 @@ fn i_JcUserEmailConfigurationView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: J
         return JNULL
     }
     v_l__hashMap = jt1
-    jss_JcUserEmailConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailConfigurationData_f_NAME {
+        jss_JcUserEmailConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailConfigurationData][X_JcUserEmailConfigurationData_f_NAME]
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, v_l__hashMap)

@@ -38,12 +38,26 @@ fn jdisp_JcOrderHistoryIdGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOrderHistoryIdGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOrderHistoryIdGenerator(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcUniqueIdGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcOrderHistoryIdGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOrderHistoryIdGenerator] {
+        let d: u64 = jdesc_JcOrderHistoryIdGenerator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOrderHistoryIdGenerator] {
         rt.ci[K_JcOrderHistoryIdGenerator] = true
-        jt1 = s_JcUniqueIdGenerator_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcOrderHistoryIdGenerator(mut rt)
         if rt.xp {
+            rt.cf[K_JcOrderHistoryIdGenerator] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -111,9 +125,11 @@ fn i_JcOrderHistoryIdGenerator_m_jinit__JcOrderHistoryIdGenerator_0(mut rt: Rt, 
     if rt.xp {
         return JNULL
     }
-    jss_JcUniqueIdGenerator(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUniqueIdGenerator_f_EXT {
+        jss_JcUniqueIdGenerator(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUniqueIdGenerator][X_JcUniqueIdGenerator_f_EXT]
     jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__append_1, [jt1])

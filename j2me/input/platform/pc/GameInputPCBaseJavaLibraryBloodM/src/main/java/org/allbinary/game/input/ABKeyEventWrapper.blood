@@ -192,6 +192,7 @@
 //@fld Q_f__VK__BEGIN
 //@fld Q_f__VK__UNDEFINED
 const X_JcABKeyEventWrapper_f_instance: u64 = 0
+const XK_JcABKeyEventWrapper_f_instance: bool = false
 fn jsd_JcABKeyEventWrapper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -416,15 +417,29 @@ fn jdisp_JcABKeyEventWrapper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcABKeyEventWrapper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcABKeyEventWrapper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcABKeyEventWrapper_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcABKeyEventWrapper][X_JcABKeyEventWrapper_f_instance] = jt1
+    JNULL
+}
+fn s_JcABKeyEventWrapper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcABKeyEventWrapper] {
+        let d: u64 = jdesc_JcABKeyEventWrapper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcABKeyEventWrapper] {
         rt.ci[K_JcABKeyEventWrapper] = true
-        jt1 = s_JcABKeyEventWrapper_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcABKeyEventWrapper(mut rt)
         if rt.xp {
+            rt.cf[K_JcABKeyEventWrapper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcABKeyEventWrapper][X_JcABKeyEventWrapper_f_instance] = jt1
     }
     JNULL
 }
@@ -452,804 +467,806 @@ fn i_JcABKeyEventWrapper_m_jinit__JcABKeyEventWrapper_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__ENTER {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ENTER]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__ENTER, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__BACK__SPACE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__BACK__SPACE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__BACK__SPACE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__TAB {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__TAB]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__TAB, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__CANCEL {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CANCEL]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__CANCEL, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__CLEAR {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CLEAR]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__CLEAR, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__SHIFT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SHIFT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__SHIFT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__CONTROL {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CONTROL]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__CONTROL, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__ALT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ALT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__ALT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__PAUSE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PAUSE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__PAUSE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__CAPS__LOCK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CAPS__LOCK]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__CAPS__LOCK, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__ESCAPE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ESCAPE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__ESCAPE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__SPACE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SPACE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__SPACE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__PAGE__UP {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PAGE__UP]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__PAGE__UP, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__PAGE__DOWN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PAGE__DOWN]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__PAGE__DOWN, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__END {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__END]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__END, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__HOME {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__HOME]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__HOME, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__LEFT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__LEFT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__UP {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__UP]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__UP, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__RIGHT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__RIGHT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__RIGHT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DOWN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DOWN]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DOWN, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__COMMA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__COMMA]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__COMMA, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__MINUS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__MINUS]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__MINUS, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__PERIOD {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PERIOD]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__PERIOD, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__SLASH {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SLASH]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__SLASH, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__0 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__0]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__0, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__1 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__1]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__1, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__2 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__2]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__2, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__3 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__3]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__3, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__4 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__4]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__4, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__5 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__5]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__5, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__6 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__6]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__6, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__7 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__7]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__7, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__8 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__8]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__8, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__9 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__9]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__9, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__SEMICOLON {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SEMICOLON]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__SEMICOLON, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__EQUALS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__EQUALS]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__EQUALS, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__A {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__A]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__A, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__B {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__B]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__B, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__C {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__C]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__C, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__D {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__D]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__D, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__E {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__E]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__E, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__G {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__G]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__G, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__H {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__H]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__H, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__I {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__I]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__I, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__J {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__J]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__J, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__K {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__K]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__K, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__L {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__L]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__L, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__M {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__M]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__M, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__N {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__N]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__N, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__O {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__O]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__O, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__P {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__P]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__P, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__Q {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__Q]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__Q, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__R {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__R]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__R, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__S {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__S]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__S, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__T {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__T]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__T, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__U {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__U]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__U, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__V {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__V]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__V, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__W {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__W]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__W, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__X {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__X]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__X, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__Y {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__Y]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__Y, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__Z {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__Z]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__Z, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__OPEN__BRACKET {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__OPEN__BRACKET]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__OPEN__BRACKET, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__BACK__SLASH {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__BACK__SLASH]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__BACK__SLASH, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__CLOSE__BRACKET {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CLOSE__BRACKET]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__CLOSE__BRACKET, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__NUMPAD0 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD0]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD0, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__NUMPAD1 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD1]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD1, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__NUMPAD2 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD2]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD2, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__NUMPAD3 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD3]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD3, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__NUMPAD4 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD4]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD4, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__NUMPAD5 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD5]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD5, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__NUMPAD6 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD6]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD6, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__NUMPAD7 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD7]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD7, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD8]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD8, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD9]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD9, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__MULTIPLY]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__MULTIPLY, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ADD]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__ADD, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SEPARATER]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__SEPARATER, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SEPARATOR]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__SEPARATOR, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SUBTRACT]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__SUBTRACT, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DECIMAL]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__DECIMAL, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DIVIDE]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__DIVIDE, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DELETE]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__DELETE, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUM__LOCK]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__NUM__LOCK, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SCROLL__LOCK]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__SCROLL__LOCK, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F1]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__F1, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F2]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__F2, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F3]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__F3, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F4]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__F4, jt1)
     if rt.xp {
         return JNULL
     }
@@ -1257,804 +1274,806 @@ fn i_JcABKeyEventWrapper_m_jinit__JcABKeyEventWrapper_0_jo1(mut rt: Rt, jthis: J
 }
 fn i_JcABKeyEventWrapper_m_jinit__JcABKeyEventWrapper_0_jo2(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcKeyEvent(mut rt)
+    if !XK_JcKeyEvent_f_VK__NUMPAD8 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD8]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD8, jt1)
     if rt.xp {
         return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__NUMPAD9 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMPAD9]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMPAD9, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__MULTIPLY {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__MULTIPLY]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__MULTIPLY, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__ADD {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ADD]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__ADD, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__SEPARATER {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SEPARATER]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__SEPARATER, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__SEPARATOR {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SEPARATOR]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__SEPARATOR, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__SUBTRACT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SUBTRACT]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__SUBTRACT, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__DECIMAL {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DECIMAL]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__DECIMAL, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__DIVIDE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DIVIDE]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__DIVIDE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__DELETE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DELETE]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__DELETE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__NUM__LOCK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUM__LOCK]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__NUM__LOCK, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__SCROLL__LOCK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__SCROLL__LOCK]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__SCROLL__LOCK, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__F1 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F1]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__F1, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__F2 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F2]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__F2, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__F3 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F3]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__F3, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__F4 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F4]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__F4, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__F5 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F5]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F5, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F6 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F6]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F6, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F7 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F7]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F7, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F8 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F8]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F8, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F9 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F9]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F9, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F10 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F10]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F10, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F11 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F11]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F11, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F12 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F12]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F12, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F13 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F13]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F13, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F14 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F14]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F14, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F15 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F15]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F15, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F16 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F16]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F16, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F17 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F17]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F17, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F18 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F18]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F18, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F19 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F19]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F19, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F20 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F20]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F20, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F21 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F21]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F21, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F22 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F22]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F22, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F23 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F23]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F23, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__F24 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__F24]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__F24, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__PRINTSCREEN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PRINTSCREEN]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__PRINTSCREEN, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__INSERT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__INSERT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__INSERT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__HELP {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__HELP]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__HELP, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__META {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__META]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__META, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__BACK__QUOTE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__BACK__QUOTE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__BACK__QUOTE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__QUOTE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__QUOTE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__QUOTE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__KP__UP {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KP__UP]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__KP__UP, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__KP__DOWN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KP__DOWN]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__KP__DOWN, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__KP__LEFT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__KP__LEFT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__KP__RIGHT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KP__RIGHT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__KP__RIGHT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__GRAVE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__GRAVE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__GRAVE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__ACUTE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__ACUTE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__ACUTE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__CIRCUMFLEX {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__CIRCUMFLEX]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__CIRCUMFLEX, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__TILDE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__TILDE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__TILDE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__MACRON {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__MACRON]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__MACRON, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__BREVE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__BREVE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__BREVE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__ABOVEDOT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__ABOVEDOT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__ABOVEDOT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__DIAERESIS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__DIAERESIS]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__DIAERESIS, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__ABOVERING {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__ABOVERING]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__ABOVERING, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__DOUBLEACUTE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__DOUBLEACUTE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__DOUBLEACUTE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__CARON {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__CARON]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__CARON, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__CEDILLA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__CEDILLA]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__CEDILLA, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__OGONEK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__OGONEK]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__OGONEK, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__IOTA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__IOTA]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__IOTA, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__VOICED__SOUND {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__VOICED__SOUND]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__VOICED__SOUND, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DEAD__SEMIVOICED__SOUND {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DEAD__SEMIVOICED__SOUND]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DEAD__SEMIVOICED__SOUND, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__AMPERSAND {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__AMPERSAND]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__AMPERSAND, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__ASTERISK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ASTERISK]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__ASTERISK, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__QUOTEDBL {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__QUOTEDBL]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__QUOTEDBL, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__LESS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__LESS]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__LESS, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__GREATER {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__GREATER]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__GREATER, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__BRACELEFT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__BRACELEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__BRACELEFT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__BRACERIGHT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__BRACERIGHT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__BRACERIGHT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__AT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__AT]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__AT, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__COLON {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__COLON]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__COLON, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__CIRCUMFLEX {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CIRCUMFLEX]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__CIRCUMFLEX, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__DOLLAR {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__DOLLAR]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__DOLLAR, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__EURO__SIGN]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__EURO__SIGN, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__EXCLAMATION__MARK]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__EXCLAMATION__MARK, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__INVERTED__EXCLAMATION__MARK]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__INVERTED__EXCLAMATION__MARK, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__LEFT__PARENTHESIS]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__LEFT__PARENTHESIS, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMBER__SIGN]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMBER__SIGN, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PLUS]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__PLUS, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__RIGHT__PARENTHESIS]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__RIGHT__PARENTHESIS, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__UNDERSCORE]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__UNDERSCORE, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__WINDOWS]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__WINDOWS, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CONTEXT__MENU]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__CONTEXT__MENU, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__FINAL]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__FINAL, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CONVERT]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__CONVERT, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NONCONVERT]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__NONCONVERT, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ACCEPT]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__ACCEPT, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__MODECHANGE]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__MODECHANGE, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KANA]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__KANA, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KANJI]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__KANJI, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ALPHANUMERIC]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__ALPHANUMERIC, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KATAKANA]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__KATAKANA, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__HIRAGANA]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__HIRAGANA, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__FULL__WIDTH]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__FULL__WIDTH, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__HALF__WIDTH]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__HALF__WIDTH, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ROMAN__CHARACTERS]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__ROMAN__CHARACTERS, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ALL__CANDIDATES]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__ALL__CANDIDATES, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PREVIOUS__CANDIDATE]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__PREVIOUS__CANDIDATE, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CODE__INPUT]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__CODE__INPUT, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__JAPANESE__KATAKANA]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__JAPANESE__KATAKANA, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__JAPANESE__HIRAGANA]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__JAPANESE__HIRAGANA, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__JAPANESE__ROMAN]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__JAPANESE__ROMAN, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KANA__LOCK]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__KANA__LOCK, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__INPUT__METHOD__ON__OFF]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__INPUT__METHOD__ON__OFF, jt1)
-    if rt.xp {
-        return JNULL
-    }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CUT]
-    jdz = jr_setf(mut rt, jthis, Q_f__VK__CUT, jt1)
     if rt.xp {
         return JNULL
     }
@@ -2062,99 +2081,473 @@ fn i_JcABKeyEventWrapper_m_jinit__JcABKeyEventWrapper_0_jo2(mut rt: Rt, jthis: J
 }
 fn i_JcABKeyEventWrapper_m_jinit__JcABKeyEventWrapper_0_jo3(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcKeyEvent(mut rt)
+    if !XK_JcKeyEvent_f_VK__EURO__SIGN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__EURO__SIGN]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__EURO__SIGN, jt1)
     if rt.xp {
         return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__EXCLAMATION__MARK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__EXCLAMATION__MARK]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__EXCLAMATION__MARK, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__INVERTED__EXCLAMATION__MARK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__INVERTED__EXCLAMATION__MARK]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__INVERTED__EXCLAMATION__MARK, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__LEFT__PARENTHESIS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__LEFT__PARENTHESIS]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__LEFT__PARENTHESIS, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__NUMBER__SIGN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NUMBER__SIGN]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__NUMBER__SIGN, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__PLUS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PLUS]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__PLUS, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__RIGHT__PARENTHESIS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__RIGHT__PARENTHESIS]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__RIGHT__PARENTHESIS, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__UNDERSCORE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__UNDERSCORE]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__UNDERSCORE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__WINDOWS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__WINDOWS]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__WINDOWS, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__CONTEXT__MENU {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CONTEXT__MENU]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__CONTEXT__MENU, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__FINAL {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__FINAL]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__FINAL, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__CONVERT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CONVERT]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__CONVERT, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__NONCONVERT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__NONCONVERT]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__NONCONVERT, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__ACCEPT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ACCEPT]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__ACCEPT, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__MODECHANGE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__MODECHANGE]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__MODECHANGE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__KANA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KANA]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__KANA, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__KANJI {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KANJI]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__KANJI, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__ALPHANUMERIC {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ALPHANUMERIC]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__ALPHANUMERIC, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__KATAKANA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KATAKANA]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__KATAKANA, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__HIRAGANA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__HIRAGANA]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__HIRAGANA, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__FULL__WIDTH {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__FULL__WIDTH]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__FULL__WIDTH, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__HALF__WIDTH {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__HALF__WIDTH]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__HALF__WIDTH, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__ROMAN__CHARACTERS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ROMAN__CHARACTERS]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__ROMAN__CHARACTERS, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__ALL__CANDIDATES {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ALL__CANDIDATES]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__ALL__CANDIDATES, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__PREVIOUS__CANDIDATE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PREVIOUS__CANDIDATE]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__PREVIOUS__CANDIDATE, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__CODE__INPUT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CODE__INPUT]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__CODE__INPUT, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__JAPANESE__KATAKANA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__JAPANESE__KATAKANA]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__JAPANESE__KATAKANA, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__JAPANESE__HIRAGANA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__JAPANESE__HIRAGANA]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__JAPANESE__HIRAGANA, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__JAPANESE__ROMAN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__JAPANESE__ROMAN]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__JAPANESE__ROMAN, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__KANA__LOCK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__KANA__LOCK]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__KANA__LOCK, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__INPUT__METHOD__ON__OFF {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__INPUT__METHOD__ON__OFF]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__INPUT__METHOD__ON__OFF, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__CUT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__CUT]
+    jdz = jr_setf(mut rt, jthis, Q_f__VK__CUT, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcKeyEvent_f_VK__COPY {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__COPY]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__COPY, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__PASTE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PASTE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__PASTE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__UNDO {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__UNDO]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__UNDO, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__AGAIN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__AGAIN]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__AGAIN, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__FIND {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__FIND]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__FIND, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__PROPS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__PROPS]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__PROPS, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__STOP {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__STOP]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__STOP, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__COMPOSE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__COMPOSE]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__COMPOSE, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__ALT__GRAPH {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__ALT__GRAPH]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__ALT__GRAPH, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__BEGIN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__BEGIN]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__BEGIN, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__UNDEFINED {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__UNDEFINED]
     jdz = jr_setf(mut rt, jthis, Q_f__VK__UNDEFINED, jt1)

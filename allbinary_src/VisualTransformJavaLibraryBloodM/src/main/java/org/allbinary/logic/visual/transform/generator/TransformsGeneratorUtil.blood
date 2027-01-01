@@ -6,6 +6,7 @@
 //@sel Z_jm__generateComponentsFromObjectConfig_4
 //@fld Q_f__logUtil
 const X_JcTransformsGeneratorUtil_f_instance: u64 = 0
+const XK_JcTransformsGeneratorUtil_f_instance: bool = false
 fn jsd_JcTransformsGeneratorUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,15 +47,29 @@ fn jdisp_JcTransformsGeneratorUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformsGeneratorUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformsGeneratorUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTransformsGeneratorUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTransformsGeneratorUtil][X_JcTransformsGeneratorUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcTransformsGeneratorUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformsGeneratorUtil] {
+        let d: u64 = jdesc_JcTransformsGeneratorUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformsGeneratorUtil] {
         rt.ci[K_JcTransformsGeneratorUtil] = true
-        jt1 = s_JcTransformsGeneratorUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcTransformsGeneratorUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcTransformsGeneratorUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcTransformsGeneratorUtil][X_JcTransformsGeneratorUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -107,9 +122,11 @@ fn i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_3(mut rt
     let v_l__transformInfoInterface: JV = a2
     let v_l__group: JV = a3
     let (v_l__transformInfoObjectConfigInterface, v_l__result, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -158,9 +175,11 @@ fn i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_3(mut rt
         return JNULL
     }
     v_l__result = jt1
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -208,9 +227,11 @@ fn i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_4(mut rt
     let v_l__transformInfoInterface: JV = a3
     let v_l__group: JV = a4
     let (v_l__transformInfoObjectConfigComponentVector, v_l__stringBuffer, v_l__size, v_l__index, v_l__transformInfoObjectConfigComponent, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -254,9 +275,11 @@ fn i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_4(mut rt
         return JNULL
     }
     v_l__transformInfoObjectConfigComponentVector = jt1
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -365,9 +388,11 @@ fn i_JcTransformsGeneratorUtil_m_jm__generateComponentsFromObjectConfig_4(mut rt
             return JNULL
         }
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

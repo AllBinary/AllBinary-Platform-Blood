@@ -42,12 +42,26 @@ fn jdisp_JcNoImageComparatorConstraints(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNoImageComparatorConstraints_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNoImageComparatorConstraints(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageComparatorConstraints_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcNoImageComparatorConstraints_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNoImageComparatorConstraints] {
+        let d: u64 = jdesc_JcNoImageComparatorConstraints(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNoImageComparatorConstraints] {
         rt.ci[K_JcNoImageComparatorConstraints] = true
-        jt1 = s_JcImageComparatorConstraints_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNoImageComparatorConstraints(mut rt)
         if rt.xp {
+            rt.cf[K_JcNoImageComparatorConstraints] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -77,9 +91,11 @@ fn i_JcNoImageComparatorConstraints_m_jinit__JcNoImageComparatorConstraints_0(mu
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jt2 = jr_send(mut rt, jthis, Z_jm__setMaxNonMatchingPixelDeltas_1, [jt1])

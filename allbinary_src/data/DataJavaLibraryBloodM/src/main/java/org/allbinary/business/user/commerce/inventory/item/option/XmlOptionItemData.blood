@@ -3,12 +3,16 @@
 //@class JcXmlOptionItemData class
 //@sel Z_jinit__JcXmlOptionItemData_0
 const X_JcXmlOptionItemData_f_XML__FILE__STATUS: u64 = 0
+const XK_JcXmlOptionItemData_f_XML__FILE__STATUS: bool = true
 const X_JcXmlOptionItemData_f_OPTION__XML__FILE: u64 = 1
+const XK_JcXmlOptionItemData_f_OPTION__XML__FILE: bool = true
 fn jsd_JcXmlOptionItemData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "XMLOPTIONITEM_XML_FILE_STATUS")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "XMLOPTIONITEM_OPTION_XML_FILE")
+    jsv.push(jsd)
     rt.sv[K_JcXmlOptionItemData] = jsv
 }
 fn jdesc_JcXmlOptionItemData(mut rt: Rt) -> u64 {
@@ -40,14 +44,28 @@ fn jdisp_JcXmlOptionItemData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcXmlOptionItemData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcXmlOptionItemData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "XMLOPTIONITEM_XML_FILE_STATUS")
+    rt.sv[K_JcXmlOptionItemData][X_JcXmlOptionItemData_f_XML__FILE__STATUS] = jt1
+    jt1 = jr_s(mut rt, "XMLOPTIONITEM_OPTION_XML_FILE")
+    rt.sv[K_JcXmlOptionItemData][X_JcXmlOptionItemData_f_OPTION__XML__FILE] = jt1
+    JNULL
+}
+fn s_JcXmlOptionItemData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcXmlOptionItemData] {
+        let d: u64 = jdesc_JcXmlOptionItemData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcXmlOptionItemData] {
         rt.ci[K_JcXmlOptionItemData] = true
-        jt1 = jr_s(mut rt, "XMLOPTIONITEM_XML_FILE_STATUS")
-        rt.sv[K_JcXmlOptionItemData][X_JcXmlOptionItemData_f_XML__FILE__STATUS] = jt1
-        jt1 = jr_s(mut rt, "XMLOPTIONITEM_OPTION_XML_FILE")
-        rt.sv[K_JcXmlOptionItemData][X_JcXmlOptionItemData_f_OPTION__XML__FILE] = jt1
+        let jdz: JV = jcb_JcXmlOptionItemData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcXmlOptionItemData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

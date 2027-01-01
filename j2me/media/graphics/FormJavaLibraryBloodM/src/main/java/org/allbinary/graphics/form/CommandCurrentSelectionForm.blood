@@ -18,15 +18,18 @@
 //@sel Z_jm__insert_2
 //@sel Z_jm__set_2
 //@sel Z_jm__paint_1
+//@sel Z_jm__paintButton_6
 //@sel Z_jm__paintItem_5
 //@sel Z_jm__paintUnselectedItem_5
+//@fld Q_f__commandFormColors
 //@fld Q_f__selectedAnimationArray
 //@fld Q_f__unSelectedAnimationArray
 const X_JcCommandCurrentSelectionForm_f_BUTTON__GAP: u64 = 0
+const XK_JcCommandCurrentSelectionForm_f_BUTTON__GAP: bool = true
 fn jsd_JcCommandCurrentSelectionForm(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
+    jsv.push(jI(3))
     rt.sv[K_JcCommandCurrentSelectionForm] = jsv
 }
 fn jdesc_JcCommandCurrentSelectionForm(mut rt: Rt) -> u64 {
@@ -38,6 +41,7 @@ fn jdesc_JcCommandCurrentSelectionForm(mut rt: Rt) -> u64 {
     jr_set_super(mut rt, K_JcCommandCurrentSelectionForm, jsup)
     jr_add_interface_name(mut rt, K_JcCommandCurrentSelectionForm, "JcUpdateMyFontInterface")
     let jdv: JV = JNULL
+    jr_add_slot(mut rt, K_JcCommandCurrentSelectionForm, Q_f__commandFormColors, JNULL)
     jr_add_slot(mut rt, K_JcCommandCurrentSelectionForm, Q_f__selectedAnimationArray, JNULL)
     jr_add_slot(mut rt, K_JcCommandCurrentSelectionForm, Q_f__unSelectedAnimationArray, JNULL)
     jr_link(mut rt, K_JcCommandCurrentSelectionForm)
@@ -65,6 +69,7 @@ fn jhas_JcCommandCurrentSelectionForm(s: i64) -> bool {
         Z_jm__insert_2 => true
         Z_jm__set_2 => true
         Z_jm__paint_1 => true
+        Z_jm__paintButton_6 => true
         Z_jm__paintItem_5 => true
         Z_jm__paintUnselectedItem_5 => true
         _ => false
@@ -89,20 +94,35 @@ fn jdisp_JcCommandCurrentSelectionForm(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         Z_jm__insert_2 => i_JcCommandCurrentSelectionForm_m_jm__insert_2(mut rt, jthis, a[0], a[1])
         Z_jm__set_2 => i_JcCommandCurrentSelectionForm_m_jm__set_2(mut rt, jthis, a[0], a[1])
         Z_jm__paint_1 => i_JcCommandCurrentSelectionForm_m_jm__paint_1(mut rt, jthis, a[0])
+        Z_jm__paintButton_6 => i_JcCommandCurrentSelectionForm_m_jm__paintButton_6(mut rt, jthis, a[0], a[1], a[2], a[3], a[4], a[5])
         Z_jm__paintItem_5 => i_JcCommandCurrentSelectionForm_m_jm__paintItem_5(mut rt, jthis, a[0], a[1], a[2], a[3], a[4])
         Z_jm__paintUnselectedItem_5 => i_JcCommandCurrentSelectionForm_m_jm__paintUnselectedItem_5(mut rt, jthis, a[0], a[1], a[2], a[3], a[4])
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCommandCurrentSelectionForm_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCommandCurrentSelectionForm(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcScrollCurrentSelectionForm_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCommandCurrentSelectionForm][X_JcCommandCurrentSelectionForm_f_BUTTON__GAP] = jI(3)
+    JNULL
+}
+fn s_JcCommandCurrentSelectionForm_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCommandCurrentSelectionForm] {
+        let d: u64 = jdesc_JcCommandCurrentSelectionForm(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCommandCurrentSelectionForm] {
         rt.ci[K_JcCommandCurrentSelectionForm] = true
-        jt1 = s_JcScrollCurrentSelectionForm_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcCommandCurrentSelectionForm(mut rt)
         if rt.xp {
+            rt.cf[K_JcCommandCurrentSelectionForm] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcCommandCurrentSelectionForm][X_JcCommandCurrentSelectionForm_f_BUTTON__GAP] = jI(3)
     }
     JNULL
 }
@@ -249,6 +269,14 @@ fn i_JcCommandCurrentSelectionForm_m_jinit__JcCommandCurrentSelectionForm_6(mut 
         return JNULL
     }
     jt3 = i_JcScrollCurrentSelectionForm_m_jinit__JcScrollCurrentSelectionForm_8(mut rt, jthis, v_l__title, v_l__items, jt1, v_l__border, jt2, v_l__moveForSmallScreen, v_l__backgroundBasicColor, v_l__foregroundBasicColor)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcCommandFormColors_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__commandFormColors, jt1)
     if rt.xp {
         return JNULL
     }
@@ -919,6 +947,171 @@ fn i_JcCommandCurrentSelectionForm_m_jm__paint_1(mut rt: Rt, jthis: JV, a1: JV) 
     }
     JNULL
 }
+fn i_JcCommandCurrentSelectionForm_m_jm__paintButton_6(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV, a6: JV) -> JV {
+    let v_l__graphics: JV = a1
+    let v_l__index: JV = a2
+    let v_l__item: JV = a3
+    let v_l__x: JV = a4
+    let v_l__y: JV = a5
+    let v_l__buttonBasicColor: JV = a6
+    let (v_l__offset, v_l__width, v_l__height, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__halfBorder)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = rt.sv[K_JcCommandCurrentSelectionForm][X_JcCommandCurrentSelectionForm_f_BUTTON__GAP]
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__offset = jt3
+    jt1 = jr_send(mut rt, v_l__item, Z_jm__getMinimumWidth_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__border)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = rt.sv[K_JcCommandCurrentSelectionForm][X_JcCommandCurrentSelectionForm_f_BUTTON__GAP]
+    jt5 = jr_op_sub_i(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__width = jt5
+    jt1 = jr_send(mut rt, v_l__item, Z_jm__getMinimumHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jthis, Q_f__border)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_op_add_i(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = rt.sv[K_JcCommandCurrentSelectionForm][X_JcCommandCurrentSelectionForm_f_BUTTON__GAP]
+    jt5 = jr_op_sub_i(mut rt, jt3, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__height = jt5
+    jt1 = jr_send(mut rt, v_l__buttonBasicColor, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__graphics, Z_jm__setColor_1, [jt1])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_op_sub_i(mut rt, v_l__x, v_l__offset)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_i(mut rt, v_l__y, v_l__offset)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__graphics, Z_jm__fillRect_4, [jt1, jt2, v_l__width, v_l__height])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__commandFormColors)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getTextBasicColor_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, jt2, Z_jm__intValue_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, v_l__graphics, Z_jm__setColor_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_op_sub_i(mut rt, v_l__x, v_l__offset)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_op_sub_i(mut rt, v_l__y, v_l__offset)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__graphics, Z_jm__drawRect_4, [jt1, jt2, v_l__width, v_l__height])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_op_sub_i(mut rt, v_l__x, v_l__offset)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, v_l__graphics, Z_jm__getFont_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_send(mut rt, v_l__item, Z_jm__getLabel_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt2, Z_jm__stringWidth_1, [jt3])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_op_sub_i(mut rt, v_l__width, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_op_shr_i(mut rt, jt5, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_op_add_i(mut rt, jt1, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_op_sub_i(mut rt, v_l__y, v_l__offset)
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, v_l__item, Z_jm__getMinimumHeight_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_op_sub_i(mut rt, v_l__height, jt9)
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = jr_op_shr_i(mut rt, jt10, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = jr_op_add_i(mut rt, jt8, jt11)
+    if rt.xp {
+        return JNULL
+    }
+    jt13 = jr_send(mut rt, v_l__item, Z_jm__paintUnselected_3, [v_l__graphics, jt7, jt12])
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__scrollSelectionFormFormTypeItemIndexPaintable)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__paint_5, [v_l__graphics, v_l__index, v_l__item, v_l__x, v_l__y])
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
+    JNULL
+}
 fn i_JcCommandCurrentSelectionForm_m_jm__paintItem_5(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV, a5: JV) -> JV {
     let v_l__graphics: JV = a1
     let v_l__index: JV = a2
@@ -926,6 +1119,29 @@ fn i_JcCommandCurrentSelectionForm_m_jm__paintItem_5(mut rt: Rt, jthis: JV, a1: 
     let v_l__x: JV = a4
     let v_l__y: JV = a5
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__commandFormColors)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isSet_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__commandFormColors)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getSelectedButtonBasicColor_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jthis, Z_jm__paintButton_6, [v_l__graphics, v_l__index, v_l__item, v_l__x, v_l__y, jt2])
+        if rt.xp {
+            return JNULL
+        }
+        return jt3
+    }
     jt1 = jr_getf(mut rt, jthis, Q_f__selectedAnimationArray)
     if rt.xp {
         return JNULL
@@ -952,6 +1168,29 @@ fn i_JcCommandCurrentSelectionForm_m_jm__paintUnselectedItem_5(mut rt: Rt, jthis
     let v_l__x: JV = a4
     let v_l__y: JV = a5
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__commandFormColors)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__isSet_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    if jr_tb(mut rt, jt2) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__commandFormColors)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__getButtonBasicColor_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_send(mut rt, jthis, Z_jm__paintButton_6, [v_l__graphics, v_l__index, v_l__item, v_l__x, v_l__y, jt2])
+        if rt.xp {
+            return JNULL
+        }
+        return jt3
+    }
     jt1 = jr_getf(mut rt, jthis, Q_f__unSelectedAnimationArray)
     if rt.xp {
         return JNULL

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcImageArrayRotationAnimationPool_1
 //@sel Z_jm__remove_1
 const X_JcImageArrayRotationAnimationPool_f_IMAGE__ROTATION__ANIMATION__POOL: u64 = 0
+const XK_JcImageArrayRotationAnimationPool_f_IMAGE__ROTATION__ANIMATION__POOL: bool = false
 fn jsd_JcImageArrayRotationAnimationPool(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,23 +39,37 @@ fn jdisp_JcImageArrayRotationAnimationPool(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageArrayRotationAnimationPool_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageArrayRotationAnimationPool(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBasicArrayListResetablePool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcImageArrayRotationAnimationCacheableInterfaceFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcImageArrayRotationAnimationPool_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageArrayRotationAnimationPool][X_JcImageArrayRotationAnimationPool_f_IMAGE__ROTATION__ANIMATION__POOL] = jt2
+    JNULL
+}
+fn s_JcImageArrayRotationAnimationPool_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageArrayRotationAnimationPool] {
+        let d: u64 = jdesc_JcImageArrayRotationAnimationPool(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageArrayRotationAnimationPool] {
         rt.ci[K_JcImageArrayRotationAnimationPool] = true
-        jt1 = s_JcBasicArrayListResetablePool_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcImageArrayRotationAnimationPool(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageArrayRotationAnimationPool] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcImageArrayRotationAnimationCacheableInterfaceFactory_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = s_JcImageArrayRotationAnimationPool_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcImageArrayRotationAnimationPool][X_JcImageArrayRotationAnimationPool_f_IMAGE__ROTATION__ANIMATION__POOL] = jt2
     }
     JNULL
 }

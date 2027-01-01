@@ -6,10 +6,12 @@
 //@sel Z_jm__save_2
 //@fld Q_f__logUtil
 const X_JcComparisonImageInputOutput_f_ROOT__NAME: u64 = 0
+const XK_JcComparisonImageInputOutput_f_ROOT__NAME: bool = true
 fn jsd_JcComparisonImageInputOutput(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "_Changed_")
+    jsv.push(jsd)
     rt.sv[K_JcComparisonImageInputOutput] = jsv
 }
 fn jdesc_JcComparisonImageInputOutput(mut rt: Rt) -> u64 {
@@ -47,12 +49,26 @@ fn jdisp_JcComparisonImageInputOutput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcComparisonImageInputOutput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcComparisonImageInputOutput(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "_Changed_")
+    rt.sv[K_JcComparisonImageInputOutput][X_JcComparisonImageInputOutput_f_ROOT__NAME] = jt1
+    JNULL
+}
+fn s_JcComparisonImageInputOutput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcComparisonImageInputOutput] {
+        let d: u64 = jdesc_JcComparisonImageInputOutput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcComparisonImageInputOutput] {
         rt.ci[K_JcComparisonImageInputOutput] = true
-        jt1 = jr_s(mut rt, "_Changed_")
-        rt.sv[K_JcComparisonImageInputOutput][X_JcComparisonImageInputOutput_f_ROOT__NAME] = jt1
+        let jdz: JV = jcb_JcComparisonImageInputOutput(mut rt)
+        if rt.xp {
+            rt.cf[K_JcComparisonImageInputOutput] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -196,9 +212,11 @@ fn i_JcComparisonImageInputOutput_m_jm__save_2(mut rt: Rt, jthis: JV, a1: JV, a2
         return JNULL
     }
     v_l__filePathStringBuffer = jt1
-    jss_JcImageOutputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcImageOutputData_f_SAVE__PATH {
+        jss_JcImageOutputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcImageOutputData][X_JcImageOutputData_f_SAVE__PATH]
     jt2 = jr_send(mut rt, v_l__filePathStringBuffer, Z_jm__append_1, [jt1])

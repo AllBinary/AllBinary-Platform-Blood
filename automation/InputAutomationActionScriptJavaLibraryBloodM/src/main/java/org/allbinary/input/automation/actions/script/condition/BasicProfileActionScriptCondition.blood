@@ -97,12 +97,26 @@ fn jdisp_JcBasicProfileActionScriptCondition(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicProfileActionScriptCondition_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicProfileActionScriptCondition(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcProfileActionScriptItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasicProfileActionScriptCondition_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicProfileActionScriptCondition] {
+        let d: u64 = jdesc_JcBasicProfileActionScriptCondition(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicProfileActionScriptCondition] {
         rt.ci[K_JcBasicProfileActionScriptCondition] = true
-        jt1 = s_JcProfileActionScriptItem_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicProfileActionScriptCondition(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicProfileActionScriptCondition] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -176,9 +190,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jinit__JcBasicProfileActionScriptCond
         if rt.xp {
             return JNULL
         }
-        jss_JcNode(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcNode_f_ELEMENT__NODE {
+            jss_JcNode(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcNode][X_JcNode_f_ELEMENT__NODE]
         if jr_jeq(mut rt, jt1, jt2) {
@@ -186,9 +202,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jinit__JcBasicProfileActionScriptCond
             if rt.xp {
                 return JNULL
             }
-            jss_JcGenericProfileActionScriptConditionData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGenericProfileActionScriptConditionData_f_NAME {
+                jss_JcGenericProfileActionScriptConditionData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileActionScriptConditionData][X_JcGenericProfileActionScriptConditionData_f_NAME]
             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -209,9 +227,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jinit__JcBasicProfileActionScriptCond
                 if rt.xp {
                     return JNULL
                 }
-                jss_JcGenericProfileActionScriptInputData(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcGenericProfileActionScriptInputData_f_NAME {
+                    jss_JcGenericProfileActionScriptInputData(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt2 = rt.sv[K_JcGenericProfileActionScriptInputData][X_JcGenericProfileActionScriptInputData_f_NAME]
                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -232,9 +252,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jinit__JcBasicProfileActionScriptCond
                     if rt.xp {
                         return JNULL
                     }
-                    jss_JcGenericProfileActionScriptOutputData(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcGenericProfileActionScriptOutputData_f_NAME {
+                        jss_JcGenericProfileActionScriptOutputData(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt2 = rt.sv[K_JcGenericProfileActionScriptOutputData][X_JcGenericProfileActionScriptOutputData_f_NAME]
                     jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -292,9 +314,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__addProcessorNodes_1(mut rt: Rt, j
         if rt.xp {
             return JNULL
         }
-        jss_JcGenericProfileActionScriptInputData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGenericProfileActionScriptInputData_f_NAME {
+            jss_JcGenericProfileActionScriptInputData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcGenericProfileActionScriptInputData][X_JcGenericProfileActionScriptInputData_f_NAME]
         jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -315,9 +339,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__addProcessorNodes_1(mut rt: Rt, j
             if rt.xp {
                 return JNULL
             }
-            jss_JcGenericProfileActionScriptOutputData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGenericProfileActionScriptOutputData_f_NAME {
+                jss_JcGenericProfileActionScriptOutputData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileActionScriptOutputData][X_JcGenericProfileActionScriptOutputData_f_NAME]
             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -440,9 +466,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__init_0(mut rt: Rt, jthis: JV) -> 
 }
 fn i_JcBasicProfileActionScriptCondition_m_jm__getConditionJPopupMenu_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__jMenu, v_l__jMenuItemColorAt, v_l__jMenuItemAlways, v_l__jMenuItemTimeInterval, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__CONDITION {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__CONDITION]
     jt2 = s_JcJMenu_m_jnew_1(mut rt, jt1)
@@ -450,9 +478,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__getConditionJPopupMenu_0(mut rt: 
         return JNULL
     }
     v_l__jMenu = jt2
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__COLOR__AT {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__COLOR__AT]
     jt2 = s_JcJMenuItem_m_jnew_1(mut rt, jt1)
@@ -460,9 +490,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__getConditionJPopupMenu_0(mut rt: 
         return JNULL
     }
     v_l__jMenuItemColorAt = jt2
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__ALWAYS {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__ALWAYS]
     jt2 = s_JcJMenuItem_m_jnew_1(mut rt, jt1)
@@ -470,9 +502,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__getConditionJPopupMenu_0(mut rt: 
         return JNULL
     }
     v_l__jMenuItemAlways = jt2
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL]
     jt2 = s_JcJMenuItem_m_jnew_1(mut rt, jt1)
@@ -509,9 +543,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__getConditionJPopupMenu_0(mut rt: 
 }
 fn i_JcBasicProfileActionScriptCondition_m_jm__getInputJPopupMenu_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__jMenu, v_l__jMenuItemKey, v_l__jMenuItemMouse, v_l__jMenuItemJoystick, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__INPUT {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__INPUT]
     jt2 = s_JcJMenu_m_jnew_1(mut rt, jt1)
@@ -519,9 +555,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__getInputJPopupMenu_0(mut rt: Rt, 
         return JNULL
     }
     v_l__jMenu = jt2
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__KEY__INPUT {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__KEY__INPUT]
     jt2 = s_JcJMenuItem_m_jnew_1(mut rt, jt1)
@@ -529,9 +567,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__getInputJPopupMenu_0(mut rt: Rt, 
         return JNULL
     }
     v_l__jMenuItemKey = jt2
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT]
     jt2 = s_JcJMenuItem_m_jnew_1(mut rt, jt1)
@@ -539,9 +579,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__getInputJPopupMenu_0(mut rt: Rt, 
         return JNULL
     }
     v_l__jMenuItemMouse = jt2
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT]
     jt2 = s_JcJMenuItem_m_jnew_1(mut rt, jt1)
@@ -578,9 +620,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__getInputJPopupMenu_0(mut rt: Rt, 
 }
 fn i_JcBasicProfileActionScriptCondition_m_jm__getOutputJPopupMenu_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__jMenu, v_l__jMenuItemImage, jt1, jt2, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__OUTPUT {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__OUTPUT]
     jt2 = s_JcJMenu_m_jnew_1(mut rt, jt1)
@@ -588,9 +632,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__getOutputJPopupMenu_0(mut rt: Rt,
         return JNULL
     }
     v_l__jMenu = jt2
-    jss_JcProfileActionScriptItem(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT {
+        jss_JcProfileActionScriptItem(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT]
     jt2 = s_JcJMenuItem_m_jnew_1(mut rt, jt1)
@@ -748,9 +794,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__addCondition_1(mut rt: Rt, jthis:
 fn i_JcBasicProfileActionScriptCondition_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, v_l__profileActionConditionInterfaceVector, v_l__size, v_l__index, v_l__profileActionConditionInterface, v_l__profileActionProcessorInterfaceVector, v_l__size2, v_l__profileActionProcessorInterface, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcGenericProfileActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionScriptConditionData_f_NAME {
+        jss_JcGenericProfileActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionScriptConditionData][X_JcGenericProfileActionScriptConditionData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -867,9 +915,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1(mut rt: Rt, jth
         if rt.xp {
             break
         }
-        jss_JcProfileActionScriptItem(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcProfileActionScriptItem_f_DELETE {
+            jss_JcProfileActionScriptItem(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_DELETE]
         jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -909,9 +959,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1(mut rt: Rt, jth
             if rt.xp {
                 break
             }
-            jss_JcProfileActionScriptItem(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcProfileActionScriptItem_f_NEW__COLOR__AT {
+                jss_JcProfileActionScriptItem(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__COLOR__AT]
             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -936,9 +988,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1(mut rt: Rt, jth
                 if rt.xp {
                     break
                 }
-                jss_JcProfileActionScriptItem(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcProfileActionScriptItem_f_NEW__ALWAYS {
+                    jss_JcProfileActionScriptItem(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt2 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__ALWAYS]
                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -963,9 +1017,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1(mut rt: Rt, jth
                     if rt.xp {
                         break
                     }
-                    jss_JcProfileActionScriptItem(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL {
+                        jss_JcProfileActionScriptItem(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt2 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL]
                     jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -990,9 +1046,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1(mut rt: Rt, jth
                         if rt.xp {
                             break
                         }
-                        jss_JcProfileActionScriptItem(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcProfileActionScriptItem_f_NEW__KEY__INPUT {
+                            jss_JcProfileActionScriptItem(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__KEY__INPUT]
                         jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -1017,9 +1075,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1(mut rt: Rt, jth
                             if rt.xp {
                                 break
                             }
-                            jss_JcProfileActionScriptItem(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT {
+                                jss_JcProfileActionScriptItem(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt2 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT]
                             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -1044,9 +1104,11 @@ fn i_JcBasicProfileActionScriptCondition_m_jm__actionPerformed_1(mut rt: Rt, jth
                                 if rt.xp {
                                     break
                                 }
-                                jss_JcProfileActionScriptItem(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT {
+                                    jss_JcProfileActionScriptItem(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt2 = rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT]
                                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])

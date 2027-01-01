@@ -54,6 +54,7 @@
 //@fld Q_f__isPlaying
 //@fld Q_f__innerJPanel
 const X_JcWorkAreaJPanel_f_document: u64 = 0
+const XK_JcWorkAreaJPanel_f_document: bool = false
 fn jsd_JcWorkAreaJPanel(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -182,12 +183,26 @@ fn jdisp_JcWorkAreaJPanel(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWorkAreaJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWorkAreaJPanel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcWorkAreaJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWorkAreaJPanel] {
+        let d: u64 = jdesc_JcWorkAreaJPanel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWorkAreaJPanel] {
         rt.ci[K_JcWorkAreaJPanel] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcWorkAreaJPanel(mut rt)
         if rt.xp {
+            rt.cf[K_JcWorkAreaJPanel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -491,9 +506,11 @@ fn i_JcWorkAreaJPanel_m_jinit__JcWorkAreaJPanel_2(mut rt: Rt, jthis: JV, a1: JV,
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLOGGING(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLOGGING_f_LOADINGERROR {
+                jss_JcLOGGING(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLOGGING][X_JcLOGGING_f_LOADINGERROR]
             jt2 = s_JcLOGGING_m_jm__contains_1(mut rt, jt1)
@@ -608,9 +625,11 @@ fn i_JcWorkAreaJPanel_m_jm__initMyComponents_1(mut rt: Rt, jthis: JV, a1: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcGridBagConstraints(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGridBagConstraints_f_BOTH {
+        jss_JcGridBagConstraints(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGridBagConstraints][X_JcGridBagConstraints_f_BOTH]
     jdz = jr_setf(mut rt, v_l__gridBagConstraints, Q_f__fill, jt1)
@@ -659,9 +678,11 @@ fn i_JcWorkAreaJPanel_m_jm__initMyComponents_1(mut rt: Rt, jthis: JV, a1: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcGridBagConstraints(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGridBagConstraints_f_BOTH {
+        jss_JcGridBagConstraints(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGridBagConstraints][X_JcGridBagConstraints_f_BOTH]
     jdz = jr_setf(mut rt, v_l__gridBagConstraints, Q_f__fill, jt1)
@@ -709,18 +730,22 @@ fn i_JcWorkAreaJPanel_m_jm__initMyComponents_1(mut rt: Rt, jthis: JV, a1: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcGridBagConstraints(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGridBagConstraints_f_REMAINDER {
+        jss_JcGridBagConstraints(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGridBagConstraints][X_JcGridBagConstraints_f_REMAINDER]
     jdz = jr_setf(mut rt, v_l__gridBagConstraints, Q_f__gridwidth, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcGridBagConstraints(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGridBagConstraints_f_BOTH {
+        jss_JcGridBagConstraints(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGridBagConstraints][X_JcGridBagConstraints_f_BOTH]
     jdz = jr_setf(mut rt, v_l__gridBagConstraints, Q_f__fill, jt1)
@@ -1359,9 +1384,11 @@ fn i_JcWorkAreaJPanel_m_jm__toDocument_0(mut rt: Rt, jthis: JV) -> JV {
     }
     rt.sv[K_JcWorkAreaJPanel][X_JcWorkAreaJPanel_f_document] = jt2
     jt1 = rt.sv[K_JcWorkAreaJPanel][X_JcWorkAreaJPanel_f_document]
-    jss_JcWorkAreaDom(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWorkAreaDom_f_WORKAREA {
+        jss_JcWorkAreaDom(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_WORKAREA]
     jt3 = jr_send(mut rt, jt1, Z_jm__createElement_1, [jt2])
@@ -1370,9 +1397,11 @@ fn i_JcWorkAreaJPanel_m_jm__toDocument_0(mut rt: Rt, jthis: JV) -> JV {
     }
     v_l__workAreaNode = jt3
     jt1 = rt.sv[K_JcWorkAreaJPanel][X_JcWorkAreaJPanel_f_document]
-    jss_JcWorkAreaDom(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWorkAreaDom_f_NAME {
+        jss_JcWorkAreaDom(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_NAME]
     jt3 = jr_send(mut rt, jt1, Z_jm__createElement_1, [jt2])
@@ -1395,9 +1424,11 @@ fn i_JcWorkAreaJPanel_m_jm__toDocument_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     jt1 = rt.sv[K_JcWorkAreaJPanel][X_JcWorkAreaJPanel_f_document]
-    jss_JcWorkAreaDom(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWorkAreaDom_f_FRAMES {
+        jss_JcWorkAreaDom(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_FRAMES]
     jt3 = jr_send(mut rt, jt1, Z_jm__createElement_1, [jt2])

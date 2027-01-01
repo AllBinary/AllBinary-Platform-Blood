@@ -61,10 +61,24 @@ fn jdisp_JcUserEmailEventConfiguration(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserEmailEventConfiguration_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserEmailEventConfiguration(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcUserEmailEventConfiguration_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserEmailEventConfiguration] {
+        let d: u64 = jdesc_JcUserEmailEventConfiguration(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserEmailEventConfiguration] {
         rt.ci[K_JcUserEmailEventConfiguration] = true
+        let jdz: JV = jcb_JcUserEmailEventConfiguration(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserEmailEventConfiguration] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -124,9 +138,11 @@ fn i_JcUserEmailEventConfiguration_m_jinit__JcUserEmailEventConfiguration_0(mut 
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -189,9 +205,11 @@ fn i_JcUserEmailEventConfiguration_m_jinit__JcUserEmailEventConfiguration_1(mut 
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventConfigurationData_f_NAME {
+        jss_JcUserEmailEventConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_NAME]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -202,9 +220,11 @@ fn i_JcUserEmailEventConfiguration_m_jinit__JcUserEmailEventConfiguration_1(mut 
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH {
+        jss_JcUserEmailEventConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventConfigurationData][X_JcUserEmailEventConfigurationData_f_LISTENER__CLASSPATH]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -215,9 +235,11 @@ fn i_JcUserEmailEventConfiguration_m_jinit__JcUserEmailEventConfiguration_1(mut 
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

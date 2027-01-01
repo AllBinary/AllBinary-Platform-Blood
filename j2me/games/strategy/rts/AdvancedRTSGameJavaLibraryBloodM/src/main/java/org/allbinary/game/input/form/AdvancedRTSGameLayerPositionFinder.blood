@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcAdvancedRTSGameLayerPositionFinder_0
 //@sel Z_jm__getLayerInterface_1
 const X_JcAdvancedRTSGameLayerPositionFinder_f_instance: u64 = 0
+const XK_JcAdvancedRTSGameLayerPositionFinder_f_instance: bool = false
 fn jsd_JcAdvancedRTSGameLayerPositionFinder(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -42,15 +43,29 @@ fn jdisp_JcAdvancedRTSGameLayerPositionFinder(mut rt: Rt, s: i64, jthis: JV, a: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvancedRTSGameLayerPositionFinder_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvancedRTSGameLayerPositionFinder(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAdvancedRTSGameLayerPositionFinder_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAdvancedRTSGameLayerPositionFinder][X_JcAdvancedRTSGameLayerPositionFinder_f_instance] = jt1
+    JNULL
+}
+fn s_JcAdvancedRTSGameLayerPositionFinder_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvancedRTSGameLayerPositionFinder] {
+        let d: u64 = jdesc_JcAdvancedRTSGameLayerPositionFinder(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvancedRTSGameLayerPositionFinder] {
         rt.ci[K_JcAdvancedRTSGameLayerPositionFinder] = true
-        jt1 = s_JcAdvancedRTSGameLayerPositionFinder_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcAdvancedRTSGameLayerPositionFinder(mut rt)
         if rt.xp {
+            rt.cf[K_JcAdvancedRTSGameLayerPositionFinder] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAdvancedRTSGameLayerPositionFinder][X_JcAdvancedRTSGameLayerPositionFinder_f_instance] = jt1
     }
     JNULL
 }
@@ -102,9 +117,11 @@ fn i_JcAdvancedRTSGameLayerPositionFinder_m_jm__getLayerInterface_1(mut rt: Rt, 
         return JNULL
     }
     v_l__layerInterface = jt2
-    jss_JcAllBinaryLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
     if jr_jeq(mut rt, v_l__layerInterface, jt1) {

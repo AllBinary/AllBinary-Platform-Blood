@@ -6,6 +6,7 @@
 //@sel Z_jm__onUpGameKeyEvent_1
 //@sel Z_jm__onMotionGestureEvent_1
 const X_JcNoMenuInputProcessor_f_SINGLETON: u64 = 0
+const XK_JcNoMenuInputProcessor_f_SINGLETON: bool = false
 fn jsd_JcNoMenuInputProcessor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -47,19 +48,33 @@ fn jdisp_JcNoMenuInputProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNoMenuInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNoMenuInputProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicMenuInputProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNoMenuInputProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNoMenuInputProcessor][X_JcNoMenuInputProcessor_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcNoMenuInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNoMenuInputProcessor] {
+        let d: u64 = jdesc_JcNoMenuInputProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNoMenuInputProcessor] {
         rt.ci[K_JcNoMenuInputProcessor] = true
-        jt1 = s_JcBasicMenuInputProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNoMenuInputProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcNoMenuInputProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNoMenuInputProcessor_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNoMenuInputProcessor][X_JcNoMenuInputProcessor_f_SINGLETON] = jt1
     }
     JNULL
 }
@@ -105,9 +120,11 @@ fn i_JcNoMenuInputProcessor_m_jinit__JcNoMenuInputProcessor_0(mut rt: Rt, jthis:
     if rt.xp {
         return JNULL
     }
-    jss_JcNullCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullCanvas_f_NULL__CANVAS {
+        jss_JcNullCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcNullCanvas][X_JcNullCanvas_f_NULL__CANVAS]
     jt5 = i_JcBasicMenuInputProcessor_m_jinit__JcBasicMenuInputProcessor_3(mut rt, jthis, jt2, jt3, jt4)

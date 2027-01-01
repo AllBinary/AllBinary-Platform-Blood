@@ -42,10 +42,24 @@ fn jdisp_JcSoundsFactoryInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSoundsFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSoundsFactoryInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcSoundsFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSoundsFactoryInterface] {
+        let d: u64 = jdesc_JcSoundsFactoryInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSoundsFactoryInterface] {
         rt.ci[K_JcSoundsFactoryInterface] = true
+        let jdz: JV = jcb_JcSoundsFactoryInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcSoundsFactoryInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

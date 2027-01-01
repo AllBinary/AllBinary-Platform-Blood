@@ -152,12 +152,26 @@ fn jdisp_JcProgressCanvas(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcProgressCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcProgressCanvas(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRunnableCanvas_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcProgressCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcProgressCanvas] {
+        let d: u64 = jdesc_JcProgressCanvas(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcProgressCanvas] {
         rt.ci[K_JcProgressCanvas] = true
-        jt1 = s_JcRunnableCanvas_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcProgressCanvas(mut rt)
         if rt.xp {
+            rt.cf[K_JcProgressCanvas] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -189,9 +203,11 @@ fn i_JcProgressCanvas_m_jinit__JcProgressCanvas_3(mut rt: Rt, jthis: JV, a1: JV,
     let v_l__backgroundBasicColor: JV = a2
     let v_l__foregroundBasicColor: JV = a3
     let (v_ja_1, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcNullCommandListener(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+        jss_JcNullCommandListener(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullCommandListener][X_JcNullCommandListener_f_NULL__COMMAND__LISTENER]
     jt2 = s_JcCanvasStrings_m_jm__getInstance_0(mut rt)
@@ -310,9 +326,11 @@ fn i_JcProgressCanvas_m_jinit__JcProgressCanvas_3(mut rt: Rt, jthis: JV, a1: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcProgressEndListener(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcProgressEndListener_f_instance {
+        jss_JcProgressEndListener(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcProgressEndListener][X_JcProgressEndListener_f_instance]
     jdz = jr_setf(mut rt, jthis, Q_f__progressEndListener, jt1)
@@ -610,9 +628,11 @@ fn i_JcProgressCanvas_m_jm__endActual_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcNullCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullCanvas_f_NULL__CANVAS {
+        jss_JcNullCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcNullCanvas][X_JcNullCanvas_f_NULL__CANVAS]
     jt5 = jr_send(mut rt, jt1, Z_jm__commandAction_2, [jt3, jt4])

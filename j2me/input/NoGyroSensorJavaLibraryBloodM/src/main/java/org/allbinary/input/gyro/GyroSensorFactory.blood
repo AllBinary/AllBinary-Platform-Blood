@@ -3,6 +3,7 @@
 //@class JcGyroSensorFactory class
 //@sel Z_jinit__JcGyroSensorFactory_0
 const X_JcGyroSensorFactory_f_allBinaryGyroSensor: u64 = 0
+const XK_JcGyroSensorFactory_f_allBinaryGyroSensor: bool = false
 fn jsd_JcGyroSensorFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,16 +39,32 @@ fn jdisp_JcGyroSensorFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGyroSensorFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGyroSensorFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    if !rt.ci[K_JcGyroSensorFactory] {
-        rt.ci[K_JcGyroSensorFactory] = true
+    if !XK_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR {
         jss_JcAllBinaryOrientationSensor(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcAllBinaryOrientationSensor][X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR]
-        rt.sv[K_JcGyroSensorFactory][X_JcGyroSensorFactory_f_allBinaryGyroSensor] = jt1
+    }
+    jt1 = rt.sv[K_JcAllBinaryOrientationSensor][X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR]
+    rt.sv[K_JcGyroSensorFactory][X_JcGyroSensorFactory_f_allBinaryGyroSensor] = jt1
+    JNULL
+}
+fn s_JcGyroSensorFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGyroSensorFactory] {
+        let d: u64 = jdesc_JcGyroSensorFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcGyroSensorFactory] {
+        rt.ci[K_JcGyroSensorFactory] = true
+        let jdz: JV = jcb_JcGyroSensorFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGyroSensorFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

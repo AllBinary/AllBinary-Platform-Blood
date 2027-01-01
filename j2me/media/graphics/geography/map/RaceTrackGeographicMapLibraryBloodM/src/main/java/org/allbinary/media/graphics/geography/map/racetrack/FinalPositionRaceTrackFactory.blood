@@ -3,13 +3,16 @@
 //@class JcFinalPositionRaceTrackFactory class
 //@sel Z_jinit__JcFinalPositionRaceTrackFactory_0
 const X_JcFinalPositionRaceTrackFactory_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcFinalPositionRaceTrackFactory_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION: u64 = 1
+const XK_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION: bool = true
 const X_JcFinalPositionRaceTrackFactory_f_index: u64 = 2
+const XK_JcFinalPositionRaceTrackFactory_f_index: bool = false
 fn jsd_JcFinalPositionRaceTrackFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(jI(0))
+    jsv.push(jI(1))
     jsv.push(jI(0))
     rt.sv[K_JcFinalPositionRaceTrackFactory] = jsv
 }
@@ -42,18 +45,32 @@ fn jdisp_JcFinalPositionRaceTrackFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFinalPositionRaceTrackFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFinalPositionRaceTrackFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFinalPositionRaceTrackFactory][X_JcFinalPositionRaceTrackFactory_f_CLASS__LOCK__OBJECT] = jt1
+    rt.sv[K_JcFinalPositionRaceTrackFactory][X_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION] = jI(1)
+    jt1 = rt.sv[K_JcFinalPositionRaceTrackFactory][X_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION]
+    rt.sv[K_JcFinalPositionRaceTrackFactory][X_JcFinalPositionRaceTrackFactory_f_index] = jt1
+    JNULL
+}
+fn s_JcFinalPositionRaceTrackFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFinalPositionRaceTrackFactory] {
+        let d: u64 = jdesc_JcFinalPositionRaceTrackFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFinalPositionRaceTrackFactory] {
         rt.ci[K_JcFinalPositionRaceTrackFactory] = true
-        jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcFinalPositionRaceTrackFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcFinalPositionRaceTrackFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcFinalPositionRaceTrackFactory][X_JcFinalPositionRaceTrackFactory_f_CLASS__LOCK__OBJECT] = jt1
-        rt.sv[K_JcFinalPositionRaceTrackFactory][X_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION] = jI(1)
-        jt1 = rt.sv[K_JcFinalPositionRaceTrackFactory][X_JcFinalPositionRaceTrackFactory_f_FIRST__POSITION]
-        rt.sv[K_JcFinalPositionRaceTrackFactory][X_JcFinalPositionRaceTrackFactory_f_index] = jt1
     }
     JNULL
 }

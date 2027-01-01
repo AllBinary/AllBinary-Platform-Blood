@@ -15,6 +15,7 @@
 //@fld Q_f__features
 //@fld Q_f__NO__COPY
 const X_JcImageSwtRotationUtil_f_instance: u64 = 0
+const XK_JcImageSwtRotationUtil_f_instance: bool = false
 fn jsd_JcImageSwtRotationUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -68,15 +69,29 @@ fn jdisp_JcImageSwtRotationUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageSwtRotationUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageSwtRotationUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageSwtRotationUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageSwtRotationUtil][X_JcImageSwtRotationUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcImageSwtRotationUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageSwtRotationUtil] {
+        let d: u64 = jdesc_JcImageSwtRotationUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageSwtRotationUtil] {
         rt.ci[K_JcImageSwtRotationUtil] = true
-        jt1 = s_JcImageSwtRotationUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcImageSwtRotationUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageSwtRotationUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcImageSwtRotationUtil][X_JcImageSwtRotationUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -404,18 +419,22 @@ fn i_JcImageSwtRotationUtil_m_jm__createSpriteImage_1(mut rt: Rt, jthis: JV, a1:
         return JNULL
     }
     v_l__gc = jt1
-    jss_JcSWT(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSWT_f_ON {
+        jss_JcSWT(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSWT][X_JcSWT_f_ON]
     jt2 = jr_send(mut rt, v_l__gc, Z_jm__setAntialias_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcSWT(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSWT_f_HIGH {
+        jss_JcSWT(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSWT][X_JcSWT_f_HIGH]
     jt2 = jr_send(mut rt, v_l__gc, Z_jm__setInterpolation_1, [jt1])

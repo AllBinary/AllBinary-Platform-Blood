@@ -21,6 +21,7 @@
 //@sel Z_jm__getRaceTrackData_0
 //@sel Z_jm__setRaceTrackData_1
 const X_JcNullRaceTrackGeographicMap_f_NULL__RACE__TRACK__GEOGRAPHIC__MAP: u64 = 0
+const XK_JcNullRaceTrackGeographicMap_f_NULL__RACE__TRACK__GEOGRAPHIC__MAP: bool = false
 fn jsd_JcNullRaceTrackGeographicMap(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -93,15 +94,29 @@ fn jdisp_JcNullRaceTrackGeographicMap(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullRaceTrackGeographicMap_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullRaceTrackGeographicMap(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullRaceTrackGeographicMap_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullRaceTrackGeographicMap][X_JcNullRaceTrackGeographicMap_f_NULL__RACE__TRACK__GEOGRAPHIC__MAP] = jt1
+    JNULL
+}
+fn s_JcNullRaceTrackGeographicMap_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullRaceTrackGeographicMap] {
+        let d: u64 = jdesc_JcNullRaceTrackGeographicMap(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullRaceTrackGeographicMap] {
         rt.ci[K_JcNullRaceTrackGeographicMap] = true
-        jt1 = s_JcNullRaceTrackGeographicMap_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNullRaceTrackGeographicMap(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullRaceTrackGeographicMap] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullRaceTrackGeographicMap][X_JcNullRaceTrackGeographicMap_f_NULL__RACE__TRACK__GEOGRAPHIC__MAP] = jt1
     }
     JNULL
 }

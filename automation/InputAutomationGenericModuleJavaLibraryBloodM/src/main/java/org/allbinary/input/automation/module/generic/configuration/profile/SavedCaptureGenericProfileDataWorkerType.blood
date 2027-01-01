@@ -9,6 +9,7 @@
 //@fld Q_f__path
 //@fld Q_f__lastFrame
 const X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE: u64 = 0
+const XK_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE: bool = false
 fn jsd_JcSavedCaptureGenericProfileDataWorkerType(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -51,42 +52,58 @@ fn jdisp_JcSavedCaptureGenericProfileDataWorkerType(mut rt: Rt, s: i64, jthis: J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSavedCaptureGenericProfileDataWorkerType_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSavedCaptureGenericProfileDataWorkerType(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    if !rt.ci[K_JcSavedCaptureGenericProfileDataWorkerType] {
-        rt.ci[K_JcSavedCaptureGenericProfileDataWorkerType] = true
-        jt1 = s_JcGenericProfileDataWorkerType_m_jclinit_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt1 = jr_s(mut rt, "Saved ")
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
+    jt1 = s_JcGenericProfileDataWorkerType_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Saved ")
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcInputImageType_f_CAPTURE {
         jss_JcInputImageType(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt3 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_CAPTURE]
-        jt4 = jr_send(mut rt, jt3, Z_jm__getName_0, [])
+    }
+    jt3 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_CAPTURE]
+    jt4 = jr_send(mut rt, jt3, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_str(mut rt, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_cat(mut rt, jt2, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_s(mut rt, "c:\\share\\captures\\2\\")
+    jt8 = s_JcSavedCaptureGenericProfileDataWorkerType_m_jnew_3(mut rt, jt6, jt7, jI(100))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSavedCaptureGenericProfileDataWorkerType][X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE] = jt8
+    JNULL
+}
+fn s_JcSavedCaptureGenericProfileDataWorkerType_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSavedCaptureGenericProfileDataWorkerType] {
+        let d: u64 = jdesc_JcSavedCaptureGenericProfileDataWorkerType(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcSavedCaptureGenericProfileDataWorkerType] {
+        rt.ci[K_JcSavedCaptureGenericProfileDataWorkerType] = true
+        let jdz: JV = jcb_JcSavedCaptureGenericProfileDataWorkerType(mut rt)
         if rt.xp {
+            rt.cf[K_JcSavedCaptureGenericProfileDataWorkerType] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt5 = jr_str(mut rt, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        jt6 = jr_cat(mut rt, jt2, jt5)
-        if rt.xp {
-            return JNULL
-        }
-        jt7 = jr_s(mut rt, "c:\\share\\captures\\2\\")
-        jt8 = s_JcSavedCaptureGenericProfileDataWorkerType_m_jnew_3(mut rt, jt6, jt7, jI(100))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcSavedCaptureGenericProfileDataWorkerType][X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE] = jt8
     }
     JNULL
 }

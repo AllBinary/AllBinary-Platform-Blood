@@ -3,24 +3,40 @@
 //@class JcAuthorizeNetAimData class
 //@sel Z_jinit__JcAuthorizeNetAimData_0
 const X_JcAuthorizeNetAimData_f_X__DELIM__DATA: u64 = 0
+const XK_JcAuthorizeNetAimData_f_X__DELIM__DATA: bool = true
 const X_JcAuthorizeNetAimData_f_X__DELIM__CHAR: u64 = 1
+const XK_JcAuthorizeNetAimData_f_X__DELIM__CHAR: bool = true
 const X_JcAuthorizeNetAimData_f_X__ENCAP__CHAR: u64 = 2
+const XK_JcAuthorizeNetAimData_f_X__ENCAP__CHAR: bool = true
 const X_JcAuthorizeNetAimData_f_X__AUTHENTICATION__INDICATOR: u64 = 3
+const XK_JcAuthorizeNetAimData_f_X__AUTHENTICATION__INDICATOR: bool = true
 const X_JcAuthorizeNetAimData_f_X__CARDHOLDER__AUTHENTICATION__VALUE: u64 = 4
+const XK_JcAuthorizeNetAimData_f_X__CARDHOLDER__AUTHENTICATION__VALUE: bool = true
 const X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__NUM: u64 = 5
+const XK_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__NUM: bool = true
 const X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__STATE: u64 = 6
+const XK_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__STATE: bool = true
 const X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__DOB: u64 = 7
+const XK_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__DOB: bool = true
 fn jsd_JcAuthorizeNetAimData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "x_delim_data")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "x_delim_char")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "x_encap_char")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "x_authentication_indicator")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "x_cardholder_authentication_value")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "x_drivers_license_num")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "x_drivers_license_state")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "x_drivers_license_dob")
+    jsv.push(jsd)
     rt.sv[K_JcAuthorizeNetAimData] = jsv
 }
 fn jdesc_JcAuthorizeNetAimData(mut rt: Rt) -> u64 {
@@ -52,26 +68,40 @@ fn jdisp_JcAuthorizeNetAimData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAuthorizeNetAimData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAuthorizeNetAimData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "x_delim_data")
+    rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DELIM__DATA] = jt1
+    jt1 = jr_s(mut rt, "x_delim_char")
+    rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DELIM__CHAR] = jt1
+    jt1 = jr_s(mut rt, "x_encap_char")
+    rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__ENCAP__CHAR] = jt1
+    jt1 = jr_s(mut rt, "x_authentication_indicator")
+    rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__AUTHENTICATION__INDICATOR] = jt1
+    jt1 = jr_s(mut rt, "x_cardholder_authentication_value")
+    rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__CARDHOLDER__AUTHENTICATION__VALUE] = jt1
+    jt1 = jr_s(mut rt, "x_drivers_license_num")
+    rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__NUM] = jt1
+    jt1 = jr_s(mut rt, "x_drivers_license_state")
+    rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__STATE] = jt1
+    jt1 = jr_s(mut rt, "x_drivers_license_dob")
+    rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__DOB] = jt1
+    JNULL
+}
+fn s_JcAuthorizeNetAimData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAuthorizeNetAimData] {
+        let d: u64 = jdesc_JcAuthorizeNetAimData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAuthorizeNetAimData] {
         rt.ci[K_JcAuthorizeNetAimData] = true
-        jt1 = jr_s(mut rt, "x_delim_data")
-        rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DELIM__DATA] = jt1
-        jt1 = jr_s(mut rt, "x_delim_char")
-        rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DELIM__CHAR] = jt1
-        jt1 = jr_s(mut rt, "x_encap_char")
-        rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__ENCAP__CHAR] = jt1
-        jt1 = jr_s(mut rt, "x_authentication_indicator")
-        rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__AUTHENTICATION__INDICATOR] = jt1
-        jt1 = jr_s(mut rt, "x_cardholder_authentication_value")
-        rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__CARDHOLDER__AUTHENTICATION__VALUE] = jt1
-        jt1 = jr_s(mut rt, "x_drivers_license_num")
-        rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__NUM] = jt1
-        jt1 = jr_s(mut rt, "x_drivers_license_state")
-        rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__STATE] = jt1
-        jt1 = jr_s(mut rt, "x_drivers_license_dob")
-        rt.sv[K_JcAuthorizeNetAimData][X_JcAuthorizeNetAimData_f_X__DRIVERS__LICENSE__DOB] = jt1
+        let jdz: JV = jcb_JcAuthorizeNetAimData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAuthorizeNetAimData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

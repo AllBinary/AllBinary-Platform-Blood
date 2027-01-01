@@ -33,10 +33,24 @@ fn jdisp_JcTransformInfoObjectConfigGeneratorInterface(mut rt: Rt, s: i64, jthis
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformInfoObjectConfigGeneratorInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformInfoObjectConfigGeneratorInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTransformInfoObjectConfigGeneratorInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformInfoObjectConfigGeneratorInterface] {
+        let d: u64 = jdesc_JcTransformInfoObjectConfigGeneratorInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformInfoObjectConfigGeneratorInterface] {
         rt.ci[K_JcTransformInfoObjectConfigGeneratorInterface] = true
+        let jdz: JV = jcb_JcTransformInfoObjectConfigGeneratorInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTransformInfoObjectConfigGeneratorInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

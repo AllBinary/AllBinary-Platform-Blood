@@ -89,14 +89,18 @@
 //@fld Q_f__sensorGeographicMapCellPositionList
 //@fld Q_f__CAPITAL__EVENT
 const X_JcUnitLayer_f_partialPositionList: u64 = 0
+const XK_JcUnitLayer_f_partialPositionList: bool = false
 const X_JcUnitLayer_f_SENSOR__RANGE__MULTIPLIER: u64 = 1
+const XK_JcUnitLayer_f_SENSOR__RANGE__MULTIPLIER: bool = true
 const X_JcUnitLayer_f_MOVE: u64 = 2
+const XK_JcUnitLayer_f_MOVE: bool = true
 fn jsd_JcUnitLayer(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(jI(0))
-    jsv.push(JNULL)
+    jsv.push(jI(6))
+    jsd = jr_s(mut rt, "Moving")
+    jsv.push(jsd)
     rt.sv[K_JcUnitLayer] = jsv
 }
 fn jdesc_JcUnitLayer(mut rt: Rt) -> u64 {
@@ -269,22 +273,36 @@ fn jdisp_JcUnitLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUnitLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUnitLayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAdvancedRTSGameLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicArrayListS_m_jnew_1(mut rt, jI(4))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcUnitLayer][X_JcUnitLayer_f_partialPositionList] = jt1
+    rt.sv[K_JcUnitLayer][X_JcUnitLayer_f_SENSOR__RANGE__MULTIPLIER] = jI(6)
+    jt1 = jr_s(mut rt, "Moving")
+    rt.sv[K_JcUnitLayer][X_JcUnitLayer_f_MOVE] = jt1
+    JNULL
+}
+fn s_JcUnitLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUnitLayer] {
+        let d: u64 = jdesc_JcUnitLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUnitLayer] {
         rt.ci[K_JcUnitLayer] = true
-        jt1 = s_JcAdvancedRTSGameLayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUnitLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcUnitLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcBasicArrayListS_m_jnew_1(mut rt, jI(4))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcUnitLayer][X_JcUnitLayer_f_partialPositionList] = jt1
-        rt.sv[K_JcUnitLayer][X_JcUnitLayer_f_SENSOR__RANGE__MULTIPLIER] = jI(6)
-        jt1 = jr_s(mut rt, "Moving")
-        rt.sv[K_JcUnitLayer][X_JcUnitLayer_f_MOVE] = jt1
     }
     JNULL
 }
@@ -518,9 +536,11 @@ fn i_JcUnitLayer_m_jinit__JcUnitLayer_25(mut rt: Rt, jthis: JV, a1: JV, a2: JV, 
     if rt.xp {
         return JNULL
     }
-    jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+        jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
     jdz = jr_setf(mut rt, jthis, Q_f__steeringInsideGeographicMapCellPosition, jt1)
@@ -803,18 +823,22 @@ fn i_JcUnitLayer_m_jm__updateWaypointBehavior_1(mut rt: Rt, jthis: JV, a1: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayer_f_ID {
+        jss_JcLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLayer][X_JcLayer_f_ID]
     jt2 = jr_send(mut rt, v_l__hashtable, Z_jm__put_2, [jt1, jthis])
     if rt.xp {
         return JNULL
     }
-    jss_JcAllBinaryGameLayerManager(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAllBinaryGameLayerManager_f_ID {
+        jss_JcAllBinaryGameLayerManager(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAllBinaryGameLayerManager][X_JcAllBinaryGameLayerManager_f_ID]
     jt2 = jr_getf(mut rt, jthis, Q_f__allBinaryGameLayerManagerP)
@@ -1313,15 +1337,19 @@ fn i_JcUnitLayer_m_jm__setClosestGeographicMapCellHistory_1(mut rt: Rt, jthis: J
         return JNULL
     }
     v_l__closestIndex = jt1
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     v_l__shortestDistance = jt1
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     v_l__currentDistance = jt1
@@ -2042,9 +2070,11 @@ fn i_JcUnitLayer_m_jm__initInputProcessors_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_RIGHT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
     jt3 = s_JcSpecialRightGameInputProcessor_m_jnew_1(mut rt, jthis)
@@ -2059,9 +2089,11 @@ fn i_JcUnitLayer_m_jm__initInputProcessors_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_LEFT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
     jt3 = s_JcSpecialLeftGameInputProcessor_m_jnew_1(mut rt, jthis)
@@ -2076,9 +2108,11 @@ fn i_JcUnitLayer_m_jm__initInputProcessors_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM0 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM0]
     jt3 = s_JcSpecialFireGameInputProcessor_m_jnew_1(mut rt, jthis)
@@ -2093,18 +2127,22 @@ fn i_JcUnitLayer_m_jm__initInputProcessors_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__POUND {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__POUND]
     jt3 = jr_getf(mut rt, jthis, Q_f__inputProcessorArray)
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_KEY__NUM0 {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM0]
     jt5 = jr_aget(mut rt, jt3, jt4)
@@ -2119,9 +2157,11 @@ fn i_JcUnitLayer_m_jm__initInputProcessors_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_DOWN {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
     jt3 = s_JcSpecialDownGameInputProcessor_m_jnew_1(mut rt, jthis)
@@ -2136,9 +2176,11 @@ fn i_JcUnitLayer_m_jm__initInputProcessors_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_UP {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
     jt3 = s_JcSpecialUpGameInputProcessor_m_jnew_1(mut rt, jthis)
@@ -2196,9 +2238,11 @@ fn i_JcUnitLayer_m_jm__processInput_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcGameKeyEvent(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGameKeyEvent_f_NONE {
+            jss_JcGameKeyEvent(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcGameKeyEvent][X_JcGameKeyEvent_f_NONE]
         jt4 = jr_send(mut rt, jt2, Z_jm__processEvent_2, [v_l__layerManager, jt3])
@@ -2827,9 +2871,11 @@ fn i_JcUnitLayer_m_jm__turnTo_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -
             }
             return jB(true)
         } else {
-            jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION {
+                jss_JcSimpleGeographicMapCellPositionFactory(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcSimpleGeographicMapCellPositionFactory][X_JcSimpleGeographicMapCellPositionFactory_f_NULL__GEOGRAPHIC__MAP__CELL__POSITION]
             if !jr_jeq(mut rt, v_l__nextUnvisitedPathGeographicMapCellPosition, jt1) {
@@ -2897,9 +2943,11 @@ fn i_JcUnitLayer_m_jm__turnTo_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -
                     if rt.xp {
                         return JNULL
                     }
-                    jss_JcCanvas(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcCanvas_f_RIGHT {
+                        jss_JcCanvas(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
                     jt3 = jr_send(mut rt, v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, [jthis, jt2])
@@ -2923,9 +2971,11 @@ fn i_JcUnitLayer_m_jm__turnTo_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -
                     if rt.xp {
                         return JNULL
                     }
-                    jss_JcCanvas(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcCanvas_f_LEFT {
+                        jss_JcCanvas(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
                     jt3 = jr_send(mut rt, v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, [jthis, jt2])
@@ -3230,9 +3280,11 @@ fn i_JcUnitLayer_m_jm__fireOrMove_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_UP {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
         jt3 = jr_send(mut rt, v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, [jthis, jt2])
@@ -3284,9 +3336,11 @@ fn i_JcUnitLayer_m_jm__fireOrMove_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_KEY__NUM0 {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM0]
         jt3 = jr_send(mut rt, v_l__gameKeyEventFactory, Z_jm__getInstanceForKey_2, [jthis, jt2])

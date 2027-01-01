@@ -3,24 +3,40 @@
 //@class JcEmailData class
 //@sel Z_jinit__JcEmailData_0
 const X_JcEmailData_f_SERVER: u64 = 0
+const XK_JcEmailData_f_SERVER: bool = true
 const X_JcEmailData_f_NAME: u64 = 1
+const XK_JcEmailData_f_NAME: bool = true
 const X_JcEmailData_f_FROM: u64 = 2
+const XK_JcEmailData_f_FROM: bool = true
 const X_JcEmailData_f_TO: u64 = 3
+const XK_JcEmailData_f_TO: bool = true
 const X_JcEmailData_f_CC: u64 = 4
+const XK_JcEmailData_f_CC: bool = true
 const X_JcEmailData_f_BCC: u64 = 5
+const XK_JcEmailData_f_BCC: bool = true
 const X_JcEmailData_f_SUBJECT: u64 = 6
+const XK_JcEmailData_f_SUBJECT: bool = true
 const X_JcEmailData_f_CONTENT: u64 = 7
+const XK_JcEmailData_f_CONTENT: bool = true
 fn jsd_JcEmailData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "EMAIL_SERVER")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "EMAIL_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "EMAIL_FROM")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "EMAIL_TO")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "EMAIL_CC")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "EMAIL_BCC")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "EMAIL_SUBJECT")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "EMAIL_CONTENT")
+    jsv.push(jsd)
     rt.sv[K_JcEmailData] = jsv
 }
 fn jdesc_JcEmailData(mut rt: Rt) -> u64 {
@@ -52,26 +68,40 @@ fn jdisp_JcEmailData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcEmailData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcEmailData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "EMAIL_SERVER")
+    rt.sv[K_JcEmailData][X_JcEmailData_f_SERVER] = jt1
+    jt1 = jr_s(mut rt, "EMAIL_NAME")
+    rt.sv[K_JcEmailData][X_JcEmailData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "EMAIL_FROM")
+    rt.sv[K_JcEmailData][X_JcEmailData_f_FROM] = jt1
+    jt1 = jr_s(mut rt, "EMAIL_TO")
+    rt.sv[K_JcEmailData][X_JcEmailData_f_TO] = jt1
+    jt1 = jr_s(mut rt, "EMAIL_CC")
+    rt.sv[K_JcEmailData][X_JcEmailData_f_CC] = jt1
+    jt1 = jr_s(mut rt, "EMAIL_BCC")
+    rt.sv[K_JcEmailData][X_JcEmailData_f_BCC] = jt1
+    jt1 = jr_s(mut rt, "EMAIL_SUBJECT")
+    rt.sv[K_JcEmailData][X_JcEmailData_f_SUBJECT] = jt1
+    jt1 = jr_s(mut rt, "EMAIL_CONTENT")
+    rt.sv[K_JcEmailData][X_JcEmailData_f_CONTENT] = jt1
+    JNULL
+}
+fn s_JcEmailData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcEmailData] {
+        let d: u64 = jdesc_JcEmailData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcEmailData] {
         rt.ci[K_JcEmailData] = true
-        jt1 = jr_s(mut rt, "EMAIL_SERVER")
-        rt.sv[K_JcEmailData][X_JcEmailData_f_SERVER] = jt1
-        jt1 = jr_s(mut rt, "EMAIL_NAME")
-        rt.sv[K_JcEmailData][X_JcEmailData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "EMAIL_FROM")
-        rt.sv[K_JcEmailData][X_JcEmailData_f_FROM] = jt1
-        jt1 = jr_s(mut rt, "EMAIL_TO")
-        rt.sv[K_JcEmailData][X_JcEmailData_f_TO] = jt1
-        jt1 = jr_s(mut rt, "EMAIL_CC")
-        rt.sv[K_JcEmailData][X_JcEmailData_f_CC] = jt1
-        jt1 = jr_s(mut rt, "EMAIL_BCC")
-        rt.sv[K_JcEmailData][X_JcEmailData_f_BCC] = jt1
-        jt1 = jr_s(mut rt, "EMAIL_SUBJECT")
-        rt.sv[K_JcEmailData][X_JcEmailData_f_SUBJECT] = jt1
-        jt1 = jr_s(mut rt, "EMAIL_CONTENT")
-        rt.sv[K_JcEmailData][X_JcEmailData_f_CONTENT] = jt1
+        let jdz: JV = jcb_JcEmailData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcEmailData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

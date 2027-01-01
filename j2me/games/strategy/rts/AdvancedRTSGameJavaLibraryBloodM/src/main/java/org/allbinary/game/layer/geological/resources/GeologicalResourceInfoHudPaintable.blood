@@ -8,10 +8,12 @@
 //@fld Q_f__keyvalueDrawString__GeologicalResourceInfoHudPaintable
 //@fld Q_f__fontHeight
 const X_JcGeologicalResourceInfoHudPaintable_f_RESOURCES: u64 = 0
+const XK_JcGeologicalResourceInfoHudPaintable_f_RESOURCES: bool = true
 fn jsd_JcGeologicalResourceInfoHudPaintable(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Resources: ")
+    jsv.push(jsd)
     rt.sv[K_JcGeologicalResourceInfoHudPaintable] = jsv
 }
 fn jdesc_JcGeologicalResourceInfoHudPaintable(mut rt: Rt) -> u64 {
@@ -51,16 +53,30 @@ fn jdisp_JcGeologicalResourceInfoHudPaintable(mut rt: Rt, s: i64, jthis: JV, a: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGeologicalResourceInfoHudPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGeologicalResourceInfoHudPaintable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcWaypointInfoHudPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Resources: ")
+    rt.sv[K_JcGeologicalResourceInfoHudPaintable][X_JcGeologicalResourceInfoHudPaintable_f_RESOURCES] = jt1
+    JNULL
+}
+fn s_JcGeologicalResourceInfoHudPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGeologicalResourceInfoHudPaintable] {
+        let d: u64 = jdesc_JcGeologicalResourceInfoHudPaintable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGeologicalResourceInfoHudPaintable] {
         rt.ci[K_JcGeologicalResourceInfoHudPaintable] = true
-        jt1 = s_JcWaypointInfoHudPaintable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGeologicalResourceInfoHudPaintable(mut rt)
         if rt.xp {
+            rt.cf[K_JcGeologicalResourceInfoHudPaintable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Resources: ")
-        rt.sv[K_JcGeologicalResourceInfoHudPaintable][X_JcGeologicalResourceInfoHudPaintable_f_RESOURCES] = jt1
     }
     JNULL
 }

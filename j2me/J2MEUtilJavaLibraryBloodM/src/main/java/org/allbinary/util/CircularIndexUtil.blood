@@ -13,6 +13,7 @@
 //@fld Q_f__lastIndex
 //@fld Q_f__size
 const X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL: u64 = 0
+const XK_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL: bool = false
 fn jsd_JcCircularIndexUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -62,15 +63,29 @@ fn jdisp_JcCircularIndexUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCircularIndexUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCircularIndexUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCircularIndexUtil_m_jnew_2(mut rt, jI(0), jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCircularIndexUtil][X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL] = jt1
+    JNULL
+}
+fn s_JcCircularIndexUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCircularIndexUtil] {
+        let d: u64 = jdesc_JcCircularIndexUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCircularIndexUtil] {
         rt.ci[K_JcCircularIndexUtil] = true
-        jt1 = s_JcCircularIndexUtil_m_jnew_2(mut rt, jI(0), jI(0))
+        let jdz: JV = jcb_JcCircularIndexUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcCircularIndexUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcCircularIndexUtil][X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL] = jt1
     }
     JNULL
 }

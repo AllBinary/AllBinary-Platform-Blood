@@ -43,10 +43,24 @@ fn jdisp_JcWorkflowEditorWebStoreAdminUserFactory(mut rt: Rt, s: i64, jthis: JV,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWorkflowEditorWebStoreAdminUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWorkflowEditorWebStoreAdminUserFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcWorkflowEditorWebStoreAdminUserFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWorkflowEditorWebStoreAdminUserFactory] {
+        let d: u64 = jdesc_JcWorkflowEditorWebStoreAdminUserFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWorkflowEditorWebStoreAdminUserFactory] {
         rt.ci[K_JcWorkflowEditorWebStoreAdminUserFactory] = true
+        let jdz: JV = jcb_JcWorkflowEditorWebStoreAdminUserFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcWorkflowEditorWebStoreAdminUserFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

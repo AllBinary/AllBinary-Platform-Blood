@@ -38,10 +38,24 @@ fn jdisp_JcImageActionScriptOutputProcessor(mut rt: Rt, s: i64, jthis: JV, a: Ve
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageActionScriptOutputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageActionScriptOutputProcessor(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcImageActionScriptOutputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageActionScriptOutputProcessor] {
+        let d: u64 = jdesc_JcImageActionScriptOutputProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageActionScriptOutputProcessor] {
         rt.ci[K_JcImageActionScriptOutputProcessor] = true
+        let jdz: JV = jcb_JcImageActionScriptOutputProcessor(mut rt)
+        if rt.xp {
+            rt.cf[K_JcImageActionScriptOutputProcessor] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

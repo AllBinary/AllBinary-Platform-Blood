@@ -29,10 +29,24 @@ fn jhas_JcGameKeyEventListenerInterface(s: i64) -> bool {
 fn jdisp_JcGameKeyEventListenerInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
     jr_no_method(mut rt, jthis, s)
 }
-fn s_JcGameKeyEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameKeyEventListenerInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGameKeyEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameKeyEventListenerInterface] {
+        let d: u64 = jdesc_JcGameKeyEventListenerInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameKeyEventListenerInterface] {
         rt.ci[K_JcGameKeyEventListenerInterface] = true
+        let jdz: JV = jcb_JcGameKeyEventListenerInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGameKeyEventListenerInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

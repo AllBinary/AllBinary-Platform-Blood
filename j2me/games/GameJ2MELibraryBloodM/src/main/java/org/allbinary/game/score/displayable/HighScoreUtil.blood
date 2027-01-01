@@ -16,6 +16,7 @@
 //@fld Q_f__highScoresHelper
 //@fld Q_f__firstTime
 const X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND: u64 = 0
+const XK_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND: bool = false
 fn jsd_JcHighScoreUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -66,29 +67,45 @@ fn jdisp_JcHighScoreUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHighScoreUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHighScoreUtil(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    if !rt.ci[K_JcHighScoreUtil] {
-        rt.ci[K_JcHighScoreUtil] = true
-        jt1 = jr_s(mut rt, "Submit")
-        jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
+    jt1 = jr_s(mut rt, "Submit")
+    jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_getf(mut rt, jt2, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcCommand_f_SCREEN {
         jss_JcCommand(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
-        jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
+    }
+    jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
+    jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcHighScoreUtil][X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND] = jt5
+    JNULL
+}
+fn s_JcHighScoreUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHighScoreUtil] {
+        let d: u64 = jdesc_JcHighScoreUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcHighScoreUtil] {
+        rt.ci[K_JcHighScoreUtil] = true
+        let jdz: JV = jcb_JcHighScoreUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcHighScoreUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcHighScoreUtil][X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND] = jt5
     }
     JNULL
 }

@@ -141,12 +141,26 @@ fn jdisp_JcGenericModuleConfigurationJPanel(mut rt: Rt, s: i64, jthis: JV, a: Ve
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericModuleConfigurationJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericModuleConfigurationJPanel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcGenericModuleConfigurationJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericModuleConfigurationJPanel] {
+        let d: u64 = jdesc_JcGenericModuleConfigurationJPanel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGenericModuleConfigurationJPanel] {
         rt.ci[K_JcGenericModuleConfigurationJPanel] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGenericModuleConfigurationJPanel(mut rt)
         if rt.xp {
+            rt.cf[K_JcGenericModuleConfigurationJPanel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -204,9 +218,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jinit__JcGenericModuleConfigurationJPa
     if rt.xp {
         return JNULL
     }
-    jss_JcGenericProfiles(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfiles_f_DEFAULT__FILE {
+        jss_JcGenericProfiles(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfiles][X_JcGenericProfiles_f_DEFAULT__FILE]
     jt2 = s_JcGenericProfiles_m_jnew_1(mut rt, jt1)
@@ -467,9 +483,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -484,9 +502,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt6 = jr_getf(mut rt, jt5, Q_f__LEADING)
@@ -529,14 +549,18 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt16 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt17 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt18 = jr_send(mut rt, jt14, Z_jm__addComponent_4, [jt15, jt16, jI(180), jt17])
@@ -571,9 +595,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt26 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt27 = jr_send(mut rt, jt25, Z_jm__addContainerGap_2, [jI(35), jt26])
@@ -588,9 +614,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -625,19 +653,25 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt10 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt11 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt12 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt13 = jr_send(mut rt, jt8, Z_jm__addComponent_4, [jt9, jt10, jt11, jt12])
@@ -1015,6 +1049,10 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
+    JNULL
+}
+fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV, mut v_l__newProfileJDialogLayout: JV, mut v_l__jPanel1Layout: JV, mut v_l__genericProfilesJPanelLayout: JV, mut v_l__blankGenericProfileActionsJPanelLayout: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jt34, jt35, jt36, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = jr_getf(mut rt, jthis, Q_f__captureMotionAnalysisJCheckBox)
     if rt.xp {
         return JNULL
@@ -1027,10 +1065,6 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    JNULL
-}
-fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV, mut v_l__newProfileJDialogLayout: JV, mut v_l__jPanel1Layout: JV, mut v_l__genericProfilesJPanelLayout: JV, mut v_l__blankGenericProfileActionsJPanelLayout: JV) -> JV {
-    let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jt34, jt35, jt36, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = jr_getf(mut rt, jthis, Q_f__captureMotionAnalysisJCheckBox)
     if rt.xp {
         return JNULL
@@ -1158,9 +1192,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1175,9 +1211,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt6 = jr_getf(mut rt, jt5, Q_f__LEADING)
@@ -1248,9 +1286,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt23 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt24 = jr_send(mut rt, jt22, Z_jm__addContainerGap_2, [jI(22), jt23])
@@ -1265,9 +1305,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1290,9 +1332,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt7 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt8 = jr_getf(mut rt, jt7, Q_f__RELATED)
@@ -1323,9 +1367,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt15 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt16 = jr_getf(mut rt, jt15, Q_f__RELATED)
@@ -1344,9 +1390,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt20 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt21 = jr_getf(mut rt, jt20, Q_f__RELATED)
@@ -1377,9 +1425,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt28 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt29 = jr_getf(mut rt, jt28, Q_f__RELATED)
@@ -1398,9 +1448,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt33 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt34 = jr_send(mut rt, jt32, Z_jm__addContainerGap_2, [jI(106), jt33])
@@ -1432,9 +1484,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1449,9 +1503,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt6 = jr_getf(mut rt, jt5, Q_f__LEADING)
@@ -1474,9 +1530,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt11 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt12 = jr_getf(mut rt, jt11, Q_f__RELATED)
@@ -1507,28 +1565,36 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt19 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt20 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt21 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt22 = jr_send(mut rt, jt17, Z_jm__addComponent_4, [jt18, jt19, jt20, jt21])
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt23 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt24 = jr_getf(mut rt, jt23, Q_f__RELATED)
@@ -1543,14 +1609,18 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt27 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt28 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt29 = jr_send(mut rt, jt25, Z_jm__addComponent_4, [jt26, jt27, jI(119), jt28])
@@ -1577,9 +1647,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1594,9 +1666,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt6 = jr_getf(mut rt, jt5, Q_f__BASELINE)
@@ -1627,9 +1701,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt13 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt14 = jr_getf(mut rt, jt13, Q_f__RELATED)
@@ -1640,9 +1716,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt16 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt17 = jr_getf(mut rt, jt16, Q_f__LEADING)
@@ -1657,14 +1735,18 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt20 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt21 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt22 = jr_send(mut rt, jt18, Z_jm__addComponent_4, [jt19, jt20, jI(246), jt21])
@@ -1675,14 +1757,18 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt24 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt25 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt26 = jr_send(mut rt, jt22, Z_jm__addComponent_4, [jt23, jt24, jI(246), jt25])
@@ -1731,9 +1817,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1744,9 +1832,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt5 = jr_send(mut rt, jt3, Z_jm__addGap_3, [jI(0), jI(395), jt4])
@@ -1757,9 +1847,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1770,9 +1862,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt5 = jr_send(mut rt, jt3, Z_jm__addGap_3, [jI(0), jI(275), jt4])
@@ -1783,6 +1877,10 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, j
     if rt.xp {
         return JNULL
     }
+    JNULL
+}
+fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo3(mut rt: Rt, jthis: JV, mut v_l__newProfileJDialogLayout: JV, mut v_l__jPanel1Layout: JV, mut v_l__genericProfilesJPanelLayout: JV, mut v_l__blankGenericProfileActionsJPanelLayout: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = jr_getf(mut rt, jthis, Q_f__genericJTabbedPane)
     if rt.xp {
         return JNULL
@@ -1824,6 +1922,14 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0(mut rt: Rt, jthis
         rt.jret = false
         return jt1
     }
+    jt1 = i_JcGenericModuleConfigurationJPanel_m_jm__initComponents_0_jo3(mut rt, jthis, mut v_l__newProfileJDialogLayout, mut v_l__jPanel1Layout, mut v_l__genericProfilesJPanelLayout, mut v_l__blankGenericProfileActionsJPanelLayout)
+    if rt.xp {
+        return JNULL
+    }
+    if rt.jret {
+        rt.jret = false
+        return jt1
+    }
     JNULL
 }
 fn i_JcGenericModuleConfigurationJPanel_m_jm__savedCaptureJRadioButtonActionPerformed_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
@@ -1853,9 +1959,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__savedCaptureJRadioButtonActionPerf
             if rt.xp {
                 break
             }
-            jss_JcGenericProfileDataWorkerType(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE {
+                jss_JcGenericProfileDataWorkerType(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE]
             jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
@@ -1866,9 +1974,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__savedCaptureJRadioButtonActionPerf
             if rt.xp {
                 break
             }
-            jss_JcGenericProfileDataWorkerType(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE {
+                jss_JcGenericProfileDataWorkerType(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE]
             jt3 = jr_send(mut rt, jt1, Z_jm__remove_1, [jt2])
@@ -1950,9 +2060,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__screenCaptureJRadioButtonActionPer
             if rt.xp {
                 break
             }
-            jss_JcGenericProfileDataWorkerType(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE {
+                jss_JcGenericProfileDataWorkerType(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE]
             jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
@@ -1963,9 +2075,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__screenCaptureJRadioButtonActionPer
             if rt.xp {
                 break
             }
-            jss_JcGenericProfileDataWorkerType(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE {
+                jss_JcGenericProfileDataWorkerType(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE]
             jt3 = jr_send(mut rt, jt1, Z_jm__remove_1, [jt2])
@@ -2037,9 +2151,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__captureMotionAnalysisJCheckBoxActi
             if rt.xp {
                 break
             }
-            jss_JcGenericProfileDataWorkerType(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGenericProfileDataWorkerType_f_MOTION {
+                jss_JcGenericProfileDataWorkerType(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_MOTION]
             jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
@@ -2051,9 +2167,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__captureMotionAnalysisJCheckBoxActi
             if rt.xp {
                 break
             }
-            jss_JcGenericProfileDataWorkerType(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGenericProfileDataWorkerType_f_MOTION {
+                jss_JcGenericProfileDataWorkerType(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_MOTION]
             jt3 = jr_send(mut rt, jt1, Z_jm__remove_1, [jt2])
@@ -2117,9 +2235,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__captureComparisonJCheckBoxActionPe
             if rt.xp {
                 break
             }
-            jss_JcGenericProfileDataWorkerType(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGenericProfileDataWorkerType_f_COMPARISON {
+                jss_JcGenericProfileDataWorkerType(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_COMPARISON]
             jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])
@@ -2131,9 +2251,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__captureComparisonJCheckBoxActionPe
             if rt.xp {
                 break
             }
-            jss_JcGenericProfileDataWorkerType(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcGenericProfileDataWorkerType_f_COMPARISON {
+                jss_JcGenericProfileDataWorkerType(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_COMPARISON]
             jt3 = jr_send(mut rt, jt1, Z_jm__remove_1, [jt2])
@@ -2246,9 +2368,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__updateProfileUI_1(mut rt: Rt, jthi
             return JNULL
         }
         v_l__layout = jt2
-        jss_JcGroupLayout(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGroupLayout_f_Alignment {
+            jss_JcGroupLayout(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
         jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -2259,28 +2383,36 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__updateProfileUI_1(mut rt: Rt, jthi
         if rt.xp {
             return JNULL
         }
-        jss_JcShort(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcShort_f_MAX__VALUE {
+            jss_JcShort(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt4 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
         jt5 = jr_send(mut rt, jt3, Z_jm__addGap_3, [jI(0), jI(395), jt4])
         if rt.xp {
             return JNULL
         }
-        jss_JcGroupLayout(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+            jss_JcGroupLayout(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt6 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-        jss_JcGroupLayout(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+            jss_JcGroupLayout(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt7 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-        jss_JcGroupLayout(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+            jss_JcGroupLayout(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt8 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
         jt9 = jr_send(mut rt, jt5, Z_jm__addComponent_4, [v_l__genericProfileActionsJPanel, jt6, jt7, jt8])
@@ -2291,9 +2423,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__updateProfileUI_1(mut rt: Rt, jthi
         if rt.xp {
             return JNULL
         }
-        jss_JcGroupLayout(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGroupLayout_f_Alignment {
+            jss_JcGroupLayout(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
         jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -2304,28 +2438,36 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__updateProfileUI_1(mut rt: Rt, jthi
         if rt.xp {
             return JNULL
         }
-        jss_JcShort(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcShort_f_MAX__VALUE {
+            jss_JcShort(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt4 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
         jt5 = jr_send(mut rt, jt3, Z_jm__addGap_3, [jI(0), jI(256), jt4])
         if rt.xp {
             return JNULL
         }
-        jss_JcGroupLayout(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+            jss_JcGroupLayout(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt6 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-        jss_JcGroupLayout(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+            jss_JcGroupLayout(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt7 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-        jss_JcGroupLayout(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+            jss_JcGroupLayout(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt8 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
         jt9 = jr_send(mut rt, jt5, Z_jm__addComponent_4, [v_l__genericProfileActionsJPanel, jt6, jt7, jt8])
@@ -2565,9 +2707,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__updateProfileOptions_0(mut rt: Rt,
         if rt.xp {
             return JNULL
         }
-        jss_JcGenericProfileDataWorkerType(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE {
+            jss_JcGenericProfileDataWorkerType(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE]
         if jr_jeq(mut rt, v_l__genericProfileDataWorkerType, jt1) {
@@ -2590,9 +2734,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__updateProfileOptions_0(mut rt: Rt,
                 return JNULL
             }
         } else {
-            jss_JcGenericProfileDataWorkerType(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE {
+                jss_JcGenericProfileDataWorkerType(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE]
             if jr_jeq(mut rt, v_l__genericProfileDataWorkerType, jt1) {
@@ -2615,9 +2761,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__updateProfileOptions_0(mut rt: Rt,
                     return JNULL
                 }
             } else {
-                jss_JcGenericProfileDataWorkerType(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcGenericProfileDataWorkerType_f_COMPARISON {
+                    jss_JcGenericProfileDataWorkerType(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_COMPARISON]
                 if jr_jeq(mut rt, v_l__genericProfileDataWorkerType, jt1) {
@@ -2640,9 +2788,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__updateProfileOptions_0(mut rt: Rt,
                         return JNULL
                     }
                 } else {
-                    jss_JcGenericProfileDataWorkerType(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcGenericProfileDataWorkerType_f_MOTION {
+                        jss_JcGenericProfileDataWorkerType(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt1 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_MOTION]
                     if jr_jeq(mut rt, v_l__genericProfileDataWorkerType, jt1) {
@@ -2706,9 +2856,11 @@ fn i_JcGenericModuleConfigurationJPanel_m_jm__updateProfileOptions_0(mut rt: Rt,
         if rt.xp {
             return JNULL
         }
-        jss_JcGenericProfileDataWorkerType(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE {
+            jss_JcGenericProfileDataWorkerType(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE]
         jt3 = jr_send(mut rt, jt1, Z_jm__add_1, [jt2])

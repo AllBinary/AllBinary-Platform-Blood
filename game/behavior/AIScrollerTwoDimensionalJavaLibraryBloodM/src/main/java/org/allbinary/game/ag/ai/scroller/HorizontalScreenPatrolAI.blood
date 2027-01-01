@@ -13,6 +13,7 @@
 //@fld Q_f__secondaryPlayerQueue
 //@fld Q_f__sound
 const X_JcHorizontalScreenPatrolAI_f_SOUND: u64 = 0
+const XK_JcHorizontalScreenPatrolAI_f_SOUND: bool = false
 fn jsd_JcHorizontalScreenPatrolAI(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -57,23 +58,37 @@ fn jdisp_JcHorizontalScreenPatrolAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHorizontalScreenPatrolAI_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHorizontalScreenPatrolAI(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(433)])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcHorizontalScreenPatrolAI][X_JcHorizontalScreenPatrolAI_f_SOUND] = jt2
+    JNULL
+}
+fn s_JcHorizontalScreenPatrolAI_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHorizontalScreenPatrolAI] {
+        let d: u64 = jdesc_JcHorizontalScreenPatrolAI(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHorizontalScreenPatrolAI] {
         rt.ci[K_JcHorizontalScreenPatrolAI] = true
-        jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcHorizontalScreenPatrolAI(mut rt)
         if rt.xp {
+            rt.cf[K_JcHorizontalScreenPatrolAI] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(433)])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcHorizontalScreenPatrolAI][X_JcHorizontalScreenPatrolAI_f_SOUND] = jt2
     }
     JNULL
 }
@@ -107,9 +122,11 @@ fn i_JcHorizontalScreenPatrolAI_m_jinit__JcHorizontalScreenPatrolAI_3(mut rt: Rt
     if rt.xp {
         return JNULL
     }
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_LEFT {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__keyDirection, jt1)
@@ -347,9 +364,11 @@ fn i_JcHorizontalScreenPatrolAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV)
             jb3 = jb2
         }
         if jb3 {
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_KEY__NUM1 {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM1]
             jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processKeyAI_1, [jt1])
@@ -402,9 +421,11 @@ fn i_JcHorizontalScreenPatrolAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV)
                 if rt.xp {
                     return JNULL
                 }
-                jss_JcInteger(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcInteger_f_MIN__VALUE {
+                    jss_JcInteger(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MIN__VALUE]
                 jdz = jr_setf(mut rt, jthis, Q_f__firingX, jt1)

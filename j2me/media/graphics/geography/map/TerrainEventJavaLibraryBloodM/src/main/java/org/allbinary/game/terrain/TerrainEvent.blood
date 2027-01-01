@@ -47,12 +47,26 @@ fn jdisp_JcTerrainEvent(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTerrainEvent_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTerrainEvent(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcTerrainEvent_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTerrainEvent] {
+        let d: u64 = jdesc_JcTerrainEvent(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTerrainEvent] {
         rt.ci[K_JcTerrainEvent] = true
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTerrainEvent(mut rt)
         if rt.xp {
+            rt.cf[K_JcTerrainEvent] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -84,9 +98,11 @@ fn i_JcTerrainEvent_m_jinit__JcTerrainEvent_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicTerrainInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO {
+        jss_JcBasicTerrainInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicTerrainInfo][X_JcBasicTerrainInfo_f_NULL__BASIC__TERRAIN__INFO]
     jdz = jr_setf(mut rt, jthis, Q_f__basicTerrainInfo, jt1)

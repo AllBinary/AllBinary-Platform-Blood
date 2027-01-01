@@ -3,6 +3,7 @@
 //@class JcNullHighScoresSingletonFactory class
 //@sel Z_jinit__JcNullHighScoresSingletonFactory_0
 const X_JcNullHighScoresSingletonFactory_f_SINGLETON: u64 = 0
+const XK_JcNullHighScoresSingletonFactory_f_SINGLETON: bool = false
 fn jsd_JcNullHighScoresSingletonFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,32 +39,46 @@ fn jdisp_JcNullHighScoresSingletonFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullHighScoresSingletonFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullHighScoresSingletonFactory(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__LOADING)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "High Scores Not Loaded")
+    jt4 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__PERIODS)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = s_JcHighScores_m_jnew_3(mut rt, jt2, jt3, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullHighScoresSingletonFactory][X_JcNullHighScoresSingletonFactory_f_SINGLETON] = jt6
+    JNULL
+}
+fn s_JcNullHighScoresSingletonFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullHighScoresSingletonFactory] {
+        let d: u64 = jdesc_JcNullHighScoresSingletonFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullHighScoresSingletonFactory] {
         rt.ci[K_JcNullHighScoresSingletonFactory] = true
-        jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcNullHighScoresSingletonFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullHighScoresSingletonFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__LOADING)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "High Scores Not Loaded")
-        jt4 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_getf(mut rt, jt4, Q_f__PERIODS)
-        if rt.xp {
-            return JNULL
-        }
-        jt6 = s_JcHighScores_m_jnew_3(mut rt, jt2, jt3, jt5)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNullHighScoresSingletonFactory][X_JcNullHighScoresSingletonFactory_f_SINGLETON] = jt6
     }
     JNULL
 }

@@ -17,6 +17,7 @@
 //@fld Q_f__name
 //@fld Q_f__nameBasicArrayList
 const X_JcHighScoreNamePersistanceSingleton_f_SINGLETON: u64 = 0
+const XK_JcHighScoreNamePersistanceSingleton_f_SINGLETON: bool = false
 fn jsd_JcHighScoreNamePersistanceSingleton(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -73,15 +74,29 @@ fn jdisp_JcHighScoreNamePersistanceSingleton(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHighScoreNamePersistanceSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHighScoreNamePersistanceSingleton(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHighScoreNamePersistanceSingleton_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcHighScoreNamePersistanceSingleton][X_JcHighScoreNamePersistanceSingleton_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcHighScoreNamePersistanceSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHighScoreNamePersistanceSingleton] {
+        let d: u64 = jdesc_JcHighScoreNamePersistanceSingleton(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHighScoreNamePersistanceSingleton] {
         rt.ci[K_JcHighScoreNamePersistanceSingleton] = true
-        jt1 = s_JcHighScoreNamePersistanceSingleton_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcHighScoreNamePersistanceSingleton(mut rt)
         if rt.xp {
+            rt.cf[K_JcHighScoreNamePersistanceSingleton] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcHighScoreNamePersistanceSingleton][X_JcHighScoreNamePersistanceSingleton_f_SINGLETON] = jt1
     }
     JNULL
 }
@@ -272,9 +287,11 @@ fn i_JcHighScoreNamePersistanceSingleton_m_jm__delete_3(mut rt: Rt, jthis: JV, a
     let v_l__gameInfo: JV = a2
     let v_l__deleteId: JV = a3
     let (v_l__recordStore, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL, JNULL)
-    jss_JcNullRecordStore(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullRecordStore][X_JcNullRecordStore_f_NULL__RECORD__STORE]
     v_l__recordStore = jt1
@@ -386,9 +403,11 @@ fn i_JcHighScoreNamePersistanceSingleton_m_jm__load_2(mut rt: Rt, jthis: JV, a1:
     let v_l__abeClientInformation: JV = a1
     let v_l__gameInfo: JV = a2
     let (v_l__recordStore, v_l__LOADING__ID, v_l__recordEnum, v_l__smallIntegerSingletonFactory, v_l__recordAsBytes, v_l__byteArrayInputStream, v_l__inputStream, v_l__id, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jb1, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2, jex5): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, i64, JV, bool, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, 0, JNULL, false, JNULL, JNULL, JNULL)
-    jss_JcNullRecordStore(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullRecordStore][X_JcNullRecordStore_f_NULL__RECORD__STORE]
     v_l__recordStore = jt1
@@ -418,14 +437,18 @@ fn i_JcHighScoreNamePersistanceSingleton_m_jm__load_2(mut rt: Rt, jthis: JV, a1:
                     break
                 }
                 v_l__recordStore = jt2
-                jss_JcNullRecordFilter(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcNullRecordFilter_f_NULL__RECORD__FILTER {
+                    jss_JcNullRecordFilter(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcNullRecordFilter][X_JcNullRecordFilter_f_NULL__RECORD__FILTER]
-                jss_JcNullRecordComparator(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR {
+                    jss_JcNullRecordComparator(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt2 = rt.sv[K_JcNullRecordComparator][X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR]
                 jt3 = jr_send(mut rt, v_l__recordStore, Z_jm__enumerateRecords_3, [jt1, jt2, jB(true)])
@@ -691,9 +714,11 @@ fn i_JcHighScoreNamePersistanceSingleton_m_jm__save_3(mut rt: Rt, jthis: JV, a1:
     let v_l__gameInfo: JV = a2
     let v_l__name: JV = a3
     let (v_l__recordStore, v_l__byteArrayOutputStream, v_l__outputStream, v_l__savedGameBytes, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2, jex3): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL, JNULL, JNULL)
-    jss_JcNullRecordStore(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullRecordStore_f_NULL__RECORD__STORE {
+        jss_JcNullRecordStore(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullRecordStore][X_JcNullRecordStore_f_NULL__RECORD__STORE]
     v_l__recordStore = jt1

@@ -8,6 +8,7 @@
 //@fld Q_f__commonStrings
 //@fld Q_f__popupMenuRectangle
 const X_JcMyFormUtil_f_instance: u64 = 0
+const XK_JcMyFormUtil_f_instance: bool = false
 fn jsd_JcMyFormUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -50,15 +51,29 @@ fn jdisp_JcMyFormUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMyFormUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMyFormUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMyFormUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMyFormUtil][X_JcMyFormUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcMyFormUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMyFormUtil] {
+        let d: u64 = jdesc_JcMyFormUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMyFormUtil] {
         rt.ci[K_JcMyFormUtil] = true
-        jt1 = s_JcMyFormUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcMyFormUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcMyFormUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcMyFormUtil][X_JcMyFormUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -102,9 +117,11 @@ fn i_JcMyFormUtil_m_jinit__JcMyFormUtil_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcRectangleFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcRectangleFactory][X_JcRectangleFactory_f_SINGLETON]
     jdz = jr_setf(mut rt, jthis, Q_f__popupMenuRectangle, jt1)
@@ -162,12 +179,24 @@ fn i_JcMyFormUtil_m_jm__updateMeasurement_1(mut rt: Rt, jthis: JV, a1: JV) -> JV
     if rt.xp {
         return JNULL
     }
-    if (jr_tb(mut rt, jt2) && jr_tb(mut rt, v_l__isOpenGL)) {
-        jt3 = jI(2)
-    } else {
-        jt3 = jI(3)
+    jb1 = (jr_tb(mut rt, jt2) && jr_tb(mut rt, v_l__isOpenGL))
+    if !jb1 {
+        jt3 = s_JcMyFontProcessor_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_send(mut rt, jt3, Z_jm__isFontLoaded_0, [])
+        if rt.xp {
+            return JNULL
+        }
+        jb1 = jr_tb(mut rt, jt4)
     }
-    v_l__TOTAL__CHAR__WIDTH = jt3
+    if jb1 {
+        jt5 = jI(2)
+    } else {
+        jt5 = jI(3)
+    }
+    v_l__TOTAL__CHAR__WIDTH = jt5
     jt1 = s_JcMyFontProcessor_m_jm__defaultStringWidth_2(mut rt, v_l__font, v_l__TOTAL__CHAR__WIDTH)
     if rt.xp {
         return JNULL

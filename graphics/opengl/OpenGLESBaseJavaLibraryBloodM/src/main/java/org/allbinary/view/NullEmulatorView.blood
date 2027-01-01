@@ -6,6 +6,7 @@
 //@sel Z_jm__onEmulatorInitComplete_1
 //@sel Z_jm__onSetDisplayable_1
 const X_JcNullEmulatorView_f_NULL__EMULATOR__VIEW: u64 = 0
+const XK_JcNullEmulatorView_f_NULL__EMULATOR__VIEW: bool = false
 fn jsd_JcNullEmulatorView(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcNullEmulatorView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullEmulatorView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullEmulatorView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullEmulatorView_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullEmulatorView][X_JcNullEmulatorView_f_NULL__EMULATOR__VIEW] = jt1
+    JNULL
+}
+fn s_JcNullEmulatorView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullEmulatorView] {
+        let d: u64 = jdesc_JcNullEmulatorView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullEmulatorView] {
         rt.ci[K_JcNullEmulatorView] = true
-        jt1 = s_JcNullEmulatorView_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNullEmulatorView(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullEmulatorView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullEmulatorView][X_JcNullEmulatorView_f_NULL__EMULATOR__VIEW] = jt1
     }
     JNULL
 }

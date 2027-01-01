@@ -75,12 +75,26 @@ fn jdisp_JcAllBinaryJ2METiledLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryJ2METiledLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryJ2METiledLayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryTiledLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAllBinaryJ2METiledLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryJ2METiledLayer] {
+        let d: u64 = jdesc_JcAllBinaryJ2METiledLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryJ2METiledLayer] {
         rt.ci[K_JcAllBinaryJ2METiledLayer] = true
-        jt1 = s_JcAllBinaryTiledLayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryJ2METiledLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryJ2METiledLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -134,14 +148,18 @@ fn i_JcAllBinaryJ2METiledLayer_m_jinit__JcAllBinaryJ2METiledLayer_4(mut rt: Rt, 
     if rt.xp {
         return JNULL
     }
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_FACE__SYSTEM {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFont][X_JcFont_f_FACE__SYSTEM]
-    jss_JcFont(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFont_f_STYLE__PLAIN {
+        jss_JcFont(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcFont][X_JcFont_f_STYLE__PLAIN]
     jt3 = s_JcFont_m_jm__getFont_3(mut rt, jt1, jt2, jI(4))

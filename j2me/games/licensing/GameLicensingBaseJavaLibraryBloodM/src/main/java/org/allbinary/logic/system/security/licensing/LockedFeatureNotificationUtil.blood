@@ -6,6 +6,7 @@
 //@sel Z_jm__fireWithColor_1
 //@fld Q_f__gameNotificationEvent
 const X_JcLockedFeatureNotificationUtil_f_instance: u64 = 0
+const XK_JcLockedFeatureNotificationUtil_f_instance: bool = false
 fn jsd_JcLockedFeatureNotificationUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,15 +47,29 @@ fn jdisp_JcLockedFeatureNotificationUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLockedFeatureNotificationUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLockedFeatureNotificationUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcLockedFeatureNotificationUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLockedFeatureNotificationUtil][X_JcLockedFeatureNotificationUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcLockedFeatureNotificationUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLockedFeatureNotificationUtil] {
+        let d: u64 = jdesc_JcLockedFeatureNotificationUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLockedFeatureNotificationUtil] {
         rt.ci[K_JcLockedFeatureNotificationUtil] = true
-        jt1 = s_JcLockedFeatureNotificationUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcLockedFeatureNotificationUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcLockedFeatureNotificationUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcLockedFeatureNotificationUtil][X_JcLockedFeatureNotificationUtil_f_instance] = jt1
     }
     JNULL
 }

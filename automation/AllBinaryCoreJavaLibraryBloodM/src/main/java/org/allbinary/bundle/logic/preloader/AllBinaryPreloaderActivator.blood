@@ -8,12 +8,15 @@
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 const X_JcAllBinaryPreloaderActivator_f_context: u64 = 0
+const XK_JcAllBinaryPreloaderActivator_f_context: bool = false
 const X_JcAllBinaryPreloaderActivator_f_CRYPT__REGISTRY__NAME: u64 = 1
+const XK_JcAllBinaryPreloaderActivator_f_CRYPT__REGISTRY__NAME: bool = true
 fn jsd_JcAllBinaryPreloaderActivator(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "bundle.abcs.logic.system.loader.CryptService")
+    jsv.push(jsd)
     rt.sv[K_JcAllBinaryPreloaderActivator] = jsv
 }
 fn jdesc_JcAllBinaryPreloaderActivator(mut rt: Rt) -> u64 {
@@ -54,12 +57,26 @@ fn jdisp_JcAllBinaryPreloaderActivator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryPreloaderActivator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryPreloaderActivator(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "bundle.abcs.logic.system.loader.CryptService")
+    rt.sv[K_JcAllBinaryPreloaderActivator][X_JcAllBinaryPreloaderActivator_f_CRYPT__REGISTRY__NAME] = jt1
+    JNULL
+}
+fn s_JcAllBinaryPreloaderActivator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryPreloaderActivator] {
+        let d: u64 = jdesc_JcAllBinaryPreloaderActivator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryPreloaderActivator] {
         rt.ci[K_JcAllBinaryPreloaderActivator] = true
-        jt1 = jr_s(mut rt, "bundle.abcs.logic.system.loader.CryptService")
-        rt.sv[K_JcAllBinaryPreloaderActivator][X_JcAllBinaryPreloaderActivator_f_CRYPT__REGISTRY__NAME] = jt1
+        let jdz: JV = jcb_JcAllBinaryPreloaderActivator(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAllBinaryPreloaderActivator] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

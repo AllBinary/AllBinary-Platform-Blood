@@ -67,10 +67,24 @@ fn jdisp_JcRequestParams(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRequestParams_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRequestParams(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcRequestParams_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRequestParams] {
+        let d: u64 = jdesc_JcRequestParams(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRequestParams] {
         rt.ci[K_JcRequestParams] = true
+        let jdz: JV = jcb_JcRequestParams(mut rt)
+        if rt.xp {
+            rt.cf[K_JcRequestParams] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -366,9 +380,11 @@ fn i_JcRequestParams_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, v_l__stringBuffer, v_l__keys, v_l__keyArray, v_l__size, v_l__i, v_l__key, v_l__values, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
     while true {
-        jss_JcRequestData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcRequestData_f_REQUEST {
+            jss_JcRequestData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcRequestData][X_JcRequestData_f_REQUEST]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -473,9 +489,11 @@ fn i_JcRequestParams_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcRequestData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcRequestData_f_PARAMETER {
+                jss_JcRequestData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcRequestData][X_JcRequestData_f_PARAMETER]
             jt2 = jr_rt_newString_1(mut rt, v_l__key)

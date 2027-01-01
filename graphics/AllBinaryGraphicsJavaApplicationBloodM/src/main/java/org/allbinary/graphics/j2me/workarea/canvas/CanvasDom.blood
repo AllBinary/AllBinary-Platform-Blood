@@ -20,30 +20,52 @@
 //@fld Q_f__dimension
 //@fld Q_f__grid
 const X_JcCanvasDom_f_FRAME: u64 = 0
+const XK_JcCanvasDom_f_FRAME: bool = true
 const X_JcCanvasDom_f_ROTATE: u64 = 1
+const XK_JcCanvasDom_f_ROTATE: bool = true
 const X_JcCanvasDom_f_SIZE: u64 = 2
+const XK_JcCanvasDom_f_SIZE: bool = true
 const X_JcCanvasDom_f_X: u64 = 3
+const XK_JcCanvasDom_f_X: bool = true
 const X_JcCanvasDom_f_Y: u64 = 4
+const XK_JcCanvasDom_f_Y: bool = true
 const X_JcCanvasDom_f_ZOOM: u64 = 5
+const XK_JcCanvasDom_f_ZOOM: bool = true
 const X_JcCanvasDom_f_GRID: u64 = 6
+const XK_JcCanvasDom_f_GRID: bool = true
 const X_JcCanvasDom_f_ENABLED: u64 = 7
+const XK_JcCanvasDom_f_ENABLED: bool = true
 const X_JcCanvasDom_f_POSSIBLE: u64 = 8
+const XK_JcCanvasDom_f_POSSIBLE: bool = true
 const X_JcCanvasDom_f_GRAPHICITEMS: u64 = 9
+const XK_JcCanvasDom_f_GRAPHICITEMS: bool = true
 const X_JcCanvasDom_f_REAL__SIZE: u64 = 10
+const XK_JcCanvasDom_f_REAL__SIZE: bool = true
 fn jsd_JcCanvasDom(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "frame")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "rotate")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "size")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "X")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Y")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "zoom")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "grid")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "enabled")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "possible")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "graphicItems")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "realSize")
+    jsv.push(jsd)
     rt.sv[K_JcCanvasDom] = jsv
 }
 fn jdesc_JcCanvasDom(mut rt: Rt) -> u64 {
@@ -101,32 +123,46 @@ fn jdisp_JcCanvasDom(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCanvasDom_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCanvasDom(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "frame")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_FRAME] = jt1
+    jt1 = jr_s(mut rt, "rotate")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_ROTATE] = jt1
+    jt1 = jr_s(mut rt, "size")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_SIZE] = jt1
+    jt1 = jr_s(mut rt, "X")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_X] = jt1
+    jt1 = jr_s(mut rt, "Y")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_Y] = jt1
+    jt1 = jr_s(mut rt, "zoom")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_ZOOM] = jt1
+    jt1 = jr_s(mut rt, "grid")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_GRID] = jt1
+    jt1 = jr_s(mut rt, "enabled")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_ENABLED] = jt1
+    jt1 = jr_s(mut rt, "possible")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_POSSIBLE] = jt1
+    jt1 = jr_s(mut rt, "graphicItems")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_GRAPHICITEMS] = jt1
+    jt1 = jr_s(mut rt, "realSize")
+    rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_REAL__SIZE] = jt1
+    JNULL
+}
+fn s_JcCanvasDom_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCanvasDom] {
+        let d: u64 = jdesc_JcCanvasDom(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCanvasDom] {
         rt.ci[K_JcCanvasDom] = true
-        jt1 = jr_s(mut rt, "frame")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_FRAME] = jt1
-        jt1 = jr_s(mut rt, "rotate")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_ROTATE] = jt1
-        jt1 = jr_s(mut rt, "size")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_SIZE] = jt1
-        jt1 = jr_s(mut rt, "X")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_X] = jt1
-        jt1 = jr_s(mut rt, "Y")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_Y] = jt1
-        jt1 = jr_s(mut rt, "zoom")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_ZOOM] = jt1
-        jt1 = jr_s(mut rt, "grid")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_GRID] = jt1
-        jt1 = jr_s(mut rt, "enabled")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_ENABLED] = jt1
-        jt1 = jr_s(mut rt, "possible")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_POSSIBLE] = jt1
-        jt1 = jr_s(mut rt, "graphicItems")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_GRAPHICITEMS] = jt1
-        jt1 = jr_s(mut rt, "realSize")
-        rt.sv[K_JcCanvasDom][X_JcCanvasDom_f_REAL__SIZE] = jt1
+        let jdz: JV = jcb_JcCanvasDom(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCanvasDom] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

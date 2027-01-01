@@ -52,10 +52,24 @@ fn jdisp_JcDefaultListModelHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDefaultListModelHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDefaultListModelHelper(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcDefaultListModelHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDefaultListModelHelper] {
+        let d: u64 = jdesc_JcDefaultListModelHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDefaultListModelHelper] {
         rt.ci[K_JcDefaultListModelHelper] = true
+        let jdz: JV = jcb_JcDefaultListModelHelper(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDefaultListModelHelper] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__motionRecognizer
 const X_JcGameInputMotionEventProcessorAPI1_f_instance: u64 = 0
+const XK_JcGameInputMotionEventProcessorAPI1_f_instance: bool = false
 fn jsd_JcGameInputMotionEventProcessorAPI1(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -45,23 +46,37 @@ fn jdisp_JcGameInputMotionEventProcessorAPI1(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameInputMotionEventProcessorAPI1_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameInputMotionEventProcessorAPI1(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBaseGameInputMotionEventProcessor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameInputMotionEventProcessorAPI1][X_JcGameInputMotionEventProcessorAPI1_f_instance] = jt2
+    JNULL
+}
+fn s_JcGameInputMotionEventProcessorAPI1_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameInputMotionEventProcessorAPI1] {
+        let d: u64 = jdesc_JcGameInputMotionEventProcessorAPI1(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameInputMotionEventProcessorAPI1] {
         rt.ci[K_JcGameInputMotionEventProcessorAPI1] = true
-        jt1 = s_JcBaseGameInputMotionEventProcessor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameInputMotionEventProcessorAPI1(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameInputMotionEventProcessorAPI1] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameInputMotionEventProcessorAPI1][X_JcGameInputMotionEventProcessorAPI1_f_instance] = jt2
     }
     JNULL
 }
@@ -160,9 +175,11 @@ fn i_JcGameInputMotionEventProcessorAPI1_m_jm__process_1(mut rt: Rt, jthis: JV, 
             break
         }
         v_l__action = jt1
-        jss_JcMotionEvent(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcMotionEvent_f_ACTION__DOWN {
+            jss_JcMotionEvent(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcMotionEvent][X_JcMotionEvent_f_ACTION__DOWN]
         if jr_jeq(mut rt, v_l__action, jt1) {
@@ -179,16 +196,20 @@ fn i_JcGameInputMotionEventProcessorAPI1_m_jm__process_1(mut rt: Rt, jthis: JV, 
                 break
             }
         } else {
-            jss_JcMotionEvent(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcMotionEvent_f_ACTION__UP {
+                jss_JcMotionEvent(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcMotionEvent][X_JcMotionEvent_f_ACTION__UP]
             jb1 = jr_jeq(mut rt, v_l__action, jt1)
             if !jb1 {
-                jss_JcMotionEvent(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcMotionEvent_f_ACTION__CANCEL {
+                    jss_JcMotionEvent(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt2 = rt.sv[K_JcMotionEvent][X_JcMotionEvent_f_ACTION__CANCEL]
                 jb1 = jr_jeq(mut rt, v_l__action, jt2)
@@ -207,9 +228,11 @@ fn i_JcGameInputMotionEventProcessorAPI1_m_jm__process_1(mut rt: Rt, jthis: JV, 
                     break
                 }
             } else {
-                jss_JcMotionEvent(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcMotionEvent_f_ACTION__MOVE {
+                    jss_JcMotionEvent(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcMotionEvent][X_JcMotionEvent_f_ACTION__MOVE]
                 if jr_jeq(mut rt, v_l__action, jt1) {

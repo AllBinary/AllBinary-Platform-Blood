@@ -49,10 +49,24 @@ fn jdisp_JcGameInputMapping(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameInputMapping_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameInputMapping(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGameInputMapping_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameInputMapping] {
+        let d: u64 = jdesc_JcGameInputMapping(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameInputMapping] {
         rt.ci[K_JcGameInputMapping] = true
+        let jdz: JV = jcb_JcGameInputMapping(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGameInputMapping] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -96,9 +110,11 @@ fn i_JcGameInputMapping_m_jinit__JcGameInputMapping_2(mut rt: Rt, jthis: JV, a1:
     if rt.xp {
         return JNULL
     }
-    jss_JcGameKey(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameKey_f_NULL__GAME__KEY {
+        jss_JcGameKey(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGameKey][X_JcGameKey_f_NULL__GAME__KEY]
     jdz = jr_setf(mut rt, jthis, Q_f__gameKey, jt1)

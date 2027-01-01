@@ -7,6 +7,7 @@
 //@sel Z_jm__close_1
 //@fld Q_f__logUtil
 const X_JcStreamUtil_f_instance: u64 = 0
+const XK_JcStreamUtil_f_instance: bool = false
 fn jsd_JcStreamUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -49,15 +50,29 @@ fn jdisp_JcStreamUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStreamUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStreamUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcStreamUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcStreamUtil][X_JcStreamUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcStreamUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStreamUtil] {
+        let d: u64 = jdesc_JcStreamUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStreamUtil] {
         rt.ci[K_JcStreamUtil] = true
-        jt1 = s_JcStreamUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcStreamUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcStreamUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcStreamUtil][X_JcStreamUtil_f_instance] = jt1
     }
     JNULL
 }

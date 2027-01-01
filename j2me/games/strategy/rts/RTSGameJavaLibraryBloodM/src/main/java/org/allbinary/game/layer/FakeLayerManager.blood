@@ -47,12 +47,26 @@ fn jdisp_JcFakeLayerManager(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFakeLayerManager_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFakeLayerManager(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryGameLayerManager_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFakeLayerManager_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFakeLayerManager] {
+        let d: u64 = jdesc_JcFakeLayerManager(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFakeLayerManager] {
         rt.ci[K_JcFakeLayerManager] = true
-        jt1 = s_JcAllBinaryGameLayerManager_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcFakeLayerManager(mut rt)
         if rt.xp {
+            rt.cf[K_JcFakeLayerManager] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -100,18 +114,22 @@ fn i_JcFakeLayerManager_m_jinit__JcFakeLayerManager_1(mut rt: Rt, jthis: JV, a1:
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicGeographicMap(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicGeographicMap_f_NULL__BASIC__GEOGRAPHIC__MAP__ARRAY {
+        jss_JcBasicGeographicMap(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicGeographicMap][X_JcBasicGeographicMap_f_NULL__BASIC__GEOGRAPHIC__MAP__ARRAY]
     jdz = jr_setf(mut rt, jthis, Q_f__geographicMapInterfaceArray, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcGeographicMapCellType(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY {
+        jss_JcGeographicMapCellType(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGeographicMapCellType][X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY]
     jdz = jr_setf(mut rt, jthis, Q_f__cachedGeographicMapCellTypes, jt1)

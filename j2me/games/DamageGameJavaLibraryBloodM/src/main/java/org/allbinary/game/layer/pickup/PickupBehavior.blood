@@ -13,6 +13,7 @@
 //@fld Q_f__countedIndex
 //@fld Q_f__ownerLayerInterface
 const X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR: u64 = 0
+const XK_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR: bool = false
 fn jsd_JcPickupBehavior(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -63,19 +64,33 @@ fn jdisp_JcPickupBehavior(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPickupBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPickupBehavior(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPickupBehavior][X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR] = jt2
+    JNULL
+}
+fn s_JcPickupBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPickupBehavior] {
+        let d: u64 = jdesc_JcPickupBehavior(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPickupBehavior] {
         rt.ci[K_JcPickupBehavior] = true
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcPickupBehavior(mut rt)
         if rt.xp {
+            rt.cf[K_JcPickupBehavior] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcPickupBehavior][X_JcPickupBehavior_f_NULL__PICKUP__BEHAVIOR] = jt2
     }
     JNULL
 }
@@ -483,9 +498,11 @@ fn i_JcPickupBehavior_m_jm__getFirstAvailableCountedLayerInterfaceFactory_1(mut 
             return JNULL
         }
     }
-    jss_JcCountedLayerInterfaceFactoryPart(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY {
+        jss_JcCountedLayerInterfaceFactoryPart(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCountedLayerInterfaceFactoryPart][X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY]
     return jt1
@@ -558,9 +575,11 @@ fn i_JcPickupBehavior_m_jm__getCountedLayerInterfaceFactoryForSlot_1(mut rt: Rt,
             return JNULL
         }
     }
-    jss_JcCountedLayerInterfaceFactoryPart(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY {
+        jss_JcCountedLayerInterfaceFactoryPart(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCountedLayerInterfaceFactoryPart][X_JcCountedLayerInterfaceFactoryPart_f_NULL__COUNTED__LAYER__INTERFACE__FACTORY]
     return jt1

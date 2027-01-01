@@ -41,12 +41,26 @@ fn jdisp_JcFlockingAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFlockingAI_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFlockingAI(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFlockingAI_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFlockingAI] {
+        let d: u64 = jdesc_JcFlockingAI(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFlockingAI] {
         rt.ci[K_JcFlockingAI] = true
-        jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcFlockingAI(mut rt)
         if rt.xp {
+            rt.cf[K_JcFlockingAI] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -82,9 +96,11 @@ fn i_JcFlockingAI_m_jinit__JcFlockingAI_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcBasePatrolAI(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasePatrolAI_f_MAX__DISTANCE {
+        jss_JcBasePatrolAI(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasePatrolAI][X_JcBasePatrolAI_f_MAX__DISTANCE]
     jt2 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [jt1])
@@ -113,9 +129,11 @@ fn i_JcFlockingAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return jt1
     }
     v_l__maxDistance = jI(0)
-    jss_JcAllBinaryLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
     v_l__farAllbinaryLayer = jt1
@@ -207,9 +225,11 @@ fn i_JcFlockingAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     if jb1 {
-        jss_JcAllBinaryLayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+            jss_JcAllBinaryLayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
         if !jr_jeq(mut rt, v_l__farAllbinaryLayer, jt1) {
@@ -231,9 +251,11 @@ fn i_JcFlockingAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 return JNULL
             }
             if jb1 {
-                jss_JcCanvas(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcCanvas_f_LEFT {
+                    jss_JcCanvas(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
                 jt2 = jr_send(mut rt, jthis, Z_jm__processKeyAI_1, [jt1])
@@ -254,9 +276,11 @@ fn i_JcFlockingAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                     return JNULL
                 }
                 if jb1 {
-                    jss_JcCanvas(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcCanvas_f_RIGHT {
+                        jss_JcCanvas(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
                     jt2 = jr_send(mut rt, jthis, Z_jm__processKeyAI_1, [jt1])
@@ -277,9 +301,11 @@ fn i_JcFlockingAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                         return JNULL
                     }
                     if jb1 {
-                        jss_JcCanvas(mut rt)
-                        if rt.xp {
-                            return JNULL
+                        if !XK_JcCanvas_f_UP {
+                            jss_JcCanvas(mut rt)
+                            if rt.xp {
+                                return JNULL
+                            }
                         }
                         jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
                         jt2 = jr_send(mut rt, jthis, Z_jm__processKeyAI_1, [jt1])
@@ -300,9 +326,11 @@ fn i_JcFlockingAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                             return JNULL
                         }
                         if jb1 {
-                            jss_JcCanvas(mut rt)
-                            if rt.xp {
-                                return JNULL
+                            if !XK_JcCanvas_f_DOWN {
+                                jss_JcCanvas(mut rt)
+                                if rt.xp {
+                                    return JNULL
+                                }
                             }
                             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
                             jt2 = jr_send(mut rt, jthis, Z_jm__processKeyAI_1, [jt1])

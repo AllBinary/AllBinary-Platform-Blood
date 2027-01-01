@@ -10,6 +10,7 @@
 //@fld Q_f__commonPhoneStrings
 //@fld Q_f__basicItemData
 const X_JcInventorySearchUtil_f_instance: u64 = 0
+const XK_JcInventorySearchUtil_f_instance: bool = false
 fn jsd_JcInventorySearchUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -55,15 +56,29 @@ fn jdisp_JcInventorySearchUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInventorySearchUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInventorySearchUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcInventorySearchUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInventorySearchUtil][X_JcInventorySearchUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcInventorySearchUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInventorySearchUtil] {
+        let d: u64 = jdesc_JcInventorySearchUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInventorySearchUtil] {
         rt.ci[K_JcInventorySearchUtil] = true
-        jt1 = s_JcInventorySearchUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcInventorySearchUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcInventorySearchUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcInventorySearchUtil][X_JcInventorySearchUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -174,9 +189,11 @@ fn i_JcInventorySearchUtil_m_jm__getBasicItemIdColumn_1(mut rt: Rt, jthis: JV, a
         return JNULL
     }
     v_l__column = jt4
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -266,9 +283,11 @@ fn i_JcInventorySearchUtil_m_jm__getBasicItemIdColumn_1(mut rt: Rt, jthis: JV, a
             return JNULL
         }
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -322,9 +341,11 @@ fn i_JcInventorySearchUtil_m_jm__getNoResults_2(mut rt: Rt, jthis: JV, a1: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_TOTAL__NUMBER__PAGES {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_TOTAL__NUMBER__PAGES]
     jt3 = jr_getf(mut rt, jthis, Q_f__commonPhoneStrings)
@@ -347,9 +368,11 @@ fn i_JcInventorySearchUtil_m_jm__getNoResults_2(mut rt: Rt, jthis: JV, a1: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_TOTAL__NUMBER__ITEMS {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_TOTAL__NUMBER__ITEMS]
     jt3 = jr_getf(mut rt, jthis, Q_f__commonPhoneStrings)
@@ -377,9 +400,11 @@ fn i_JcInventorySearchUtil_m_jm__getNoResults_2(mut rt: Rt, jthis: JV, a1: JV, a
         return JNULL
     }
     v_l__success = jt2
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -526,9 +551,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
         }
         if jb1 {
             if jr_jeq(mut rt, v_l__pageLength, jI(0)) {
-                jss_JcSearchData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcSearchData_f_DEFAULT__PAGE__LENGTH {
+                    jss_JcSearchData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_DEFAULT__PAGE__LENGTH]
                 v_l__pageLength = jt1
@@ -570,9 +597,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
             if rt.xp {
                 break
             }
-            jss_JcInventoryData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcInventoryData_f_INVENTORY {
+                jss_JcInventoryData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcInventoryData][X_JcInventoryData_f_INVENTORY]
             jt3 = jr_send(mut rt, jt1, Z_jm__createElement_1, [jt2])
@@ -592,9 +621,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
             if rt.xp {
                 break
             }
-            jss_JcSearchData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcSearchData_f_PAGE {
+                jss_JcSearchData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_PAGE]
             jt3 = jr_send(mut rt, v_l__startPage, Z_jm__toString_0, [])
@@ -722,9 +753,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
                         if rt.xp {
                             break
                         }
-                        jss_JcBasketData(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcBasketData_f_ITEMTOTALINBASKET {
+                            jss_JcBasketData(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt2 = rt.sv[K_JcBasketData][X_JcBasketData_f_ITEMTOTALINBASKET]
                         jt3 = jr_getf(mut rt, jthis, Q_f__commonPhoneStrings)
@@ -791,9 +824,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
                             if rt.xp {
                                 break
                             }
-                            jss_JcSearchData(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE {
+                                jss_JcSearchData(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE]
                             jt3 = jr_send(mut rt, v_l__numberOfResultsOnCurrentPage, Z_jm__toString_0, [])
@@ -833,9 +868,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
                             if rt.xp {
                                 break
                             }
-                            jss_JcInventoryData(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcInventoryData_f_INVENTORY {
+                                jss_JcInventoryData(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt2 = rt.sv[K_JcInventoryData][X_JcInventoryData_f_INVENTORY]
                             jt3 = jr_send(mut rt, jt1, Z_jm__createElement_1, [jt2])
@@ -855,9 +892,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
                             if rt.xp {
                                 break
                             }
-                            jss_JcSearchData(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcSearchData_f_PAGE {
+                                jss_JcSearchData(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_PAGE]
                             jt3 = jr_op_add_i(mut rt, v_l__currentPage, jI(1))
@@ -955,9 +994,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
                 if rt.xp {
                     break
                 }
-                jss_JcSearchData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE {
+                    jss_JcSearchData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_TOTAL__NUMBER__ITEMS__ON__THIS__PAGE]
                 jt3 = jr_op_sub_i(mut rt, v_l__numberOfResultsOnCurrentPage, jI(1))
@@ -1050,9 +1091,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
                     if rt.xp {
                         break
                     }
-                    jss_JcSearchData(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcSearchData_f_TOTAL__NUMBER__PAGES {
+                        jss_JcSearchData(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_TOTAL__NUMBER__PAGES]
                     jt3 = jr_op_add_i(mut rt, v_l__lastPage, jI(1))
@@ -1075,9 +1118,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
                     if rt.xp {
                         break
                     }
-                    jss_JcSearchData(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcSearchData_f_TOTAL__NUMBER__ITEMS {
+                        jss_JcSearchData(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_TOTAL__NUMBER__ITEMS]
                     jt3 = jr_send(mut rt, v_l__numberOfResults, Z_jm__toString_0, [])
@@ -1141,9 +1186,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
                             if rt.xp {
                                 break
                             }
-                            jss_JcSearchData(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcSearchData_f_PAGE__INFO {
+                                jss_JcSearchData(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_PAGE__INFO]
                             jt3 = jr_str(mut rt, v_l__pageIndex)
@@ -1167,18 +1214,22 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
                             if rt.xp {
                                 break
                             }
-                            jss_JcSearchData(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcSearchData_f_PAGE__INFO {
+                                jss_JcSearchData(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_PAGE__INFO]
                             jt3 = jr_str(mut rt, v_l__pageIndex)
                             if rt.xp {
                                 break
                             }
-                            jss_JcSearchData(mut rt)
-                            if rt.xp {
-                                break
+                            if !XK_JcSearchData_f_SEARCH {
+                                jss_JcSearchData(mut rt)
+                                if rt.xp {
+                                    break
+                                }
                             }
                             jt4 = rt.sv[K_JcSearchData][X_JcSearchData_f_SEARCH]
                             jt5 = s_JcModDomHelper_m_jm__createNameValueNodes_4(mut rt, v_l__tempDocument, jt2, jt3, jt4)
@@ -1262,9 +1313,11 @@ fn i_JcInventorySearchUtil_m_jm__search_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

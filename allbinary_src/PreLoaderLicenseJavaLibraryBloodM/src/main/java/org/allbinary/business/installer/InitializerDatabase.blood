@@ -33,15 +33,19 @@
 //@fld Q_f__adminPort
 //@fld Q_f__initDb
 const X_JcInitializerDatabase_f_MAXDB: u64 = 0
+const XK_JcInitializerDatabase_f_MAXDB: bool = true
 const X_JcInitializerDatabase_f_MAX: u64 = 1
+const XK_JcInitializerDatabase_f_MAX: bool = true
 const X_JcInitializerDatabase_f_MIN: u64 = 2
+const XK_JcInitializerDatabase_f_MIN: bool = true
 const X_JcInitializerDatabase_f_MINPASSWORD: u64 = 3
+const XK_JcInitializerDatabase_f_MINPASSWORD: bool = true
 fn jsd_JcInitializerDatabase(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
+    jsv.push(jI(30))
+    jsv.push(jI(16))
+    jsv.push(jI(4))
     jsv.push(jI(0))
     rt.sv[K_JcInitializerDatabase] = jsv
 }
@@ -123,14 +127,28 @@ fn jdisp_JcInitializerDatabase(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInitializerDatabase_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInitializerDatabase(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    rt.sv[K_JcInitializerDatabase][X_JcInitializerDatabase_f_MAXDB] = jI(30)
+    rt.sv[K_JcInitializerDatabase][X_JcInitializerDatabase_f_MAX] = jI(16)
+    rt.sv[K_JcInitializerDatabase][X_JcInitializerDatabase_f_MIN] = jI(4)
+    rt.sv[K_JcInitializerDatabase][X_JcInitializerDatabase_f_MINPASSWORD] = jI(0)
+    JNULL
+}
+fn s_JcInitializerDatabase_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInitializerDatabase] {
+        let d: u64 = jdesc_JcInitializerDatabase(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInitializerDatabase] {
         rt.ci[K_JcInitializerDatabase] = true
-        rt.sv[K_JcInitializerDatabase][X_JcInitializerDatabase_f_MAXDB] = jI(30)
-        rt.sv[K_JcInitializerDatabase][X_JcInitializerDatabase_f_MAX] = jI(16)
-        rt.sv[K_JcInitializerDatabase][X_JcInitializerDatabase_f_MIN] = jI(4)
-        rt.sv[K_JcInitializerDatabase][X_JcInitializerDatabase_f_MINPASSWORD] = jI(0)
+        let jdz: JV = jcb_JcInitializerDatabase(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInitializerDatabase] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -522,9 +540,11 @@ fn i_JcInitializerDatabase_m_jm__isJdbcDriverValid_1(mut rt: Rt, jthis: JV, a1: 
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

@@ -6,6 +6,7 @@
 //@sel Z_jm__setSource_1
 //@fld Q_f__source
 const X_JcAllBinaryEventObject_f_NULL__EVENT: u64 = 0
+const XK_JcAllBinaryEventObject_f_NULL__EVENT: bool = false
 fn jsd_JcAllBinaryEventObject(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,23 +44,37 @@ fn jdisp_JcAllBinaryEventObject(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryEventObject_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryEventObject(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcAllBinaryEventObject_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAllBinaryEventObject][X_JcAllBinaryEventObject_f_NULL__EVENT] = jt3
+    JNULL
+}
+fn s_JcAllBinaryEventObject_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryEventObject] {
+        let d: u64 = jdesc_JcAllBinaryEventObject(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryEventObject] {
         rt.ci[K_JcAllBinaryEventObject] = true
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryEventObject(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryEventObject] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = s_JcAllBinaryEventObject_m_jnew_1(mut rt, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcAllBinaryEventObject][X_JcAllBinaryEventObject_f_NULL__EVENT] = jt3
     }
     JNULL
 }

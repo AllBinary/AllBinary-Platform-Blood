@@ -8,6 +8,7 @@
 //@fld Q_f__PAUSE__COMMAND
 //@fld Q_f__RESUME__COMMAND
 const X_JcMyCommandsFactory_f_instance: u64 = 0
+const XK_JcMyCommandsFactory_f_instance: bool = false
 fn jsd_JcMyCommandsFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcMyCommandsFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMyCommandsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMyCommandsFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMyCommandsFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMyCommandsFactory][X_JcMyCommandsFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcMyCommandsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMyCommandsFactory] {
+        let d: u64 = jdesc_JcMyCommandsFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMyCommandsFactory] {
         rt.ci[K_JcMyCommandsFactory] = true
-        jt1 = s_JcMyCommandsFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcMyCommandsFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcMyCommandsFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcMyCommandsFactory][X_JcMyCommandsFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -135,9 +150,11 @@ fn i_JcMyCommandsFactory_m_jinit__JcMyCommandsFactory_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_ITEM {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_ITEM]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(1))
@@ -157,9 +174,11 @@ fn i_JcMyCommandsFactory_m_jinit__JcMyCommandsFactory_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(2))
@@ -179,9 +198,11 @@ fn i_JcMyCommandsFactory_m_jinit__JcMyCommandsFactory_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(0))
@@ -201,9 +222,11 @@ fn i_JcMyCommandsFactory_m_jinit__JcMyCommandsFactory_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcCommand(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCommand_f_SCREEN {
+        jss_JcCommand(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcCommand][X_JcCommand_f_SCREEN]
     jt5 = s_JcCommand_m_jnew_4(mut rt, jt1, jt3, jt4, jI(0))

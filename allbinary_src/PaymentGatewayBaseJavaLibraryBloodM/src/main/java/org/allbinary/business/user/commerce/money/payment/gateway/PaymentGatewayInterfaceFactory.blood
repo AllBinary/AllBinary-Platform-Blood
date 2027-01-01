@@ -51,10 +51,24 @@ fn jdisp_JcPaymentGatewayInterfaceFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPaymentGatewayInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPaymentGatewayInterfaceFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcPaymentGatewayInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPaymentGatewayInterfaceFactory] {
+        let d: u64 = jdesc_JcPaymentGatewayInterfaceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPaymentGatewayInterfaceFactory] {
         rt.ci[K_JcPaymentGatewayInterfaceFactory] = true
+        let jdz: JV = jcb_JcPaymentGatewayInterfaceFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPaymentGatewayInterfaceFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -111,9 +125,11 @@ fn i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____1_1(mut rt: Rt, jthis
     }
     v_l__commonStrings = jt1
     while true {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -163,9 +179,11 @@ fn i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____1_1(mut rt: Rt, jthis
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -218,9 +236,11 @@ fn i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____2_1(mut rt: Rt, jthis
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcPaymentGatewayData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaymentGatewayData_f_NAME {
+        jss_JcPaymentGatewayData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -251,9 +271,11 @@ fn i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____3_1(mut rt: Rt, jthis
     }
     v_l__commonStrings = jt1
     while true {
-        jss_JcPaymentGatewayData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcPaymentGatewayData_f_NAME {
+            jss_JcPaymentGatewayData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcPaymentGatewayData][X_JcPaymentGatewayData_f_NAME]
         jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -274,9 +296,11 @@ fn i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____3_1(mut rt: Rt, jthis
             break
         }
         v_l__paymentType = jt2
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -364,9 +388,11 @@ fn i_JcPaymentGatewayInterfaceFactory_m_jm__getInstance____3_1(mut rt: Rt, jthis
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

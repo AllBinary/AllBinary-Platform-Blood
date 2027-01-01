@@ -5,6 +5,7 @@
 //@sel Z_jm__getOperatingSystemInstance_0
 //@fld Q_f__logUtil
 const X_JcWindowsOperatingSystemFactory_f_instance: u64 = 0
+const XK_JcWindowsOperatingSystemFactory_f_instance: bool = false
 fn jsd_JcWindowsOperatingSystemFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,15 +44,29 @@ fn jdisp_JcWindowsOperatingSystemFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWindowsOperatingSystemFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWindowsOperatingSystemFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcWindowsOperatingSystemFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcWindowsOperatingSystemFactory][X_JcWindowsOperatingSystemFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcWindowsOperatingSystemFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWindowsOperatingSystemFactory] {
+        let d: u64 = jdesc_JcWindowsOperatingSystemFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWindowsOperatingSystemFactory] {
         rt.ci[K_JcWindowsOperatingSystemFactory] = true
-        jt1 = s_JcWindowsOperatingSystemFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcWindowsOperatingSystemFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcWindowsOperatingSystemFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcWindowsOperatingSystemFactory][X_JcWindowsOperatingSystemFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -254,9 +269,11 @@ fn i_JcWindowsOperatingSystemFactory_m_jm__getOperatingSystemInstance_0(mut rt: 
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -294,9 +311,11 @@ fn i_JcWindowsOperatingSystemFactory_m_jm__getOperatingSystemInstance_0(mut rt: 
                     return JNULL
                 }
             }
-            jss_JcNoOperatingSystem(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM {
+                jss_JcNoOperatingSystem(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcNoOperatingSystem][X_JcNoOperatingSystem_f_NO__OPERATING__SYSTEM]
             return jt1

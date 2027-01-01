@@ -7,6 +7,7 @@
 //@sel Z_jm__getZ2_0
 //@sel Z_jm__setAllbinaryLayer_1
 const X_JcViewPositionBase_f_NULL__VIEW__POSITION: u64 = 0
+const XK_JcViewPositionBase_f_NULL__VIEW__POSITION: bool = false
 fn jsd_JcViewPositionBase(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -47,19 +48,33 @@ fn jdisp_JcViewPositionBase(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcViewPositionBase_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcViewPositionBase(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGPoint_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcViewPositionBase_m_jnew_3(mut rt, jI(0), jI(0), jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcViewPositionBase][X_JcViewPositionBase_f_NULL__VIEW__POSITION] = jt1
+    JNULL
+}
+fn s_JcViewPositionBase_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcViewPositionBase] {
+        let d: u64 = jdesc_JcViewPositionBase(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcViewPositionBase] {
         rt.ci[K_JcViewPositionBase] = true
-        jt1 = s_JcGPoint_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcViewPositionBase(mut rt)
         if rt.xp {
+            rt.cf[K_JcViewPositionBase] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcViewPositionBase_m_jnew_3(mut rt, jI(0), jI(0), jI(0))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcViewPositionBase][X_JcViewPositionBase_f_NULL__VIEW__POSITION] = jt1
     }
     JNULL
 }

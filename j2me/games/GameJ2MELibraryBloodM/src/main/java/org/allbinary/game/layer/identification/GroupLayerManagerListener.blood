@@ -19,6 +19,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__list
 const X_JcGroupLayerManagerListener_f_SINGLETON: u64 = 0
+const XK_JcGroupLayerManagerListener_f_SINGLETON: bool = false
 fn jsd_JcGroupLayerManagerListener(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -84,19 +85,33 @@ fn jdisp_JcGroupLayerManagerListener(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGroupLayerManagerListener_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGroupLayerManagerListener(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcLayerManagerEventListener_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGroupLayerManagerListener_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGroupLayerManagerListener][X_JcGroupLayerManagerListener_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcGroupLayerManagerListener_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGroupLayerManagerListener] {
+        let d: u64 = jdesc_JcGroupLayerManagerListener(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGroupLayerManagerListener] {
         rt.ci[K_JcGroupLayerManagerListener] = true
-        jt1 = s_JcLayerManagerEventListener_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGroupLayerManagerListener(mut rt)
         if rt.xp {
+            rt.cf[K_JcGroupLayerManagerListener] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcGroupLayerManagerListener_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGroupLayerManagerListener][X_JcGroupLayerManagerListener_f_SINGLETON] = jt1
     }
     JNULL
 }

@@ -66,10 +66,24 @@ fn jdisp_JcThirdPartyInApplicationPurchaseInterface(mut rt: Rt, s: i64, jthis: J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcThirdPartyInApplicationPurchaseInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcThirdPartyInApplicationPurchaseInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcThirdPartyInApplicationPurchaseInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcThirdPartyInApplicationPurchaseInterface] {
+        let d: u64 = jdesc_JcThirdPartyInApplicationPurchaseInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcThirdPartyInApplicationPurchaseInterface] {
         rt.ci[K_JcThirdPartyInApplicationPurchaseInterface] = true
+        let jdz: JV = jcb_JcThirdPartyInApplicationPurchaseInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcThirdPartyInApplicationPurchaseInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

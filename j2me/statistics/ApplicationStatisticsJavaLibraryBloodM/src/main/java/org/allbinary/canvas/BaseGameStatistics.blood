@@ -97,10 +97,24 @@ fn jdisp_JcBaseGameStatistics(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBaseGameStatistics_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBaseGameStatistics(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBaseGameStatistics_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBaseGameStatistics] {
+        let d: u64 = jdesc_JcBaseGameStatistics(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBaseGameStatistics] {
         rt.ci[K_JcBaseGameStatistics] = true
+        let jdz: JV = jcb_JcBaseGameStatistics(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBaseGameStatistics] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -128,9 +142,11 @@ fn i_JcBaseGameStatistics_m_jinit__JcBaseGameStatistics_0(mut rt: Rt, jthis: JV)
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jt2 = s_JcTimeDelayHelper_m_jnew_1(mut rt, jt1)

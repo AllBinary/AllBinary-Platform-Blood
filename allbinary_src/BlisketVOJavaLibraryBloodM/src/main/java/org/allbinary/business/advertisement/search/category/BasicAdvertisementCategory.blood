@@ -39,10 +39,24 @@ fn jdisp_JcBasicAdvertisementCategory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicAdvertisementCategory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicAdvertisementCategory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicAdvertisementCategory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicAdvertisementCategory] {
+        let d: u64 = jdesc_JcBasicAdvertisementCategory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicAdvertisementCategory] {
         rt.ci[K_JcBasicAdvertisementCategory] = true
+        let jdz: JV = jcb_JcBasicAdvertisementCategory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicAdvertisementCategory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

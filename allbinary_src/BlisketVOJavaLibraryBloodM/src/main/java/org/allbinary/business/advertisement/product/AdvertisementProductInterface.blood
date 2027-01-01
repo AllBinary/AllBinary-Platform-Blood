@@ -42,10 +42,24 @@ fn jdisp_JcAdvertisementProductInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvertisementProductInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementProductInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAdvertisementProductInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementProductInterface] {
+        let d: u64 = jdesc_JcAdvertisementProductInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementProductInterface] {
         rt.ci[K_JcAdvertisementProductInterface] = true
+        let jdz: JV = jcb_JcAdvertisementProductInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAdvertisementProductInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

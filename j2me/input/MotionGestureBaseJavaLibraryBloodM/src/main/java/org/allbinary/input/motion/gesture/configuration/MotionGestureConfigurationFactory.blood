@@ -3,6 +3,7 @@
 //@class JcMotionGestureConfigurationFactory class
 //@sel Z_jinit__JcMotionGestureConfigurationFactory_0
 const X_JcMotionGestureConfigurationFactory_f_config: u64 = 0
+const XK_JcMotionGestureConfigurationFactory_f_config: bool = false
 fn jsd_JcMotionGestureConfigurationFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,15 +39,29 @@ fn jdisp_JcMotionGestureConfigurationFactory(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMotionGestureConfigurationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMotionGestureConfigurationFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMotionGestureConfiguration_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMotionGestureConfigurationFactory][X_JcMotionGestureConfigurationFactory_f_config] = jt1
+    JNULL
+}
+fn s_JcMotionGestureConfigurationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMotionGestureConfigurationFactory] {
+        let d: u64 = jdesc_JcMotionGestureConfigurationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMotionGestureConfigurationFactory] {
         rt.ci[K_JcMotionGestureConfigurationFactory] = true
-        jt1 = s_JcMotionGestureConfiguration_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcMotionGestureConfigurationFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcMotionGestureConfigurationFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcMotionGestureConfigurationFactory][X_JcMotionGestureConfigurationFactory_f_config] = jt1
     }
     JNULL
 }

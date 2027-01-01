@@ -67,10 +67,24 @@ fn jdisp_JcAndroidHardware(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidHardware_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidHardware(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAndroidHardware_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidHardware] {
+        let d: u64 = jdesc_JcAndroidHardware(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidHardware] {
         rt.ci[K_JcAndroidHardware] = true
+        let jdz: JV = jcb_JcAndroidHardware(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAndroidHardware] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -193,9 +207,11 @@ fn i_JcAndroidHardware_m_jinit__JcAndroidHardware_0(mut rt: Rt, jthis: JV) -> JV
 fn i_JcAndroidHardware_m_jm__init_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__filePath: JV = a1
     let (v_l__lineNumberReader, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz, jfs1, jfr1, jfe1, jfv1, jex2): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, i64, JV, bool, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, 0, JNULL, false, JNULL, JNULL)
-    jss_JcNullCloseable(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullCloseable_f_NULL__CLOSEABLE {
+        jss_JcNullCloseable(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullCloseable][X_JcNullCloseable_f_NULL__CLOSEABLE]
     v_l__lineNumberReader = jt1

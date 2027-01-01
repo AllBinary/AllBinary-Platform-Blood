@@ -48,10 +48,24 @@ fn jdisp_JcEmailServerConfigurationView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcEmailServerConfigurationView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcEmailServerConfigurationView(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcEmailServerConfigurationView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcEmailServerConfigurationView] {
+        let d: u64 = jdesc_JcEmailServerConfigurationView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcEmailServerConfigurationView] {
         rt.ci[K_JcEmailServerConfigurationView] = true
+        let jdz: JV = jcb_JcEmailServerConfigurationView(mut rt)
+        if rt.xp {
+            rt.cf[K_JcEmailServerConfigurationView] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -96,9 +110,11 @@ fn i_JcEmailServerConfigurationView_m_jinit__JcEmailServerConfigurationView____1
         return JNULL
     }
     v_l__childNodeList = jt1
-    jss_JcEmailServerConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcEmailServerConfigurationData_f_SERVER {
+        jss_JcEmailServerConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcEmailServerConfigurationData][X_JcEmailServerConfigurationData_f_SERVER]
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(mut rt, jt1, v_l__childNodeList)
@@ -106,9 +122,11 @@ fn i_JcEmailServerConfigurationView_m_jinit__JcEmailServerConfigurationView____1
         return JNULL
     }
     v_l__server = jt2
-    jss_JcEmailServerConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcEmailServerConfigurationData_f_ACCOUNT {
+        jss_JcEmailServerConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcEmailServerConfigurationData][X_JcEmailServerConfigurationData_f_ACCOUNT]
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(mut rt, jt1, v_l__childNodeList)
@@ -116,9 +134,11 @@ fn i_JcEmailServerConfigurationView_m_jinit__JcEmailServerConfigurationView____1
         return JNULL
     }
     v_l__accountName = jt2
-    jss_JcEmailServerConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcEmailServerConfigurationData_f_PASSWORD {
+        jss_JcEmailServerConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcEmailServerConfigurationData][X_JcEmailServerConfigurationData_f_PASSWORD]
     jt2 = s_JcDomNodeHelper_m_jm__getTextNodeValue_2(mut rt, jt1, v_l__childNodeList)
@@ -175,9 +195,11 @@ fn i_JcEmailServerConfigurationView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1:
         return JNULL
     }
     v_l__hashMap = jt1
-    jss_JcEmailServerConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcEmailServerConfigurationData_f_NAME {
+        jss_JcEmailServerConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcEmailServerConfigurationData][X_JcEmailServerConfigurationData_f_NAME]
     jt2 = s_JcModDomHelper_m_jm__createNodeWithValueNodes_3(mut rt, v_l__document, jt1, v_l__hashMap)

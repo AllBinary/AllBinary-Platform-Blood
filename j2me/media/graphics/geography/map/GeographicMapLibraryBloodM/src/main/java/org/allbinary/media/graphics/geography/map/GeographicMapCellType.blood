@@ -7,7 +7,9 @@
 //@fld Q_f__logUtil
 //@fld Q_f__type
 const X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY: u64 = 0
+const XK_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY: bool = false
 const X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE: u64 = 1
+const XK_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE: bool = false
 fn jsd_JcGeographicMapCellType(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -47,25 +49,41 @@ fn jdisp_JcGeographicMapCellType(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGeographicMapCellType_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGeographicMapCellType(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
-    if !rt.ci[K_JcGeographicMapCellType] {
-        rt.ci[K_JcGeographicMapCellType] = true
-        jt1 = jr_newarr(mut rt, [jI(0)], JNULL)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGeographicMapCellType][X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY] = jt1
+    jt1 = jr_newarr(mut rt, [jI(0)], JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGeographicMapCellType][X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE__ARRAY] = jt1
+    if !XK_JcInteger_f_MIN__VALUE {
         jss_JcInteger(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MIN__VALUE]
-        jt2 = s_JcGeographicMapCellType_m_jnew_2(mut rt, jt1, jI(0))
+    }
+    jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MIN__VALUE]
+    jt2 = s_JcGeographicMapCellType_m_jnew_2(mut rt, jt1, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGeographicMapCellType][X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE] = jt2
+    JNULL
+}
+fn s_JcGeographicMapCellType_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGeographicMapCellType] {
+        let d: u64 = jdesc_JcGeographicMapCellType(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcGeographicMapCellType] {
+        rt.ci[K_JcGeographicMapCellType] = true
+        let jdz: JV = jcb_JcGeographicMapCellType(mut rt)
         if rt.xp {
+            rt.cf[K_JcGeographicMapCellType] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGeographicMapCellType][X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE] = jt2
     }
     JNULL
 }
@@ -109,9 +127,11 @@ fn i_JcGeographicMapCellType_m_jinit__JcGeographicMapCellType_2(mut rt: Rt, jthi
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MIN__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MIN__VALUE]
     if !jr_jeq(mut rt, v_l__type, jt1) {

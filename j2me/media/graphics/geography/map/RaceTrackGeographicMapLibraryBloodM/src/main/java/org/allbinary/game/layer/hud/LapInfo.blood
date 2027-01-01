@@ -10,6 +10,7 @@
 //@fld Q_f__numberOfLaps
 //@fld Q_f__totalLaps
 const X_JcLapInfo_f_NULL__LAP__INFO: u64 = 0
+const XK_JcLapInfo_f_NULL__LAP__INFO: bool = false
 fn jsd_JcLapInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -54,19 +55,33 @@ fn jdisp_JcLapInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLapInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLapInfo(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_neg(mut rt, jI(1), 'i')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcLapInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLapInfo][X_JcLapInfo_f_NULL__LAP__INFO] = jt2
+    JNULL
+}
+fn s_JcLapInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLapInfo] {
+        let d: u64 = jdesc_JcLapInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLapInfo] {
         rt.ci[K_JcLapInfo] = true
-        jt1 = jr_neg(mut rt, jI(1), 'i')
+        let jdz: JV = jcb_JcLapInfo(mut rt)
         if rt.xp {
+            rt.cf[K_JcLapInfo] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = s_JcLapInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLapInfo][X_JcLapInfo_f_NULL__LAP__INFO] = jt2
     }
     JNULL
 }

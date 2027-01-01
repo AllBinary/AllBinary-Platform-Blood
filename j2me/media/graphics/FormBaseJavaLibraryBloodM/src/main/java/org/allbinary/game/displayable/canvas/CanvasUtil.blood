@@ -36,10 +36,24 @@ fn jdisp_JcCanvasUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCanvasUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCanvasUtil(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCanvasUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCanvasUtil] {
+        let d: u64 = jdesc_JcCanvasUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCanvasUtil] {
         rt.ci[K_JcCanvasUtil] = true
+        let jdz: JV = jcb_JcCanvasUtil(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCanvasUtil] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -81,9 +95,11 @@ fn s_JcCanvasUtil_m_jm__getKeyName_1(mut rt: Rt, a1: JV) -> JV {
         return JNULL
     }
     v_l__commonPhoneStrings = jt1
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_UP {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
     if jr_jeq(mut rt, v_l__key, jt1) {
@@ -93,9 +109,11 @@ fn s_JcCanvasUtil_m_jm__getKeyName_1(mut rt: Rt, a1: JV) -> JV {
         }
         return jt1
     } else {
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_DOWN {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
         if jr_jeq(mut rt, v_l__key, jt1) {
@@ -105,9 +123,11 @@ fn s_JcCanvasUtil_m_jm__getKeyName_1(mut rt: Rt, a1: JV) -> JV {
             }
             return jt1
         } else {
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_RIGHT {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
             if jr_jeq(mut rt, v_l__key, jt1) {
@@ -117,9 +137,11 @@ fn s_JcCanvasUtil_m_jm__getKeyName_1(mut rt: Rt, a1: JV) -> JV {
                 }
                 return jt1
             } else {
-                jss_JcCanvas(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcCanvas_f_LEFT {
+                    jss_JcCanvas(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
                 if jr_jeq(mut rt, v_l__key, jt1) {
@@ -129,9 +151,11 @@ fn s_JcCanvasUtil_m_jm__getKeyName_1(mut rt: Rt, a1: JV) -> JV {
                     }
                     return jt1
                 } else {
-                    jss_JcCanvas(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcCanvas_f_FIRE {
+                        jss_JcCanvas(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_FIRE]
                     if jr_jeq(mut rt, v_l__key, jt1) {

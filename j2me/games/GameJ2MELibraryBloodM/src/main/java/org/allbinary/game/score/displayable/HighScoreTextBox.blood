@@ -64,12 +64,26 @@ fn jdisp_JcHighScoreTextBox(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHighScoreTextBox_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHighScoreTextBox(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCustomTextBox_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcHighScoreTextBox_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHighScoreTextBox] {
+        let d: u64 = jdesc_JcHighScoreTextBox(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHighScoreTextBox] {
         rt.ci[K_JcHighScoreTextBox] = true
-        jt1 = s_JcCustomTextBox_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcHighScoreTextBox(mut rt)
         if rt.xp {
+            rt.cf[K_JcHighScoreTextBox] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -114,9 +128,11 @@ fn i_JcHighScoreTextBox_m_jinit__JcHighScoreTextBox_9(mut rt: Rt, jthis: JV, a1:
     let v_l__foregroundBasicColor: JV = a9
     let (v_l__operatingSystemInterface, v_l__username, jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = jr_s(mut rt, "New High Score Enter Name:")
-    jss_JcTextField(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTextField_f_ANY {
+        jss_JcTextField(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcTextField][X_JcTextField_f_ANY]
     jt3 = s_JcFont_m_jm__getDefaultFont_0(mut rt)
@@ -228,9 +244,11 @@ fn i_JcHighScoreTextBox_m_jm__initCommands_1(mut rt: Rt, jthis: JV, a1: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcHighScoreUtil(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND {
+        jss_JcHighScoreUtil(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcHighScoreUtil][X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND]
     jt2 = jr_send(mut rt, jthis, Z_jm__addCommand_1, [jt1])
@@ -297,9 +315,11 @@ fn i_JcHighScoreTextBox_m_jm__close_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcHighScoreUtil(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND {
+        jss_JcHighScoreUtil(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcHighScoreUtil][X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND]
     jt2 = jr_send(mut rt, jthis, Z_jm__removeCommand_1, [jt1])

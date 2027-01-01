@@ -116,14 +116,17 @@
 //@fld Q_f__rtsLayerUtil
 //@fld Q_f__layerDistanceUtil
 const X_JcRTSLayer_f_id: u64 = 0
+const XK_JcRTSLayer_f_id: bool = true
 const X_JcRTSLayer_f_MAIN__INDEX: u64 = 1
+const XK_JcRTSLayer_f_MAIN__INDEX: bool = true
 const X_JcRTSLayer_f_SECONDARY__INDEX: u64 = 2
+const XK_JcRTSLayer_f_SECONDARY__INDEX: bool = true
 fn jsd_JcRTSLayer(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(jI(0))
     jsv.push(jI(0))
-    jsv.push(jI(0))
+    jsv.push(jI(1))
     rt.sv[K_JcRTSLayer] = jsv
 }
 fn jdesc_JcRTSLayer(mut rt: Rt) -> u64 {
@@ -347,17 +350,31 @@ fn jdisp_JcRTSLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRTSLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRTSLayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRTSLayer][X_JcRTSLayer_f_id] = jI(0)
+    rt.sv[K_JcRTSLayer][X_JcRTSLayer_f_MAIN__INDEX] = jI(0)
+    rt.sv[K_JcRTSLayer][X_JcRTSLayer_f_SECONDARY__INDEX] = jI(1)
+    JNULL
+}
+fn s_JcRTSLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRTSLayer] {
+        let d: u64 = jdesc_JcRTSLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRTSLayer] {
         rt.ci[K_JcRTSLayer] = true
-        jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcRTSLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcRTSLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcRTSLayer][X_JcRTSLayer_f_id] = jI(0)
-        rt.sv[K_JcRTSLayer][X_JcRTSLayer_f_MAIN__INDEX] = jI(0)
-        rt.sv[K_JcRTSLayer][X_JcRTSLayer_f_SECONDARY__INDEX] = jI(1)
     }
     JNULL
 }
@@ -378,9 +395,11 @@ fn s_JcRTSLayer_m_jm__createSimulatedInstance_1(mut rt: Rt, a1: JV) -> JV {
         return JNULL
     }
     v_l__nullIndexedAnimationInterfaceFactoryInterface = jt1
-    jss_JcRemoteInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcRemoteInfo_f_REMOTE__INFO {
+        jss_JcRemoteInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcRemoteInfo][X_JcRemoteInfo_f_REMOTE__INFO]
     jt2 = s_JcGroupFactory_m_jm__getInstance_0(mut rt)
@@ -407,9 +426,11 @@ fn s_JcRTSLayer_m_jm__createSimulatedInstance_1(mut rt: Rt, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcHealth(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcHealth_f_NULL__HEALTH {
+        jss_JcHealth(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt8 = rt.sv[K_JcHealth][X_JcHealth_f_NULL__HEALTH]
     jt9 = s_JcNullRTSFormInputFactory_m_jm__getInstance_0(mut rt)
@@ -420,9 +441,11 @@ fn s_JcRTSLayer_m_jm__createSimulatedInstance_1(mut rt: Rt, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcRectangleFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcRectangleFactory_f_SINGLETON {
+        jss_JcRectangleFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt11 = rt.sv[K_JcRectangleFactory][X_JcRectangleFactory_f_SINGLETON]
     jt12 = s_JcTileLayerPositionIntoViewPosition_m_jnew_0(mut rt)
@@ -584,9 +607,11 @@ fn i_JcRTSLayer_m_jinit__JcRTSLayer_16(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3
     if rt.xp {
         return JNULL
     }
-    jss_JcHealth(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcHealth_f_NULL__HEALTH {
+        jss_JcHealth(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcHealth][X_JcHealth_f_NULL__HEALTH]
     jdz = jr_setf(mut rt, jthis, Q_f__healthInterface, jt1)

@@ -69,12 +69,26 @@ fn jdisp_JcStoreFrontsRequestHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStoreFrontsRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStoreFrontsRequestHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcStoreFrontsRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStoreFrontsRequestHelper] {
+        let d: u64 = jdesc_JcStoreFrontsRequestHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStoreFrontsRequestHelper] {
         rt.ci[K_JcStoreFrontsRequestHelper] = true
-        jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcStoreFrontsRequestHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcStoreFrontsRequestHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -219,9 +233,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -256,9 +272,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to update storefronts table")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -488,9 +506,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__sendStoreCreatedEmails_0(mut rt: Rt, jthis
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_STORECREATED {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_STORECREATED]
     jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
@@ -502,9 +522,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__sendStoreCreatedEmails_0(mut rt: Rt, jthis
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_STORECREATED {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_STORECREATED]
     jt3 = jr_getf(mut rt, jthis, Q_f__abeClientInformation)
@@ -520,18 +542,22 @@ fn i_JcStoreFrontsRequestHelper_m_jm__sendStoreCreatedEmails_0(mut rt: Rt, jthis
         return JNULL
     }
     v_l__storeAdminUserEmailEventHandler = jt5
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_STORECREATED {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_STORECREATED]
     jt2 = jr_send(mut rt, v_l__storeAdminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, [jt1, v_l__storeAdminEmailInfo])
     if rt.xp {
         return JNULL
     }
-    jss_JcUserEmailEventNameData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserEmailEventNameData_f_STORECREATED {
+        jss_JcUserEmailEventNameData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_STORECREATED]
     jt2 = jr_send(mut rt, v_l__adminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, [jt1, v_l__adminEmailInfo])
@@ -631,9 +657,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__install_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -668,9 +696,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__install_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to Install storefront")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -741,9 +771,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -778,9 +810,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to add storefront")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -842,9 +876,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -879,9 +915,11 @@ fn i_JcStoreFrontsRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to delete storefronts table")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

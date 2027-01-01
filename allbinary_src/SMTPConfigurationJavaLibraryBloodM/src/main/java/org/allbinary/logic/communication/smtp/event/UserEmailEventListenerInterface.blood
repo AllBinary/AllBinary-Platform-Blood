@@ -34,10 +34,24 @@ fn jdisp_JcUserEmailEventListenerInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserEmailEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserEmailEventListenerInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcUserEmailEventListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserEmailEventListenerInterface] {
+        let d: u64 = jdesc_JcUserEmailEventListenerInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserEmailEventListenerInterface] {
         rt.ci[K_JcUserEmailEventListenerInterface] = true
+        let jdz: JV = jcb_JcUserEmailEventListenerInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserEmailEventListenerInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

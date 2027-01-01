@@ -5,6 +5,7 @@
 //@sel Z_jm__process_0
 //@sel Z_jm__processt_1
 const X_JcProcessor_f_SINGLETON: u64 = 0
+const XK_JcProcessor_f_SINGLETON: bool = false
 fn jsd_JcProcessor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,15 +45,29 @@ fn jdisp_JcProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcProcessor][X_JcProcessor_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcProcessor] {
+        let d: u64 = jdesc_JcProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcProcessor] {
         rt.ci[K_JcProcessor] = true
-        jt1 = s_JcProcessor_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcProcessor][X_JcProcessor_f_SINGLETON] = jt1
     }
     JNULL
 }

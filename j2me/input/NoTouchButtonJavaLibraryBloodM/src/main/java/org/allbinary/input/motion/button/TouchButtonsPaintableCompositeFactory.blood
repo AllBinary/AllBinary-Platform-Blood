@@ -36,10 +36,24 @@ fn jdisp_JcTouchButtonsPaintableCompositeFactory(mut rt: Rt, s: i64, jthis: JV, 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTouchButtonsPaintableCompositeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTouchButtonsPaintableCompositeFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTouchButtonsPaintableCompositeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTouchButtonsPaintableCompositeFactory] {
+        let d: u64 = jdesc_JcTouchButtonsPaintableCompositeFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTouchButtonsPaintableCompositeFactory] {
         rt.ci[K_JcTouchButtonsPaintableCompositeFactory] = true
+        let jdz: JV = jcb_JcTouchButtonsPaintableCompositeFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTouchButtonsPaintableCompositeFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

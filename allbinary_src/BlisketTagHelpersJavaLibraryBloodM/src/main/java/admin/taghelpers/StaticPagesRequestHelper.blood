@@ -58,12 +58,26 @@ fn jdisp_JcStaticPagesRequestHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStaticPagesRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStaticPagesRequestHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbContext_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcStaticPagesRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStaticPagesRequestHelper] {
+        let d: u64 = jdesc_JcStaticPagesRequestHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStaticPagesRequestHelper] {
         rt.ci[K_JcStaticPagesRequestHelper] = true
-        jt1 = s_JcAbContext_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcStaticPagesRequestHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcStaticPagesRequestHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -182,9 +196,11 @@ fn i_JcStaticPagesRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -> JV
 fn i_JcStaticPagesRequestHelper_m_jm__email_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__storeFrontInterface, v_l__adminEmailSubject, v_l__adminEmailTextBody, v_l__adminBasicEmailInfo, v_l__storeAdminBasicEmailInfo, v_l__storeAdminEmailInfo, v_l__adminEmailInfo, v_l__adminUserEmailEventHandler, v_l__storeAdminUserEmailEventHandler, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -267,9 +283,11 @@ fn i_JcStaticPagesRequestHelper_m_jm__email_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcUserEmailEventNameData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES {
+            jss_JcUserEmailEventNameData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt3 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES]
         jt4 = jr_send(mut rt, jt1, Z_jm__getInstance_2, [jt2, jt3])
@@ -281,9 +299,11 @@ fn i_JcStaticPagesRequestHelper_m_jm__email_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcUserEmailEventNameData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES {
+            jss_JcUserEmailEventNameData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES]
         jt3 = jr_getf(mut rt, jthis, Q_f__abeClientInformation)
@@ -295,18 +315,22 @@ fn i_JcStaticPagesRequestHelper_m_jm__email_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__storeAdminUserEmailEventHandler = jt4
-        jss_JcUserEmailEventNameData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES {
+            jss_JcUserEmailEventNameData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES]
         jt2 = jr_send(mut rt, v_l__storeAdminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, [jt1, v_l__storeAdminEmailInfo])
         if rt.xp {
             break
         }
-        jss_JcUserEmailEventNameData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES {
+            jss_JcUserEmailEventNameData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcUserEmailEventNameData][X_JcUserEmailEventNameData_f_STOREGENERATINGSTATICPAGES]
         jt2 = jr_send(mut rt, v_l__adminUserEmailEventHandler, Z_jm__receiveEmailInfo_2, [jt1, v_l__adminEmailInfo])
@@ -320,9 +344,11 @@ fn i_JcStaticPagesRequestHelper_m_jm__email_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -417,9 +443,11 @@ fn i_JcStaticPagesRequestHelper_m_jm__generateStaticPages_0(mut rt: Rt, jthis: J
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -454,9 +482,11 @@ fn i_JcStaticPagesRequestHelper_m_jm__generateStaticPages_0(mut rt: Rt, jthis: J
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to generate staticpages table")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -621,9 +651,11 @@ fn i_JcStaticPagesRequestHelper_m_jm__makePublic_0(mut rt: Rt, jthis: JV) -> JV 
             break
         }
         v_l__success = jr_s(mut rt, "Made Public")
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -658,9 +690,11 @@ fn i_JcStaticPagesRequestHelper_m_jm__makePublic_0(mut rt: Rt, jthis: JV) -> JV 
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to makePublic")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

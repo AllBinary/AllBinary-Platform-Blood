@@ -106,12 +106,26 @@ fn jdisp_JcAllBinaryJ2SEImageRotationAnimation(mut rt: Rt, s: i64, jthis: JV, a:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryJ2SEImageRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryJ2SEImageRotationAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageBaseRotationAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAllBinaryJ2SEImageRotationAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryJ2SEImageRotationAnimation] {
+        let d: u64 = jdesc_JcAllBinaryJ2SEImageRotationAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryJ2SEImageRotationAnimation] {
         rt.ci[K_JcAllBinaryJ2SEImageRotationAnimation] = true
-        jt1 = s_JcImageBaseRotationAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryJ2SEImageRotationAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryJ2SEImageRotationAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -630,9 +644,11 @@ fn i_JcAllBinaryJ2SEImageRotationAnimation_m_jm__updateImage_0(mut rt: Rt, jthis
     if rt.xp {
         return JNULL
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     jt4 = jr_getf(mut rt, jthis, Q_f__twoImages)
@@ -663,9 +679,11 @@ fn i_JcAllBinaryJ2SEImageRotationAnimation_m_jm__updateImage_0(mut rt: Rt, jthis
     if rt.xp {
         return JNULL
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     jt4 = jr_getf(mut rt, jthis, Q_f__twoImages)
@@ -696,9 +714,11 @@ fn i_JcAllBinaryJ2SEImageRotationAnimation_m_jm__updateImage_0(mut rt: Rt, jthis
     if rt.xp {
         return JNULL
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     jt4 = jr_getf(mut rt, jthis, Q_f__twoImages)

@@ -5,23 +5,41 @@
 //@sel Z_jm__toString_0
 //@fld Q_f__name
 const X_JcCpuInfo_f_PROCESSOR: u64 = 0
+const XK_JcCpuInfo_f_PROCESSOR: bool = false
 const X_JcCpuInfo_f_VENDORID: u64 = 1
+const XK_JcCpuInfo_f_VENDORID: bool = false
 const X_JcCpuInfo_f_CPUFAMILY: u64 = 2
+const XK_JcCpuInfo_f_CPUFAMILY: bool = false
 const X_JcCpuInfo_f_MODEL: u64 = 3
+const XK_JcCpuInfo_f_MODEL: bool = false
 const X_JcCpuInfo_f_MODELNAME: u64 = 4
+const XK_JcCpuInfo_f_MODELNAME: bool = false
 const X_JcCpuInfo_f_STEPPING: u64 = 5
+const XK_JcCpuInfo_f_STEPPING: bool = false
 const X_JcCpuInfo_f_CPUMHZ: u64 = 6
+const XK_JcCpuInfo_f_CPUMHZ: bool = false
 const X_JcCpuInfo_f_CACHESIZE: u64 = 7
+const XK_JcCpuInfo_f_CACHESIZE: bool = false
 const X_JcCpuInfo_f_FDIVBUG: u64 = 8
+const XK_JcCpuInfo_f_FDIVBUG: bool = false
 const X_JcCpuInfo_f_HLTBUG: u64 = 9
+const XK_JcCpuInfo_f_HLTBUG: bool = false
 const X_JcCpuInfo_f_F00FBUG: u64 = 10
+const XK_JcCpuInfo_f_F00FBUG: bool = false
 const X_JcCpuInfo_f_COMABUG: u64 = 11
+const XK_JcCpuInfo_f_COMABUG: bool = false
 const X_JcCpuInfo_f_FPU: u64 = 12
+const XK_JcCpuInfo_f_FPU: bool = false
 const X_JcCpuInfo_f_FPUEXCEPTION: u64 = 13
+const XK_JcCpuInfo_f_FPUEXCEPTION: bool = false
 const X_JcCpuInfo_f_CPUIDLEVEL: u64 = 14
+const XK_JcCpuInfo_f_CPUIDLEVEL: bool = false
 const X_JcCpuInfo_f_WP: u64 = 15
+const XK_JcCpuInfo_f_WP: bool = false
 const X_JcCpuInfo_f_FLAGS: u64 = 16
+const XK_JcCpuInfo_f_FLAGS: bool = false
 const X_JcCpuInfo_f_BOGOMIPS: u64 = 17
+const XK_JcCpuInfo_f_BOGOMIPS: bool = false
 fn jsd_JcCpuInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -74,118 +92,132 @@ fn jdisp_JcCpuInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCpuInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCpuInfo(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "processor")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_PROCESSOR] = jt2
+    jt1 = jr_s(mut rt, "vendor_id")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_VENDORID] = jt2
+    jt1 = jr_s(mut rt, "cpu family")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUFAMILY] = jt2
+    jt1 = jr_s(mut rt, "model")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODEL] = jt2
+    jt1 = jr_s(mut rt, "model name")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODELNAME] = jt2
+    jt1 = jr_s(mut rt, "stepping")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_STEPPING] = jt2
+    jt1 = jr_s(mut rt, "cpu MHz")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUMHZ] = jt2
+    jt1 = jr_s(mut rt, "cache size")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CACHESIZE] = jt2
+    jt1 = jr_s(mut rt, "fdiv_bug")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_FDIVBUG] = jt2
+    jt1 = jr_s(mut rt, "hlt_bug")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_HLTBUG] = jt2
+    jt1 = jr_s(mut rt, "f00f_bug")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_F00FBUG] = jt2
+    jt1 = jr_s(mut rt, "coma_bug")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_COMABUG] = jt2
+    jt1 = jr_s(mut rt, "fpu")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_FPU] = jt2
+    jt1 = jr_s(mut rt, "fpu_exception")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_FPUEXCEPTION] = jt2
+    jt1 = jr_s(mut rt, "cache size")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUIDLEVEL] = jt2
+    jt1 = jr_s(mut rt, "yes")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_WP] = jt2
+    jt1 = jr_s(mut rt, "flags")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_FLAGS] = jt2
+    jt1 = jr_s(mut rt, "bogomips")
+    jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_BOGOMIPS] = jt2
+    JNULL
+}
+fn s_JcCpuInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCpuInfo] {
+        let d: u64 = jdesc_JcCpuInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCpuInfo] {
         rt.ci[K_JcCpuInfo] = true
-        jt1 = jr_s(mut rt, "processor")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
+        let jdz: JV = jcb_JcCpuInfo(mut rt)
         if rt.xp {
+            rt.cf[K_JcCpuInfo] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_PROCESSOR] = jt2
-        jt1 = jr_s(mut rt, "vendor_id")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_VENDORID] = jt2
-        jt1 = jr_s(mut rt, "cpu family")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUFAMILY] = jt2
-        jt1 = jr_s(mut rt, "model")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODEL] = jt2
-        jt1 = jr_s(mut rt, "model name")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_MODELNAME] = jt2
-        jt1 = jr_s(mut rt, "stepping")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_STEPPING] = jt2
-        jt1 = jr_s(mut rt, "cpu MHz")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUMHZ] = jt2
-        jt1 = jr_s(mut rt, "cache size")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CACHESIZE] = jt2
-        jt1 = jr_s(mut rt, "fdiv_bug")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_FDIVBUG] = jt2
-        jt1 = jr_s(mut rt, "hlt_bug")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_HLTBUG] = jt2
-        jt1 = jr_s(mut rt, "f00f_bug")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_F00FBUG] = jt2
-        jt1 = jr_s(mut rt, "coma_bug")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_COMABUG] = jt2
-        jt1 = jr_s(mut rt, "fpu")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_FPU] = jt2
-        jt1 = jr_s(mut rt, "fpu_exception")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_FPUEXCEPTION] = jt2
-        jt1 = jr_s(mut rt, "cache size")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_CPUIDLEVEL] = jt2
-        jt1 = jr_s(mut rt, "yes")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_WP] = jt2
-        jt1 = jr_s(mut rt, "flags")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_FLAGS] = jt2
-        jt1 = jr_s(mut rt, "bogomips")
-        jt2 = s_JcCpuInfo_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCpuInfo][X_JcCpuInfo_f_BOGOMIPS] = jt2
     }
     JNULL
 }

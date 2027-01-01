@@ -36,10 +36,24 @@ fn jdisp_JcTransformStoreDocumentFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformStoreDocumentFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformStoreDocumentFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTransformStoreDocumentFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformStoreDocumentFactory] {
+        let d: u64 = jdesc_JcTransformStoreDocumentFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformStoreDocumentFactory] {
         rt.ci[K_JcTransformStoreDocumentFactory] = true
+        let jdz: JV = jcb_JcTransformStoreDocumentFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTransformStoreDocumentFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

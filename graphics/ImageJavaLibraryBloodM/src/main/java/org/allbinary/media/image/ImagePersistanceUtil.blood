@@ -9,6 +9,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 const X_JcImagePersistanceUtil_f_instance: u64 = 0
+const XK_JcImagePersistanceUtil_f_instance: bool = false
 fn jsd_JcImagePersistanceUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -54,15 +55,29 @@ fn jdisp_JcImagePersistanceUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImagePersistanceUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImagePersistanceUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImagePersistanceUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImagePersistanceUtil][X_JcImagePersistanceUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcImagePersistanceUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImagePersistanceUtil] {
+        let d: u64 = jdesc_JcImagePersistanceUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImagePersistanceUtil] {
         rt.ci[K_JcImagePersistanceUtil] = true
-        jt1 = s_JcImagePersistanceUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcImagePersistanceUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcImagePersistanceUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcImagePersistanceUtil][X_JcImagePersistanceUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -280,9 +295,11 @@ fn i_JcImagePersistanceUtil_m_jm__saveWithImageIO____2_2(mut rt: Rt, jthis: JV, 
                 break
             }
             v_l__iwp = jt1
-            jss_JcImageWriteParam(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcImageWriteParam_f_MODE__EXPLICIT {
+                jss_JcImageWriteParam(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcImageWriteParam][X_JcImageWriteParam_f_MODE__EXPLICIT]
             jt2 = jr_send(mut rt, v_l__iwp, Z_jm__setCompressionMode_1, [jt1])

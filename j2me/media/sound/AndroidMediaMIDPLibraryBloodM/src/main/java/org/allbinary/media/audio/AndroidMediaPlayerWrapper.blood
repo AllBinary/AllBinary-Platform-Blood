@@ -17,6 +17,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__mediaPlayer
 const X_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER: u64 = 0
+const XK_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER: bool = false
 fn jsd_JcAndroidMediaPlayerWrapper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -75,19 +76,33 @@ fn jdisp_JcAndroidMediaPlayerWrapper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidMediaPlayerWrapper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidMediaPlayerWrapper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicPlayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcAndroidMediaPlayerWrapper_m_jm__createPlayerWrapper_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAndroidMediaPlayerWrapper][X_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER] = jt1
+    JNULL
+}
+fn s_JcAndroidMediaPlayerWrapper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidMediaPlayerWrapper] {
+        let d: u64 = jdesc_JcAndroidMediaPlayerWrapper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidMediaPlayerWrapper] {
         rt.ci[K_JcAndroidMediaPlayerWrapper] = true
-        jt1 = s_JcBasicPlayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAndroidMediaPlayerWrapper(mut rt)
         if rt.xp {
+            rt.cf[K_JcAndroidMediaPlayerWrapper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcAndroidMediaPlayerWrapper_m_jm__createPlayerWrapper_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcAndroidMediaPlayerWrapper][X_JcAndroidMediaPlayerWrapper_f_NULL__ANDROID__MEDIA__PLAYER__WRAPPER] = jt1
     }
     JNULL
 }
@@ -167,9 +182,11 @@ fn i_JcAndroidMediaPlayerWrapper_m_jinit__JcAndroidMediaPlayerWrapper_1(mut rt: 
     if rt.xp {
         return JNULL
     }
-    jss_JcNullAndroidCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+        jss_JcNullAndroidCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullAndroidCanvas][X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER]
     jdz = jr_setf(mut rt, jthis, Q_f__mediaPlayer, jt1)
@@ -331,9 +348,11 @@ fn i_JcAndroidMediaPlayerWrapper_m_jm__setLoopCount_1(mut rt: Rt, jthis: JV, a1:
     if rt.xp {
         return JNULL
     }
-    jss_JcNullAndroidCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+        jss_JcNullAndroidCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcNullAndroidCanvas][X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER]
     jb1 = !jr_jeq(mut rt, jt1, jt2)
@@ -391,16 +410,20 @@ fn i_JcAndroidMediaPlayerWrapper_m_jm__getState_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     if jr_tb(mut rt, jt2) {
-        jss_JcPlayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayer_f_STARTED {
+            jss_JcPlayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_STARTED]
         return jt1
     } else {
-        jss_JcPlayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayer_f_PREFETCHED {
+            jss_JcPlayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcPlayer][X_JcPlayer_f_PREFETCHED]
         return jt1
@@ -418,9 +441,11 @@ fn i_JcAndroidMediaPlayerWrapper_m_jm__close_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcNullAndroidCanvas(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER {
+            jss_JcNullAndroidCanvas(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcNullAndroidCanvas][X_JcNullAndroidCanvas_f_NULL__MEDIA__PLAYER]
         jdz = jr_setf(mut rt, jthis, Q_f__mediaPlayer, jt1)

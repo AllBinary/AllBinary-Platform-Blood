@@ -13,6 +13,7 @@
 //@fld Q_f__indent
 //@fld Q_f__ignoreDeclaration
 const X_JcXmlDocumentHelper_f_instance: u64 = 0
+const XK_JcXmlDocumentHelper_f_instance: bool = false
 fn jsd_JcXmlDocumentHelper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -63,15 +64,29 @@ fn jdisp_JcXmlDocumentHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcXmlDocumentHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcXmlDocumentHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcXmlDocumentHelper_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcXmlDocumentHelper][X_JcXmlDocumentHelper_f_instance] = jt1
+    JNULL
+}
+fn s_JcXmlDocumentHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcXmlDocumentHelper] {
+        let d: u64 = jdesc_JcXmlDocumentHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcXmlDocumentHelper] {
         rt.ci[K_JcXmlDocumentHelper] = true
-        jt1 = s_JcXmlDocumentHelper_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcXmlDocumentHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcXmlDocumentHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcXmlDocumentHelper][X_JcXmlDocumentHelper_f_instance] = jt1
     }
     JNULL
 }
@@ -198,9 +213,11 @@ fn i_JcXmlDocumentHelper_m_jm__createTransformer_2(mut rt: Rt, jthis: JV, a1: JV
         return JNULL
     }
     v_l__transformer = jt1
-    jss_JcOutputKeys(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOutputKeys_f_ENCODING {
+        jss_JcOutputKeys(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOutputKeys][X_JcOutputKeys_f_ENCODING]
     jt2 = s_JcCharacterSetData_m_jm__getInstance_0(mut rt)
@@ -215,9 +232,11 @@ fn i_JcXmlDocumentHelper_m_jm__createTransformer_2(mut rt: Rt, jthis: JV, a1: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcOutputKeys(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOutputKeys_f_OMIT__XML__DECLARATION {
+        jss_JcOutputKeys(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOutputKeys][X_JcOutputKeys_f_OMIT__XML__DECLARATION]
     if jr_tb(mut rt, v_l__ignoreDeclaration) {
@@ -237,9 +256,11 @@ fn i_JcXmlDocumentHelper_m_jm__createTransformer_2(mut rt: Rt, jthis: JV, a1: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcOutputKeys(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOutputKeys_f_INDENT {
+        jss_JcOutputKeys(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOutputKeys][X_JcOutputKeys_f_INDENT]
     jt2 = jr_getf(mut rt, v_l__booleanFactory, Q_f__YES)

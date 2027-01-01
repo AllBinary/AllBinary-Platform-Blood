@@ -35,10 +35,24 @@ fn jdisp_JcVectorAnimationInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcVectorAnimationInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcVectorAnimationInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcVectorAnimationInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcVectorAnimationInterface] {
+        let d: u64 = jdesc_JcVectorAnimationInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcVectorAnimationInterface] {
         rt.ci[K_JcVectorAnimationInterface] = true
+        let jdz: JV = jcb_JcVectorAnimationInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcVectorAnimationInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

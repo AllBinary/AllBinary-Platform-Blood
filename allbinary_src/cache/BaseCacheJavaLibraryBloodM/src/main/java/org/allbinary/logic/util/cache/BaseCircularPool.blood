@@ -51,10 +51,24 @@ fn jdisp_JcBaseCircularPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBaseCircularPool_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBaseCircularPool(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBaseCircularPool_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBaseCircularPool] {
+        let d: u64 = jdesc_JcBaseCircularPool(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBaseCircularPool] {
         rt.ci[K_JcBaseCircularPool] = true
+        let jdz: JV = jcb_JcBaseCircularPool(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBaseCircularPool] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -90,9 +104,11 @@ fn i_JcBaseCircularPool_m_jinit__JcBaseCircularPool_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcCircularIndexUtil(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL {
+        jss_JcCircularIndexUtil(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCircularIndexUtil][X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL]
     jdz = jr_setf(mut rt, jthis, Q_f__circularIndexUtil, jt1)

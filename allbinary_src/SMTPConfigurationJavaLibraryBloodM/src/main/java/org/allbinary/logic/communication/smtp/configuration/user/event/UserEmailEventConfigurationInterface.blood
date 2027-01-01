@@ -45,10 +45,24 @@ fn jdisp_JcUserEmailEventConfigurationInterface(mut rt: Rt, s: i64, jthis: JV, a
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserEmailEventConfigurationInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserEmailEventConfigurationInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcUserEmailEventConfigurationInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserEmailEventConfigurationInterface] {
+        let d: u64 = jdesc_JcUserEmailEventConfigurationInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserEmailEventConfigurationInterface] {
         rt.ci[K_JcUserEmailEventConfigurationInterface] = true
+        let jdz: JV = jcb_JcUserEmailEventConfigurationInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserEmailEventConfigurationInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

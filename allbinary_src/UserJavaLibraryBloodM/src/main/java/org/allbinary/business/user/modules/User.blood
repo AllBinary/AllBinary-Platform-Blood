@@ -271,10 +271,24 @@ fn jdisp_JcUser(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUser_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUser(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcUser_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUser] {
+        let d: u64 = jdesc_JcUser(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUser] {
         rt.ci[K_JcUser] = true
+        let jdz: JV = jcb_JcUser(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUser] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -459,9 +473,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__stringUtil = jt1
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_PASSWORD {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -495,9 +511,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         jb1 = jr_tb(mut rt, jt3)
     }
     if jb1 {
-        jss_JcWeblisketSessionData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcWeblisketSessionData_f_REMOVABLEUSERNAME {
+            jss_JcWeblisketSessionData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_REMOVABLEUSERNAME]
         jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -512,9 +530,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcWeblisketSessionData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcWeblisketSessionData_f_REMOVABLEPASSWORD {
+            jss_JcWeblisketSessionData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcWeblisketSessionData][X_JcWeblisketSessionData_f_REMOVABLEPASSWORD]
         jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -544,9 +564,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__encryption = jt4
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_SECRET {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_SECRET]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -566,9 +588,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_PREFIXNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PREFIXNAME]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -583,9 +607,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_FIRSTNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_FIRSTNAME]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -600,9 +626,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_LASTNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_LASTNAME]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -617,9 +645,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_MIDDLENAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_MIDDLENAME]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -634,9 +664,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_SUFFIXNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_SUFFIXNAME]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -651,9 +683,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_COMPANY {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_COMPANY]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -668,9 +702,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_POSITIONATCOMPANY {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_POSITIONATCOMPANY]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -685,9 +721,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_MAINEMAIL {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_MAINEMAIL]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -702,9 +740,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_SECONDARYEMAIL {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_SECONDARYEMAIL]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -719,9 +759,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_HOMEPHONE {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_HOMEPHONE]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -736,9 +778,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_CELLPHONE {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_CELLPHONE]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -753,9 +797,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_WORKPHONE {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_WORKPHONE]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -770,9 +816,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_OTHERCONTACT {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_OTHERCONTACT]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -787,9 +835,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_ELECTRONICDEVICE {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_ELECTRONICDEVICE]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -804,9 +854,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_FAX {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_FAX]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -821,9 +873,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserRoleData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserRoleData_f_NAME {
+        jss_JcUserRoleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -842,9 +896,11 @@ fn i_JcUser_m_jm__getFormData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_PERMISSIONS {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PERMISSIONS]
     jt2 = jr_send(mut rt, v_l__userHashMap, Z_jm__get_1, [jt1])
@@ -990,9 +1046,11 @@ fn i_JcUser_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcUserData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserData_f_MAXLEN {
+            jss_JcUserData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN]
         jt3 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jI(1), jt2])
@@ -1006,9 +1064,11 @@ fn i_JcUser_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcUserData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserData_f_MAXLEN {
+            jss_JcUserData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN]
         jt3 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jI(1), jt2])
@@ -1022,9 +1082,11 @@ fn i_JcUser_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcUserData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserData_f_MAXLEN {
+            jss_JcUserData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN]
         jt3 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jI(1), jt2])
@@ -1059,9 +1121,11 @@ fn i_JcUser_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1145,9 +1209,11 @@ fn i_JcUser_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcUserData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserData_f_MAXLEN {
+            jss_JcUserData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN]
         jt3 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jI(1), jt2])
@@ -1165,9 +1231,11 @@ fn i_JcUser_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcUserData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserData_f_MAXLEN {
+            jss_JcUserData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN]
         jt3 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jI(1), jt2])
@@ -1185,9 +1253,11 @@ fn i_JcUser_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcUserData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserData_f_MAXLEN {
+            jss_JcUserData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN]
         jt3 = jr_send(mut rt, v_l__stringValidationUtil, Z_jm__isValidRequired_3, [jt1, jI(1), jt2])
@@ -1230,9 +1300,11 @@ fn i_JcUser_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1916,9 +1988,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__values = jt2
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__userName)
@@ -1929,9 +2003,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_PREFIXNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PREFIXNAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__prefixName)
@@ -1942,9 +2018,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_FIRSTNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_FIRSTNAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__firstName)
@@ -1955,9 +2033,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_LASTNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_LASTNAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__lastName)
@@ -1968,9 +2048,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_MIDDLENAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_MIDDLENAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__middleName)
@@ -1981,9 +2063,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_SUFFIXNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_SUFFIXNAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__suffixName)
@@ -1994,9 +2078,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_COMPANY {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_COMPANY]
     jt2 = jr_getf(mut rt, jthis, Q_f__company)
@@ -2007,9 +2093,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_POSITIONATCOMPANY {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_POSITIONATCOMPANY]
     jt2 = jr_getf(mut rt, jthis, Q_f__positionAtCompany)
@@ -2020,9 +2108,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_MAINEMAIL {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_MAINEMAIL]
     jt2 = jr_getf(mut rt, jthis, Q_f__mainEmail)
@@ -2033,9 +2123,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_SECONDARYEMAIL {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_SECONDARYEMAIL]
     jt2 = jr_getf(mut rt, jthis, Q_f__secondaryEmail)
@@ -2046,9 +2138,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_HOMEPHONE {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_HOMEPHONE]
     jt2 = jr_getf(mut rt, jthis, Q_f__homePhone)
@@ -2059,9 +2153,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_CELLPHONE {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_CELLPHONE]
     jt2 = jr_getf(mut rt, jthis, Q_f__cellPhone)
@@ -2072,9 +2168,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_WORKPHONE {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_WORKPHONE]
     jt2 = jr_getf(mut rt, jthis, Q_f__workPhone)
@@ -2085,9 +2183,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_OTHERCONTACT {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_OTHERCONTACT]
     jt2 = jr_getf(mut rt, jthis, Q_f__otherContact)
@@ -2098,9 +2198,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_ELECTRONICDEVICE {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_ELECTRONICDEVICE]
     jt2 = jr_getf(mut rt, jthis, Q_f__electronicDevice)
@@ -2111,9 +2213,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_FAX {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_FAX]
     jt2 = jr_getf(mut rt, jthis, Q_f__fax)
@@ -2129,9 +2233,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     if !jr_jeq(mut rt, jt1, JNULL) {
-        jss_JcUserRoleData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcUserRoleData_f_NAME {
+            jss_JcUserRoleData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcUserRoleData][X_JcUserRoleData_f_NAME]
         jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -2160,9 +2266,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__userConfigurationDomDocumentMapping = jt2
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_CONFIGURATION {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_CONFIGURATION]
     jt2 = jr_send(mut rt, v_l__userConfigurationDomDocumentMapping, Z_jm__toDomDocumentString_0, [])
@@ -2173,9 +2281,11 @@ fn i_JcUser_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_PERMISSIONS {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PERMISSIONS]
     jt2 = jr_getf(mut rt, jthis, Q_f__permissions)

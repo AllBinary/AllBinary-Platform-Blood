@@ -36,6 +36,7 @@
 //@fld Q_f__CURRENT__TARGET__NOT__AVAILABLE
 //@fld Q_f__PROCESS__POSSIBLE__TARGET
 const X_JcWaypoint2SelectedLogHelper_f_instanceC: u64 = 0
+const XK_JcWaypoint2SelectedLogHelper_f_instanceC: bool = false
 fn jsd_JcWaypoint2SelectedLogHelper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -125,19 +126,33 @@ fn jdisp_JcWaypoint2SelectedLogHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWaypoint2SelectedLogHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWaypoint2SelectedLogHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcWaypoint2LogHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcWaypoint2SelectedLogHelper_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcWaypoint2SelectedLogHelper][X_JcWaypoint2SelectedLogHelper_f_instanceC] = jt1
+    JNULL
+}
+fn s_JcWaypoint2SelectedLogHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWaypoint2SelectedLogHelper] {
+        let d: u64 = jdesc_JcWaypoint2SelectedLogHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWaypoint2SelectedLogHelper] {
         rt.ci[K_JcWaypoint2SelectedLogHelper] = true
-        jt1 = s_JcWaypoint2LogHelper_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcWaypoint2SelectedLogHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcWaypoint2SelectedLogHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcWaypoint2SelectedLogHelper_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcWaypoint2SelectedLogHelper][X_JcWaypoint2SelectedLogHelper_f_instanceC] = jt1
     }
     JNULL
 }

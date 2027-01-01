@@ -91,10 +91,24 @@ fn jdisp_JcMoney(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMoney_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMoney(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMoney_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMoney] {
+        let d: u64 = jdesc_JcMoney(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMoney] {
         rt.ci[K_JcMoney] = true
+        let jdz: JV = jcb_JcMoney(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMoney] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -270,9 +284,11 @@ fn i_JcMoney_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcLong(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLong_f_MAX__VALUE {
+            jss_JcLong(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt6 = rt.sv[K_JcLong][X_JcLong_f_MAX__VALUE]
         jb3 = jr_lt(mut rt, jt5, jt6)

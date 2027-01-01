@@ -46,12 +46,26 @@ fn jdisp_JcJvmStatisticsMapping(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcJvmStatisticsMapping_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcJvmStatisticsMapping(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJvmStatistics_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcJvmStatisticsMapping_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcJvmStatisticsMapping] {
+        let d: u64 = jdesc_JcJvmStatisticsMapping(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcJvmStatisticsMapping] {
         rt.ci[K_JcJvmStatisticsMapping] = true
-        jt1 = s_JcJvmStatistics_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcJvmStatisticsMapping(mut rt)
         if rt.xp {
+            rt.cf[K_JcJvmStatisticsMapping] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -94,9 +108,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_FREE__MEMORY__BYTES {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_FREE__MEMORY__BYTES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getFreeMemoryBytesString_0, [])
@@ -107,9 +123,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getFreeMemoryKilobytesString_0, [])
@@ -120,9 +138,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getFreeMemoryMegabytesString_0, [])
@@ -133,9 +153,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_MAX__MEMORY__BYTES {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_MAX__MEMORY__BYTES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getMaxMemoryBytesString_0, [])
@@ -146,9 +168,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getMaxMemoryKilobytesString_0, [])
@@ -159,9 +183,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getMaxMemoryMegabytesString_0, [])
@@ -172,9 +198,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_NUMBER__OF__THREADS {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_NUMBER__OF__THREADS]
     jt2 = jr_send(mut rt, jthis, Z_jm__getNumberOfThreadsString_0, [])
@@ -185,9 +213,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getTotalMemoryBytesString_0, [])
@@ -198,9 +228,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getTotalMemoryKilobytesString_0, [])
@@ -211,9 +243,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getTotalMemoryMegabytesString_0, [])
@@ -229,9 +263,11 @@ fn i_JcJvmStatisticsMapping_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
 }
 fn i_JcJvmStatisticsMapping_m_jm__getKey_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcJvmStatisticsData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcJvmStatisticsData_f_NAME {
+        jss_JcJvmStatisticsData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_NAME]
     return jt1

@@ -3,6 +3,7 @@
 //@class JcTransformTemplateCustomizerData class
 //@sel Z_jinit__JcTransformTemplateCustomizerData_0
 const X_JcTransformTemplateCustomizerData_f_NAME: u64 = 0
+const XK_JcTransformTemplateCustomizerData_f_NAME: bool = false
 fn jsd_JcTransformTemplateCustomizerData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,12 +39,26 @@ fn jdisp_JcTransformTemplateCustomizerData(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformTemplateCustomizerData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformTemplateCustomizerData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "TEMPLATE_CUSTOMIZER_NAME")
+    rt.sv[K_JcTransformTemplateCustomizerData][X_JcTransformTemplateCustomizerData_f_NAME] = jt1
+    JNULL
+}
+fn s_JcTransformTemplateCustomizerData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformTemplateCustomizerData] {
+        let d: u64 = jdesc_JcTransformTemplateCustomizerData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformTemplateCustomizerData] {
         rt.ci[K_JcTransformTemplateCustomizerData] = true
-        jt1 = jr_s(mut rt, "TEMPLATE_CUSTOMIZER_NAME")
-        rt.sv[K_JcTransformTemplateCustomizerData][X_JcTransformTemplateCustomizerData_f_NAME] = jt1
+        let jdz: JV = jcb_JcTransformTemplateCustomizerData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTransformTemplateCustomizerData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

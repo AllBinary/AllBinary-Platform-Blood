@@ -11,6 +11,7 @@
 //@fld Q_f__fontImage
 //@fld Q_f__widthScale
 const X_JcTrueTypeFontUtil_f_instance: u64 = 0
+const XK_JcTrueTypeFontUtil_f_instance: bool = false
 fn jsd_JcTrueTypeFontUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -58,19 +59,33 @@ fn jdisp_JcTrueTypeFontUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTrueTypeFontUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTrueTypeFontUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTrueTypeFontUtilBase_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTrueTypeFontUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTrueTypeFontUtil][X_JcTrueTypeFontUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcTrueTypeFontUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTrueTypeFontUtil] {
+        let d: u64 = jdesc_JcTrueTypeFontUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTrueTypeFontUtil] {
         rt.ci[K_JcTrueTypeFontUtil] = true
-        jt1 = s_JcTrueTypeFontUtilBase_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTrueTypeFontUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcTrueTypeFontUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcTrueTypeFontUtil_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcTrueTypeFontUtil][X_JcTrueTypeFontUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -116,9 +131,11 @@ fn i_JcTrueTypeFontUtil_m_jinit__JcTrueTypeFontUtil_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcOpenGLESImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+        jss_JcOpenGLESImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE]
     jdz = jr_setf(mut rt, jthis, Q_f__fontImage, jt1)
@@ -168,9 +185,11 @@ fn i_JcTrueTypeFontUtil_m_jm__getFontBitmapGL_4(mut rt: Rt, jthis: JV, a1: JV, a
         if rt.xp {
             break
         }
-        jss_JcOpenGLESImage(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+            jss_JcOpenGLESImage(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE]
         if jr_jeq(mut rt, jt1, jt2) {
@@ -510,9 +529,11 @@ fn i_JcTrueTypeFontUtil_m_jm__saveFontAtlasAsFile_0(mut rt: Rt, jthis: JV) -> JV
     if rt.xp {
         return JNULL
     }
-    jss_JcSWT(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSWT_f_IMAGE__PNG {
+        jss_JcSWT(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt8 = rt.sv[K_JcSWT][X_JcSWT_f_IMAGE__PNG]
     jt9 = jr_send(mut rt, v_l__imageLoader, Z_jm__save_2, [jt7, jt8])
@@ -869,7 +890,7 @@ fn i_JcTrueTypeFontUtil_m_jm__getFontBitmap_3(mut rt: Rt, jthis: JV, a1: JV, a2:
 fn i_JcTrueTypeFontUtil_m_jm__getFontWidths_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
     let v_l__filename: JV = a1
     let v_l__fontSize: JV = a2
-    let (v_l__commonStrings, v_l__index, v_l__shortPatternIndex, v_l__w, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
+    let (v_l__commonStrings, v_l__index, v_l__shortPatternIndex, v_l__w, jt1, jt2, jt3, jt4, jt5, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
     jt1 = s_JcCommonStrings_m_jm__getInstance_0(mut rt)
     if rt.xp {
         return JNULL
@@ -1226,27 +1247,23 @@ fn i_JcTrueTypeFontUtil_m_jm__getFontWidths_2(mut rt: Rt, jthis: JV, a1: JV, a2:
         if rt.xp {
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jthis, Q_f____characterWidth)
+        jt2 = jr_aget(mut rt, jt1, v_l__index)
         if rt.xp {
             return JNULL
         }
-        jt3 = jr_aget(mut rt, jt2, v_l__index)
+        jt3 = jr_getf(mut rt, jthis, Q_f__widthScale)
         if rt.xp {
             return JNULL
         }
-        jt4 = jr_getf(mut rt, jthis, Q_f__widthScale)
+        jt4 = jr_op_mul_d(mut rt, jt2, jt3)
         if rt.xp {
             return JNULL
         }
-        jt5 = jr_op_mul_d(mut rt, jt3, jt4)
+        jt5 = jr_conv(mut rt, jt4, 'i')
         if rt.xp {
             return JNULL
         }
-        jt6 = jr_conv(mut rt, jt5, 'i')
-        if rt.xp {
-            return JNULL
-        }
-        jdz = jr_aset(mut rt, jt1, v_l__index, jt6)
+        jdz = jr_aset(mut rt, jt1, v_l__index, jt5)
         if rt.xp {
             return JNULL
         }

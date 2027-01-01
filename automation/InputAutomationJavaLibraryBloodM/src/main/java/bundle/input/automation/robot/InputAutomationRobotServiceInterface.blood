@@ -34,10 +34,24 @@ fn jdisp_JcInputAutomationRobotServiceInterface(mut rt: Rt, s: i64, jthis: JV, a
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputAutomationRobotServiceInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputAutomationRobotServiceInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcInputAutomationRobotServiceInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputAutomationRobotServiceInterface] {
+        let d: u64 = jdesc_JcInputAutomationRobotServiceInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputAutomationRobotServiceInterface] {
         rt.ci[K_JcInputAutomationRobotServiceInterface] = true
+        let jdz: JV = jcb_JcInputAutomationRobotServiceInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInputAutomationRobotServiceInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

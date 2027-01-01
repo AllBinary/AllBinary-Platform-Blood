@@ -36,10 +36,24 @@ fn jdisp_JcInputImageIOInterfaceFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputImageIOInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputImageIOInterfaceFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcInputImageIOInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputImageIOInterfaceFactory] {
+        let d: u64 = jdesc_JcInputImageIOInterfaceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputImageIOInterfaceFactory] {
         rt.ci[K_JcInputImageIOInterfaceFactory] = true
+        let jdz: JV = jcb_JcInputImageIOInterfaceFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInputImageIOInterfaceFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -76,9 +90,11 @@ fn s_JcInputImageIOInterfaceFactory_m_jm__getInstance_1(mut rt: Rt, a1: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcInputImageType(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputImageType_f_CAPTURE {
+        jss_JcInputImageType(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_CAPTURE]
     if jr_jeq(mut rt, v_l__imageType, jt1) {
@@ -88,9 +104,11 @@ fn s_JcInputImageIOInterfaceFactory_m_jm__getInstance_1(mut rt: Rt, a1: JV) -> J
         }
         return jt1
     } else {
-        jss_JcInputImageType(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInputImageType_f_COMPARISON {
+            jss_JcInputImageType(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_COMPARISON]
         if jr_jeq(mut rt, v_l__imageType, jt1) {
@@ -100,9 +118,11 @@ fn s_JcInputImageIOInterfaceFactory_m_jm__getInstance_1(mut rt: Rt, a1: JV) -> J
             }
             return jt1
         } else {
-            jss_JcInputImageType(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcInputImageType_f_MOTION {
+                jss_JcInputImageType(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_MOTION]
             if jr_jeq(mut rt, v_l__imageType, jt1) {

@@ -15,6 +15,7 @@
 //@fld Q_f__defaultName
 //@fld Q_f__paymentTypeVector
 const X_JcPaymentTypeUtil_f_instance: u64 = 0
+const XK_JcPaymentTypeUtil_f_instance: bool = false
 fn jsd_JcPaymentTypeUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -68,17 +69,31 @@ fn jdisp_JcPaymentTypeUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPaymentTypeUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPaymentTypeUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPaymentTypeUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPaymentTypeUtil][X_JcPaymentTypeUtil_f_instance] = jt1
+    jt1 = s_JcPaymentTypeUtil_m_jclinitBlock1_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPaymentTypeUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPaymentTypeUtil] {
+        let d: u64 = jdesc_JcPaymentTypeUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPaymentTypeUtil] {
         rt.ci[K_JcPaymentTypeUtil] = true
-        jt1 = s_JcPaymentTypeUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcPaymentTypeUtil(mut rt)
         if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcPaymentTypeUtil][X_JcPaymentTypeUtil_f_instance] = jt1
-        jt1 = s_JcPaymentTypeUtil_m_jclinitBlock1_0(mut rt)
-        if rt.xp {
+            rt.cf[K_JcPaymentTypeUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -327,9 +342,11 @@ fn i_JcPaymentTypeUtil_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
 fn i_JcPaymentTypeUtil_m_jm__initDefault_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__storeName: JV = a1
     let (v_l__stringBuffer, v_l__abPath, v_l__data, v_l__document, v_l__nodeList, v_l__index, v_l__node, v_l__defaultPaymentGatewayNode, v_l__defaultPaymentGatewayNodeValue, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -477,9 +494,11 @@ fn i_JcPaymentTypeUtil_m_jm__initDefault_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
             return JNULL
         }
         v_l__document = jt1
-        jss_JcPaymentGatewaysData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPaymentGatewaysData_f_NAME {
+            jss_JcPaymentGatewaysData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcPaymentGatewaysData][X_JcPaymentGatewaysData_f_NAME]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__getElementsByTagName_1, [jt1])
@@ -528,9 +547,11 @@ fn i_JcPaymentTypeUtil_m_jm__initDefault_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
                 return JNULL
             }
             v_l__defaultPaymentGatewayNodeValue = jt1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -594,9 +615,11 @@ fn i_JcPaymentTypeUtil_m_jm__initDefault_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
 fn i_JcPaymentTypeUtil_m_jm__getDefault_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__storeName: JV = a1
     let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

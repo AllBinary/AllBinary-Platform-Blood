@@ -47,12 +47,26 @@ fn jdisp_JcUpgradableWideRTSLayerPaintable(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUpgradableWideRTSLayerPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUpgradableWideRTSLayerPaintable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRTSLayerCompositePaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcUpgradableWideRTSLayerPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUpgradableWideRTSLayerPaintable] {
+        let d: u64 = jdesc_JcUpgradableWideRTSLayerPaintable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUpgradableWideRTSLayerPaintable] {
         rt.ci[K_JcUpgradableWideRTSLayerPaintable] = true
-        jt1 = s_JcRTSLayerCompositePaintable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUpgradableWideRTSLayerPaintable(mut rt)
         if rt.xp {
+            rt.cf[K_JcUpgradableWideRTSLayerPaintable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

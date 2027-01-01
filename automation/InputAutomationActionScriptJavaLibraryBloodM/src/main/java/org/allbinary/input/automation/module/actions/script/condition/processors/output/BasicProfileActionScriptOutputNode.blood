@@ -42,10 +42,24 @@ fn jdisp_JcBasicProfileActionScriptOutputNode(mut rt: Rt, s: i64, jthis: JV, a: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicProfileActionScriptOutputNode_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicProfileActionScriptOutputNode(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicProfileActionScriptOutputNode_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicProfileActionScriptOutputNode] {
+        let d: u64 = jdesc_JcBasicProfileActionScriptOutputNode(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicProfileActionScriptOutputNode] {
         rt.ci[K_JcBasicProfileActionScriptOutputNode] = true
+        let jdz: JV = jcb_JcBasicProfileActionScriptOutputNode(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicProfileActionScriptOutputNode] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -75,9 +89,11 @@ fn i_JcBasicProfileActionScriptOutputNode_m_jinit__JcBasicProfileActionScriptOut
     if rt.xp {
         return JNULL
     }
-    jss_JcGenericProfileActionScriptOutputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionScriptOutputData_f_NAME {
+        jss_JcGenericProfileActionScriptOutputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionScriptOutputData][X_JcGenericProfileActionScriptOutputData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -120,9 +136,11 @@ fn i_JcBasicProfileActionScriptOutputNode_m_jinit__JcBasicProfileActionScriptOut
 fn i_JcBasicProfileActionScriptOutputNode_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, jt1, jt2, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcGenericProfileActionScriptOutputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionScriptOutputData_f_NAME {
+        jss_JcGenericProfileActionScriptOutputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionScriptOutputData][X_JcGenericProfileActionScriptOutputData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])

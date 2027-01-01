@@ -8,6 +8,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__list
 const X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR: u64 = 0
+const XK_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR: bool = false
 fn jsd_JcBasicLayerProcessor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -51,15 +52,29 @@ fn jdisp_JcBasicLayerProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicLayerProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicLayerProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicLayerProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcBasicLayerProcessor][X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR] = jt1
+    JNULL
+}
+fn s_JcBasicLayerProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicLayerProcessor] {
+        let d: u64 = jdesc_JcBasicLayerProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicLayerProcessor] {
         rt.ci[K_JcBasicLayerProcessor] = true
-        jt1 = s_JcBasicLayerProcessor_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcBasicLayerProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicLayerProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcBasicLayerProcessor][X_JcBasicLayerProcessor_f_NULL__LAYER__PROCESSOR] = jt1
     }
     JNULL
 }

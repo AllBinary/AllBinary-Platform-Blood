@@ -93,10 +93,24 @@ fn jdisp_JcMusicManager(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMusicManager_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMusicManager(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMusicManager_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMusicManager] {
+        let d: u64 = jdesc_JcMusicManager(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMusicManager] {
         rt.ci[K_JcMusicManager] = true
+        let jdz: JV = jcb_JcMusicManager(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMusicManager] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -506,6 +520,22 @@ fn i_JcMusicManager_m_jm__process_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
+            jt1 = jr_getf(mut rt, jthis, Q_f__timeDelayHelper)
+            if rt.xp {
+                break
+            }
+            jt2 = jr_getf(mut rt, jthis, Q_f__gameTickTimeDelayHelper)
+            if rt.xp {
+                break
+            }
+            jt3 = jr_getf(mut rt, jt2, Q_f__startTime)
+            if rt.xp {
+                break
+            }
+            jt4 = jr_send(mut rt, jt1, Z_jm__setStartTime_1, [jt3])
+            if rt.xp {
+                break
+            }
             jb1 = jr_le(mut rt, v_l__duration, jI(0))
             if rt.xp {
                 break
@@ -584,9 +614,11 @@ fn i_JcMusicManager_m_jm__process_0(mut rt: Rt, jthis: JV) -> JV {
                     if rt.xp {
                         break
                     }
-                    jss_JcPlayer(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcPlayer_f_STARTED {
+                        jss_JcPlayer(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt3 = rt.sv[K_JcPlayer][X_JcPlayer_f_STARTED]
                     jb1 = jr_jeq(mut rt, jt2, jt3)
@@ -697,9 +729,11 @@ fn i_JcMusicManager_m_jm__process_0(mut rt: Rt, jthis: JV) -> JV {
                     if rt.xp {
                         break
                     }
-                    jss_JcPlayer(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcPlayer_f_STARTED {
+                        jss_JcPlayer(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt3 = rt.sv[K_JcPlayer][X_JcPlayer_f_STARTED]
                     if jr_jeq(mut rt, jt2, jt3) {
@@ -994,9 +1028,11 @@ fn i_JcMusicManager_m_jm__waitForStateChange_2(mut rt: Rt, jthis: JV, a1: JV, a2
         if rt.xp {
             return JNULL
         }
-        jss_JcPlayer(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayer_f_STARTED {
+            jss_JcPlayer(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcPlayer][X_JcPlayer_f_STARTED]
         if !(jr_jeq(mut rt, jt2, jt3)) {
@@ -1329,10 +1365,24 @@ fn jdisp_JcMusicManager__MusicManagerPlayerListener(mut rt: Rt, s: i64, jthis: J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMusicManager__MusicManagerPlayerListener_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMusicManager__MusicManagerPlayerListener(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMusicManager__MusicManagerPlayerListener_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMusicManager__MusicManagerPlayerListener] {
+        let d: u64 = jdesc_JcMusicManager__MusicManagerPlayerListener(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMusicManager__MusicManagerPlayerListener] {
         rt.ci[K_JcMusicManager__MusicManagerPlayerListener] = true
+        let jdz: JV = jcb_JcMusicManager__MusicManagerPlayerListener(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMusicManager__MusicManagerPlayerListener] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -1389,25 +1439,31 @@ fn i_JcMusicManager__MusicManagerPlayerListener_m_jm__playerUpdate_3(mut rt: Rt,
     if rt.xp {
         return JNULL
     }
-    jss_JcPlayerListener(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPlayerListener_f_END__OF__MEDIA {
+        jss_JcPlayerListener(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPlayerListener][X_JcPlayerListener_f_END__OF__MEDIA]
     jb1 = jr_jeq(mut rt, v_l__event, jt1)
     if !jb1 {
-        jss_JcPlayerListener(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayerListener_f_STOPPED {
+            jss_JcPlayerListener(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcPlayerListener][X_JcPlayerListener_f_STOPPED]
         jb1 = jr_jeq(mut rt, v_l__event, jt2)
     }
     jb2 = jb1
     if !jb2 {
-        jss_JcPlayerListener(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcPlayerListener_f_CLOSED {
+            jss_JcPlayerListener(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcPlayerListener][X_JcPlayerListener_f_CLOSED]
         jb2 = jr_jeq(mut rt, v_l__event, jt3)

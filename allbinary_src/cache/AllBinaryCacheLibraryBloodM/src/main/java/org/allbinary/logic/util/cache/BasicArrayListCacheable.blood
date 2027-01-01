@@ -40,12 +40,26 @@ fn jdisp_JcBasicArrayListCacheable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicArrayListCacheable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicArrayListCacheable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicArrayListD_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasicArrayListCacheable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicArrayListCacheable] {
+        let d: u64 = jdesc_JcBasicArrayListCacheable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicArrayListCacheable] {
         rt.ci[K_JcBasicArrayListCacheable] = true
-        jt1 = s_JcBasicArrayListD_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicArrayListCacheable(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicArrayListCacheable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

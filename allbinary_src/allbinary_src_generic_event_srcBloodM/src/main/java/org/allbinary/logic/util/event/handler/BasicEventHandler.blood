@@ -15,10 +15,12 @@
 //@fld Q_f__logUtil
 //@fld Q_f__eventListenerInterfaceList
 const X_JcBasicEventHandler_f_PERFORMANCE__MESSAGE: u64 = 0
+const XK_JcBasicEventHandler_f_PERFORMANCE__MESSAGE: bool = true
 fn jsd_JcBasicEventHandler(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Use Custom onEvent Methods for needed optimization")
+    jsv.push(jsd)
     rt.sv[K_JcBasicEventHandler] = jsv
 }
 fn jdesc_JcBasicEventHandler(mut rt: Rt) -> u64 {
@@ -72,12 +74,26 @@ fn jdisp_JcBasicEventHandler(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicEventHandler_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicEventHandler(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "Use Custom onEvent Methods for needed optimization")
+    rt.sv[K_JcBasicEventHandler][X_JcBasicEventHandler_f_PERFORMANCE__MESSAGE] = jt1
+    JNULL
+}
+fn s_JcBasicEventHandler_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicEventHandler] {
+        let d: u64 = jdesc_JcBasicEventHandler(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicEventHandler] {
         rt.ci[K_JcBasicEventHandler] = true
-        jt1 = jr_s(mut rt, "Use Custom onEvent Methods for needed optimization")
-        rt.sv[K_JcBasicEventHandler][X_JcBasicEventHandler_f_PERFORMANCE__MESSAGE] = jt1
+        let jdz: JV = jcb_JcBasicEventHandler(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicEventHandler] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

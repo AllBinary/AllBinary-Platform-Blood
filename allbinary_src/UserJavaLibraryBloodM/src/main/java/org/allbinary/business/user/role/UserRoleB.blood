@@ -3,7 +3,9 @@
 //@class JcUserRoleB class
 //@sel Z_jinit__JcUserRoleB_2
 const X_JcUserRoleB_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcUserRoleB_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcUserRoleB_f_roleVector: u64 = 1
+const XK_JcUserRoleB_f_roleVector: bool = false
 fn jsd_JcUserRoleB(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -37,24 +39,38 @@ fn jdisp_JcUserRoleB(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserRoleB_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserRoleB(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcUserRole_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcUserRoleB][X_JcUserRoleB_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcUserRoleB][X_JcUserRoleB_f_roleVector] = jt1
+    JNULL
+}
+fn s_JcUserRoleB_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserRoleB] {
+        let d: u64 = jdesc_JcUserRoleB(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserRoleB] {
         rt.ci[K_JcUserRoleB] = true
-        jt1 = s_JcUserRole_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUserRoleB(mut rt)
         if rt.xp {
+            rt.cf[K_JcUserRoleB] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcSynchObject_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcUserRoleB][X_JcUserRoleB_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcUserRoleB][X_JcUserRoleB_f_roleVector] = jt1
     }
     JNULL
 }

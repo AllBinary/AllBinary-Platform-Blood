@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcPoolTypeFactory_0
 //@fld Q_f__VECTOR__POOL
 const X_JcPoolTypeFactory_f_instance: u64 = 0
+const XK_JcPoolTypeFactory_f_instance: bool = false
 fn jsd_JcPoolTypeFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,15 +41,29 @@ fn jdisp_JcPoolTypeFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPoolTypeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPoolTypeFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPoolTypeFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPoolTypeFactory][X_JcPoolTypeFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcPoolTypeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPoolTypeFactory] {
+        let d: u64 = jdesc_JcPoolTypeFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPoolTypeFactory] {
         rt.ci[K_JcPoolTypeFactory] = true
-        jt1 = s_JcPoolTypeFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcPoolTypeFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcPoolTypeFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcPoolTypeFactory][X_JcPoolTypeFactory_f_instance] = jt1
     }
     JNULL
 }

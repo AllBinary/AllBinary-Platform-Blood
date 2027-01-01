@@ -6,6 +6,7 @@
 //@sel Z_jm__duplicate_2
 //@fld Q_f__basicArrayListUtil
 const X_JcFeaturedResourceRelativeRelationshipFactory_f_INSTANCE: u64 = 0
+const XK_JcFeaturedResourceRelativeRelationshipFactory_f_INSTANCE: bool = false
 fn jsd_JcFeaturedResourceRelativeRelationshipFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,19 +47,33 @@ fn jdisp_JcFeaturedResourceRelativeRelationshipFactory(mut rt: Rt, s: i64, jthis
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFeaturedResourceRelativeRelationshipFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFeaturedResourceRelativeRelationshipFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcFeaturedResourceFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFeaturedResourceRelativeRelationshipFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFeaturedResourceRelativeRelationshipFactory][X_JcFeaturedResourceRelativeRelationshipFactory_f_INSTANCE] = jt1
+    JNULL
+}
+fn s_JcFeaturedResourceRelativeRelationshipFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFeaturedResourceRelativeRelationshipFactory] {
+        let d: u64 = jdesc_JcFeaturedResourceRelativeRelationshipFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFeaturedResourceRelativeRelationshipFactory] {
         rt.ci[K_JcFeaturedResourceRelativeRelationshipFactory] = true
-        jt1 = s_JcFeaturedResourceFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcFeaturedResourceRelativeRelationshipFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcFeaturedResourceRelativeRelationshipFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcFeaturedResourceRelativeRelationshipFactory_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFeaturedResourceRelativeRelationshipFactory][X_JcFeaturedResourceRelativeRelationshipFactory_f_INSTANCE] = jt1
     }
     JNULL
 }

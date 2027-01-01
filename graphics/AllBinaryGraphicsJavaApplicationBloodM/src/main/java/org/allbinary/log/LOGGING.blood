@@ -5,25 +5,45 @@
 //@sel Z_jm__toString_0
 //@fld Q_f__name
 const X_JcLOGGING_f_logging: u64 = 0
+const XK_JcLOGGING_f_logging: bool = false
 const X_JcLOGGING_f_GRAPHICSPAINT: u64 = 1
+const XK_JcLOGGING_f_GRAPHICSPAINT: bool = false
 const X_JcLOGGING_f_GRAPHICSCREATION: u64 = 2
+const XK_JcLOGGING_f_GRAPHICSCREATION: bool = false
 const X_JcLOGGING_f_GRAPHICSDELETION: u64 = 3
+const XK_JcLOGGING_f_GRAPHICSDELETION: bool = false
 const X_JcLOGGING_f_LOADINGERROR: u64 = 4
+const XK_JcLOGGING_f_LOADINGERROR: bool = false
 const X_JcLOGGING_f_MENUEVENT: u64 = 5
+const XK_JcLOGGING_f_MENUEVENT: bool = false
 const X_JcLOGGING_f_MOUSEEVENT: u64 = 6
+const XK_JcLOGGING_f_MOUSEEVENT: bool = false
 const X_JcLOGGING_f_KEYEVENT: u64 = 7
+const XK_JcLOGGING_f_KEYEVENT: bool = false
 const X_JcLOGGING_f_ACTIONEVENT: u64 = 8
+const XK_JcLOGGING_f_ACTIONEVENT: bool = false
 const X_JcLOGGING_f_ADJUSTMENTEVENT: u64 = 9
+const XK_JcLOGGING_f_ADJUSTMENTEVENT: bool = false
 const X_JcLOGGING_f_COMPONENTEVENT: u64 = 10
+const XK_JcLOGGING_f_COMPONENTEVENT: bool = false
 const X_JcLOGGING_f_CONTAINEREVENT: u64 = 11
+const XK_JcLOGGING_f_CONTAINEREVENT: bool = false
 const X_JcLOGGING_f_FOCUSEVENT: u64 = 12
+const XK_JcLOGGING_f_FOCUSEVENT: bool = false
 const X_JcLOGGING_f_HIERARCHYEVENT: u64 = 13
+const XK_JcLOGGING_f_HIERARCHYEVENT: bool = false
 const X_JcLOGGING_f_INPUTEVENT: u64 = 14
+const XK_JcLOGGING_f_INPUTEVENT: bool = false
 const X_JcLOGGING_f_INVOCATIONEVENT: u64 = 15
+const XK_JcLOGGING_f_INVOCATIONEVENT: bool = false
 const X_JcLOGGING_f_ITEMEVENT: u64 = 16
+const XK_JcLOGGING_f_ITEMEVENT: bool = false
 const X_JcLOGGING_f_PAINTEVENT: u64 = 17
+const XK_JcLOGGING_f_PAINTEVENT: bool = false
 const X_JcLOGGING_f_TEXTEVENT: u64 = 18
+const XK_JcLOGGING_f_TEXTEVENT: bool = false
 const X_JcLOGGING_f_WINDOWEVENT: u64 = 19
+const XK_JcLOGGING_f_WINDOWEVENT: bool = false
 fn jsd_JcLOGGING(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -78,129 +98,143 @@ fn jdisp_JcLOGGING(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLOGGING_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLOGGING(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_logging] = jt1
+    jt1 = jr_s(mut rt, "Graphics Paint")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_GRAPHICSPAINT] = jt2
+    jt1 = jr_s(mut rt, "Graphics Creation")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_GRAPHICSCREATION] = jt2
+    jt1 = jr_s(mut rt, "Graphics Deletion")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_GRAPHICSDELETION] = jt2
+    jt1 = jr_s(mut rt, "Loading Error")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_LOADINGERROR] = jt2
+    jt1 = jr_s(mut rt, "Menu Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_MENUEVENT] = jt2
+    jt1 = jr_s(mut rt, "Mouse Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_MOUSEEVENT] = jt2
+    jt1 = jr_s(mut rt, "Keyboard Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_KEYEVENT] = jt2
+    jt1 = jr_s(mut rt, "Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_ACTIONEVENT] = jt2
+    jt1 = jr_s(mut rt, "Adjustment Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_ADJUSTMENTEVENT] = jt2
+    jt1 = jr_s(mut rt, "Component Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_COMPONENTEVENT] = jt2
+    jt1 = jr_s(mut rt, "Container Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_CONTAINEREVENT] = jt2
+    jt1 = jr_s(mut rt, "Focus Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_FOCUSEVENT] = jt2
+    jt1 = jr_s(mut rt, "Hierarchy Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_HIERARCHYEVENT] = jt2
+    jt1 = jr_s(mut rt, "Input Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_INPUTEVENT] = jt2
+    jt1 = jr_s(mut rt, "Invocation Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_INVOCATIONEVENT] = jt2
+    jt1 = jr_s(mut rt, "Item Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_ITEMEVENT] = jt2
+    jt1 = jr_s(mut rt, "Paint Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_PAINTEVENT] = jt2
+    jt1 = jr_s(mut rt, "Text Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_TEXTEVENT] = jt2
+    jt1 = jr_s(mut rt, "Window Action Event")
+    jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLOGGING][X_JcLOGGING_f_WINDOWEVENT] = jt2
+    JNULL
+}
+fn s_JcLOGGING_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLOGGING] {
+        let d: u64 = jdesc_JcLOGGING(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLOGGING] {
         rt.ci[K_JcLOGGING] = true
-        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcLOGGING(mut rt)
         if rt.xp {
+            rt.cf[K_JcLOGGING] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_logging] = jt1
-        jt1 = jr_s(mut rt, "Graphics Paint")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_GRAPHICSPAINT] = jt2
-        jt1 = jr_s(mut rt, "Graphics Creation")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_GRAPHICSCREATION] = jt2
-        jt1 = jr_s(mut rt, "Graphics Deletion")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_GRAPHICSDELETION] = jt2
-        jt1 = jr_s(mut rt, "Loading Error")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_LOADINGERROR] = jt2
-        jt1 = jr_s(mut rt, "Menu Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_MENUEVENT] = jt2
-        jt1 = jr_s(mut rt, "Mouse Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_MOUSEEVENT] = jt2
-        jt1 = jr_s(mut rt, "Keyboard Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_KEYEVENT] = jt2
-        jt1 = jr_s(mut rt, "Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_ACTIONEVENT] = jt2
-        jt1 = jr_s(mut rt, "Adjustment Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_ADJUSTMENTEVENT] = jt2
-        jt1 = jr_s(mut rt, "Component Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_COMPONENTEVENT] = jt2
-        jt1 = jr_s(mut rt, "Container Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_CONTAINEREVENT] = jt2
-        jt1 = jr_s(mut rt, "Focus Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_FOCUSEVENT] = jt2
-        jt1 = jr_s(mut rt, "Hierarchy Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_HIERARCHYEVENT] = jt2
-        jt1 = jr_s(mut rt, "Input Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_INPUTEVENT] = jt2
-        jt1 = jr_s(mut rt, "Invocation Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_INVOCATIONEVENT] = jt2
-        jt1 = jr_s(mut rt, "Item Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_ITEMEVENT] = jt2
-        jt1 = jr_s(mut rt, "Paint Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_PAINTEVENT] = jt2
-        jt1 = jr_s(mut rt, "Text Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_TEXTEVENT] = jt2
-        jt1 = jr_s(mut rt, "Window Action Event")
-        jt2 = s_JcLOGGING_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLOGGING][X_JcLOGGING_f_WINDOWEVENT] = jt2
     }
     JNULL
 }

@@ -46,12 +46,26 @@ fn jdisp_JcAllBinaryJ2SEImageRotationAnimationFactory(mut rt: Rt, s: i64, jthis:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryJ2SEImageRotationAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryJ2SEImageRotationAnimationFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAllBinaryJ2SEImageRotationAnimationFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryJ2SEImageRotationAnimationFactory] {
+        let d: u64 = jdesc_JcAllBinaryJ2SEImageRotationAnimationFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryJ2SEImageRotationAnimationFactory] {
         rt.ci[K_JcAllBinaryJ2SEImageRotationAnimationFactory] = true
-        jt1 = s_JcBaseImageAnimationFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryJ2SEImageRotationAnimationFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryJ2SEImageRotationAnimationFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

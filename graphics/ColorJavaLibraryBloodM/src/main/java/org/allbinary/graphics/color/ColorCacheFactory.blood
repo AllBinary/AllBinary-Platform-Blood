@@ -3,6 +3,7 @@
 //@class JcColorCacheFactory class
 //@sel Z_jinit__JcColorCacheFactory_0
 const X_JcColorCacheFactory_f_cacheInterface: u64 = 0
+const XK_JcColorCacheFactory_f_cacheInterface: bool = false
 fn jsd_JcColorCacheFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,13 +39,27 @@ fn jdisp_JcColorCacheFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcColorCacheFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcColorCacheFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    rt.sv[K_JcColorCacheFactory][X_JcColorCacheFactory_f_cacheInterface] = JNULL
+    jt1 = s_JcColorCacheFactory_m_jclinitBlock1_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcColorCacheFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcColorCacheFactory] {
+        let d: u64 = jdesc_JcColorCacheFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcColorCacheFactory] {
         rt.ci[K_JcColorCacheFactory] = true
-        rt.sv[K_JcColorCacheFactory][X_JcColorCacheFactory_f_cacheInterface] = JNULL
-        jt1 = s_JcColorCacheFactory_m_jclinitBlock1_0(mut rt)
+        let jdz: JV = jcb_JcColorCacheFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcColorCacheFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

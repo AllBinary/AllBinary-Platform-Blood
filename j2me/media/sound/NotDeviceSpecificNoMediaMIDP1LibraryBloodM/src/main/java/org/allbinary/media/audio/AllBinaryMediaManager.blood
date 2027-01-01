@@ -3,12 +3,15 @@
 //@class JcAllBinaryMediaManager class
 //@sel Z_jinit__JcAllBinaryMediaManager_0
 const X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcAllBinaryMediaManager_f_THIS: u64 = 1
+const XK_JcAllBinaryMediaManager_f_THIS: bool = true
 fn jsd_JcAllBinaryMediaManager(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "AllBinaryMediaManagerNoMediaMIDP1")
+    jsv.push(jsd)
     rt.sv[K_JcAllBinaryMediaManager] = jsv
 }
 fn jdesc_JcAllBinaryMediaManager(mut rt: Rt) -> u64 {
@@ -40,17 +43,31 @@ fn jdisp_JcAllBinaryMediaManager(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryMediaManager_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryMediaManager(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAllBinaryMediaManager][X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = jr_s(mut rt, "AllBinaryMediaManagerNoMediaMIDP1")
+    rt.sv[K_JcAllBinaryMediaManager][X_JcAllBinaryMediaManager_f_THIS] = jt1
+    JNULL
+}
+fn s_JcAllBinaryMediaManager_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryMediaManager] {
+        let d: u64 = jdesc_JcAllBinaryMediaManager(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryMediaManager] {
         rt.ci[K_JcAllBinaryMediaManager] = true
-        jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryMediaManager(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryMediaManager] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAllBinaryMediaManager][X_JcAllBinaryMediaManager_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = jr_s(mut rt, "AllBinaryMediaManagerNoMediaMIDP1")
-        rt.sv[K_JcAllBinaryMediaManager][X_JcAllBinaryMediaManager_f_THIS] = jt1
     }
     JNULL
 }
@@ -217,9 +234,11 @@ fn s_JcAllBinaryMediaManager_m_jm__createPlayerFromInputStream_2(mut rt: Rt, a1:
     if rt.xp {
         return JNULL
     }
-    jss_JcNoPlayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNoPlayer_f_NO__PLAYER {
+        jss_JcNoPlayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNoPlayer][X_JcNoPlayer_f_NO__PLAYER]
     return jt1
@@ -252,9 +271,11 @@ fn s_JcAllBinaryMediaManager_m_jm__createPlayer_1(mut rt: Rt, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcNoPlayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNoPlayer_f_NO__PLAYER {
+        jss_JcNoPlayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNoPlayer][X_JcNoPlayer_f_NO__PLAYER]
     return jt1

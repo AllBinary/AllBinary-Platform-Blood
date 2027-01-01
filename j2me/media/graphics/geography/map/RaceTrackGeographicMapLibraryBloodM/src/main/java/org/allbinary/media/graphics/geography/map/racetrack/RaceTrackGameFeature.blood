@@ -3,7 +3,9 @@
 //@class JcRaceTrackGameFeature class
 //@sel Z_jinit__JcRaceTrackGameFeature_1
 const X_JcRaceTrackGameFeature_f_MINI__MAP: u64 = 0
+const XK_JcRaceTrackGameFeature_f_MINI__MAP: bool = false
 const X_JcRaceTrackGameFeature_f_AUTO__FINISH__AI: u64 = 1
+const XK_JcRaceTrackGameFeature_f_AUTO__FINISH__AI: bool = false
 fn jsd_JcRaceTrackGameFeature(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -37,26 +39,40 @@ fn jdisp_JcRaceTrackGameFeature(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRaceTrackGameFeature_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRaceTrackGameFeature(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcGameFeature_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Mini Map")
+    jt2 = s_JcRaceTrackGameFeature_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRaceTrackGameFeature][X_JcRaceTrackGameFeature_f_MINI__MAP] = jt2
+    jt1 = jr_s(mut rt, "Auto Finish AI")
+    jt2 = s_JcRaceTrackGameFeature_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRaceTrackGameFeature][X_JcRaceTrackGameFeature_f_AUTO__FINISH__AI] = jt2
+    JNULL
+}
+fn s_JcRaceTrackGameFeature_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRaceTrackGameFeature] {
+        let d: u64 = jdesc_JcRaceTrackGameFeature(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRaceTrackGameFeature] {
         rt.ci[K_JcRaceTrackGameFeature] = true
-        jt1 = s_JcGameFeature_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcRaceTrackGameFeature(mut rt)
         if rt.xp {
+            rt.cf[K_JcRaceTrackGameFeature] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Mini Map")
-        jt2 = s_JcRaceTrackGameFeature_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcRaceTrackGameFeature][X_JcRaceTrackGameFeature_f_MINI__MAP] = jt2
-        jt1 = jr_s(mut rt, "Auto Finish AI")
-        jt2 = s_JcRaceTrackGameFeature_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcRaceTrackGameFeature][X_JcRaceTrackGameFeature_f_AUTO__FINISH__AI] = jt2
     }
     JNULL
 }

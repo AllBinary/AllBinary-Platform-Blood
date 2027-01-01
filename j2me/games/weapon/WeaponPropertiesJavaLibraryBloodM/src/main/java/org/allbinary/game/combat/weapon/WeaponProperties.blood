@@ -17,18 +17,26 @@
 //@fld Q_f__MAX
 //@fld Q_f__ZERO
 const X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES: u64 = 0
+const XK_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES: bool = false
 const X_JcWeaponProperties_f_messageSent: u64 = 1
+const XK_JcWeaponProperties_f_messageSent: bool = false
 const X_JcWeaponProperties_f_DAMAGE: u64 = 2
+const XK_JcWeaponProperties_f_DAMAGE: bool = true
 const X_JcWeaponProperties_f_RANGE: u64 = 3
+const XK_JcWeaponProperties_f_RANGE: bool = true
 const X_JcWeaponProperties_f_RELOAD: u64 = 4
+const XK_JcWeaponProperties_f_RELOAD: bool = true
 fn jsd_JcWeaponProperties(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
     jsv.push(jB(false))
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Damage: ")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Range: ")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Reload: ")
+    jsv.push(jsd)
     rt.sv[K_JcWeaponProperties] = jsv
 }
 fn jdesc_JcWeaponProperties(mut rt: Rt) -> u64 {
@@ -80,30 +88,44 @@ fn jdisp_JcWeaponProperties(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWeaponProperties_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWeaponProperties(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcSimpleWeaponProperties_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_conv(mut rt, jI(0), 's')
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcWeaponProperties_m_jnew_5(mut rt, jI(0), jI(0), jI(0), jI(0), jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES] = jt2
+    rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_messageSent] = jB(false)
+    jt1 = jr_s(mut rt, "Damage: ")
+    rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_DAMAGE] = jt1
+    jt1 = jr_s(mut rt, "Range: ")
+    rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RANGE] = jt1
+    jt1 = jr_s(mut rt, "Reload: ")
+    rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RELOAD] = jt1
+    JNULL
+}
+fn s_JcWeaponProperties_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWeaponProperties] {
+        let d: u64 = jdesc_JcWeaponProperties(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWeaponProperties] {
         rt.ci[K_JcWeaponProperties] = true
-        jt1 = s_JcSimpleWeaponProperties_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcWeaponProperties(mut rt)
         if rt.xp {
+            rt.cf[K_JcWeaponProperties] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_conv(mut rt, jI(0), 's')
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = s_JcWeaponProperties_m_jnew_5(mut rt, jI(0), jI(0), jI(0), jI(0), jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_NULL__WEAPON__PROPERTIES] = jt2
-        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_messageSent] = jB(false)
-        jt1 = jr_s(mut rt, "Damage: ")
-        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_DAMAGE] = jt1
-        jt1 = jr_s(mut rt, "Range: ")
-        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RANGE] = jt1
-        jt1 = jr_s(mut rt, "Reload: ")
-        rt.sv[K_JcWeaponProperties][X_JcWeaponProperties_f_RELOAD] = jt1
     }
     JNULL
 }
@@ -141,9 +163,11 @@ fn i_JcWeaponProperties_m_jinit__JcWeaponProperties_5(mut rt: Rt, jthis: JV, a1:
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicDecimal(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicDecimal_f_ZERO__BIGDECIMAL {
+        jss_JcBasicDecimal(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicDecimal][X_JcBasicDecimal_f_ZERO__BIGDECIMAL]
     jdz = jr_setf(mut rt, jthis, Q_f__speed, jt1)

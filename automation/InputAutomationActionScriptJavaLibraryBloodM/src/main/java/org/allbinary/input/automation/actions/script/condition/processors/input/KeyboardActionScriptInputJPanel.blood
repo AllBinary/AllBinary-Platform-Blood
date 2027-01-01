@@ -137,12 +137,26 @@ fn jdisp_JcKeyboardActionScriptInputJPanel(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcKeyboardActionScriptInputJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcKeyboardActionScriptInputJPanel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcKeyboardActionScriptInputJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcKeyboardActionScriptInputJPanel] {
+        let d: u64 = jdesc_JcKeyboardActionScriptInputJPanel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcKeyboardActionScriptInputJPanel] {
         rt.ci[K_JcKeyboardActionScriptInputJPanel] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcKeyboardActionScriptInputJPanel(mut rt)
         if rt.xp {
+            rt.cf[K_JcKeyboardActionScriptInputJPanel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -227,18 +241,22 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jinit__JcKeyboardActionScriptInputJPane
         return JNULL
     }
     v_l__defaultComboBoxModel = jt1
-    jss_JcTempInputRobotNames(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTempInputRobotNames_f_DX__NAME {
+        jss_JcTempInputRobotNames(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcTempInputRobotNames][X_JcTempInputRobotNames_f_DX__NAME]
     jt2 = jr_send(mut rt, v_l__defaultComboBoxModel, Z_jm__addElement_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcInputRobot(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputRobot_f_NAME {
+        jss_JcInputRobot(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInputRobot][X_JcInputRobot_f_NAME]
     jt2 = jr_send(mut rt, v_l__defaultComboBoxModel, Z_jm__addElement_1, [jt1])
@@ -840,9 +858,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcSwingConstants(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSwingConstants_f_CENTER {
+        jss_JcSwingConstants(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcSwingConstants][X_JcSwingConstants_f_CENTER]
     jt3 = jr_send(mut rt, jt1, Z_jm__setHorizontalAlignment_1, [jt2])
@@ -1259,9 +1279,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcSwingConstants(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSwingConstants_f_CENTER {
+        jss_JcSwingConstants(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcSwingConstants][X_JcSwingConstants_f_CENTER]
     jt3 = jr_send(mut rt, jt1, Z_jm__setHorizontalTextPosition_1, [jt2])
@@ -1343,9 +1365,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1364,9 +1388,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt7 = jr_getf(mut rt, jt6, Q_f__LEADING)
@@ -1381,9 +1407,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt10 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt11 = jr_getf(mut rt, jt10, Q_f__LEADING)
@@ -1398,19 +1426,25 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt14 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt15 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt16 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt17 = jr_send(mut rt, jt12, Z_jm__addComponent_4, [jt13, jt14, jt15, jt16])
@@ -1421,19 +1455,25 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt19 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt20 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt21 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt22 = jr_send(mut rt, jt17, Z_jm__addComponent_4, [jt18, jt19, jt20, jt21])
@@ -1444,9 +1484,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt24 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt25 = jr_getf(mut rt, jt24, Q_f__RELATED)
@@ -1457,9 +1499,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt27 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt28 = jr_getf(mut rt, jt27, Q_f__TRAILING)
@@ -1474,9 +1518,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt31 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt32 = jr_send(mut rt, jt29, Z_jm__addComponent_4, [jt30, jI(0), jI(148), jt31])
@@ -1487,23 +1533,29 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt34 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt35 = jr_getf(mut rt, jt34, Q_f__LEADING)
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt36 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt37 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt38 = jr_send(mut rt, jt32, Z_jm__addComponent_5, [jt33, jt35, jt36, jI(148), jt37])
@@ -1518,18 +1570,22 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt41 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt42 = jr_send(mut rt, jt39, Z_jm__addComponent_4, [jt40, jI(0), jI(101), jt41])
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt43 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt44 = jr_getf(mut rt, jt43, Q_f__RELATED)
@@ -1544,14 +1600,18 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt47 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt48 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt49 = jr_send(mut rt, jt45, Z_jm__addComponent_4, [jt46, jt47, jI(41), jt48])
@@ -1574,14 +1634,18 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt54 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt55 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt56 = jr_send(mut rt, jt52, Z_jm__addComponent_4, [jt53, jt54, jI(60), jt55])
@@ -1600,9 +1664,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt60 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt61 = jr_getf(mut rt, jt60, Q_f__RELATED)
@@ -1621,9 +1687,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt65 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt66 = jr_getf(mut rt, jt65, Q_f__RELATED)
@@ -1642,18 +1710,22 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt70 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt71 = jr_getf(mut rt, jt70, Q_f__RELATED)
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt72 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt73 = jr_send(mut rt, jt69, Z_jm__addPreferredGap_3, [jt71, jI(48), jt72])
@@ -1664,9 +1736,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt75 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt76 = jr_getf(mut rt, jt75, Q_f__TRAILING)
@@ -1693,14 +1767,18 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt82 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt83 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt84 = jr_send(mut rt, jt80, Z_jm__addComponent_4, [jt81, jt82, jI(113), jt83])
@@ -1723,18 +1801,22 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt89 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt90 = jr_getf(mut rt, jt89, Q_f__RELATED)
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt91 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt92 = jr_send(mut rt, jt88, Z_jm__addPreferredGap_3, [jt90, jI(15), jt91])
@@ -1745,14 +1827,18 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt94 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt95 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt96 = jr_send(mut rt, jt92, Z_jm__addComponent_4, [jt93, jt94, jI(68), jt95])
@@ -1775,9 +1861,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt101 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt102 = jr_getf(mut rt, jt101, Q_f__RELATED)
@@ -1816,23 +1904,29 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt111 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt112 = jr_getf(mut rt, jt111, Q_f__TRAILING)
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt113 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt114 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt115 = jr_send(mut rt, jt109, Z_jm__addComponent_5, [jt110, jt112, jt113, jI(229), jt114])
@@ -1843,14 +1937,18 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt117 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt118 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt119 = jr_send(mut rt, jt115, Z_jm__addComponent_4, [jt116, jt117, jI(229), jt118])
@@ -1866,9 +1964,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo1(mut rt: Rt, jt
 fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV, mut v_l__keyActionJDialogLayout: JV, mut v_l__layout: JV) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jt34, jt35, jt36, jt37, jt38, jt39, jt40, jt41, jt42, jt43, jt44, jt45, jt46, jt47, jt48, jt49, jt50, jt51, jt52, jt53, jt54, jt55, jt56, jt57, jt58, jt59, jt60, jt61, jt62, jt63, jt64, jt65, jt66, jt67, jt68, jt69, jt70, jt71, jt72, jt73, jt74, jt75, jt76, jt77, jt78, jt79, jt80, jt81, jt82, jt83, jt84, jt85, jt86, jt87, jt88, jt89, jt90, jt91, jt92, jt93, jt94, jt95, jt96, jt97, jt98, jt99, jt100): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL)
     let (jt101, jt102, jt103, jt104, jt105, jt106, jt107, jt108, jt109, jt110, jt111, jt112, jt113, jt114, jt115, jt116, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -1891,9 +1991,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt7 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt8 = jr_getf(mut rt, jt7, Q_f__RELATED)
@@ -1904,9 +2006,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt10 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt11 = jr_getf(mut rt, jt10, Q_f__BASELINE)
@@ -1929,19 +2033,25 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt16 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt17 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt18 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt19 = jr_send(mut rt, jt14, Z_jm__addComponent_4, [jt15, jt16, jt17, jt18])
@@ -1952,9 +2062,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt21 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt22 = jr_getf(mut rt, jt21, Q_f__RELATED)
@@ -1965,9 +2077,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt24 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt25 = jr_getf(mut rt, jt24, Q_f__BASELINE)
@@ -1990,19 +2104,25 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt30 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt31 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt32 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt33 = jr_send(mut rt, jt28, Z_jm__addComponent_4, [jt29, jt30, jt31, jt32])
@@ -2013,19 +2133,25 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt35 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt36 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt37 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt38 = jr_send(mut rt, jt33, Z_jm__addComponent_4, [jt34, jt35, jt36, jt37])
@@ -2036,9 +2162,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt40 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt41 = jr_getf(mut rt, jt40, Q_f__RELATED)
@@ -2049,9 +2177,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt43 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt44 = jr_getf(mut rt, jt43, Q_f__BASELINE)
@@ -2074,19 +2204,25 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt49 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt50 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt51 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt52 = jr_send(mut rt, jt47, Z_jm__addComponent_4, [jt48, jt49, jt50, jt51])
@@ -2097,9 +2233,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt54 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt55 = jr_getf(mut rt, jt54, Q_f__RELATED)
@@ -2110,9 +2248,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt57 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt58 = jr_getf(mut rt, jt57, Q_f__BASELINE)
@@ -2151,9 +2291,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt67 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt68 = jr_getf(mut rt, jt67, Q_f__RELATED)
@@ -2164,9 +2306,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt70 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt71 = jr_getf(mut rt, jt70, Q_f__BASELINE)
@@ -2189,19 +2333,25 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt76 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt77 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt78 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt79 = jr_send(mut rt, jt74, Z_jm__addComponent_4, [jt75, jt76, jt77, jt78])
@@ -2212,9 +2362,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt81 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt82 = jr_getf(mut rt, jt81, Q_f__RELATED)
@@ -2225,9 +2377,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt84 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt85 = jr_getf(mut rt, jt84, Q_f__BASELINE)
@@ -2250,19 +2404,25 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt90 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt91 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt92 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt93 = jr_send(mut rt, jt88, Z_jm__addComponent_4, [jt89, jt90, jt91, jt92])
@@ -2273,9 +2433,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt95 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt96 = jr_getf(mut rt, jt95, Q_f__RELATED)
@@ -2286,9 +2448,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt98 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt99 = jr_getf(mut rt, jt98, Q_f__BASELINE)
@@ -2319,9 +2483,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt106 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt107 = jr_getf(mut rt, jt106, Q_f__RELATED)
@@ -2336,19 +2502,25 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt110 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt111 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt112 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt113 = jr_send(mut rt, jt108, Z_jm__addComponent_4, [jt109, jt110, jt111, jt112])
@@ -2421,9 +2593,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -2446,18 +2620,22 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLayoutStyle(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayoutStyle_f_ComponentPlacement {
+        jss_JcLayoutStyle(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt7 = rt.sv[K_JcLayoutStyle][X_JcLayoutStyle_f_ComponentPlacement]
     jt8 = jr_getf(mut rt, jt7, Q_f__RELATED)
     if rt.xp {
         return JNULL
     }
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt9 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt10 = jr_send(mut rt, jt6, Z_jm__addPreferredGap_3, [jt8, jI(49), jt9])
@@ -2480,9 +2658,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt2 = jr_getf(mut rt, jt1, Q_f__LEADING)
@@ -2493,9 +2673,11 @@ fn i_JcKeyboardActionScriptInputJPanel_m_jm__initComponents_0_jo2(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_Alignment {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt4 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_Alignment]
     jt5 = jr_getf(mut rt, jt4, Q_f__BASELINE)

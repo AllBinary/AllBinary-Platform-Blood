@@ -49,12 +49,26 @@ fn jdisp_JcUpdateTaxValidationView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUpdateTaxValidationView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUpdateTaxValidationView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcShippingAddressView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcUpdateTaxValidationView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUpdateTaxValidationView] {
+        let d: u64 = jdesc_JcUpdateTaxValidationView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUpdateTaxValidationView] {
         rt.ci[K_JcUpdateTaxValidationView] = true
-        jt1 = s_JcShippingAddressView_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUpdateTaxValidationView(mut rt)
         if rt.xp {
+            rt.cf[K_JcUpdateTaxValidationView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -184,9 +198,11 @@ fn i_JcUpdateTaxValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcShippingAddressData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcShippingAddressData_f_TAX {
+            jss_JcShippingAddressData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_TAX]
         jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])

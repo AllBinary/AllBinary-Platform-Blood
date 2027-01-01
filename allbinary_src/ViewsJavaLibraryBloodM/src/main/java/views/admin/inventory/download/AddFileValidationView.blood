@@ -12,12 +12,16 @@
 //@fld Q_f__logUtil__AddFileValidationView
 //@fld Q_f__basicItemData__AddFileValidationView
 const X_JcAddFileValidationView_f_ADDPRODUCT: u64 = 0
+const XK_JcAddFileValidationView_f_ADDPRODUCT: bool = true
 const X_JcAddFileValidationView_f_ADDANOTHERDOWNLOADABLE: u64 = 1
+const XK_JcAddFileValidationView_f_ADDANOTHERDOWNLOADABLE: bool = true
 fn jsd_JcAddFileValidationView(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Finish")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Add Another")
+    jsv.push(jsd)
     rt.sv[K_JcAddFileValidationView] = jsv
 }
 fn jdesc_JcAddFileValidationView(mut rt: Rt) -> u64 {
@@ -63,18 +67,32 @@ fn jdisp_JcAddFileValidationView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAddFileValidationView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAddFileValidationView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDownloadableInventoryItemView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Finish")
+    rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_ADDPRODUCT] = jt1
+    jt1 = jr_s(mut rt, "Add Another")
+    rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_ADDANOTHERDOWNLOADABLE] = jt1
+    JNULL
+}
+fn s_JcAddFileValidationView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAddFileValidationView] {
+        let d: u64 = jdesc_JcAddFileValidationView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAddFileValidationView] {
         rt.ci[K_JcAddFileValidationView] = true
-        jt1 = s_JcDownloadableInventoryItemView_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAddFileValidationView(mut rt)
         if rt.xp {
+            rt.cf[K_JcAddFileValidationView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Finish")
-        rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_ADDPRODUCT] = jt1
-        jt1 = jr_s(mut rt, "Add Another")
-        rt.sv[K_JcAddFileValidationView][X_JcAddFileValidationView_f_ADDANOTHERDOWNLOADABLE] = jt1
     }
     JNULL
 }
@@ -129,9 +147,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcGLOBALS2(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcGLOBALS2_f_ADMINCOMMAND {
+            jss_JcGLOBALS2(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_ADMINCOMMAND]
         jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -166,9 +186,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             jb2 = jb1
         }
         if jb2 {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -245,9 +267,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if jr_catch_match(mut rt, jex2, ["JcMoneyException"]) {
                 jr_clear(mut rt)
                 v_l__e = jex2
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -291,9 +315,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         if jr_jeq(mut rt, jt1, JNULL) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -342,9 +368,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         if jr_jeq(mut rt, jt3, jB(false)) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -440,9 +468,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         if !(jr_tb(mut rt, jt1)) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -494,9 +524,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcDownloadItemData_f_FILE {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_FILE]
         jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -543,9 +575,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcDownloadItemData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcDownloadItemData_f_SIZE {
+                    jss_JcDownloadItemData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_SIZE]
                 jt3 = jr_str(mut rt, v_l__size)
@@ -562,9 +596,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcDownloadItemData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcDownloadItemData_f_FILE {
+                jss_JcDownloadItemData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_FILE]
             jt3 = jr_send(mut rt, jt1, Z_jm__remove_1, [jt2])
@@ -576,9 +612,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcDownloadItemData_f_LICENSE__FILE {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_LICENSE__FILE]
         jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -626,9 +664,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcDownloadItemData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcDownloadItemData_f_LICENSE__FILE {
+                jss_JcDownloadItemData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_LICENSE__FILE]
             jt3 = jr_send(mut rt, jt1, Z_jm__remove_1, [jt2])
@@ -640,9 +680,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcDownloadItemData_f_EXTRA__FILES {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_EXTRA__FILES]
         jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -694,9 +736,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcDownloadItemData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcDownloadItemData_f_EXTRA__FILES {
+                jss_JcDownloadItemData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_EXTRA__FILES]
             jt3 = jr_send(mut rt, jt1, Z_jm__remove_1, [jt2])
@@ -729,9 +773,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcDownloadItemData_f_LICENSE__FILE {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_LICENSE__FILE]
         jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -740,9 +786,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         }
         v_l__licenseObject = jt2
         if !jr_jeq(mut rt, v_l__licenseObject, JNULL) {
-            jss_JcDownloadItemData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcDownloadItemData_f_LICENSE__FILE {
+                jss_JcDownloadItemData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_LICENSE__FILE]
             jt2 = jr_send(mut rt, v_l__licenseObject, Z_jm__getName_0, [])
@@ -754,9 +802,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
                 break
             }
         } else {
-            jss_JcDownloadItemData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcDownloadItemData_f_LICENSE__FILE {
+                jss_JcDownloadItemData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_LICENSE__FILE]
             jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
@@ -772,9 +822,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
                 break
             }
         }
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcDownloadItemData_f_FILE {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_FILE]
         jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -783,9 +835,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         }
         v_l__fileObject = jt2
         if !jr_jeq(mut rt, v_l__fileObject, JNULL) {
-            jss_JcDownloadItemData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcDownloadItemData_f_FILE {
+                jss_JcDownloadItemData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_FILE]
             jt2 = jr_send(mut rt, v_l__fileObject, Z_jm__getName_0, [])
@@ -797,9 +851,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
                 break
             }
         } else {
-            jss_JcDownloadItemData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcDownloadItemData_f_FILE {
+                jss_JcDownloadItemData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_FILE]
             jt2 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
@@ -837,9 +893,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         if jr_jeq(mut rt, jt1, jB(false)) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -883,9 +941,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -950,9 +1010,11 @@ fn i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
         if rt.xp {
             break
         }
-        jss_JcGLOBALS2(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcGLOBALS2_f_ADMINCOMMAND {
+            jss_JcGLOBALS2(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_ADMINCOMMAND]
         jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -1003,9 +1065,11 @@ fn i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
         }
         if jr_jeq(mut rt, jt1, JNULL) {
             v_l__ITEM__NOT__FOUND = jr_s(mut rt, "Item Does Not Exist")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1111,9 +1175,11 @@ fn i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
             break
         }
         v_l__fullCategory = jt9
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1194,9 +1260,11 @@ fn i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
         if rt.xp {
             break
         }
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcDownloadItemData_f_FILE {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_FILE]
         jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -1244,9 +1312,11 @@ fn i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
         if rt.xp {
             break
         }
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcDownloadItemData_f_LICENSE__FILE {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_LICENSE__FILE]
         jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -1283,9 +1353,11 @@ fn i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
         if rt.xp {
             break
         }
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcDownloadItemData_f_EXTRA__FILES {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_EXTRA__FILES]
         jt3 = jr_send(mut rt, jt1, Z_jm__get_1, [jt2])
@@ -1342,9 +1414,11 @@ fn i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
                     break
                 }
                 v_l__log = jt1
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1400,9 +1474,11 @@ fn i_JcAddFileValidationView_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1489,9 +1565,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
                 return JNULL
             }
             if !(jr_tb(mut rt, jt4)) {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1545,9 +1623,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
                 return jB(false)
             }
         } else {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1614,9 +1694,11 @@ fn i_JcAddFileValidationView_m_jm__isValid_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
             return jB(false)
         }
     } else {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

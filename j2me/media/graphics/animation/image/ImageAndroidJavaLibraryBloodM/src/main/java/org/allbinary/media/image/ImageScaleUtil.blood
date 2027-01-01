@@ -15,6 +15,7 @@
 //@fld Q_f__scaleXBasicArrayList
 //@fld Q_f__scaleYBasicArrayList
 const X_JcImageScaleUtil_f_instance: u64 = 0
+const XK_JcImageScaleUtil_f_instance: bool = false
 fn jsd_JcImageScaleUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -67,15 +68,29 @@ fn jdisp_JcImageScaleUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageScaleUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageScaleUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageScaleUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageScaleUtil][X_JcImageScaleUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcImageScaleUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageScaleUtil] {
+        let d: u64 = jdesc_JcImageScaleUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageScaleUtil] {
         rt.ci[K_JcImageScaleUtil] = true
-        jt1 = s_JcImageScaleUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcImageScaleUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageScaleUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcImageScaleUtil][X_JcImageScaleUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -129,9 +144,11 @@ fn i_JcImageScaleUtil_m_jinit__JcImageScaleUtil_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)
@@ -370,9 +387,11 @@ fn i_JcImageScaleUtil_m_jm__getScaledImage_7(mut rt: Rt, jthis: JV, a1: JV, a2: 
     let v_l__height: JV = a6
     let v_l__cached: JV = a7
     let (v_l__image, v_l__matrix, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     v_l__image = jt1

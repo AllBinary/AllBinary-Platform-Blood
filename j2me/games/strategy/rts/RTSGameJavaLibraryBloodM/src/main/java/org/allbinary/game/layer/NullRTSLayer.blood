@@ -19,6 +19,7 @@
 //@sel Z_jm__getPlayerOwnedRTSLayers_0
 //@sel Z_jm__implmentsArtificialIntelligenceCompositeInterface_0
 const X_JcNullRTSLayer_f_NULL__RTS__LAYER: u64 = 0
+const XK_JcNullRTSLayer_f_NULL__RTS__LAYER: bool = false
 fn jsd_JcNullRTSLayer(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -87,19 +88,33 @@ fn jdisp_JcNullRTSLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullRTSLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullRTSLayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullPathFindingLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullRTSLayer_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullRTSLayer][X_JcNullRTSLayer_f_NULL__RTS__LAYER] = jt1
+    JNULL
+}
+fn s_JcNullRTSLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullRTSLayer] {
+        let d: u64 = jdesc_JcNullRTSLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullRTSLayer] {
         rt.ci[K_JcNullRTSLayer] = true
-        jt1 = s_JcNullPathFindingLayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNullRTSLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullRTSLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullRTSLayer_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNullRTSLayer][X_JcNullRTSLayer_f_NULL__RTS__LAYER] = jt1
     }
     JNULL
 }

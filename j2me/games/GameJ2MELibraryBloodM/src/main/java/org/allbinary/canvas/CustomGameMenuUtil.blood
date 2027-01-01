@@ -36,10 +36,24 @@ fn jdisp_JcCustomGameMenuUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCustomGameMenuUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCustomGameMenuUtil(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCustomGameMenuUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCustomGameMenuUtil] {
+        let d: u64 = jdesc_JcCustomGameMenuUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCustomGameMenuUtil] {
         rt.ci[K_JcCustomGameMenuUtil] = true
+        let jdz: JV = jcb_JcCustomGameMenuUtil(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCustomGameMenuUtil] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcDamageFloaters_0
 //@sel Z_jm__add_1
 const X_JcDamageFloaters_f_SINGLETON: u64 = 0
+const XK_JcDamageFloaters_f_SINGLETON: bool = false
 fn jsd_JcDamageFloaters(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,19 +42,33 @@ fn jdisp_JcDamageFloaters(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDamageFloaters_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDamageFloaters(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcDamageFloaters_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcDamageFloaters][X_JcDamageFloaters_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcDamageFloaters_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDamageFloaters] {
+        let d: u64 = jdesc_JcDamageFloaters(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDamageFloaters] {
         rt.ci[K_JcDamageFloaters] = true
-        jt1 = s_JcPaintable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcDamageFloaters(mut rt)
         if rt.xp {
+            rt.cf[K_JcDamageFloaters] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcDamageFloaters_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcDamageFloaters][X_JcDamageFloaters_f_SINGLETON] = jt1
     }
     JNULL
 }

@@ -127,12 +127,26 @@ fn jdisp_JcWorkAreaJTreeJPanel(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWorkAreaJTreeJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWorkAreaJTreeJPanel(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcWorkAreaJTreeJPanel_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWorkAreaJTreeJPanel] {
+        let d: u64 = jdesc_JcWorkAreaJTreeJPanel(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWorkAreaJTreeJPanel] {
         rt.ci[K_JcWorkAreaJTreeJPanel] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcWorkAreaJTreeJPanel(mut rt)
         if rt.xp {
+            rt.cf[K_JcWorkAreaJTreeJPanel] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -417,9 +431,11 @@ fn i_JcWorkAreaJTreeJPanel_m_jm__deselectAll_0(mut rt: Rt, jthis: JV) -> JV {
             return JNULL
         }
         v_l__node = jt2
-        jss_JcMyGraphicItemEventService(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcMyGraphicItemEventService_f_DESELECT {
+            jss_JcMyGraphicItemEventService(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_DESELECT]
         jt2 = s_JcMyGraphicItemEventSource_m_jnew_2(mut rt, jt1, v_l__node)
@@ -460,9 +476,11 @@ fn i_JcWorkAreaJTreeJPanel_m_jm__selectGraphicItem_1(mut rt: Rt, jthis: JV, a1: 
     if rt.xp {
         return JNULL
     }
-    jss_JcMyGraphicItemEventService(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMyGraphicItemEventService_f_SELECT {
+        jss_JcMyGraphicItemEventService(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_SELECT]
     jt2 = s_JcMyGraphicItemEventSource_m_jnew_2(mut rt, jt1, v_l__node)
@@ -482,9 +500,11 @@ fn i_JcWorkAreaJTreeJPanel_m_jm__selectGraphicItem_1(mut rt: Rt, jthis: JV, a1: 
 fn i_JcWorkAreaJTreeJPanel_m_jm__removeGraphicItem_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__node: JV = a1
     let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcMyGraphicItemEventService(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMyGraphicItemEventService_f_DELETE {
+        jss_JcMyGraphicItemEventService(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_DELETE]
     jt2 = s_JcMyGraphicItemEventSource_m_jnew_2(mut rt, jt1, v_l__node)
@@ -504,9 +524,11 @@ fn i_JcWorkAreaJTreeJPanel_m_jm__removeGraphicItem_1(mut rt: Rt, jthis: JV, a1: 
 fn i_JcWorkAreaJTreeJPanel_m_jm__removeCanvas_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__node: JV = a1
     let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcMyCanvasEventService(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMyCanvasEventService_f_DELETE {
+        jss_JcMyCanvasEventService(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcMyCanvasEventService][X_JcMyCanvasEventService_f_DELETE]
     jt2 = s_JcMyCanvasEventSource_m_jnew_2(mut rt, jt1, v_l__node)
@@ -602,9 +624,11 @@ fn i_JcWorkAreaJTreeJPanel_m_jm__copy_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             return JNULL
         }
         if jr_inst(mut rt, jt1, "JcCanvasTreeLabel") {
-            jss_JcMyCanvasEventService(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcMyCanvasEventService_f_DUPLICATE {
+                jss_JcMyCanvasEventService(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcMyCanvasEventService][X_JcMyCanvasEventService_f_DUPLICATE]
             jt2 = s_JcMyCanvasEventSource_m_jnew_2(mut rt, jt1, v_l__node)
@@ -620,9 +644,11 @@ fn i_JcWorkAreaJTreeJPanel_m_jm__copy_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 return JNULL
             }
         } else {
-            jss_JcMyGraphicItemEventService(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcMyGraphicItemEventService_f_DUPLICATE {
+                jss_JcMyGraphicItemEventService(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_DUPLICATE]
             jt2 = s_JcMyGraphicItemEventSource_m_jnew_2(mut rt, jt1, v_l__node)
@@ -656,9 +682,11 @@ fn i_JcWorkAreaJTreeJPanel_m_jm__rotate_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV)
             return JNULL
         }
         if jr_inst(mut rt, jt1, "JcCanvasTreeLabel") {
-            jss_JcMyCanvasEventService(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcMyCanvasEventService_f_ROTATE {
+                jss_JcMyCanvasEventService(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcMyCanvasEventService][X_JcMyCanvasEventService_f_ROTATE]
             jt2 = s_JcMyCanvasEventSource_m_jnew_3(mut rt, jt1, v_l__angle, v_l__node)
@@ -674,9 +702,11 @@ fn i_JcWorkAreaJTreeJPanel_m_jm__rotate_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV)
                 return JNULL
             }
         } else {
-            jss_JcMyGraphicItemEventService(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcMyGraphicItemEventService_f_ROTATE {
+                jss_JcMyGraphicItemEventService(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_ROTATE]
             jt2 = s_JcMyGraphicItemEventSource_m_jnew_3(mut rt, jt1, v_l__angle, v_l__node)
@@ -1203,9 +1233,11 @@ fn i_JcWorkAreaJTreeJPanel_m_jm__workAreaJTreeMousePressed_1(mut rt: Rt, jthis: 
                         break
                     }
                     if jr_inst(mut rt, jt1, "JcCanvasTreeLabel") {
-                        jss_JcMyCanvasEventService(mut rt)
-                        if rt.xp {
-                            break
+                        if !XK_JcMyCanvasEventService_f_SELECT {
+                            jss_JcMyCanvasEventService(mut rt)
+                            if rt.xp {
+                                break
+                            }
                         }
                         jt1 = rt.sv[K_JcMyCanvasEventService][X_JcMyCanvasEventService_f_SELECT]
                         jt2 = s_JcMyCanvasEventSource_m_jnew_2(mut rt, jt1, v_l__defaultMutableTreeNode)

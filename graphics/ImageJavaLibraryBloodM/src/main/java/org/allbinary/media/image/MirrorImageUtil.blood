@@ -7,6 +7,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__imageUtil
 const X_JcMirrorImageUtil_f_instance: u64 = 0
+const XK_JcMirrorImageUtil_f_instance: bool = false
 fn jsd_JcMirrorImageUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcMirrorImageUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMirrorImageUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMirrorImageUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMirrorImageUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMirrorImageUtil][X_JcMirrorImageUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcMirrorImageUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMirrorImageUtil] {
+        let d: u64 = jdesc_JcMirrorImageUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMirrorImageUtil] {
         rt.ci[K_JcMirrorImageUtil] = true
-        jt1 = s_JcMirrorImageUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcMirrorImageUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcMirrorImageUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcMirrorImageUtil][X_JcMirrorImageUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -171,9 +186,11 @@ fn i_JcMirrorImageUtil_m_jm__getImage_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a
         if rt.xp {
             return JNULL
         }
-        jss_JcAffineTransformOp(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcAffineTransformOp_f_TYPE__NEAREST__NEIGHBOR {
+            jss_JcAffineTransformOp(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcAffineTransformOp][X_JcAffineTransformOp_f_TYPE__NEAREST__NEIGHBOR]
         jt2 = s_JcAffineTransformOp_m_jnew_2(mut rt, v_l__tx, jt1)
@@ -209,9 +226,11 @@ fn i_JcMirrorImageUtil_m_jm__getImage_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a
         if rt.xp {
             return JNULL
         }
-        jss_JcAffineTransformOp(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcAffineTransformOp_f_TYPE__NEAREST__NEIGHBOR {
+            jss_JcAffineTransformOp(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcAffineTransformOp][X_JcAffineTransformOp_f_TYPE__NEAREST__NEIGHBOR]
         jt2 = s_JcAffineTransformOp_m_jnew_2(mut rt, v_l__tx, jt1)

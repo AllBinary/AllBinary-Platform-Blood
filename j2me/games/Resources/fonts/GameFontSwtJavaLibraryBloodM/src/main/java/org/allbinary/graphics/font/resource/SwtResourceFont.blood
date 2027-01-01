@@ -7,6 +7,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__INSTALL
 const X_JcSwtResourceFont_f_instance: u64 = 0
+const XK_JcSwtResourceFont_f_instance: bool = false
 fn jsd_JcSwtResourceFont(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcSwtResourceFont(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSwtResourceFont_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSwtResourceFont(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSwtResourceFont_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSwtResourceFont][X_JcSwtResourceFont_f_instance] = jt1
+    JNULL
+}
+fn s_JcSwtResourceFont_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSwtResourceFont] {
+        let d: u64 = jdesc_JcSwtResourceFont(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSwtResourceFont] {
         rt.ci[K_JcSwtResourceFont] = true
-        jt1 = s_JcSwtResourceFont_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcSwtResourceFont(mut rt)
         if rt.xp {
+            rt.cf[K_JcSwtResourceFont] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcSwtResourceFont][X_JcSwtResourceFont_f_instance] = jt1
     }
     JNULL
 }
@@ -151,6 +166,14 @@ fn i_JcSwtResourceFont_m_jm__install_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) ->
             }
         }
         jt1 = s_JcSwtFontManager_m_jm__setFaceName_1(mut rt, v_l__name)
+        if rt.xp {
+            break
+        }
+        jt1 = s_JcMyFontProcessor_m_jm__getInstance_0(mut rt)
+        if rt.xp {
+            break
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__setFontLoaded_1, [jB(true)])
         if rt.xp {
             break
         }

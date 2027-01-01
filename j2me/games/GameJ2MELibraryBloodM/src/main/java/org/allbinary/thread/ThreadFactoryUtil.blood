@@ -8,6 +8,7 @@
 //@sel Z_jm__start_1
 //@fld Q_f__logUtil
 const X_JcThreadFactoryUtil_f_instance: u64 = 0
+const XK_JcThreadFactoryUtil_f_instance: bool = false
 fn jsd_JcThreadFactoryUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -52,15 +53,29 @@ fn jdisp_JcThreadFactoryUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcThreadFactoryUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcThreadFactoryUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcThreadFactoryUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcThreadFactoryUtil][X_JcThreadFactoryUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcThreadFactoryUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcThreadFactoryUtil] {
+        let d: u64 = jdesc_JcThreadFactoryUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcThreadFactoryUtil] {
         rt.ci[K_JcThreadFactoryUtil] = true
-        jt1 = s_JcThreadFactoryUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcThreadFactoryUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcThreadFactoryUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcThreadFactoryUtil][X_JcThreadFactoryUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -150,16 +165,20 @@ fn i_JcThreadFactoryUtil_m_jm__getInstanceType_2(mut rt: Rt, jthis: JV, a1: JV, 
         return JNULL
     }
     if jr_tb(mut rt, jt1) {
-        jss_JcDemoCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDemoCanvas_f_TYPE {
+            jss_JcDemoCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDemoCanvas][X_JcDemoCanvas_f_TYPE]
         jb1 = jr_jeq(mut rt, v_l__type, jt1)
         if !jb1 {
-            jss_JcAllBinaryGameCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcAllBinaryGameCanvas_f_TYPE {
+                jss_JcAllBinaryGameCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcAllBinaryGameCanvas][X_JcAllBinaryGameCanvas_f_TYPE]
             jb1 = jr_jeq(mut rt, v_l__type, jt2)

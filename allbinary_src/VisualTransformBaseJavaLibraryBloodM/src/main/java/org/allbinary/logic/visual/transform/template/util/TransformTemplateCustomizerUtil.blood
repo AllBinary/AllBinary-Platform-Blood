@@ -13,6 +13,7 @@
 //@fld Q_f__GLOBALS__EDIT
 //@fld Q_f__GLOBALS__UPDATE
 const X_JcTransformTemplateCustomizerUtil_f_instance: u64 = 0
+const XK_JcTransformTemplateCustomizerUtil_f_instance: bool = false
 fn jsd_JcTransformTemplateCustomizerUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -59,15 +60,29 @@ fn jdisp_JcTransformTemplateCustomizerUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformTemplateCustomizerUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformTemplateCustomizerUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTransformTemplateCustomizerUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTransformTemplateCustomizerUtil][X_JcTransformTemplateCustomizerUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcTransformTemplateCustomizerUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformTemplateCustomizerUtil] {
+        let d: u64 = jdesc_JcTransformTemplateCustomizerUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformTemplateCustomizerUtil] {
         rt.ci[K_JcTransformTemplateCustomizerUtil] = true
-        jt1 = s_JcTransformTemplateCustomizerUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcTransformTemplateCustomizerUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcTransformTemplateCustomizerUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcTransformTemplateCustomizerUtil][X_JcTransformTemplateCustomizerUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -131,9 +146,11 @@ fn i_JcTransformTemplateCustomizerUtil_m_jinit__JcTransformTemplateCustomizerUti
     if rt.xp {
         return JNULL
     }
-    jss_JcCustomizerTransformInfoData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCustomizerTransformInfoData_f_NAME {
+        jss_JcCustomizerTransformInfoData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcCustomizerTransformInfoData][X_JcCustomizerTransformInfoData_f_NAME]
     jt3 = jr_str(mut rt, jt2)
@@ -196,9 +213,11 @@ fn i_JcTransformTemplateCustomizerUtil_m_jinit__JcTransformTemplateCustomizerUti
     if rt.xp {
         return JNULL
     }
-    jss_JcGLOBALS2(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGLOBALS2_f_NEW {
+        jss_JcGLOBALS2(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_NEW]
     jt2 = jr_str(mut rt, jt1)
@@ -257,9 +276,11 @@ fn i_JcTransformTemplateCustomizerUtil_m_jinit__JcTransformTemplateCustomizerUti
     if rt.xp {
         return JNULL
     }
-    jss_JcGLOBALS2(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGLOBALS2_f_EDIT {
+        jss_JcGLOBALS2(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_EDIT]
     jt2 = jr_str(mut rt, jt1)
@@ -443,9 +464,11 @@ fn i_JcTransformTemplateCustomizerUtil_m_jm__getPageNameHack_2(mut rt: Rt, jthis
         return JNULL
     }
     v_l__rootViewName = jt1
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

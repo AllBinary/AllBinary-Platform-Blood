@@ -3,10 +3,15 @@
 //@class JcChangedPixelsUtil class
 //@sel Z_jinit__JcChangedPixelsUtil_0
 const X_JcChangedPixelsUtil_f_START__X: u64 = 0
+const XK_JcChangedPixelsUtil_f_START__X: bool = true
 const X_JcChangedPixelsUtil_f_START__Y: u64 = 1
+const XK_JcChangedPixelsUtil_f_START__Y: bool = true
 const X_JcChangedPixelsUtil_f_OFFSET: u64 = 2
+const XK_JcChangedPixelsUtil_f_OFFSET: bool = true
 const X_JcChangedPixelsUtil_f_SCAN__SIZE: u64 = 3
+const XK_JcChangedPixelsUtil_f_SCAN__SIZE: bool = true
 const X_JcChangedPixelsUtil_f_CLEAR__INT__ARRAY: u64 = 4
+const XK_JcChangedPixelsUtil_f_CLEAR__INT__ARRAY: bool = false
 fn jsd_JcChangedPixelsUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,23 +51,37 @@ fn jdisp_JcChangedPixelsUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcChangedPixelsUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcChangedPixelsUtil(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_START__X] = jI(0)
+    rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_START__Y] = jI(0)
+    rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_OFFSET] = jI(0)
+    rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_SCAN__SIZE] = jI(0)
+    jt1 = jr_op_mul_i(mut rt, jI(1800), jI(1600))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_newarr(mut rt, [jt1], jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_CLEAR__INT__ARRAY] = jt2
+    JNULL
+}
+fn s_JcChangedPixelsUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcChangedPixelsUtil] {
+        let d: u64 = jdesc_JcChangedPixelsUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcChangedPixelsUtil] {
         rt.ci[K_JcChangedPixelsUtil] = true
-        rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_START__X] = jI(0)
-        rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_START__Y] = jI(0)
-        rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_OFFSET] = jI(0)
-        rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_SCAN__SIZE] = jI(0)
-        jt1 = jr_op_mul_i(mut rt, jI(1800), jI(1600))
+        let jdz: JV = jcb_JcChangedPixelsUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcChangedPixelsUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_newarr(mut rt, [jt1], jI(0))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcChangedPixelsUtil][X_JcChangedPixelsUtil_f_CLEAR__INT__ARRAY] = jt2
     }
     JNULL
 }

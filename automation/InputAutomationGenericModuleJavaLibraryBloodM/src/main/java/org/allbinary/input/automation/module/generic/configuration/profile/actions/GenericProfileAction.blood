@@ -63,10 +63,24 @@ fn jdisp_JcGenericProfileAction(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericProfileAction_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericProfileAction(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGenericProfileAction_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericProfileAction] {
+        let d: u64 = jdesc_JcGenericProfileAction(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGenericProfileAction] {
         rt.ci[K_JcGenericProfileAction] = true
+        let jdz: JV = jcb_JcGenericProfileAction(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGenericProfileAction] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -106,9 +120,11 @@ fn i_JcGenericProfileAction_m_jinit__JcGenericProfileAction_2(mut rt: Rt, jthis:
     if rt.xp {
         return JNULL
     }
-    jss_JcGenericProfileActionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionData_f_NAME {
+        jss_JcGenericProfileActionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -235,9 +251,11 @@ fn i_JcGenericProfileAction_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcGenericProfileActionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionData_f_NAME {
+        jss_JcGenericProfileActionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_NAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__name)
@@ -280,9 +298,11 @@ fn i_JcGenericProfileAction_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
 fn i_JcGenericProfileAction_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcGenericProfileActionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileActionData_f_NAME {
+        jss_JcGenericProfileActionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__toHashMap_0, [])

@@ -3,6 +3,7 @@
 //@class JcOpenGLImageCacheFactory class
 //@sel Z_jinit__JcOpenGLImageCacheFactory_0
 const X_JcOpenGLImageCacheFactory_f_IMAGE__CACHE: u64 = 0
+const XK_JcOpenGLImageCacheFactory_f_IMAGE__CACHE: bool = false
 fn jsd_JcOpenGLImageCacheFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,16 +39,32 @@ fn jdisp_JcOpenGLImageCacheFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLImageCacheFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLImageCacheFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    if !rt.ci[K_JcOpenGLImageCacheFactory] {
-        rt.ci[K_JcOpenGLImageCacheFactory] = true
+    if !XK_JcImageCache_f_NULL__IMAGE__CACHE {
         jss_JcImageCache(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcImageCache][X_JcImageCache_f_NULL__IMAGE__CACHE]
-        rt.sv[K_JcOpenGLImageCacheFactory][X_JcOpenGLImageCacheFactory_f_IMAGE__CACHE] = jt1
+    }
+    jt1 = rt.sv[K_JcImageCache][X_JcImageCache_f_NULL__IMAGE__CACHE]
+    rt.sv[K_JcOpenGLImageCacheFactory][X_JcOpenGLImageCacheFactory_f_IMAGE__CACHE] = jt1
+    JNULL
+}
+fn s_JcOpenGLImageCacheFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLImageCacheFactory] {
+        let d: u64 = jdesc_JcOpenGLImageCacheFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcOpenGLImageCacheFactory] {
+        rt.ci[K_JcOpenGLImageCacheFactory] = true
+        let jdz: JV = jcb_JcOpenGLImageCacheFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcOpenGLImageCacheFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

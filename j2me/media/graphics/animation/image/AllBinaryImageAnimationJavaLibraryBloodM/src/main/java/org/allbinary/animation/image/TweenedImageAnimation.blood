@@ -78,12 +78,26 @@ fn jdisp_JcTweenedImageAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTweenedImageAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTweenedImageAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcTweenedImageAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTweenedImageAnimation] {
+        let d: u64 = jdesc_JcTweenedImageAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTweenedImageAnimation] {
         rt.ci[K_JcTweenedImageAnimation] = true
-        jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTweenedImageAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcTweenedImageAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -123,9 +137,11 @@ fn i_JcTweenedImageAnimation_m_jinit__JcTweenedImageAnimation_5(mut rt: Rt, jthi
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)

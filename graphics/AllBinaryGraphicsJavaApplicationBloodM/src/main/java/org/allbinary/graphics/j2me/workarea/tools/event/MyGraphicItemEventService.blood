@@ -3,12 +3,19 @@
 //@class JcMyGraphicItemEventService class
 //@sel Z_jinit__JcMyGraphicItemEventService_0
 const X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcMyGraphicItemEventService_f_listenerList: u64 = 1
+const XK_JcMyGraphicItemEventService_f_listenerList: bool = false
 const X_JcMyGraphicItemEventService_f_DELETE: u64 = 2
+const XK_JcMyGraphicItemEventService_f_DELETE: bool = false
 const X_JcMyGraphicItemEventService_f_DESELECT: u64 = 3
+const XK_JcMyGraphicItemEventService_f_DESELECT: bool = false
 const X_JcMyGraphicItemEventService_f_SELECT: u64 = 4
+const XK_JcMyGraphicItemEventService_f_SELECT: bool = false
 const X_JcMyGraphicItemEventService_f_DUPLICATE: u64 = 5
+const XK_JcMyGraphicItemEventService_f_DUPLICATE: bool = false
 const X_JcMyGraphicItemEventService_f_ROTATE: u64 = 6
+const XK_JcMyGraphicItemEventService_f_ROTATE: bool = false
 fn jsd_JcMyGraphicItemEventService(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -50,30 +57,44 @@ fn jdisp_JcMyGraphicItemEventService(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMyGraphicItemEventService_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMyGraphicItemEventService(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = s_JcEventListenerList_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_listenerList] = jt1
+    jt1 = jr_s(mut rt, "delete")
+    rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_DELETE] = jt1
+    jt1 = jr_s(mut rt, "deselect")
+    rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_DESELECT] = jt1
+    jt1 = jr_s(mut rt, "select")
+    rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_SELECT] = jt1
+    jt1 = jr_s(mut rt, "duplicate")
+    rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_DUPLICATE] = jt1
+    jt1 = jr_s(mut rt, "rotate")
+    rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_ROTATE] = jt1
+    JNULL
+}
+fn s_JcMyGraphicItemEventService_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMyGraphicItemEventService] {
+        let d: u64 = jdesc_JcMyGraphicItemEventService(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMyGraphicItemEventService] {
         rt.ci[K_JcMyGraphicItemEventService] = true
-        jt1 = s_JcSynchObject_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcMyGraphicItemEventService(mut rt)
         if rt.xp {
+            rt.cf[K_JcMyGraphicItemEventService] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = s_JcEventListenerList_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_listenerList] = jt1
-        jt1 = jr_s(mut rt, "delete")
-        rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_DELETE] = jt1
-        jt1 = jr_s(mut rt, "deselect")
-        rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_DESELECT] = jt1
-        jt1 = jr_s(mut rt, "select")
-        rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_SELECT] = jt1
-        jt1 = jr_s(mut rt, "duplicate")
-        rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_DUPLICATE] = jt1
-        jt1 = jr_s(mut rt, "rotate")
-        rt.sv[K_JcMyGraphicItemEventService][X_JcMyGraphicItemEventService_f_ROTATE] = jt1
     }
     JNULL
 }

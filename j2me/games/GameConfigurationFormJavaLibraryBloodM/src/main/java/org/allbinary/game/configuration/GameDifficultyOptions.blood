@@ -67,12 +67,26 @@ fn jdisp_JcGameDifficultyOptions(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameDifficultyOptions_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameDifficultyOptions(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCommandForm_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcGameDifficultyOptions_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameDifficultyOptions] {
+        let d: u64 = jdesc_JcGameDifficultyOptions(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameDifficultyOptions] {
         rt.ci[K_JcGameDifficultyOptions] = true
-        jt1 = s_JcCommandForm_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameDifficultyOptions(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameDifficultyOptions] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -245,9 +259,11 @@ fn i_JcGameDifficultyOptions_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     jt2 = jr_s(mut rt, "Difficulty")
-    jss_JcChoice(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcChoice_f_EXCLUSIVE {
+        jss_JcChoice(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcChoice][X_JcChoice_f_EXCLUSIVE]
     jt4 = jr_send(mut rt, jthis, Z_jm__add_3, [jt1, jt2, jt3])
@@ -309,9 +325,11 @@ fn i_JcGameDifficultyOptions_m_jm__getChoiceGroup_3(mut rt: Rt, jthis: JV, a1: J
     if rt.xp {
         return JNULL
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE__ARRAY {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE__ARRAY]
     jt4 = s_JcChoiceGroup_m_jnew_4(mut rt, v_l__name, v_l__option, jt2, jt3)
@@ -376,9 +394,11 @@ fn i_JcGameDifficultyOptions_m_jm__getChoiceGroup_3(mut rt: Rt, jthis: JV, a1: J
         if rt.xp {
             return JNULL
         }
-        jss_JcNullImage(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcNullImage_f_NULL__IMAGE {
+            jss_JcNullImage(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
         jt3 = jr_send(mut rt, v_l__choiceGroup, Z_jm__append_2, [jt1, jt2])

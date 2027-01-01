@@ -53,10 +53,24 @@ fn jdisp_JcBasicItemView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicItemView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicItemView(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicItemView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicItemView] {
+        let d: u64 = jdesc_JcBasicItemView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicItemView] {
         rt.ci[K_JcBasicItemView] = true
+        let jdz: JV = jcb_JcBasicItemView(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicItemView] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -125,9 +139,11 @@ fn i_JcBasicItemView_m_jinit__JcBasicItemView_2(mut rt: Rt, jthis: JV, a1: JV, a
 fn i_JcBasicItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__hashMap, v_l__EMPTY__STRING, v_l__stringUtil, v_l__keySet, v_l__node, v_l__nameArray, v_l__size2, v_l__index, v_l__name, v_l__value, v_l__totalNode, v_l__size, v_l__domNodeInterface, v_l__customNode, jt1, jt2, jt3, jt4, jt5, jt6, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

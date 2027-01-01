@@ -61,12 +61,26 @@ fn jdisp_JcSpecialItemsEntity(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSpecialItemsEntity_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSpecialItemsEntity(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcSpecialItemsEntity_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSpecialItemsEntity] {
+        let d: u64 = jdesc_JcSpecialItemsEntity(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSpecialItemsEntity] {
         rt.ci[K_JcSpecialItemsEntity] = true
-        jt1 = s_JcAbSqlBean_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSpecialItemsEntity(mut rt)
         if rt.xp {
+            rt.cf[K_JcSpecialItemsEntity] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -139,9 +153,11 @@ fn i_JcSpecialItemsEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -185,9 +201,11 @@ fn i_JcSpecialItemsEntity_m_jm__insert_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -247,9 +265,11 @@ fn i_JcSpecialItemsEntity_m_jm__delete_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -297,9 +317,11 @@ fn i_JcSpecialItemsEntity_m_jm__delete_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -458,9 +480,11 @@ fn i_JcSpecialItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcSpecialItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSpecialItemData_f_START__TIME {
+        jss_JcSpecialItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt27 = rt.sv[K_JcSpecialItemData][X_JcSpecialItemData_f_START__TIME]
     jt28 = jr_send(mut rt, jt26, Z_jm__append_1, [jt27])
@@ -479,9 +503,11 @@ fn i_JcSpecialItemsEntity_m_jm__createTableStatement_0(mut rt: Rt, jthis: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcSpecialItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSpecialItemData_f_END__TIME {
+        jss_JcSpecialItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt32 = rt.sv[K_JcSpecialItemData][X_JcSpecialItemData_f_END__TIME]
     jt33 = jr_send(mut rt, jt31, Z_jm__append_1, [jt32])

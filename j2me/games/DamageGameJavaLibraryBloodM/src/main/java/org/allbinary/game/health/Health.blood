@@ -17,16 +17,23 @@
 //@fld Q_f__maxHealth
 //@fld Q_f__healthListenerInterface
 const X_JcHealth_f_NULL__HEALTH: u64 = 0
+const XK_JcHealth_f_NULL__HEALTH: bool = false
 const X_JcHealth_f_NAME: u64 = 1
+const XK_JcHealth_f_NAME: bool = true
 const X_JcHealth_f_HEALTH__LABEL: u64 = 2
+const XK_JcHealth_f_HEALTH__LABEL: bool = true
 const X_JcHealth_f_MAX__HEALTH__LABEL: u64 = 3
+const XK_JcHealth_f_MAX__HEALTH__LABEL: bool = true
 fn jsd_JcHealth(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Health Resource")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Health: ")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, " Max: ")
+    jsv.push(jsd)
     rt.sv[K_JcHealth] = jsv
 }
 fn jdesc_JcHealth(mut rt: Rt) -> u64 {
@@ -81,21 +88,35 @@ fn jdisp_JcHealth(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHealth_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHealth(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHealth_m_jnew_1(mut rt, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcHealth][X_JcHealth_f_NULL__HEALTH] = jt1
+    jt1 = jr_s(mut rt, "Health Resource")
+    rt.sv[K_JcHealth][X_JcHealth_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "Health: ")
+    rt.sv[K_JcHealth][X_JcHealth_f_HEALTH__LABEL] = jt1
+    jt1 = jr_s(mut rt, " Max: ")
+    rt.sv[K_JcHealth][X_JcHealth_f_MAX__HEALTH__LABEL] = jt1
+    JNULL
+}
+fn s_JcHealth_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHealth] {
+        let d: u64 = jdesc_JcHealth(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHealth] {
         rt.ci[K_JcHealth] = true
-        jt1 = s_JcHealth_m_jnew_1(mut rt, jI(0))
+        let jdz: JV = jcb_JcHealth(mut rt)
         if rt.xp {
+            rt.cf[K_JcHealth] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcHealth][X_JcHealth_f_NULL__HEALTH] = jt1
-        jt1 = jr_s(mut rt, "Health Resource")
-        rt.sv[K_JcHealth][X_JcHealth_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "Health: ")
-        rt.sv[K_JcHealth][X_JcHealth_f_HEALTH__LABEL] = jt1
-        jt1 = jr_s(mut rt, " Max: ")
-        rt.sv[K_JcHealth][X_JcHealth_f_MAX__HEALTH__LABEL] = jt1
     }
     JNULL
 }
@@ -125,9 +146,11 @@ fn i_JcHealth_m_jinit__JcHealth_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcNullHealthListener(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullHealthListener_f_NULL__HEALTH__LISTENER {
+        jss_JcNullHealthListener(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullHealthListener][X_JcNullHealthListener_f_NULL__HEALTH__LISTENER]
     jdz = jr_setf(mut rt, jthis, Q_f__healthListenerInterface, jt1)

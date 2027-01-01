@@ -43,10 +43,24 @@ fn jdisp_JcCompleteMotionGestureInputEventListener(mut rt: Rt, s: i64, jthis: JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCompleteMotionGestureInputEventListener_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCompleteMotionGestureInputEventListener(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCompleteMotionGestureInputEventListener_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCompleteMotionGestureInputEventListener] {
+        let d: u64 = jdesc_JcCompleteMotionGestureInputEventListener(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCompleteMotionGestureInputEventListener] {
         rt.ci[K_JcCompleteMotionGestureInputEventListener] = true
+        let jdz: JV = jcb_JcCompleteMotionGestureInputEventListener(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCompleteMotionGestureInputEventListener] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

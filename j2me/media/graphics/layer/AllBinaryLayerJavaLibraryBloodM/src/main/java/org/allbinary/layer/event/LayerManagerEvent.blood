@@ -46,12 +46,26 @@ fn jdisp_JcLayerManagerEvent(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLayerManagerEvent_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLayerManagerEvent(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLayerManagerEvent_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLayerManagerEvent] {
+        let d: u64 = jdesc_JcLayerManagerEvent(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLayerManagerEvent] {
         rt.ci[K_JcLayerManagerEvent] = true
-        jt1 = s_JcAllBinaryEventObject_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcLayerManagerEvent(mut rt)
         if rt.xp {
+            rt.cf[K_JcLayerManagerEvent] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -85,9 +99,11 @@ fn i_JcLayerManagerEvent_m_jinit__JcLayerManagerEvent_2(mut rt: Rt, jthis: JV, a
     if rt.xp {
         return JNULL
     }
-    jss_JcAllBinaryLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
+        jss_JcAllBinaryLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
     jdz = jr_setf(mut rt, jthis, Q_f__layerInterface, jt1)

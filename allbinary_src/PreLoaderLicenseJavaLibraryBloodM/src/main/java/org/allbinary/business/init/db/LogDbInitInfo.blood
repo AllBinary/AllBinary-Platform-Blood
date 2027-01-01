@@ -4,10 +4,12 @@
 //@sel Z_jinit__JcLogDbInitInfo_0
 //@sel Z_jinit__JcLogDbInitInfo_1
 const X_JcLogDbInitInfo_f_INITFILE: u64 = 0
+const XK_JcLogDbInitInfo_f_INITFILE: bool = true
 fn jsd_JcLogDbInitInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "logdbinitdata.dat")
+    jsv.push(jsd)
     rt.sv[K_JcLogDbInitInfo] = jsv
 }
 fn jdesc_JcLogDbInitInfo(mut rt: Rt) -> u64 {
@@ -41,16 +43,30 @@ fn jdisp_JcLogDbInitInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLogDbInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLogDbInitInfo(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDbInitInfo_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "logdbinitdata.dat")
+    rt.sv[K_JcLogDbInitInfo][X_JcLogDbInitInfo_f_INITFILE] = jt1
+    JNULL
+}
+fn s_JcLogDbInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLogDbInitInfo] {
+        let d: u64 = jdesc_JcLogDbInitInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLogDbInitInfo] {
         rt.ci[K_JcLogDbInitInfo] = true
-        jt1 = s_JcDbInitInfo_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcLogDbInitInfo(mut rt)
         if rt.xp {
+            rt.cf[K_JcLogDbInitInfo] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "logdbinitdata.dat")
-        rt.sv[K_JcLogDbInitInfo][X_JcLogDbInitInfo_f_INITFILE] = jt1
     }
     JNULL
 }

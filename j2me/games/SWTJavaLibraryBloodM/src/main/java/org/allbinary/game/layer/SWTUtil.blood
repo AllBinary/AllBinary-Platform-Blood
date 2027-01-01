@@ -3,7 +3,9 @@
 //@class JcSWTUtil class
 //@sel Z_jinit__JcSWTUtil_0
 const X_JcSWTUtil_f_isSWT: u64 = 0
+const XK_JcSWTUtil_f_isSWT: bool = false
 const X_JcSWTUtil_f_SWT: u64 = 1
+const XK_JcSWTUtil_f_SWT: bool = false
 fn jsd_JcSWTUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,13 +42,27 @@ fn jdisp_JcSWTUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSWTUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSWTUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_isSWT] = jB(true)
+    jt1 = jr_s(mut rt, "SWT")
+    rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_SWT] = jt1
+    JNULL
+}
+fn s_JcSWTUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSWTUtil] {
+        let d: u64 = jdesc_JcSWTUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSWTUtil] {
         rt.ci[K_JcSWTUtil] = true
-        rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_isSWT] = jB(true)
-        jt1 = jr_s(mut rt, "SWT")
-        rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_SWT] = jt1
+        let jdz: JV = jcb_JcSWTUtil(mut rt)
+        if rt.xp {
+            rt.cf[K_JcSWTUtil] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

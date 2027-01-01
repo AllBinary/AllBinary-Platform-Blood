@@ -34,10 +34,24 @@ fn jdisp_JcGameNotificationListenerInterface(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameNotificationListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameNotificationListenerInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGameNotificationListenerInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameNotificationListenerInterface] {
+        let d: u64 = jdesc_JcGameNotificationListenerInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameNotificationListenerInterface] {
         rt.ci[K_JcGameNotificationListenerInterface] = true
+        let jdz: JV = jcb_JcGameNotificationListenerInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGameNotificationListenerInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

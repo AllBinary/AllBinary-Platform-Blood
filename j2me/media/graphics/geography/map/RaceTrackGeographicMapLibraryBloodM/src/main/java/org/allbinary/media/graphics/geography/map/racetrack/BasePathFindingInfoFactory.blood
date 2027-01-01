@@ -50,10 +50,24 @@ fn jdisp_JcBasePathFindingInfoFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasePathFindingInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasePathFindingInfoFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasePathFindingInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasePathFindingInfoFactory] {
+        let d: u64 = jdesc_JcBasePathFindingInfoFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasePathFindingInfoFactory] {
         rt.ci[K_JcBasePathFindingInfoFactory] = true
+        let jdz: JV = jcb_JcBasePathFindingInfoFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasePathFindingInfoFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -219,10 +233,24 @@ fn jdisp_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactory
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor] {
+        let d: u64 = jdesc_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor] {
         rt.ci[K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor] = true
+        let jdz: JV = jcb_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasePathFindingInfoFactory__RaceTrackGeographicMapCellPositionFactoryInitVisitor] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

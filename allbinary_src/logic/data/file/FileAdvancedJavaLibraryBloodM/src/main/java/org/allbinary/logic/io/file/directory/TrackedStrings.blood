@@ -14,6 +14,7 @@
 //@fld Q_f__PATHSPEC__SEPARATOR
 //@fld Q_f__SEP__BY__NULL__CHAR__INSTEAD__OF__NEW__LINE
 const X_JcTrackedStrings_f_instance: u64 = 0
+const XK_JcTrackedStrings_f_instance: bool = false
 fn jsd_JcTrackedStrings(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -60,15 +61,29 @@ fn jdisp_JcTrackedStrings(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTrackedStrings_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTrackedStrings(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTrackedStrings_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTrackedStrings][X_JcTrackedStrings_f_instance] = jt1
+    JNULL
+}
+fn s_JcTrackedStrings_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTrackedStrings] {
+        let d: u64 = jdesc_JcTrackedStrings(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTrackedStrings] {
         rt.ci[K_JcTrackedStrings] = true
-        jt1 = s_JcTrackedStrings_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcTrackedStrings(mut rt)
         if rt.xp {
+            rt.cf[K_JcTrackedStrings] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcTrackedStrings][X_JcTrackedStrings_f_instance] = jt1
     }
     JNULL
 }

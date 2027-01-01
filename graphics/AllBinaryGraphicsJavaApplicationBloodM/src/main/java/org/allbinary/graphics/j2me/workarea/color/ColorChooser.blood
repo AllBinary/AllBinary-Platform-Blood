@@ -41,12 +41,26 @@ fn jdisp_JcColorChooser(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcColorChooser_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcColorChooser(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcColorChooser_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcColorChooser] {
+        let d: u64 = jdesc_JcColorChooser(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcColorChooser] {
         rt.ci[K_JcColorChooser] = true
-        jt1 = s_JcJPanel_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcColorChooser(mut rt)
         if rt.xp {
+            rt.cf[K_JcColorChooser] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -104,9 +118,11 @@ fn i_JcColorChooser_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcBorderLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBorderLayout_f_CENTER {
+        jss_JcBorderLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBorderLayout][X_JcBorderLayout_f_CENTER]
     jt3 = jr_send(mut rt, jthis, Z_jm__add_2, [jt1, jt2])

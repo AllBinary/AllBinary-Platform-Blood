@@ -42,10 +42,24 @@ fn jdisp_JcAdvertisementCampaignsInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvertisementCampaignsInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementCampaignsInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAdvertisementCampaignsInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementCampaignsInterface] {
+        let d: u64 = jdesc_JcAdvertisementCampaignsInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementCampaignsInterface] {
         rt.ci[K_JcAdvertisementCampaignsInterface] = true
+        let jdz: JV = jcb_JcAdvertisementCampaignsInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAdvertisementCampaignsInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -36,12 +36,26 @@ fn jdisp_JcMultitouchReleaseHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMultitouchReleaseHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMultitouchReleaseHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcReleaseHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcMultitouchReleaseHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMultitouchReleaseHelper] {
+        let d: u64 = jdesc_JcMultitouchReleaseHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMultitouchReleaseHelper] {
         rt.ci[K_JcMultitouchReleaseHelper] = true
-        jt1 = s_JcReleaseHelper_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcMultitouchReleaseHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcMultitouchReleaseHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

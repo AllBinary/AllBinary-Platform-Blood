@@ -39,10 +39,24 @@ fn jdisp_JcOpenGLESGraphicsFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLESGraphicsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLESGraphicsFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcOpenGLESGraphicsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLESGraphicsFactory] {
+        let d: u64 = jdesc_JcOpenGLESGraphicsFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLESGraphicsFactory] {
         rt.ci[K_JcOpenGLESGraphicsFactory] = true
+        let jdz: JV = jcb_JcOpenGLESGraphicsFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcOpenGLESGraphicsFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

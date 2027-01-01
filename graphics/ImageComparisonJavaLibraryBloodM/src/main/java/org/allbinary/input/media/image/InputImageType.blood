@@ -8,10 +8,15 @@
 //@fld Q_f__name
 //@fld Q_f__index
 const X_JcInputImageType_f_hashMap: u64 = 0
+const XK_JcInputImageType_f_hashMap: bool = false
 const X_JcInputImageType_f_TYPE__VECTOR: u64 = 1
+const XK_JcInputImageType_f_TYPE__VECTOR: bool = false
 const X_JcInputImageType_f_CAPTURE: u64 = 2
+const XK_JcInputImageType_f_CAPTURE: bool = false
 const X_JcInputImageType_f_COMPARISON: u64 = 3
+const XK_JcInputImageType_f_COMPARISON: bool = false
 const X_JcInputImageType_f_MOTION: u64 = 4
+const XK_JcInputImageType_f_MOTION: bool = false
 fn jsd_JcInputImageType(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -56,42 +61,56 @@ fn jdisp_JcInputImageType(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputImageType_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputImageType(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInputImageType][X_JcInputImageType_f_hashMap] = jt2
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInputImageType][X_JcInputImageType_f_TYPE__VECTOR] = jt1
+    jt1 = jr_s(mut rt, "Capture")
+    jt2 = s_JcInputImageType_m_jnew_2(mut rt, jt1, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInputImageType][X_JcInputImageType_f_CAPTURE] = jt2
+    jt1 = jr_s(mut rt, "Comparison")
+    jt2 = s_JcInputImageType_m_jnew_2(mut rt, jt1, jI(1))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInputImageType][X_JcInputImageType_f_COMPARISON] = jt2
+    jt1 = jr_s(mut rt, "Motion")
+    jt2 = s_JcInputImageType_m_jnew_2(mut rt, jt1, jI(2))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInputImageType][X_JcInputImageType_f_MOTION] = jt2
+    JNULL
+}
+fn s_JcInputImageType_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputImageType] {
+        let d: u64 = jdesc_JcInputImageType(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputImageType] {
         rt.ci[K_JcInputImageType] = true
-        jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcInputImageType(mut rt)
         if rt.xp {
+            rt.cf[K_JcInputImageType] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInputImageType][X_JcInputImageType_f_hashMap] = jt2
-        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInputImageType][X_JcInputImageType_f_TYPE__VECTOR] = jt1
-        jt1 = jr_s(mut rt, "Capture")
-        jt2 = s_JcInputImageType_m_jnew_2(mut rt, jt1, jI(0))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInputImageType][X_JcInputImageType_f_CAPTURE] = jt2
-        jt1 = jr_s(mut rt, "Comparison")
-        jt2 = s_JcInputImageType_m_jnew_2(mut rt, jt1, jI(1))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInputImageType][X_JcInputImageType_f_COMPARISON] = jt2
-        jt1 = jr_s(mut rt, "Motion")
-        jt2 = s_JcInputImageType_m_jnew_2(mut rt, jt1, jI(2))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInputImageType][X_JcInputImageType_f_MOTION] = jt2
     }
     JNULL
 }

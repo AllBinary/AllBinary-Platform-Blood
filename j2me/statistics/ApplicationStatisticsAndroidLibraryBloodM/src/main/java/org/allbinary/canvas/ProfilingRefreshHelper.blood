@@ -10,6 +10,7 @@
 //@fld Q_f__worstFrameProcessingTime
 //@fld Q_f__frameProcessingTimeElapsed
 const X_JcProfilingRefreshHelper_f_instance: u64 = 0
+const XK_JcProfilingRefreshHelper_f_instance: bool = false
 fn jsd_JcProfilingRefreshHelper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -55,19 +56,33 @@ fn jdisp_JcProfilingRefreshHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcProfilingRefreshHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcProfilingRefreshHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAndroidGameStatistics_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcProfilingRefreshHelper_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcProfilingRefreshHelper][X_JcProfilingRefreshHelper_f_instance] = jt1
+    JNULL
+}
+fn s_JcProfilingRefreshHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcProfilingRefreshHelper] {
+        let d: u64 = jdesc_JcProfilingRefreshHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcProfilingRefreshHelper] {
         rt.ci[K_JcProfilingRefreshHelper] = true
-        jt1 = s_JcAndroidGameStatistics_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcProfilingRefreshHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcProfilingRefreshHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcProfilingRefreshHelper_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcProfilingRefreshHelper][X_JcProfilingRefreshHelper_f_instance] = jt1
     }
     JNULL
 }
@@ -130,9 +145,11 @@ fn i_JcProfilingRefreshHelper_m_jm__initView_1(mut rt: Rt, jthis: JV, a1: JV) ->
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jdz = jr_setf(mut rt, jthis, Q_f__bestFrameProcessingTime, jt1)

@@ -3,6 +3,7 @@
 //@class JcEmailQueueFactory class
 //@sel Z_jinit__JcEmailQueueFactory_0
 const X_JcEmailQueueFactory_f_emailQueueInterface: u64 = 0
+const XK_JcEmailQueueFactory_f_emailQueueInterface: bool = false
 fn jsd_JcEmailQueueFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,15 +39,29 @@ fn jdisp_JcEmailQueueFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcEmailQueueFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcEmailQueueFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicEmailQueue_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcEmailQueueFactory][X_JcEmailQueueFactory_f_emailQueueInterface] = jt1
+    JNULL
+}
+fn s_JcEmailQueueFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcEmailQueueFactory] {
+        let d: u64 = jdesc_JcEmailQueueFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcEmailQueueFactory] {
         rt.ci[K_JcEmailQueueFactory] = true
-        jt1 = s_JcBasicEmailQueue_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcEmailQueueFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcEmailQueueFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcEmailQueueFactory][X_JcEmailQueueFactory_f_emailQueueInterface] = jt1
     }
     JNULL
 }

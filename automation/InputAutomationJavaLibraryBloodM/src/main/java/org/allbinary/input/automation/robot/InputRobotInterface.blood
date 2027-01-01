@@ -93,10 +93,24 @@ fn jdisp_JcInputRobotInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputRobotInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputRobotInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcInputRobotInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputRobotInterface] {
+        let d: u64 = jdesc_JcInputRobotInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputRobotInterface] {
         rt.ci[K_JcInputRobotInterface] = true
+        let jdz: JV = jcb_JcInputRobotInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInputRobotInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

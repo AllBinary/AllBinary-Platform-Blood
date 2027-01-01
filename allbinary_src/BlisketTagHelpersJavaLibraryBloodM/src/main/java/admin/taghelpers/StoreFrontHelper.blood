@@ -45,12 +45,26 @@ fn jdisp_JcStoreFrontHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStoreFrontHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStoreFrontHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTagHelper_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcStoreFrontHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStoreFrontHelper] {
+        let d: u64 = jdesc_JcStoreFrontHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStoreFrontHelper] {
         rt.ci[K_JcStoreFrontHelper] = true
-        jt1 = s_JcTagHelper_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcStoreFrontHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcStoreFrontHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

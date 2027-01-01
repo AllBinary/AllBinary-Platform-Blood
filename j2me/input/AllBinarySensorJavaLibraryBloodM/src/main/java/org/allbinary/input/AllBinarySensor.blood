@@ -10,7 +10,9 @@
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 const X_JcAllBinarySensor_f_NULL__ALLBINARY__SENSOR: u64 = 0
+const XK_JcAllBinarySensor_f_NULL__ALLBINARY__SENSOR: bool = false
 const X_JcAllBinarySensor_f_max: u64 = 1
+const XK_JcAllBinarySensor_f_max: bool = false
 fn jsd_JcAllBinarySensor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -60,16 +62,30 @@ fn jdisp_JcAllBinarySensor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinarySensor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinarySensor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinarySensor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAllBinarySensor][X_JcAllBinarySensor_f_NULL__ALLBINARY__SENSOR] = jt1
+    rt.sv[K_JcAllBinarySensor][X_JcAllBinarySensor_f_max] = jI(100)
+    JNULL
+}
+fn s_JcAllBinarySensor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinarySensor] {
+        let d: u64 = jdesc_JcAllBinarySensor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinarySensor] {
         rt.ci[K_JcAllBinarySensor] = true
-        jt1 = s_JcAllBinarySensor_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcAllBinarySensor(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinarySensor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAllBinarySensor][X_JcAllBinarySensor_f_NULL__ALLBINARY__SENSOR] = jt1
-        rt.sv[K_JcAllBinarySensor][X_JcAllBinarySensor_f_max] = jI(100)
     }
     JNULL
 }

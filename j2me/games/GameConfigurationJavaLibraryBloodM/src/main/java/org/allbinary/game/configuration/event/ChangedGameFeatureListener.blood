@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcChangedGameFeatureListener_0
 //@sel Z_jm__isChangedGameConfiguration_1
 const X_JcChangedGameFeatureListener_f_gameFeatureListener: u64 = 0
+const XK_JcChangedGameFeatureListener_f_gameFeatureListener: bool = false
 fn jsd_JcChangedGameFeatureListener(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,19 +42,33 @@ fn jdisp_JcChangedGameFeatureListener(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcChangedGameFeatureListener_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcChangedGameFeatureListener(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBaseChangedGameFeatureListener_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcChangedGameFeatureListener_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcChangedGameFeatureListener][X_JcChangedGameFeatureListener_f_gameFeatureListener] = jt1
+    JNULL
+}
+fn s_JcChangedGameFeatureListener_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcChangedGameFeatureListener] {
+        let d: u64 = jdesc_JcChangedGameFeatureListener(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcChangedGameFeatureListener] {
         rt.ci[K_JcChangedGameFeatureListener] = true
-        jt1 = s_JcBaseChangedGameFeatureListener_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcChangedGameFeatureListener(mut rt)
         if rt.xp {
+            rt.cf[K_JcChangedGameFeatureListener] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcChangedGameFeatureListener_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcChangedGameFeatureListener][X_JcChangedGameFeatureListener_f_gameFeatureListener] = jt1
     }
     JNULL
 }

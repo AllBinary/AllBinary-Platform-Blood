@@ -67,10 +67,24 @@ fn jdisp_JcLicenseInitInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLicenseInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLicenseInitInfo(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcLicenseInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLicenseInitInfo] {
+        let d: u64 = jdesc_JcLicenseInitInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLicenseInitInfo] {
         rt.ci[K_JcLicenseInitInfo] = true
+        let jdz: JV = jcb_JcLicenseInitInfo(mut rt)
+        if rt.xp {
+            rt.cf[K_JcLicenseInitInfo] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

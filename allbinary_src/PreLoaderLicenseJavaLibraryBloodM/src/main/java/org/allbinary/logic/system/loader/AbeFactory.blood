@@ -9,6 +9,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__useCustomLoader
 const X_JcAbeFactory_f_instance: u64 = 0
+const XK_JcAbeFactory_f_instance: bool = false
 fn jsd_JcAbeFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -53,15 +54,29 @@ fn jdisp_JcAbeFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAbeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAbeFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAbeFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAbeFactory][X_JcAbeFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcAbeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAbeFactory] {
+        let d: u64 = jdesc_JcAbeFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAbeFactory] {
         rt.ci[K_JcAbeFactory] = true
-        jt1 = s_JcAbeFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcAbeFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcAbeFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAbeFactory][X_JcAbeFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -146,9 +161,11 @@ fn i_JcAbeFactory_m_jm__getInstance_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> 
         if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -194,9 +211,11 @@ fn i_JcAbeFactory_m_jm__getInstance_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> 
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -317,9 +336,11 @@ fn i_JcAbeFactory_m_jm__getInstance_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3:
         if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -398,9 +419,11 @@ fn i_JcAbeFactory_m_jm__getInstance_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3:
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -533,9 +556,11 @@ fn i_JcAbeFactory_m_jm__getClass_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV 
         if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -581,9 +606,11 @@ fn i_JcAbeFactory_m_jm__getClass_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV 
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

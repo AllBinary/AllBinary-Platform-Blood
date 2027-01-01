@@ -82,10 +82,24 @@ fn jdisp_JcInputAutomationModuleConfiguration(mut rt: Rt, s: i64, jthis: JV, a: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputAutomationModuleConfiguration_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputAutomationModuleConfiguration(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcInputAutomationModuleConfiguration_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputAutomationModuleConfiguration] {
+        let d: u64 = jdesc_JcInputAutomationModuleConfiguration(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputAutomationModuleConfiguration] {
         rt.ci[K_JcInputAutomationModuleConfiguration] = true
+        let jdz: JV = jcb_JcInputAutomationModuleConfiguration(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInputAutomationModuleConfiguration] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -315,9 +329,11 @@ fn i_JcInputAutomationModuleConfiguration_m_jm__init_2(mut rt: Rt, jthis: JV, a1
     }
     v_l__nodeList = jt1
     if !jr_jeq(mut rt, v_l__nodeList, JNULL) {
-        jss_JcDynamicObjectData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDynamicObjectData_f_NAME {
+            jss_JcDynamicObjectData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDynamicObjectData][X_JcDynamicObjectData_f_NAME]
         jt2 = s_JcDomSearchHelper_m_jm__getNode_2(mut rt, jt1, v_l__nodeList)
@@ -362,9 +378,11 @@ fn i_JcInputAutomationModuleConfiguration_m_jm__init_2(mut rt: Rt, jthis: JV, a1
         if rt.xp {
             return JNULL
         }
-        jss_JcInputAutomationData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcInputAutomationData_f_NAME {
+            jss_JcInputAutomationData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcInputAutomationData][X_JcInputAutomationData_f_NAME]
         jt3 = jr_str(mut rt, jt2)
@@ -527,9 +545,11 @@ fn i_JcInputAutomationModuleConfiguration_m_jm__init_1(mut rt: Rt, jthis: JV, a1
 fn i_JcInputAutomationModuleConfiguration_m_jm__toDomNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, v_l__classNameNode, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcInputAutomationModuleData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInputAutomationModuleData_f_NAME {
+        jss_JcInputAutomationModuleData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInputAutomationModuleData][X_JcInputAutomationModuleData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -537,9 +557,11 @@ fn i_JcInputAutomationModuleConfiguration_m_jm__toDomNode_1(mut rt: Rt, jthis: J
         return JNULL
     }
     v_l__node = jt2
-    jss_JcDynamicObjectData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDynamicObjectData_f_NAME {
+        jss_JcDynamicObjectData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDynamicObjectData][X_JcDynamicObjectData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__getClassName_0, [])

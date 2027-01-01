@@ -71,10 +71,24 @@ fn jdisp_JcAbeClientLicense(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAbeClientLicense_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAbeClientLicense(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAbeClientLicense_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAbeClientLicense] {
+        let d: u64 = jdesc_JcAbeClientLicense(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAbeClientLicense] {
         rt.ci[K_JcAbeClientLicense] = true
+        let jdz: JV = jcb_JcAbeClientLicense(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAbeClientLicense] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

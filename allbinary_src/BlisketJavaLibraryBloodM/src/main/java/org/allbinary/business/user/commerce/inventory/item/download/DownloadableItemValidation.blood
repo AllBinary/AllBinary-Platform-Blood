@@ -49,12 +49,26 @@ fn jdisp_JcDownloadableItemValidation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDownloadableItemValidation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDownloadableItemValidation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcValidation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcDownloadableItemValidation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDownloadableItemValidation] {
+        let d: u64 = jdesc_JcDownloadableItemValidation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDownloadableItemValidation] {
         rt.ci[K_JcDownloadableItemValidation] = true
-        jt1 = s_JcValidation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcDownloadableItemValidation(mut rt)
         if rt.xp {
+            rt.cf[K_JcDownloadableItemValidation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -145,9 +159,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXNUM {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -232,9 +248,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -288,9 +306,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -344,9 +364,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -400,9 +422,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -456,9 +480,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -508,9 +534,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcAbSqlData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
                 jb2 = jr_gt(mut rt, jt2, jt3)
@@ -561,9 +589,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcAbSqlData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
                 jb2 = jr_gt(mut rt, jt2, jt3)
@@ -614,9 +644,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcAbSqlData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
                 jb2 = jr_gt(mut rt, jt2, jt3)
@@ -637,9 +669,11 @@ fn i_JcDownloadableItemValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -731,9 +765,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXNUM {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -748,9 +784,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXNUM {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
             jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -840,9 +878,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -857,9 +897,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -914,9 +956,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -931,9 +975,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -988,9 +1034,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -1005,9 +1053,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -1062,9 +1112,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -1079,9 +1131,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXSTRING {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
             jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -1136,9 +1190,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt9 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jb3 = jr_gt(mut rt, jt8, jt9)
@@ -1153,9 +1209,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
             if rt.xp {
                 break
             }
-            jss_JcAbSqlData(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcAbSqlData_f_MAXBLOB {
+                jss_JcAbSqlData(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
             jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -1210,9 +1268,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
                 if rt.xp {
                     break
                 }
-                jss_JcAbSqlData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
                 jb2 = jr_gt(mut rt, jt2, jt3)
@@ -1227,9 +1287,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
                 if rt.xp {
                     break
                 }
-                jss_JcAbSqlData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
                 jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -1285,9 +1347,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
                 if rt.xp {
                     break
                 }
-                jss_JcAbSqlData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
                 jb2 = jr_gt(mut rt, jt2, jt3)
@@ -1302,9 +1366,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
                 if rt.xp {
                     break
                 }
-                jss_JcAbSqlData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
                 jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -1360,9 +1426,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
                 if rt.xp {
                     break
                 }
-                jss_JcAbSqlData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
                 jb2 = jr_gt(mut rt, jt2, jt3)
@@ -1377,9 +1445,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
                 if rt.xp {
                     break
                 }
-                jss_JcAbSqlData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcAbSqlData_f_MAXNUM {
+                    jss_JcAbSqlData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXNUM]
                 jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -1405,9 +1475,11 @@ fn i_JcDownloadableItemValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) 
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

@@ -3,10 +3,12 @@
 //@class JcUserConfigurationInterfaceFactory class
 //@sel Z_jinit__JcUserConfigurationInterfaceFactory_0
 const X_JcUserConfigurationInterfaceFactory_f_configurationName: u64 = 0
+const XK_JcUserConfigurationInterfaceFactory_f_configurationName: bool = true
 fn jsd_JcUserConfigurationInterfaceFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "DefaultUserConfiguration")
+    jsv.push(jsd)
     rt.sv[K_JcUserConfigurationInterfaceFactory] = jsv
 }
 fn jdesc_JcUserConfigurationInterfaceFactory(mut rt: Rt) -> u64 {
@@ -38,12 +40,26 @@ fn jdisp_JcUserConfigurationInterfaceFactory(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserConfigurationInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserConfigurationInterfaceFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "DefaultUserConfiguration")
+    rt.sv[K_JcUserConfigurationInterfaceFactory][X_JcUserConfigurationInterfaceFactory_f_configurationName] = jt1
+    JNULL
+}
+fn s_JcUserConfigurationInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserConfigurationInterfaceFactory] {
+        let d: u64 = jdesc_JcUserConfigurationInterfaceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserConfigurationInterfaceFactory] {
         rt.ci[K_JcUserConfigurationInterfaceFactory] = true
-        jt1 = jr_s(mut rt, "DefaultUserConfiguration")
-        rt.sv[K_JcUserConfigurationInterfaceFactory][X_JcUserConfigurationInterfaceFactory_f_configurationName] = jt1
+        let jdz: JV = jcb_JcUserConfigurationInterfaceFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserConfigurationInterfaceFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -107,9 +123,11 @@ fn s_JcUserConfigurationInterfaceFactory_m_jm__getInstance____1_1(mut rt: Rt, a1
     if rt.xp {
         return JNULL
     }
-    jss_JcUserConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserConfigurationData_f_NAME {
+        jss_JcUserConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserConfigurationData][X_JcUserConfigurationData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__getChildNodes_0, [])
@@ -204,9 +222,11 @@ fn s_JcUserConfigurationInterfaceFactory_m_jm__getInstance____2_1(mut rt: Rt, a1
     if rt.xp {
         return JNULL
     }
-    jss_JcUserConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserConfigurationData_f_UNCRYPTED__EXTENSION {
+        jss_JcUserConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt18 = rt.sv[K_JcUserConfigurationData][X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION]
     jt19 = jr_str(mut rt, jt18)
@@ -222,14 +242,18 @@ fn s_JcUserConfigurationInterfaceFactory_m_jm__getInstance____2_1(mut rt: Rt, a1
         return JNULL
     }
     v_l__abPath = jt21
-    jss_JcUserConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserConfigurationData_f_UNCRYPTED__EXTENSION {
+        jss_JcUserConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserConfigurationData][X_JcUserConfigurationData_f_UNCRYPTED__EXTENSION]
-    jss_JcUserConfigurationData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserConfigurationData_f_ENCRYPTED__EXTENSION {
+        jss_JcUserConfigurationData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserConfigurationData][X_JcUserConfigurationData_f_ENCRYPTED__EXTENSION]
     jt3 = s_JcCryptFileReader_m_jnew_2(mut rt, jt1, jt2)

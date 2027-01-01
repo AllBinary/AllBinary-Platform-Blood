@@ -23,6 +23,7 @@
 //@sel Z_jm__pointerPressed_2
 //@sel Z_jm__pointerReleased_2
 const X_JcNullCanvas_f_NULL__CANVAS: u64 = 0
+const XK_JcNullCanvas_f_NULL__CANVAS: bool = false
 fn jsd_JcNullCanvas(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -98,19 +99,33 @@ fn jdisp_JcNullCanvas(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullCanvas(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCanvas_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullCanvas_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullCanvas][X_JcNullCanvas_f_NULL__CANVAS] = jt1
+    JNULL
+}
+fn s_JcNullCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullCanvas] {
+        let d: u64 = jdesc_JcNullCanvas(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullCanvas] {
         rt.ci[K_JcNullCanvas] = true
-        jt1 = s_JcCanvas_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNullCanvas(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullCanvas] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullCanvas_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNullCanvas][X_JcNullCanvas_f_NULL__CANVAS] = jt1
     }
     JNULL
 }

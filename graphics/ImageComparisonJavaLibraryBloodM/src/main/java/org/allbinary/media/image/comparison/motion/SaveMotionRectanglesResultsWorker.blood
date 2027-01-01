@@ -65,10 +65,24 @@ fn jdisp_JcSaveMotionRectanglesResultsWorker(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSaveMotionRectanglesResultsWorker_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSaveMotionRectanglesResultsWorker(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcSaveMotionRectanglesResultsWorker_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSaveMotionRectanglesResultsWorker] {
+        let d: u64 = jdesc_JcSaveMotionRectanglesResultsWorker(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSaveMotionRectanglesResultsWorker] {
         rt.ci[K_JcSaveMotionRectanglesResultsWorker] = true
+        let jdz: JV = jcb_JcSaveMotionRectanglesResultsWorker(mut rt)
+        if rt.xp {
+            rt.cf[K_JcSaveMotionRectanglesResultsWorker] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

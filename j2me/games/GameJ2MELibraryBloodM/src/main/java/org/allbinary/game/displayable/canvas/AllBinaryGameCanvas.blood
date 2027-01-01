@@ -243,12 +243,14 @@
 //@fld Q_f__inputProcessor
 //@fld Q_f__YIELD__SLEEP
 const X_JcAllBinaryGameCanvas_f_id: u64 = 0
+const XK_JcAllBinaryGameCanvas_f_id: bool = true
 const X_JcAllBinaryGameCanvas_f_TYPE: u64 = 1
+const XK_JcAllBinaryGameCanvas_f_TYPE: bool = true
 fn jsd_JcAllBinaryGameCanvas(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(jI(0))
-    jsv.push(jI(0))
+    jsv.push(jI(2))
     rt.sv[K_JcAllBinaryGameCanvas] = jsv
 }
 fn jdesc_JcAllBinaryGameCanvas(mut rt: Rt) -> u64 {
@@ -686,16 +688,30 @@ fn jdisp_JcAllBinaryGameCanvas(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryGameCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryGameCanvas(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRunnableCanvas_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAllBinaryGameCanvas][X_JcAllBinaryGameCanvas_f_id] = jI(0)
+    rt.sv[K_JcAllBinaryGameCanvas][X_JcAllBinaryGameCanvas_f_TYPE] = jI(2)
+    JNULL
+}
+fn s_JcAllBinaryGameCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryGameCanvas] {
+        let d: u64 = jdesc_JcAllBinaryGameCanvas(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryGameCanvas] {
         rt.ci[K_JcAllBinaryGameCanvas] = true
-        jt1 = s_JcRunnableCanvas_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryGameCanvas(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryGameCanvas] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAllBinaryGameCanvas][X_JcAllBinaryGameCanvas_f_id] = jI(0)
-        rt.sv[K_JcAllBinaryGameCanvas][X_JcAllBinaryGameCanvas_f_TYPE] = jI(2)
     }
     JNULL
 }
@@ -981,9 +997,11 @@ fn i_JcAllBinaryGameCanvas_m_jinit__JcAllBinaryGameCanvas_5(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicBuildGameInitializerFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY {
+        jss_JcBasicBuildGameInitializerFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicBuildGameInitializerFactory][X_JcBasicBuildGameInitializerFactory_f_NULL__BASE__BUILD__GMAE__INITIALIZER__FACTORY]
     jdz = jr_setf(mut rt, jthis, Q_f__gameInitializationInterfaceFactoryInterface, jt1)
@@ -1263,9 +1281,11 @@ fn i_JcAllBinaryGameCanvas_m_jinit__JcAllBinaryGameCanvas_5(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcNullDemoPaintable(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullDemoPaintable_f_NULL__DEMO__PAINTABLE {
+        jss_JcNullDemoPaintable(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullDemoPaintable][X_JcNullDemoPaintable_f_NULL__DEMO__PAINTABLE]
     jdz = jr_setf(mut rt, jthis, Q_f__gameCanvasStartListener, jt1)
@@ -2685,7 +2705,7 @@ fn i_JcAllBinaryGameCanvas_m_jm__open_0(mut rt: Rt, jthis: JV) -> JV {
     JNULL
 }
 fn i_JcAllBinaryGameCanvas_m_jm__close_0(mut rt: Rt, jthis: JV) -> JV {
-    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    let (v_l__popupMenuInputProcessor, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = jr_getf(mut rt, jthis, Q_f__basicMotionGesturesHandler)
     if rt.xp {
         return JNULL
@@ -2709,6 +2729,33 @@ fn i_JcAllBinaryGameCanvas_m_jm__close_0(mut rt: Rt, jthis: JV) -> JV {
     jt3 = jr_send(mut rt, jt1, Z_jm__removeListener_1, [jt2])
     if rt.xp {
         return JNULL
+    }
+    jt1 = jr_send(mut rt, jthis, Z_jm__getPopupMenuInputProcessor_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    v_l__popupMenuInputProcessor = jt1
+    jt1 = jr_getf(mut rt, jthis, Q_f__menuInputProcessor)
+    if rt.xp {
+        return JNULL
+    }
+    if !jr_jeq(mut rt, v_l__popupMenuInputProcessor, jt1) {
+        jt1 = jr_getf(mut rt, jthis, Q_f__basicMotionGesturesHandler)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__removeListener_1, [v_l__popupMenuInputProcessor])
+        if rt.xp {
+            return JNULL
+        }
+        jt1 = jr_getf(mut rt, jthis, Q_f__gameKeyEventHandler)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_send(mut rt, jt1, Z_jm__removeListener_1, [v_l__popupMenuInputProcessor])
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = jr_getf(mut rt, jthis, Q_f__primaryPlayerQueue)
     if rt.xp {
@@ -3509,9 +3556,11 @@ fn i_JcAllBinaryGameCanvas_m_jm__addCommands_0(mut rt: Rt, jthis: JV) -> JV {
     }
     if jr_tb(mut rt, jt1) {
     } else {
-        jss_JcSWTUtil(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcSWTUtil_f_isSWT {
+            jss_JcSWTUtil(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_isSWT]
         if jr_tb(mut rt, jt1) {
@@ -3537,9 +3586,11 @@ fn i_JcAllBinaryGameCanvas_m_jm__addCommands_0(mut rt: Rt, jthis: JV) -> JV {
                 jb1 = jr_tb(mut rt, jt4)
             }
             if jb1 {
-                jss_JcInGameOptionsForm(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcInGameOptionsForm_f_DISPLAY {
+                    jss_JcInGameOptionsForm(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcInGameOptionsForm][X_JcInGameOptionsForm_f_DISPLAY]
                 jt2 = jr_send(mut rt, jthis, Z_jm__addCommand_1, [jt1])
@@ -4602,9 +4653,11 @@ fn i_JcAllBinaryGameCanvas_m_jm__buildGame_1(mut rt: Rt, jthis: JV, a1: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcNullCommandListener(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+        jss_JcNullCommandListener(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcNullCommandListener][X_JcNullCommandListener_f_NULL__COMMAND__LISTENER]
     if jr_jeq(mut rt, jt1, jt2) {
@@ -4865,9 +4918,11 @@ fn i_JcAllBinaryGameCanvas_m_jm__loadState_0(mut rt: Rt, jthis: JV) -> JV {
         jb2 = jb1
     }
     if jb2 {
-        jss_JcGameInfo(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGameInfo_f_LEVEL__NAME {
+            jss_JcGameInfo(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcGameInfo][X_JcGameInfo_f_LEVEL__NAME]
         jt2 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [jt1])
@@ -5028,9 +5083,11 @@ fn i_JcAllBinaryGameCanvas_m_jm__getCurrentStateHashtable_0(mut rt: Rt, jthis: J
         return JNULL
     }
     v_l__level = jt3
-    jss_JcGameInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameInfo_f_LEVEL__NAME {
+        jss_JcGameInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGameInfo][X_JcGameInfo_f_LEVEL__NAME]
     jt2 = jr_send(mut rt, jt1, Z_jm__toString_0, [])
@@ -5615,9 +5672,11 @@ fn i_JcAllBinaryGameCanvas_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcNullCommandListener(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+            jss_JcNullCommandListener(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcNullCommandListener][X_JcNullCommandListener_f_NULL__COMMAND__LISTENER]
         if jr_jeq(mut rt, jt1, jt2) {
@@ -5642,9 +5701,11 @@ fn i_JcAllBinaryGameCanvas_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcNullCommandListener(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcNullCommandListener_f_NULL__COMMAND__LISTENER {
+            jss_JcNullCommandListener(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcNullCommandListener][X_JcNullCommandListener_f_NULL__COMMAND__LISTENER]
         if jr_jeq(mut rt, jt1, jt2) {
@@ -6044,9 +6105,11 @@ fn i_JcAllBinaryGameCanvas_m_jm__setRunning_1(mut rt: Rt, jthis: JV, a1: JV) -> 
             }
             jb1 = jr_tb(mut rt, jt3)
             if !jb1 {
-                jss_JcSWTUtil(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcSWTUtil_f_isSWT {
+                    jss_JcSWTUtil(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt4 = rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_isSWT]
                 jb1 = jr_tb(mut rt, jt4)
@@ -6949,9 +7012,11 @@ fn i_JcAllBinaryGameCanvas_m_jm__isSingleThread_0(mut rt: Rt, jthis: JV) -> JV {
     }
     jb1 = jr_tb(mut rt, jt2)
     if !jb1 {
-        jss_JcSWTUtil(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcSWTUtil_f_isSWT {
+            jss_JcSWTUtil(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_isSWT]
         jb1 = jr_tb(mut rt, jt3)

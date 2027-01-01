@@ -3,10 +3,11 @@
 //@class JcFrictionData class
 //@sel Z_jinit__JcFrictionData_0
 const X_JcFrictionData_f_FRICTION__DENOMINATOR: u64 = 0
+const XK_JcFrictionData_f_FRICTION__DENOMINATOR: bool = true
 fn jsd_JcFrictionData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
+    jsv.push(jI(100))
     rt.sv[K_JcFrictionData] = jsv
 }
 fn jdesc_JcFrictionData(mut rt: Rt) -> u64 {
@@ -38,11 +39,25 @@ fn jdisp_JcFrictionData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFrictionData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFrictionData(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    rt.sv[K_JcFrictionData][X_JcFrictionData_f_FRICTION__DENOMINATOR] = jI(100)
+    JNULL
+}
+fn s_JcFrictionData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFrictionData] {
+        let d: u64 = jdesc_JcFrictionData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFrictionData] {
         rt.ci[K_JcFrictionData] = true
-        rt.sv[K_JcFrictionData][X_JcFrictionData_f_FRICTION__DENOMINATOR] = jI(100)
+        let jdz: JV = jcb_JcFrictionData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcFrictionData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

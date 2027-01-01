@@ -93,17 +93,24 @@
 //@fld Q_f__zoomInJMenuItem
 //@fld Q_f__zoomOutJMenuItem
 const X_JcMyFrame_f_MAXWORKAREAS: u64 = 0
+const XK_JcMyFrame_f_MAXWORKAREAS: bool = true
 const X_JcMyFrame_f_numberOfWorkAreas: u64 = 1
+const XK_JcMyFrame_f_numberOfWorkAreas: bool = false
 const X_JcMyFrame_f_PATH: u64 = 2
+const XK_JcMyFrame_f_PATH: bool = true
 const X_JcMyFrame_f_SAVE__PATH: u64 = 3
+const XK_JcMyFrame_f_SAVE__PATH: bool = false
 const X_JcMyFrame_f_TEMPLATE__EXPORT__PATH: u64 = 4
+const XK_JcMyFrame_f_TEMPLATE__EXPORT__PATH: bool = false
 const X_JcMyFrame_f_statusJLabel: u64 = 5
+const XK_JcMyFrame_f_statusJLabel: bool = false
 fn jsd_JcMyFrame(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
+    jsv.push(jI(10))
     jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication")
+    jsv.push(jsd)
     jsv.push(JNULL)
     jsv.push(JNULL)
     jsv.push(JNULL)
@@ -266,48 +273,62 @@ fn jdisp_JcMyFrame(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMyFrame_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMyFrame(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcJFrame_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMyFrame][X_JcMyFrame_f_MAXWORKAREAS] = jI(10)
+    rt.sv[K_JcMyFrame][X_JcMyFrame_f_numberOfWorkAreas] = jI(0)
+    jt1 = jr_s(mut rt, "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication")
+    rt.sv[K_JcMyFrame][X_JcMyFrame_f_PATH] = jt1
+    jt1 = rt.sv[K_JcMyFrame][X_JcMyFrame_f_PATH]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "/save")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMyFrame][X_JcMyFrame_f_SAVE__PATH] = jt5
+    jt1 = rt.sv[K_JcMyFrame][X_JcMyFrame_f_PATH]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "/templates/export")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMyFrame][X_JcMyFrame_f_TEMPLATE__EXPORT__PATH] = jt5
+    JNULL
+}
+fn s_JcMyFrame_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMyFrame] {
+        let d: u64 = jdesc_JcMyFrame(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMyFrame] {
         rt.ci[K_JcMyFrame] = true
-        jt1 = s_JcJFrame_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcMyFrame(mut rt)
         if rt.xp {
+            rt.cf[K_JcMyFrame] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcMyFrame][X_JcMyFrame_f_MAXWORKAREAS] = jI(10)
-        rt.sv[K_JcMyFrame][X_JcMyFrame_f_numberOfWorkAreas] = jI(0)
-        jt1 = jr_s(mut rt, "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication")
-        rt.sv[K_JcMyFrame][X_JcMyFrame_f_PATH] = jt1
-        jt1 = rt.sv[K_JcMyFrame][X_JcMyFrame_f_PATH]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "/save")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcMyFrame][X_JcMyFrame_f_SAVE__PATH] = jt5
-        jt1 = rt.sv[K_JcMyFrame][X_JcMyFrame_f_PATH]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "/templates/export")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcMyFrame][X_JcMyFrame_f_TEMPLATE__EXPORT__PATH] = jt5
     }
     JNULL
 }
@@ -1187,9 +1208,11 @@ fn i_JcMyFrame_m_jm__initComponents_0_jo1(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcBorderLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBorderLayout_f_NORTH {
+        jss_JcBorderLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBorderLayout][X_JcBorderLayout_f_NORTH]
     jt4 = jr_send(mut rt, jt1, Z_jm__add_2, [jt2, jt3])
@@ -1287,9 +1310,11 @@ fn i_JcMyFrame_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcBorderLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBorderLayout_f_CENTER {
+        jss_JcBorderLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBorderLayout][X_JcBorderLayout_f_CENTER]
     jt4 = jr_send(mut rt, jt1, Z_jm__add_2, [jt2, jt3])
@@ -1331,9 +1356,11 @@ fn i_JcMyFrame_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcBorderLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBorderLayout_f_SOUTH {
+        jss_JcBorderLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBorderLayout][X_JcBorderLayout_f_SOUTH]
     jt4 = jr_send(mut rt, jt1, Z_jm__add_2, [jt2, jt3])
@@ -2055,6 +2082,10 @@ fn i_JcMyFrame_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
+    JNULL
+}
+fn i_JcMyFrame_m_jm__initComponents_0_jo3(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = jr_getf(mut rt, jthis, Q_f__generateJMenu)
     if rt.xp {
         return JNULL
@@ -2067,10 +2098,6 @@ fn i_JcMyFrame_m_jm__initComponents_0_jo2(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    JNULL
-}
-fn i_JcMyFrame_m_jm__initComponents_0_jo3(mut rt: Rt, jthis: JV) -> JV {
-    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
     jt1 = jr_getf(mut rt, jthis, Q_f__jMenuItem1)
     if rt.xp {
         return JNULL
@@ -2272,9 +2299,11 @@ fn i_JcMyFrame_m_jm__explodeAllJMenuItemMousePressed_1(mut rt: Rt, jthis: JV, a1
     let v_l__evt: JV = a1
     let (v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
-        jss_JcMyCanvasEventService(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcMyCanvasEventService_f_EXPLODE {
+            jss_JcMyCanvasEventService(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcMyCanvasEventService][X_JcMyCanvasEventService_f_EXPLODE]
         jt2 = s_JcMyCanvasEventSource_m_jnew_2(mut rt, jt1, JNULL)
@@ -2324,9 +2353,11 @@ fn i_JcMyFrame_m_jm__autoExplodeJMenuItemMousePressed_1(mut rt: Rt, jthis: JV, a
     let v_l__evt: JV = a1
     let (v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
-        jss_JcMyCanvasEventService(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcMyCanvasEventService_f_AUTOEXPLODE {
+            jss_JcMyCanvasEventService(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcMyCanvasEventService][X_JcMyCanvasEventService_f_AUTOEXPLODE]
         jt2 = s_JcMyCanvasEventSource_m_jnew_2(mut rt, jt1, JNULL)
@@ -2536,9 +2567,11 @@ fn i_JcMyFrame_m_jm__centerJMenuItemActionPerformed_1(mut rt: Rt, jthis: JV, a1:
     let v_l__evt: JV = a1
     let (v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
-        jss_JcMyCanvasEventService(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcMyCanvasEventService_f_CENTER {
+            jss_JcMyCanvasEventService(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcMyCanvasEventService][X_JcMyCanvasEventService_f_CENTER]
         jt2 = s_JcMyCanvasEventSource_m_jnew_2(mut rt, jt1, JNULL)
@@ -2805,9 +2838,11 @@ fn i_JcMyFrame_m_jm__newGraphics_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLOGGING(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLOGGING_f_MENUEVENT {
+                jss_JcLOGGING(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLOGGING][X_JcLOGGING_f_MENUEVENT]
             jt2 = s_JcLOGGING_m_jm__contains_1(mut rt, jt1)
@@ -2868,9 +2903,11 @@ fn i_JcMyFrame_m_jm__openGraphics_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLOGGING(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLOGGING_f_MENUEVENT {
+                jss_JcLOGGING(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLOGGING][X_JcLOGGING_f_MENUEVENT]
             jt2 = s_JcLOGGING_m_jm__contains_1(mut rt, jt1)
@@ -3046,9 +3083,11 @@ fn i_JcMyFrame_m_jm__export_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLOGGING(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLOGGING_f_MENUEVENT {
+                jss_JcLOGGING(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLOGGING][X_JcLOGGING_f_MENUEVENT]
             jt2 = s_JcLOGGING_m_jm__contains_1(mut rt, jt1)
@@ -3162,9 +3201,11 @@ fn i_JcMyFrame_m_jm__save_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLOGGING(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLOGGING_f_MENUEVENT {
+                jss_JcLOGGING(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLOGGING][X_JcLOGGING_f_MENUEVENT]
             jt2 = s_JcLOGGING_m_jm__contains_1(mut rt, jt1)
@@ -3364,9 +3405,11 @@ fn i_JcMyFrame_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLOGGING(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLOGGING_f_GRAPHICSCREATION {
+                jss_JcLOGGING(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLOGGING][X_JcLOGGING_f_GRAPHICSCREATION]
             jt2 = s_JcLOGGING_m_jm__contains_1(mut rt, jt1)

@@ -7,6 +7,7 @@
 //@fld Q_f__imageFactory
 //@fld Q_f__updating
 const X_JcOpenGLImageSpecificFactory_f_instance: u64 = 0
+const XK_JcOpenGLImageSpecificFactory_f_instance: bool = false
 fn jsd_JcOpenGLImageSpecificFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcOpenGLImageSpecificFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLImageSpecificFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLImageSpecificFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcOpenGLImageSpecificFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcOpenGLImageSpecificFactory][X_JcOpenGLImageSpecificFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcOpenGLImageSpecificFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLImageSpecificFactory] {
+        let d: u64 = jdesc_JcOpenGLImageSpecificFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLImageSpecificFactory] {
         rt.ci[K_JcOpenGLImageSpecificFactory] = true
-        jt1 = s_JcOpenGLImageSpecificFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcOpenGLImageSpecificFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcOpenGLImageSpecificFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcOpenGLImageSpecificFactory][X_JcOpenGLImageSpecificFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -84,9 +99,11 @@ fn i_JcOpenGLImageSpecificFactory_m_jinit__JcOpenGLImageSpecificFactory_0(mut rt
     if rt.xp {
         return JNULL
     }
-    jss_JcOpenGLImageFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOpenGLImageFactory_f_NULL__OPENGL__IMAGE__FACTORY {
+        jss_JcOpenGLImageFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOpenGLImageFactory][X_JcOpenGLImageFactory_f_NULL__OPENGL__IMAGE__FACTORY]
     jdz = jr_setf(mut rt, jthis, Q_f__imageFactory, jt1)

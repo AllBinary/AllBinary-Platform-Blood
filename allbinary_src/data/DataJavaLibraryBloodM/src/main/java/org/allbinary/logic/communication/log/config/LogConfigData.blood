@@ -6,6 +6,7 @@
 //@fld Q_f__DESCRIPTION
 //@fld Q_f__FILE
 const X_JcLogConfigData_f_instance: u64 = 0
+const XK_JcLogConfigData_f_instance: bool = false
 fn jsd_JcLogConfigData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,15 +45,29 @@ fn jdisp_JcLogConfigData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLogConfigData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLogConfigData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcLogConfigData_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLogConfigData][X_JcLogConfigData_f_instance] = jt1
+    JNULL
+}
+fn s_JcLogConfigData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLogConfigData] {
+        let d: u64 = jdesc_JcLogConfigData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLogConfigData] {
         rt.ci[K_JcLogConfigData] = true
-        jt1 = s_JcLogConfigData_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcLogConfigData(mut rt)
         if rt.xp {
+            rt.cf[K_JcLogConfigData] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcLogConfigData][X_JcLogConfigData_f_instance] = jt1
     }
     JNULL
 }

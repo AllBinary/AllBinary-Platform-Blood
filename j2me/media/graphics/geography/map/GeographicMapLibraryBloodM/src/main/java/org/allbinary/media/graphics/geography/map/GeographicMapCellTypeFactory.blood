@@ -2,6 +2,7 @@
 
 //@class JcGeographicMapCellTypeFactory class
 //@sel Z_jinit__JcGeographicMapCellTypeFactory_0
+//@sel Z_jm__resolveType_1
 //@sel Z_jm__get_1
 //@sel Z_jm__getGeographicMapCellTypeArray_0
 //@sel Z_jm__getStartType_0
@@ -11,6 +12,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__geographicMapCellTypeArray
 const X_JcGeographicMapCellTypeFactory_f_instance: u64 = 0
+const XK_JcGeographicMapCellTypeFactory_f_instance: bool = false
 fn jsd_JcGeographicMapCellTypeFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -39,6 +41,7 @@ fn jnewi_JcGeographicMapCellTypeFactory(mut rt: Rt) -> JV {
 fn jhas_JcGeographicMapCellTypeFactory(s: i64) -> bool {
     match s {
         Z_jinit__JcGeographicMapCellTypeFactory_0 => true
+        Z_jm__resolveType_1 => true
         Z_jm__get_1 => true
         Z_jm__getGeographicMapCellTypeArray_0 => true
         Z_jm__getStartType_0 => true
@@ -51,6 +54,7 @@ fn jhas_JcGeographicMapCellTypeFactory(s: i64) -> bool {
 fn jdisp_JcGeographicMapCellTypeFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
     match s {
         Z_jinit__JcGeographicMapCellTypeFactory_0 => i_JcGeographicMapCellTypeFactory_m_jinit__JcGeographicMapCellTypeFactory_0(mut rt, jthis)
+        Z_jm__resolveType_1 => i_JcGeographicMapCellTypeFactory_m_jm__resolveType_1(mut rt, jthis, a[0])
         Z_jm__get_1 => i_JcGeographicMapCellTypeFactory_m_jm__get_1(mut rt, jthis, a[0])
         Z_jm__getGeographicMapCellTypeArray_0 => i_JcGeographicMapCellTypeFactory_m_jm__getGeographicMapCellTypeArray_0(mut rt, jthis)
         Z_jm__getStartType_0 => i_JcGeographicMapCellTypeFactory_m_jm__getStartType_0(mut rt, jthis)
@@ -60,15 +64,29 @@ fn jdisp_JcGeographicMapCellTypeFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGeographicMapCellTypeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGeographicMapCellTypeFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGeographicMapCellTypeFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGeographicMapCellTypeFactory][X_JcGeographicMapCellTypeFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcGeographicMapCellTypeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGeographicMapCellTypeFactory] {
+        let d: u64 = jdesc_JcGeographicMapCellTypeFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGeographicMapCellTypeFactory] {
         rt.ci[K_JcGeographicMapCellTypeFactory] = true
-        jt1 = s_JcGeographicMapCellTypeFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcGeographicMapCellTypeFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcGeographicMapCellTypeFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGeographicMapCellTypeFactory][X_JcGeographicMapCellTypeFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -122,6 +140,117 @@ fn s_JcGeographicMapCellTypeFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
     }
     jt1 = rt.sv[K_JcGeographicMapCellTypeFactory][X_JcGeographicMapCellTypeFactory_f_instance]
     return jt1
+    JNULL
+}
+fn s_JcGeographicMapCellTypeFactory_m_jm__getOrCreate_1(mut rt: Rt, a1: JV) -> JV {
+    let v_l__type: JV = a1
+    let (v_l__registry, jt1, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jdz = s_JcGeographicMapCellTypeFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGeographicMapCellTypeFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__registry = jt1
+    jt1 = jr_send(mut rt, v_l__registry, Z_jm__resolveType_1, [v_l__type])
+    if rt.xp {
+        return JNULL
+    }
+    return jt1
+    JNULL
+}
+fn i_JcGeographicMapCellTypeFactory_m_jm__resolveType_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
+    let v_l__type: JV = a1
+    let (v_l__previous, v_l__expanded, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jb1 = jr_lt(mut rt, v_l__type, jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_s(mut rt, "Negative geographic cell type")
+        jt2 = s_JcIllegalArgumentException_m_jnew_1(mut rt, jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jr_throw(mut rt, jt2)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__geographicMapCellTypeArray)
+    if rt.xp {
+        return JNULL
+    }
+    v_l__previous = jt1
+    jt1 = jr_alen(mut rt, v_l__previous)
+    if rt.xp {
+        return JNULL
+    }
+    jb1 = jr_ge(mut rt, v_l__type, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if jb1 {
+        jt1 = jr_op_add_i(mut rt, v_l__type, jI(1))
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_alen(mut rt, v_l__previous)
+        if rt.xp {
+            return JNULL
+        }
+        jt3 = jr_op_mul_i(mut rt, jt2, jI(2))
+        if rt.xp {
+            return JNULL
+        }
+        jt4 = jr_rt_math__max_2(mut rt, jt1, jt3)
+        if rt.xp {
+            return JNULL
+        }
+        jt5 = jr_newarr(mut rt, [jt4], JNULL)
+        if rt.xp {
+            return JNULL
+        }
+        v_l__expanded = jt5
+        jt1 = jr_alen(mut rt, v_l__previous)
+        if rt.xp {
+            return JNULL
+        }
+        jt2 = jr_rt_arraycopy_5(mut rt, v_l__previous, jI(0), v_l__expanded, jI(0), jt1)
+        if rt.xp {
+            return JNULL
+        }
+        jdz = jr_setf(mut rt, jthis, Q_f__geographicMapCellTypeArray, v_l__expanded)
+        if rt.xp {
+            return JNULL
+        }
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__geographicMapCellTypeArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_aget(mut rt, jt1, v_l__type)
+    if rt.xp {
+        return JNULL
+    }
+    if jr_jeq(mut rt, jt2, JNULL) {
+        jt1 = s_JcGeographicMapCellType_m_jnew_2(mut rt, v_l__type, jI(0))
+        if rt.xp {
+            return JNULL
+        }
+        return jt1
+    }
+    jt1 = jr_getf(mut rt, jthis, Q_f__geographicMapCellTypeArray)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_aget(mut rt, jt1, v_l__type)
+    if rt.xp {
+        return JNULL
+    }
+    return jt2
     JNULL
 }
 fn i_JcGeographicMapCellTypeFactory_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {

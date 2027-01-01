@@ -13,18 +13,26 @@
 //@fld Q_f__lockObject
 //@fld Q_f__logUtil
 const X_JcInstallerInfo_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcInstallerInfo_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcInstallerInfo_f_instance: u64 = 1
+const XK_JcInstallerInfo_f_instance: bool = false
 const X_JcInstallerInfo_f_INITFILENAME: u64 = 2
+const XK_JcInstallerInfo_f_INITFILENAME: bool = true
 const X_JcInstallerInfo_f_PACKAGE: u64 = 3
+const XK_JcInstallerInfo_f_PACKAGE: bool = false
 const X_JcInstallerInfo_f_userName: u64 = 4
+const XK_JcInstallerInfo_f_userName: bool = false
 const X_JcInstallerInfo_f_password: u64 = 5
+const XK_JcInstallerInfo_f_password: bool = false
 const X_JcInstallerInfo_f_hasRead: u64 = 6
+const XK_JcInstallerInfo_f_hasRead: bool = false
 fn jsd_JcInstallerInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
     jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "installerdata.dat")
+    jsv.push(jsd)
     jsv.push(JNULL)
     jsv.push(JNULL)
     jsv.push(JNULL)
@@ -78,50 +86,64 @@ fn jdisp_JcInstallerInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInstallerInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInstallerInfo(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = s_JcInstallerInfo_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_instance] = jt1
+    jt1 = jr_s(mut rt, "installerdata.dat")
+    rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_INITFILENAME] = jt1
+    jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__INIT__PATH)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_PACKAGE] = jt2
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_userName] = jt2
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_password] = jt2
+    rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_hasRead] = jB(false)
+    JNULL
+}
+fn s_JcInstallerInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInstallerInfo] {
+        let d: u64 = jdesc_JcInstallerInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInstallerInfo] {
         rt.ci[K_JcInstallerInfo] = true
-        jt1 = s_JObject_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcInstallerInfo(mut rt)
         if rt.xp {
+            rt.cf[K_JcInstallerInfo] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = s_JcInstallerInfo_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_instance] = jt1
-        jt1 = jr_s(mut rt, "installerdata.dat")
-        rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_INITFILENAME] = jt1
-        jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__INIT__PATH)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_PACKAGE] = jt2
-        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_userName] = jt2
-        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__EMPTY__STRING)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_password] = jt2
-        rt.sv[K_JcInstallerInfo][X_JcInstallerInfo_f_hasRead] = jB(false)
     }
     JNULL
 }
@@ -273,9 +295,11 @@ fn i_JcInstallerInfo_m_jm__write_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -414,9 +438,11 @@ fn i_JcInstallerInfo_m_jm__read_0(mut rt: Rt, jthis: JV) -> JV {
                 break
             }
         } else {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -467,9 +493,11 @@ fn i_JcInstallerInfo_m_jm__read_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -546,9 +574,11 @@ fn i_JcInstallerInfo_m_jm__updateIfNeeded_0(mut rt: Rt, jthis: JV) -> JV {
             jb1 = jr_jeq(mut rt, jt2, JNULL)
         }
         if jb1 {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

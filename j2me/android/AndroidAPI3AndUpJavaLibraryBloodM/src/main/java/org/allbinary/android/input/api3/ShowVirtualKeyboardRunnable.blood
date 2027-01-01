@@ -41,10 +41,24 @@ fn jdisp_JcShowVirtualKeyboardRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcShowVirtualKeyboardRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcShowVirtualKeyboardRunnable(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcShowVirtualKeyboardRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcShowVirtualKeyboardRunnable] {
+        let d: u64 = jdesc_JcShowVirtualKeyboardRunnable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcShowVirtualKeyboardRunnable] {
         rt.ci[K_JcShowVirtualKeyboardRunnable] = true
+        let jdz: JV = jcb_JcShowVirtualKeyboardRunnable(mut rt)
+        if rt.xp {
+            rt.cf[K_JcShowVirtualKeyboardRunnable] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -95,9 +109,11 @@ fn i_JcShowVirtualKeyboardRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcContext(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcContext_f_INPUT__METHOD__SERVICE {
+            jss_JcContext(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcContext][X_JcContext_f_INPUT__METHOD__SERVICE]
         jt3 = jr_send(mut rt, jt1, Z_jm__getSystemService_1, [jt2])
@@ -126,9 +142,11 @@ fn i_JcShowVirtualKeyboardRunnable_m_jm__run_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcInputMethodManager(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcInputMethodManager_f_SHOW__FORCED {
+            jss_JcInputMethodManager(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcInputMethodManager][X_JcInputMethodManager_f_SHOW__FORCED]
         jt3 = jr_send(mut rt, v_l__inputMethodManager, Z_jm__toggleSoftInputFromWindow_3, [jt1, jt2, jI(0)])

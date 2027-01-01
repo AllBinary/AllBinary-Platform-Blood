@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcTouchScreenTypeFactory_0
 //@sel Z_jm__update_1
 const X_JcTouchScreenTypeFactory_f_instance: u64 = 0
+const XK_JcTouchScreenTypeFactory_f_instance: bool = false
 fn jsd_JcTouchScreenTypeFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,15 +42,29 @@ fn jdisp_JcTouchScreenTypeFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTouchScreenTypeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTouchScreenTypeFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTouchScreenTypeFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTouchScreenTypeFactory][X_JcTouchScreenTypeFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcTouchScreenTypeFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTouchScreenTypeFactory] {
+        let d: u64 = jdesc_JcTouchScreenTypeFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTouchScreenTypeFactory] {
         rt.ci[K_JcTouchScreenTypeFactory] = true
-        jt1 = s_JcTouchScreenTypeFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcTouchScreenTypeFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcTouchScreenTypeFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcTouchScreenTypeFactory][X_JcTouchScreenTypeFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -121,9 +136,11 @@ fn i_JcTouchScreenTypeFactory_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> J
         return JNULL
     }
     v_l__touchScreen = jt1
-    jss_JcConfiguration(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcConfiguration_f_TOUCHSCREEN__FINGER {
+        jss_JcConfiguration(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcConfiguration][X_JcConfiguration_f_TOUCHSCREEN__FINGER]
     if jr_jeq(mut rt, v_l__touchScreen, jt1) {
@@ -155,9 +172,11 @@ fn i_JcTouchScreenTypeFactory_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> J
             }
         }
     } else {
-        jss_JcConfiguration(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcConfiguration_f_TOUCHSCREEN__STYLUS {
+            jss_JcConfiguration(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcConfiguration][X_JcConfiguration_f_TOUCHSCREEN__STYLUS]
         if jr_jeq(mut rt, v_l__touchScreen, jt1) {
@@ -189,9 +208,11 @@ fn i_JcTouchScreenTypeFactory_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> J
                 }
             }
         } else {
-            jss_JcConfiguration(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcConfiguration_f_TOUCHSCREEN__NOTOUCH {
+                jss_JcConfiguration(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcConfiguration][X_JcConfiguration_f_TOUCHSCREEN__NOTOUCH]
             if jr_jeq(mut rt, v_l__touchScreen, jt1) {
@@ -204,9 +225,11 @@ fn i_JcTouchScreenTypeFactory_m_jm__update_1(mut rt: Rt, jthis: JV, a1: JV) -> J
                     return JNULL
                 }
             } else {
-                jss_JcConfiguration(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcConfiguration_f_TOUCHSCREEN__UNDEFINED {
+                    jss_JcConfiguration(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcConfiguration][X_JcConfiguration_f_TOUCHSCREEN__UNDEFINED]
                 if jr_jeq(mut rt, v_l__touchScreen, jt1) {

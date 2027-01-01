@@ -6,10 +6,12 @@
 //@sel Z_jm__remove_1
 //@fld Q_f__logUtil
 const X_JcConsolidateMotionRectangles_f_NAME: u64 = 0
+const XK_JcConsolidateMotionRectangles_f_NAME: bool = true
 fn jsd_JcConsolidateMotionRectangles(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "consolidatedMotionRectangles_")
+    jsv.push(jsd)
     rt.sv[K_JcConsolidateMotionRectangles] = jsv
 }
 fn jdesc_JcConsolidateMotionRectangles(mut rt: Rt) -> u64 {
@@ -43,16 +45,30 @@ fn jdisp_JcConsolidateMotionRectangles(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcConsolidateMotionRectangles_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcConsolidateMotionRectangles(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMotionRectangles_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "consolidatedMotionRectangles_")
+    rt.sv[K_JcConsolidateMotionRectangles][X_JcConsolidateMotionRectangles_f_NAME] = jt1
+    JNULL
+}
+fn s_JcConsolidateMotionRectangles_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcConsolidateMotionRectangles] {
+        let d: u64 = jdesc_JcConsolidateMotionRectangles(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcConsolidateMotionRectangles] {
         rt.ci[K_JcConsolidateMotionRectangles] = true
-        jt1 = s_JcMotionRectangles_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcConsolidateMotionRectangles(mut rt)
         if rt.xp {
+            rt.cf[K_JcConsolidateMotionRectangles] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "consolidatedMotionRectangles_")
-        rt.sv[K_JcConsolidateMotionRectangles][X_JcConsolidateMotionRectangles_f_NAME] = jt1
     }
     JNULL
 }

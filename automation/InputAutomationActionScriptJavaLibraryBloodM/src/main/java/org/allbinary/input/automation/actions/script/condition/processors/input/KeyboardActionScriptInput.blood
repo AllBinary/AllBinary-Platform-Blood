@@ -29,10 +29,12 @@
 //@fld Q_f__release
 //@fld Q_f__delayBetweenKeys
 const X_JcKeyboardActionScriptInput_f_NAME: u64 = 0
+const XK_JcKeyboardActionScriptInput_f_NAME: bool = true
 fn jsd_JcKeyboardActionScriptInput(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Keyboard")
+    jsv.push(jsd)
     rt.sv[K_JcKeyboardActionScriptInput] = jsv
 }
 fn jdesc_JcKeyboardActionScriptInput(mut rt: Rt) -> u64 {
@@ -111,16 +113,30 @@ fn jdisp_JcKeyboardActionScriptInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcKeyboardActionScriptInput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcKeyboardActionScriptInput(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicProfileActionScriptInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Keyboard")
+    rt.sv[K_JcKeyboardActionScriptInput][X_JcKeyboardActionScriptInput_f_NAME] = jt1
+    JNULL
+}
+fn s_JcKeyboardActionScriptInput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcKeyboardActionScriptInput] {
+        let d: u64 = jdesc_JcKeyboardActionScriptInput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcKeyboardActionScriptInput] {
         rt.ci[K_JcKeyboardActionScriptInput] = true
-        jt1 = s_JcBasicProfileActionScriptInput_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcKeyboardActionScriptInput(mut rt)
         if rt.xp {
+            rt.cf[K_JcKeyboardActionScriptInput] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Keyboard")
-        rt.sv[K_JcKeyboardActionScriptInput][X_JcKeyboardActionScriptInput_f_NAME] = jt1
     }
     JNULL
 }
@@ -159,9 +175,11 @@ fn i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1(mut rt: 
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__0 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__0]
     jt2 = s_JcKeySingletonFactory_m_jm__getInstance_1(mut rt, jt1)
@@ -197,9 +215,11 @@ fn i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1(mut rt: 
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyboardActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyboardActionScriptInputData_f_NAME {
+        jss_JcKeyboardActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -245,9 +265,11 @@ fn i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1(mut rt: 
             if rt.xp {
                 return JNULL
             }
-            jss_JcKeyboardActionScriptInputData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcKeyboardActionScriptInputData_f_KEY {
+                jss_JcKeyboardActionScriptInputData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_KEY]
             jt3 = jr_send(mut rt, jt1, Z_jm__startsWith_1, [jt2])
@@ -273,9 +295,11 @@ fn i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1(mut rt: 
                 if rt.xp {
                     return JNULL
                 }
-                jss_JcKeyboardActionScriptInputData(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS {
+                    jss_JcKeyboardActionScriptInputData(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt2 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS]
                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -305,9 +329,11 @@ fn i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1(mut rt: 
                     if rt.xp {
                         return JNULL
                     }
-                    jss_JcKeyboardActionScriptInputData(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcKeyboardActionScriptInputData_f_PRESS {
+                        jss_JcKeyboardActionScriptInputData(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt2 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_PRESS]
                     jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -329,9 +355,11 @@ fn i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_1(mut rt: 
                         if rt.xp {
                             return JNULL
                         }
-                        jss_JcKeyboardActionScriptInputData(mut rt)
-                        if rt.xp {
-                            return JNULL
+                        if !XK_JcKeyboardActionScriptInputData_f_RELEASE {
+                            jss_JcKeyboardActionScriptInputData(mut rt)
+                            if rt.xp {
+                                return JNULL
+                            }
                         }
                         jt2 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_RELEASE]
                         jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -459,9 +487,11 @@ fn i_JcKeyboardActionScriptInput_m_jinit__JcKeyboardActionScriptInput_0(mut rt: 
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_VK__0 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_VK__0]
     jt2 = s_JcKeySingletonFactory_m_jm__getInstance_1(mut rt, jt1)
@@ -1035,9 +1065,11 @@ fn i_JcKeyboardActionScriptInput_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV 
         if !(jb1) {
             break
         }
-        jss_JcKeyboardActionScriptInputData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcKeyboardActionScriptInputData_f_KEY {
+            jss_JcKeyboardActionScriptInputData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_KEY]
         jt2 = jr_str(mut rt, jt1)
@@ -1073,9 +1105,11 @@ fn i_JcKeyboardActionScriptInput_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV 
             return JNULL
         }
     }
-    jss_JcKeyboardActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS {
+        jss_JcKeyboardActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_DELAY__BETWEEN__KEYS]
     jt2 = jr_send(mut rt, jthis, Z_jm__getDelayBetweenKeys_0, [])
@@ -1090,9 +1124,11 @@ fn i_JcKeyboardActionScriptInput_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV 
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyboardActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyboardActionScriptInputData_f_PRESS {
+        jss_JcKeyboardActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_PRESS]
     jt2 = jr_send(mut rt, jthis, Z_jm__isPress_0, [])
@@ -1107,9 +1143,11 @@ fn i_JcKeyboardActionScriptInput_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV 
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyboardActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyboardActionScriptInputData_f_RELEASE {
+        jss_JcKeyboardActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_RELEASE]
     jt2 = jr_send(mut rt, jthis, Z_jm__isRelease_0, [])
@@ -1168,9 +1206,11 @@ fn i_JcKeyboardActionScriptInput_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV
         return JNULL
     }
     v_l__node = jt1
-    jss_JcKeyboardActionScriptInputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyboardActionScriptInputData_f_NAME {
+        jss_JcKeyboardActionScriptInputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyboardActionScriptInputData][X_JcKeyboardActionScriptInputData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__toHashMap_0, [])

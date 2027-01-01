@@ -18,20 +18,32 @@
 //@fld Q_f__bs
 //@fld Q_f__isDebug
 const X_JcEmail_f_DEBUG: u64 = 0
+const XK_JcEmail_f_DEBUG: bool = true
 const X_JcEmail_f_SMTP__HOST: u64 = 1
+const XK_JcEmail_f_SMTP__HOST: bool = true
 const X_JcEmail_f_SMTP__PORT: u64 = 2
+const XK_JcEmail_f_SMTP__PORT: bool = true
 const X_JcEmail_f_SMTP__USER: u64 = 3
+const XK_JcEmail_f_SMTP__USER: bool = true
 const X_JcEmail_f_SMTP__RETURN__ADDRESS: u64 = 4
+const XK_JcEmail_f_SMTP__RETURN__ADDRESS: bool = true
 const X_JcEmail_f_SMTP__LOCAL__HOST: u64 = 5
+const XK_JcEmail_f_SMTP__LOCAL__HOST: bool = true
 fn jsd_JcEmail(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "mail.debug")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "mail.smtp.host")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "mail.smtp.port")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "mail.smtp.user")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "mail.from")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "mail.smtp.localhost")
+    jsv.push(jsd)
     rt.sv[K_JcEmail] = jsv
 }
 fn jdesc_JcEmail(mut rt: Rt) -> u64 {
@@ -85,22 +97,36 @@ fn jdisp_JcEmail(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcEmail_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcEmail(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "mail.debug")
+    rt.sv[K_JcEmail][X_JcEmail_f_DEBUG] = jt1
+    jt1 = jr_s(mut rt, "mail.smtp.host")
+    rt.sv[K_JcEmail][X_JcEmail_f_SMTP__HOST] = jt1
+    jt1 = jr_s(mut rt, "mail.smtp.port")
+    rt.sv[K_JcEmail][X_JcEmail_f_SMTP__PORT] = jt1
+    jt1 = jr_s(mut rt, "mail.smtp.user")
+    rt.sv[K_JcEmail][X_JcEmail_f_SMTP__USER] = jt1
+    jt1 = jr_s(mut rt, "mail.from")
+    rt.sv[K_JcEmail][X_JcEmail_f_SMTP__RETURN__ADDRESS] = jt1
+    jt1 = jr_s(mut rt, "mail.smtp.localhost")
+    rt.sv[K_JcEmail][X_JcEmail_f_SMTP__LOCAL__HOST] = jt1
+    JNULL
+}
+fn s_JcEmail_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcEmail] {
+        let d: u64 = jdesc_JcEmail(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcEmail] {
         rt.ci[K_JcEmail] = true
-        jt1 = jr_s(mut rt, "mail.debug")
-        rt.sv[K_JcEmail][X_JcEmail_f_DEBUG] = jt1
-        jt1 = jr_s(mut rt, "mail.smtp.host")
-        rt.sv[K_JcEmail][X_JcEmail_f_SMTP__HOST] = jt1
-        jt1 = jr_s(mut rt, "mail.smtp.port")
-        rt.sv[K_JcEmail][X_JcEmail_f_SMTP__PORT] = jt1
-        jt1 = jr_s(mut rt, "mail.smtp.user")
-        rt.sv[K_JcEmail][X_JcEmail_f_SMTP__USER] = jt1
-        jt1 = jr_s(mut rt, "mail.from")
-        rt.sv[K_JcEmail][X_JcEmail_f_SMTP__RETURN__ADDRESS] = jt1
-        jt1 = jr_s(mut rt, "mail.smtp.localhost")
-        rt.sv[K_JcEmail][X_JcEmail_f_SMTP__LOCAL__HOST] = jt1
+        let jdz: JV = jcb_JcEmail(mut rt)
+        if rt.xp {
+            rt.cf[K_JcEmail] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -340,9 +366,11 @@ fn i_JcEmail_m_jm__init_7(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV,
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -434,9 +462,11 @@ fn i_JcEmail_m_jm__init_8(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV,
             break
         }
         if jr_tb(mut rt, jt2) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -481,9 +511,11 @@ fn i_JcEmail_m_jm__init_8(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV,
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -601,9 +633,11 @@ fn i_JcEmail_m_jm__init_8(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcMessage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMessage_f_RecipientType {
+        jss_JcMessage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcMessage][X_JcMessage_f_RecipientType]
     jt3 = jr_getf(mut rt, jt2, Q_f__TO)
@@ -618,9 +652,11 @@ fn i_JcEmail_m_jm__init_8(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcMessage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMessage_f_RecipientType {
+        jss_JcMessage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcMessage][X_JcMessage_f_RecipientType]
     jt3 = jr_getf(mut rt, jt2, Q_f__CC)
@@ -635,9 +671,11 @@ fn i_JcEmail_m_jm__init_8(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a4: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcMessage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcMessage_f_RecipientType {
+        jss_JcMessage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcMessage][X_JcMessage_f_RecipientType]
     jt3 = jr_getf(mut rt, jt2, Q_f__BCC)
@@ -783,9 +821,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__hashMap = jt2
-        jss_JcEmailData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcEmailData_f_SERVER {
+            jss_JcEmailData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcEmailData][X_JcEmailData_f_SERVER]
         jt2 = jr_getf(mut rt, jthis, Q_f__properties)
@@ -825,9 +865,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                 if !(jb1) {
                     break
                 }
-                jss_JcEmailData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcEmailData_f_FROM {
+                    jss_JcEmailData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcEmailData][X_JcEmailData_f_FROM]
                 jt2 = jr_aget(mut rt, v_l__addresses, v_l__index)
@@ -855,9 +897,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcMessage(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcMessage_f_RecipientType {
+            jss_JcMessage(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcMessage][X_JcMessage_f_RecipientType]
         jt3 = jr_getf(mut rt, jt2, Q_f__TO)
@@ -884,9 +928,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                 if !(jb1) {
                     break
                 }
-                jss_JcEmailData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcEmailData_f_TO {
+                    jss_JcEmailData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcEmailData][X_JcEmailData_f_TO]
                 jt2 = jr_aget(mut rt, v_l__addresses, v_l__index)
@@ -914,9 +960,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcMessage(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcMessage_f_RecipientType {
+            jss_JcMessage(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcMessage][X_JcMessage_f_RecipientType]
         jt3 = jr_getf(mut rt, jt2, Q_f__CC)
@@ -943,9 +991,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                 if !(jb1) {
                     break
                 }
-                jss_JcEmailData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcEmailData_f_CC {
+                    jss_JcEmailData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcEmailData][X_JcEmailData_f_CC]
                 jt2 = jr_aget(mut rt, v_l__addresses, v_l__index)
@@ -973,9 +1023,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcMessage(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcMessage_f_RecipientType {
+            jss_JcMessage(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcMessage][X_JcMessage_f_RecipientType]
         jt3 = jr_getf(mut rt, jt2, Q_f__BCC)
@@ -1002,9 +1054,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                 if !(jb1) {
                     break
                 }
-                jss_JcEmailData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcEmailData_f_BCC {
+                    jss_JcEmailData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcEmailData][X_JcEmailData_f_BCC]
                 jt2 = jr_aget(mut rt, v_l__addresses, v_l__index)
@@ -1028,9 +1082,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                 break
             }
         }
-        jss_JcEmailData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcEmailData_f_SUBJECT {
+            jss_JcEmailData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcEmailData][X_JcEmailData_f_SUBJECT]
         jt2 = jr_getf(mut rt, jthis, Q_f__msg)
@@ -1078,9 +1134,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                     break
                 }
                 v_l__content = jt2
-                jss_JcEmailData(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcEmailData_f_CONTENT {
+                    jss_JcEmailData(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcEmailData][X_JcEmailData_f_CONTENT]
                 jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, v_l__content])
@@ -1104,9 +1162,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1154,9 +1214,11 @@ fn i_JcEmail_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
 fn i_JcEmail_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcEmailData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcEmailData_f_NAME {
+        jss_JcEmailData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcEmailData][X_JcEmailData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__toHashMap_0, [])

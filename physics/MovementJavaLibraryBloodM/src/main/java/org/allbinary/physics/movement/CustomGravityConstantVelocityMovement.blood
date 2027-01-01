@@ -40,12 +40,26 @@ fn jdisp_JcCustomGravityConstantVelocityMovement(mut rt: Rt, s: i64, jthis: JV, 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCustomGravityConstantVelocityMovement_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCustomGravityConstantVelocityMovement(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcCustomGravityConstantVelocityMovement_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCustomGravityConstantVelocityMovement] {
+        let d: u64 = jdesc_JcCustomGravityConstantVelocityMovement(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCustomGravityConstantVelocityMovement] {
         rt.ci[K_JcCustomGravityConstantVelocityMovement] = true
-        jt1 = s_JcBasicConstantVelocityMovement_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcCustomGravityConstantVelocityMovement(mut rt)
         if rt.xp {
+            rt.cf[K_JcCustomGravityConstantVelocityMovement] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

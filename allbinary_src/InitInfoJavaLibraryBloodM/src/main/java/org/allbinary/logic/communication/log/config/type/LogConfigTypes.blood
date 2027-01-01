@@ -3,13 +3,17 @@
 //@class JcLogConfigTypes class
 //@sel Z_jinit__JcLogConfigTypes_0
 const X_JcLogConfigTypes_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcLogConfigTypes_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION: u64 = 1
+const XK_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION: bool = true
 const X_JcLogConfigTypes_f_LOGGING: u64 = 2
+const XK_JcLogConfigTypes_f_LOGGING: bool = false
 fn jsd_JcLogConfigTypes(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "in JSP Not In Function")
+    jsv.push(jsd)
     jsv.push(JNULL)
     rt.sv[K_JcLogConfigTypes] = jsv
 }
@@ -42,24 +46,38 @@ fn jdisp_JcLogConfigTypes(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLogConfigTypes_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLogConfigTypes(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = jr_s(mut rt, "in JSP Not In Function")
+    rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION] = jt1
+    jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING] = jt1
+    jt1 = s_JcLogConfigTypes_m_jclinitBlock1_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLogConfigTypes_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLogConfigTypes] {
+        let d: u64 = jdesc_JcLogConfigTypes(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLogConfigTypes] {
         rt.ci[K_JcLogConfigTypes] = true
-        jt1 = s_JObject_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcLogConfigTypes(mut rt)
         if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = jr_s(mut rt, "in JSP Not In Function")
-        rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_JSP__ERROR__NO__FUNCTION] = jt1
-        jt1 = s_JcBasicArrayListD_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING] = jt1
-        jt1 = s_JcLogConfigTypes_m_jclinitBlock1_0(mut rt)
-        if rt.xp {
+            rt.cf[K_JcLogConfigTypes] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -266,9 +284,11 @@ fn s_JcLogConfigTypes_m_jm__getInstance_1(mut rt: Rt, a1: JV) -> JV {
         }
         v_l__description = jt1
     }
-    jss_JcLogConfigType(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigType_f_availableLogConfigTypes {
+        jss_JcLogConfigType(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigType][X_JcLogConfigType_f_availableLogConfigTypes]
     v_l__availableLogConfigTypes = jt1

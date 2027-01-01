@@ -5,6 +5,7 @@
 //@sel Z_jm__compareTo_1
 //@sel Z_jm__toString_0
 const X_JcNoHardwareComponent_f_instance: u64 = 0
+const XK_JcNoHardwareComponent_f_instance: bool = false
 fn jsd_JcNoHardwareComponent(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -45,15 +46,29 @@ fn jdisp_JcNoHardwareComponent(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNoHardwareComponent_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNoHardwareComponent(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNoHardwareComponent_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNoHardwareComponent][X_JcNoHardwareComponent_f_instance] = jt1
+    JNULL
+}
+fn s_JcNoHardwareComponent_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNoHardwareComponent] {
+        let d: u64 = jdesc_JcNoHardwareComponent(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNoHardwareComponent] {
         rt.ci[K_JcNoHardwareComponent] = true
-        jt1 = s_JcNoHardwareComponent_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNoHardwareComponent(mut rt)
         if rt.xp {
+            rt.cf[K_JcNoHardwareComponent] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNoHardwareComponent][X_JcNoHardwareComponent_f_instance] = jt1
     }
     JNULL
 }

@@ -60,12 +60,26 @@ fn jdisp_JcFileJDialog(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFileJDialog_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFileJDialog(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJDialog_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcFileJDialog_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFileJDialog] {
+        let d: u64 = jdesc_JcFileJDialog(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFileJDialog] {
         rt.ci[K_JcFileJDialog] = true
-        jt1 = s_JcJDialog_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcFileJDialog(mut rt)
         if rt.xp {
+            rt.cf[K_JcFileJDialog] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -186,9 +200,11 @@ fn i_JcFileJDialog_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcWindowConstants(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcWindowConstants_f_DISPOSE__ON__CLOSE {
+        jss_JcWindowConstants(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcWindowConstants][X_JcWindowConstants_f_DISPOSE__ON__CLOSE]
     jt2 = jr_send(mut rt, jthis, Z_jm__setDefaultCloseOperation_1, [jt1])
@@ -231,32 +247,40 @@ fn i_JcFileJDialog_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt2 = jr_send(mut rt, v_l__layout, Z_jm__createParallelGroup_1, [jt1])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_TRAILING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_TRAILING]
     jt4 = jr_send(mut rt, v_l__layout, Z_jm__createSequentialGroup_0, [])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt5 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt7 = jr_send(mut rt, jt4, Z_jm__addContainerGap_2, [jt5, jt6])
@@ -267,19 +291,25 @@ fn i_JcFileJDialog_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt9 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt10 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt11 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt12 = jr_send(mut rt, jt7, Z_jm__add_4, [jt8, jt9, jt10, jt11])
@@ -298,9 +328,11 @@ fn i_JcFileJDialog_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_LEADING {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_LEADING]
     jt2 = jr_send(mut rt, v_l__layout, Z_jm__createParallelGroup_1, [jt1])
@@ -319,28 +351,36 @@ fn i_JcFileJDialog_m_jm__initComponents_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt6 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_PREFERRED__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt7 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_PREFERRED__SIZE]
     jt8 = jr_send(mut rt, jt4, Z_jm__add_4, [jt5, jt6, jI(357), jt7])
     if rt.xp {
         return JNULL
     }
-    jss_JcGroupLayout(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGroupLayout_f_DEFAULT__SIZE {
+        jss_JcGroupLayout(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt9 = rt.sv[K_JcGroupLayout][X_JcGroupLayout_f_DEFAULT__SIZE]
-    jss_JcShort(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShort_f_MAX__VALUE {
+        jss_JcShort(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt10 = rt.sv[K_JcShort][X_JcShort_f_MAX__VALUE]
     jt11 = jr_send(mut rt, jt8, Z_jm__addContainerGap_2, [jt9, jt10])

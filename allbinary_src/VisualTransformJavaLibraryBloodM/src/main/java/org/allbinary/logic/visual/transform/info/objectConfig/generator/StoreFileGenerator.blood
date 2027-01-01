@@ -46,12 +46,26 @@ fn jdisp_JcStoreFileGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStoreFileGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStoreFileGenerator(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTransformInfoObjectConfigGenerator_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcStoreFileGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStoreFileGenerator] {
+        let d: u64 = jdesc_JcStoreFileGenerator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStoreFileGenerator] {
         rt.ci[K_JcStoreFileGenerator] = true
-        jt1 = s_JcTransformInfoObjectConfigGenerator_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcStoreFileGenerator(mut rt)
         if rt.xp {
+            rt.cf[K_JcStoreFileGenerator] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -406,9 +420,11 @@ fn i_JcStoreFileGenerator_m_jinit__JcStoreFileGenerator_1(mut rt: Rt, jthis: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -467,9 +483,11 @@ fn i_JcStoreFileGenerator_m_jinit__JcStoreFileGenerator_1(mut rt: Rt, jthis: JV,
 fn i_JcStoreFileGenerator_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__input: JV = a1
     let (v_l__inputStream, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -582,9 +600,11 @@ fn i_JcStoreFileGenerator_m_jm__process_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             return JNULL
         }
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

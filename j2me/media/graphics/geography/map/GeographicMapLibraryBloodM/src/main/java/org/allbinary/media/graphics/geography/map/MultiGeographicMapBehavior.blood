@@ -39,10 +39,24 @@ fn jdisp_JcMultiGeographicMapBehavior(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMultiGeographicMapBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMultiGeographicMapBehavior(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMultiGeographicMapBehavior_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMultiGeographicMapBehavior] {
+        let d: u64 = jdesc_JcMultiGeographicMapBehavior(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMultiGeographicMapBehavior] {
         rt.ci[K_JcMultiGeographicMapBehavior] = true
+        let jdz: JV = jcb_JcMultiGeographicMapBehavior(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMultiGeographicMapBehavior] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -82,9 +96,11 @@ fn i_JcMultiGeographicMapBehavior_m_jm__getCellTypeAt_3(mut rt: Rt, jthis: JV, a
         return JNULL
     }
     v_l__size = jt1
-    jss_JcGeographicMapCellType(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE {
+        jss_JcGeographicMapCellType(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGeographicMapCellType][X_JcGeographicMapCellType_f_NULL__GEOGRAPHIC__MAP__CELL__TYPE]
     v_l__cellType = jt1

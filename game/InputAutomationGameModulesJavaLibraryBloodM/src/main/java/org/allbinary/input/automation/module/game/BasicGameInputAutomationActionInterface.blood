@@ -37,10 +37,24 @@ fn jdisp_JcBasicGameInputAutomationActionInterface(mut rt: Rt, s: i64, jthis: JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicGameInputAutomationActionInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicGameInputAutomationActionInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBasicGameInputAutomationActionInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicGameInputAutomationActionInterface] {
+        let d: u64 = jdesc_JcBasicGameInputAutomationActionInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicGameInputAutomationActionInterface] {
         rt.ci[K_JcBasicGameInputAutomationActionInterface] = true
+        let jdz: JV = jcb_JcBasicGameInputAutomationActionInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicGameInputAutomationActionInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

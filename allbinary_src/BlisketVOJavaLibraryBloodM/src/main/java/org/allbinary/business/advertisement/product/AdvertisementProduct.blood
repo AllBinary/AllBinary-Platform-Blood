@@ -57,10 +57,24 @@ fn jdisp_JcAdvertisementProduct(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvertisementProduct_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementProduct(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAdvertisementProduct_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementProduct] {
+        let d: u64 = jdesc_JcAdvertisementProduct(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementProduct] {
         rt.ci[K_JcAdvertisementProduct] = true
+        let jdz: JV = jcb_JcAdvertisementProduct(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAdvertisementProduct] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -19,6 +19,7 @@
 //@fld Q_f__METHOD__GET
 //@fld Q_f__METHOD__ADD
 const X_JcSqlConnectionPool_f_instance: u64 = 0
+const XK_JcSqlConnectionPool_f_instance: bool = false
 fn jsd_JcSqlConnectionPool(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -72,15 +73,29 @@ fn jdisp_JcSqlConnectionPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSqlConnectionPool_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSqlConnectionPool(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSqlConnectionPool_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSqlConnectionPool][X_JcSqlConnectionPool_f_instance] = jt1
+    JNULL
+}
+fn s_JcSqlConnectionPool_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSqlConnectionPool] {
+        let d: u64 = jdesc_JcSqlConnectionPool(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSqlConnectionPool] {
         rt.ci[K_JcSqlConnectionPool] = true
-        jt1 = s_JcSqlConnectionPool_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcSqlConnectionPool(mut rt)
         if rt.xp {
+            rt.cf[K_JcSqlConnectionPool] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcSqlConnectionPool][X_JcSqlConnectionPool_f_instance] = jt1
     }
     JNULL
 }
@@ -222,9 +237,11 @@ fn i_JcSqlConnectionPool_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -290,9 +307,11 @@ fn i_JcSqlConnectionPool_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 return JNULL
             }
             v_l__connectionVector = jt1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -369,9 +388,11 @@ fn i_JcSqlConnectionPool_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 return JNULL
             }
             if jr_jeq(mut rt, jt1, jI(0)) {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -476,9 +497,11 @@ fn i_JcSqlConnectionPool_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                         if rt.xp {
                             return JNULL
                         }
-                        jss_JcLogConfigTypes(mut rt)
-                        if rt.xp {
-                            return JNULL
+                        if !XK_JcLogConfigTypes_f_LOGGING {
+                            jss_JcLogConfigTypes(mut rt)
+                            if rt.xp {
+                                return JNULL
+                            }
                         }
                         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -593,9 +616,11 @@ fn i_JcSqlConnectionPool_m_jm__get_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             }
         }
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -730,9 +755,11 @@ fn i_JcSqlConnectionPool_m_jm__add_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> J
                 return JNULL
             }
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -835,9 +862,11 @@ fn i_JcSqlConnectionPool_m_jm__add_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> J
             }
         }
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

@@ -6,7 +6,9 @@
 //@sel Z_jm__getY_0
 //@sel Z_jm__getZ_0
 const X_JcStaticTileLayerIntoPositionViewPosition_f_tiledLayer: u64 = 0
+const XK_JcStaticTileLayerIntoPositionViewPosition_f_tiledLayer: bool = false
 const X_JcStaticTileLayerIntoPositionViewPosition_f_layer: u64 = 1
+const XK_JcStaticTileLayerIntoPositionViewPosition_f_layer: bool = false
 fn jsd_JcStaticTileLayerIntoPositionViewPosition(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -49,25 +51,41 @@ fn jdisp_JcStaticTileLayerIntoPositionViewPosition(mut rt: Rt, s: i64, jthis: JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStaticTileLayerIntoPositionViewPosition_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStaticTileLayerIntoPositionViewPosition(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    if !rt.ci[K_JcStaticTileLayerIntoPositionViewPosition] {
-        rt.ci[K_JcStaticTileLayerIntoPositionViewPosition] = true
-        jt1 = s_JcViewPosition_m_jclinit_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt1 = s_JcNullLayer_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcStaticTileLayerIntoPositionViewPosition][X_JcStaticTileLayerIntoPositionViewPosition_f_tiledLayer] = jt1
+    jt1 = s_JcViewPosition_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullLayer_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcStaticTileLayerIntoPositionViewPosition][X_JcStaticTileLayerIntoPositionViewPosition_f_tiledLayer] = jt1
+    if !XK_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER {
         jss_JcAllBinaryLayer(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
-        rt.sv[K_JcStaticTileLayerIntoPositionViewPosition][X_JcStaticTileLayerIntoPositionViewPosition_f_layer] = jt1
+    }
+    jt1 = rt.sv[K_JcAllBinaryLayer][X_JcAllBinaryLayer_f_NULL__ALLBINARY__LAYER]
+    rt.sv[K_JcStaticTileLayerIntoPositionViewPosition][X_JcStaticTileLayerIntoPositionViewPosition_f_layer] = jt1
+    JNULL
+}
+fn s_JcStaticTileLayerIntoPositionViewPosition_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStaticTileLayerIntoPositionViewPosition] {
+        let d: u64 = jdesc_JcStaticTileLayerIntoPositionViewPosition(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcStaticTileLayerIntoPositionViewPosition] {
+        rt.ci[K_JcStaticTileLayerIntoPositionViewPosition] = true
+        let jdz: JV = jcb_JcStaticTileLayerIntoPositionViewPosition(mut rt)
+        if rt.xp {
+            rt.cf[K_JcStaticTileLayerIntoPositionViewPosition] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

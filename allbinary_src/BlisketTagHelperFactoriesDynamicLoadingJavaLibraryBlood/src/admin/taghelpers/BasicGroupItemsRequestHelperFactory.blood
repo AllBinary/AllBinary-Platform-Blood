@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcBasicGroupItemsRequestHelperFactory_0
 //@sel Z_jm__getInstance_2
 const X_JcBasicGroupItemsRequestHelperFactory_f_CLASSNAME: u64 = 0
+const XK_JcBasicGroupItemsRequestHelperFactory_f_CLASSNAME: bool = true
 const X_JcBasicGroupItemsRequestHelperFactory_f_FACTORYNAME: u64 = 1
+const XK_JcBasicGroupItemsRequestHelperFactory_f_FACTORYNAME: bool = true
 fn jsd_JcBasicGroupItemsRequestHelperFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "admin.taghelpers.BasicGroupItemsRequestHelper")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "BasicGroupItemsRequestHelperFactory")
+    jsv.push(jsd)
     rt.sv[K_JcBasicGroupItemsRequestHelperFactory] = jsv
 }
 fn jdesc_JcBasicGroupItemsRequestHelperFactory(mut rt: Rt) -> u64 {
@@ -44,14 +48,28 @@ fn jdisp_JcBasicGroupItemsRequestHelperFactory(mut rt: Rt, s: i64, jthis: JV, a:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicGroupItemsRequestHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicGroupItemsRequestHelperFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "admin.taghelpers.BasicGroupItemsRequestHelper")
+    rt.sv[K_JcBasicGroupItemsRequestHelperFactory][X_JcBasicGroupItemsRequestHelperFactory_f_CLASSNAME] = jt1
+    jt1 = jr_s(mut rt, "BasicGroupItemsRequestHelperFactory")
+    rt.sv[K_JcBasicGroupItemsRequestHelperFactory][X_JcBasicGroupItemsRequestHelperFactory_f_FACTORYNAME] = jt1
+    JNULL
+}
+fn s_JcBasicGroupItemsRequestHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicGroupItemsRequestHelperFactory] {
+        let d: u64 = jdesc_JcBasicGroupItemsRequestHelperFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicGroupItemsRequestHelperFactory] {
         rt.ci[K_JcBasicGroupItemsRequestHelperFactory] = true
-        jt1 = jr_s(mut rt, "admin.taghelpers.BasicGroupItemsRequestHelper")
-        rt.sv[K_JcBasicGroupItemsRequestHelperFactory][X_JcBasicGroupItemsRequestHelperFactory_f_CLASSNAME] = jt1
-        jt1 = jr_s(mut rt, "BasicGroupItemsRequestHelperFactory")
-        rt.sv[K_JcBasicGroupItemsRequestHelperFactory][X_JcBasicGroupItemsRequestHelperFactory_f_FACTORYNAME] = jt1
+        let jdz: JV = jcb_JcBasicGroupItemsRequestHelperFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBasicGroupItemsRequestHelperFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

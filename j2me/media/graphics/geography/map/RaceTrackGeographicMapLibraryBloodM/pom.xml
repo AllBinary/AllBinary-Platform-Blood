@@ -27,7 +27,7 @@
         <cygwin.home>G:/cygwin64</cygwin.home>
         <planned.language>blood</planned.language>
         <planned.compiler>C:/blood-0.0.24-windows-x86_64/bin/blood.exe</planned.compiler>
-        <planned.compiler.flags>600</planned.compiler.flags>
+        <planned.compiler.flags>900</planned.compiler.flags>
         <planned.runtime.directory>G:/mnt/bc/mydev/workblood/j2me/J2SEForBloodLibraryBloodM/src/main/java</planned.runtime.directory>
         <planned.fail.on.error>true</planned.fail.on.error>
         <buildLabel>${project.version}</buildLabel>
@@ -48,6 +48,15 @@
             <version>1.0.0-SNAPSHOT</version>
             <!-- AllBinary Platform Version End -->
 
+            <optional>true</optional>
+        </dependency>
+        <!-- ChaiScript integration s1 (BloodLogJ2SEProvider, Umka s7 / Goose s1 precedent): LogJ2SE is BasePreloaderFile's
+             own optional provider: its AbPathData has getExtension/getExtensionIndex/getNameFromPath that AbFilePath/PathUtil
+             call (d6witha: Blood unresolved without it) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>LogJ2SEJavaLibraryBlood</artifactId>
+            <version>1.0.0-SNAPSHOT</version>
             <optional>true</optional>
         </dependency>
         <dependency>
@@ -571,13 +580,6 @@
             <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-        <!-- Blood integration s1 (root T3 LogJ2SE provider precedent): AbPathData of LogJ2SEJavaLibraryBlood (getNameFromPath, getExtension, getExtensionIndex) is used by AbFilePath of BasePreloaderFileJavaLibraryBlood; the AbPathData of LogJ2MEJavaLibraryBlood lacks those methods (an optional dependency of a dependency is not transitive) -->
-        <dependency>
-            <groupId>org.allbinary</groupId>
-            <artifactId>LogJ2SEJavaLibraryBlood</artifactId>
-            <version>1.0.0-SNAPSHOT</version>
-            <optional>true</optional>
-        </dependency>
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->
@@ -629,6 +631,8 @@
                                 <argument>${planned.compiler.flags}</argument>
                                 <argument>${project.artifactId}</argument>
                                 <argument>${planned.fail.on.error}</argument>
+                                <argument>--maven-classpath</argument>
+                                <classpath/>
                             </arguments>
                         </configuration>
                     </execution>

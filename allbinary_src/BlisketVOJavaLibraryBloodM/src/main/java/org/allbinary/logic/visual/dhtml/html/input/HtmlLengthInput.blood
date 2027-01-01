@@ -47,12 +47,26 @@ fn jdisp_JcHtmlLengthInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcHtmlLengthInput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcHtmlLengthInput(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHtmlValueInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcHtmlLengthInput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcHtmlLengthInput] {
+        let d: u64 = jdesc_JcHtmlLengthInput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcHtmlLengthInput] {
         rt.ci[K_JcHtmlLengthInput] = true
-        jt1 = s_JcHtmlValueInput_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcHtmlLengthInput(mut rt)
         if rt.xp {
+            rt.cf[K_JcHtmlLengthInput] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

@@ -21,6 +21,7 @@
 //@fld Q_f__downloadableItem
 //@fld Q_f__requestHashMap
 const X_JcDownloadableInventoryItemView_f_TYPE__ID: u64 = 0
+const XK_JcDownloadableInventoryItemView_f_TYPE__ID: bool = false
 fn jsd_JcDownloadableInventoryItemView(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -83,15 +84,29 @@ fn jdisp_JcDownloadableInventoryItemView(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDownloadableInventoryItemView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDownloadableInventoryItemView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcHttpStoreComponentView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcDownloadableInventoryItemView][X_JcDownloadableInventoryItemView_f_TYPE__ID] = jI(11)
+    JNULL
+}
+fn s_JcDownloadableInventoryItemView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDownloadableInventoryItemView] {
+        let d: u64 = jdesc_JcDownloadableInventoryItemView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDownloadableInventoryItemView] {
         rt.ci[K_JcDownloadableInventoryItemView] = true
-        jt1 = s_JcHttpStoreComponentView_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcDownloadableInventoryItemView(mut rt)
         if rt.xp {
+            rt.cf[K_JcDownloadableInventoryItemView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcDownloadableInventoryItemView][X_JcDownloadableInventoryItemView_f_TYPE__ID] = jI(11)
     }
     JNULL
 }
@@ -317,9 +332,11 @@ fn i_JcDownloadableInventoryItemView_m_jm__view_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

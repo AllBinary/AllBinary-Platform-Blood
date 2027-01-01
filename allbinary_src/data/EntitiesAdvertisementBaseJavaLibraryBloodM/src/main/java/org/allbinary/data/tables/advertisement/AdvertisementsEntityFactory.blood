@@ -3,10 +3,12 @@
 //@class JcAdvertisementsEntityFactory class
 //@sel Z_jinit__JcAdvertisementsEntityFactory_0
 const X_JcAdvertisementsEntityFactory_f_CLASSNAME: u64 = 0
+const XK_JcAdvertisementsEntityFactory_f_CLASSNAME: bool = true
 fn jsd_JcAdvertisementsEntityFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "org.allbinary.data.tables.AdvertisementEntity")
+    jsv.push(jsd)
     rt.sv[K_JcAdvertisementsEntityFactory] = jsv
 }
 fn jdesc_JcAdvertisementsEntityFactory(mut rt: Rt) -> u64 {
@@ -38,12 +40,26 @@ fn jdisp_JcAdvertisementsEntityFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvertisementsEntityFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementsEntityFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "org.allbinary.data.tables.AdvertisementEntity")
+    rt.sv[K_JcAdvertisementsEntityFactory][X_JcAdvertisementsEntityFactory_f_CLASSNAME] = jt1
+    JNULL
+}
+fn s_JcAdvertisementsEntityFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementsEntityFactory] {
+        let d: u64 = jdesc_JcAdvertisementsEntityFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementsEntityFactory] {
         rt.ci[K_JcAdvertisementsEntityFactory] = true
-        jt1 = jr_s(mut rt, "org.allbinary.data.tables.AdvertisementEntity")
-        rt.sv[K_JcAdvertisementsEntityFactory][X_JcAdvertisementsEntityFactory_f_CLASSNAME] = jt1
+        let jdz: JV = jcb_JcAdvertisementsEntityFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAdvertisementsEntityFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -97,9 +113,11 @@ fn s_JcAdvertisementsEntityFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

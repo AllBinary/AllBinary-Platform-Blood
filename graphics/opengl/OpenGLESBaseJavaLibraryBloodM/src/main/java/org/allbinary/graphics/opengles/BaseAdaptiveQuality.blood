@@ -94,10 +94,24 @@ fn jdisp_JcBaseAdaptiveQuality(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBaseAdaptiveQuality_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBaseAdaptiveQuality(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcBaseAdaptiveQuality_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBaseAdaptiveQuality] {
+        let d: u64 = jdesc_JcBaseAdaptiveQuality(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBaseAdaptiveQuality] {
         rt.ci[K_JcBaseAdaptiveQuality] = true
+        let jdz: JV = jcb_JcBaseAdaptiveQuality(mut rt)
+        if rt.xp {
+            rt.cf[K_JcBaseAdaptiveQuality] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -214,9 +228,11 @@ fn i_JcBaseAdaptiveQuality_m_jm__restore_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
     if rt.xp {
         return JNULL
     }
-    jss_JcFrameQuality(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFrameQuality_f_LEGACY {
+        jss_JcFrameQuality(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LEGACY]
     jb1 = jr_ge(mut rt, v_l__saved, jt1)
@@ -225,9 +241,11 @@ fn i_JcBaseAdaptiveQuality_m_jm__restore_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
     }
     jb3 = jb1
     if jb3 {
-        jss_JcFrameQuality(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcFrameQuality_f_ULTRA {
+            jss_JcFrameQuality(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_ULTRA]
         jb2 = jr_le(mut rt, v_l__saved, jt2)
@@ -239,9 +257,11 @@ fn i_JcBaseAdaptiveQuality_m_jm__restore_1(mut rt: Rt, jthis: JV, a1: JV) -> JV 
     if jb3 {
         jt3 = v_l__saved
     } else {
-        jss_JcFrameQuality(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcFrameQuality_f_ULTRA {
+            jss_JcFrameQuality(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt4 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_ULTRA]
         jt3 = jt4
@@ -272,9 +292,11 @@ fn i_JcBaseAdaptiveQuality_m_jm__legacy_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcFrameQuality(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFrameQuality_f_LEGACY {
+        jss_JcFrameQuality(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LEGACY]
     return jB(jr_jeq(mut rt, jt1, jt2))
@@ -303,9 +325,11 @@ fn i_JcBaseAdaptiveQuality_m_jm__start_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcFrameQuality(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFrameQuality_f_NONE {
+        jss_JcFrameQuality(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NONE]
     jdz = jr_setf(mut rt, jthis, Q_f__lastScene, jt1)
@@ -397,9 +421,11 @@ fn i_JcBaseAdaptiveQuality_m_jm__samplingDemo_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcFrameQuality(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFrameQuality_f_DEMO {
+        jss_JcFrameQuality(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_DEMO]
     if jr_jeq(mut rt, jt2, jt3) {
@@ -409,15 +435,19 @@ fn i_JcBaseAdaptiveQuality_m_jm__samplingDemo_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcFrameQuality(mut rt)
-    if rt.xp {
-        return JNULL
-    }
-    jt2 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NONE]
-    if !jr_jeq(mut rt, jt1, jt2) {
+    if !XK_JcFrameQuality_f_NONE {
         jss_JcFrameQuality(mut rt)
         if rt.xp {
             return JNULL
+        }
+    }
+    jt2 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NONE]
+    if !jr_jeq(mut rt, jt1, jt2) {
+        if !XK_JcFrameQuality_f_NONE {
+            jss_JcFrameQuality(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NONE]
         jdz = jr_setf(mut rt, jthis, Q_f__lastScene, jt1)
@@ -471,9 +501,11 @@ fn i_JcBaseAdaptiveQuality_m_jm__measure_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV
         }
         jt1 = jt3
     } else {
-        jss_JcFrameQuality(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcFrameQuality_f_NONE {
+            jss_JcFrameQuality(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt4 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NONE]
         jt1 = jt4
@@ -501,9 +533,11 @@ fn i_JcBaseAdaptiveQuality_m_jm__measure_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV
             return JNULL
         }
     }
-    jss_JcFrameQuality(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFrameQuality_f_DEMO {
+        jss_JcFrameQuality(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_DEMO]
     if !jr_jeq(mut rt, v_l__scene, jt1) {
@@ -558,9 +592,11 @@ fn i_JcBaseAdaptiveQuality_m_jm__measure_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcFrameQuality(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFrameQuality_f_LEGACY {
+        jss_JcFrameQuality(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LEGACY]
     jt2 = jB((jr_jeq(mut rt, v_l__result, jt1) && !(jr_tb(mut rt, v_l__canRestartDemo))))
@@ -768,24 +804,30 @@ fn s_JcBaseAdaptiveQuality_m_jm__scaledSize_2(mut rt: Rt, a1: JV, a2: JV) -> JV 
     if rt.xp {
         return JNULL
     }
-    jss_JcFrameQuality(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcFrameQuality_f_LOW {
+        jss_JcFrameQuality(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LOW]
     jb1 = jr_jeq(mut rt, v_l__level, jt1)
     if !jb1 {
-        jss_JcFrameQuality(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcFrameQuality_f_MEDIUM {
+            jss_JcFrameQuality(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_MEDIUM]
         jb1 = jr_jeq(mut rt, v_l__level, jt2)
     }
     if jb1 {
-        jss_JcFrameQuality(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcFrameQuality_f_MEDIUM {
+            jss_JcFrameQuality(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_MEDIUM]
         if jr_jeq(mut rt, v_l__level, jt1) {

@@ -9,7 +9,9 @@
 //@fld Q_f__logUtil
 //@fld Q_f__commonStrings
 const X_JcInputAutomationBundleActivator_f_moduleManagementThread: u64 = 0
+const XK_JcInputAutomationBundleActivator_f_moduleManagementThread: bool = false
 const X_JcInputAutomationBundleActivator_f_bundleContext: u64 = 1
+const XK_JcInputAutomationBundleActivator_f_bundleContext: bool = false
 fn jsd_JcInputAutomationBundleActivator(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -58,10 +60,24 @@ fn jdisp_JcInputAutomationBundleActivator(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputAutomationBundleActivator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputAutomationBundleActivator(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcInputAutomationBundleActivator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputAutomationBundleActivator] {
+        let d: u64 = jdesc_JcInputAutomationBundleActivator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputAutomationBundleActivator] {
         rt.ci[K_JcInputAutomationBundleActivator] = true
+        let jdz: JV = jcb_JcInputAutomationBundleActivator(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInputAutomationBundleActivator] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

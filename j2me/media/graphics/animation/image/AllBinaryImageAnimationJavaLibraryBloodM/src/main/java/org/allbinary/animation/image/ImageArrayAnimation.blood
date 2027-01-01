@@ -77,12 +77,26 @@ fn jdisp_JcImageArrayAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageArrayAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageArrayAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcImageArrayAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageArrayAnimation] {
+        let d: u64 = jdesc_JcImageArrayAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageArrayAnimation] {
         rt.ci[K_JcImageArrayAnimation] = true
-        jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcImageArrayAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageArrayAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -116,27 +130,33 @@ fn i_JcImageArrayAnimation_m_jinit__JcImageArrayAnimation_2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE__ARRAY {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE__ARRAY]
     jdz = jr_setf(mut rt, jthis, Q_f__imageArray, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcCircularIndexUtil(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL {
+        jss_JcCircularIndexUtil(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCircularIndexUtil][X_JcCircularIndexUtil_f_NULL__CIRCULAR__INDEX__UTIL]
     jdz = jr_setf(mut rt, jthis, Q_f__circularIndexUtil, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcAnchor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnchor_f_TOP__LEFT {
+        jss_JcAnchor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnchor][X_JcAnchor_f_TOP__LEFT]
     jdz = jr_setf(mut rt, jthis, Q_f__anchor, jt1)

@@ -5,6 +5,7 @@
 //@sel Z_jm__process_1
 //@fld Q_f__commonSeps
 const X_JcFileUnamedUtil_f_instance: u64 = 0
+const XK_JcFileUnamedUtil_f_instance: bool = false
 fn jsd_JcFileUnamedUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,15 +44,29 @@ fn jdisp_JcFileUnamedUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFileUnamedUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFileUnamedUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcFileUnamedUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileUnamedUtil][X_JcFileUnamedUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcFileUnamedUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFileUnamedUtil] {
+        let d: u64 = jdesc_JcFileUnamedUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFileUnamedUtil] {
         rt.ci[K_JcFileUnamedUtil] = true
-        jt1 = s_JcFileUnamedUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcFileUnamedUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcFileUnamedUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcFileUnamedUtil][X_JcFileUnamedUtil_f_instance] = jt1
     }
     JNULL
 }

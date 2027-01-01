@@ -70,12 +70,26 @@ fn jdisp_JcBasicOptionItemsRequestHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBasicOptionItemsRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBasicOptionItemsRequestHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBasicOptionItemsRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBasicOptionItemsRequestHelper] {
+        let d: u64 = jdesc_JcBasicOptionItemsRequestHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBasicOptionItemsRequestHelper] {
         rt.ci[K_JcBasicOptionItemsRequestHelper] = true
-        jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcBasicOptionItemsRequestHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcBasicOptionItemsRequestHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -181,9 +195,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__TITLE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__TITLE]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -198,9 +214,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_DEFAULT__OPTION__ITEM]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -215,9 +233,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_DEFAULT__OPTION__VALUE]
     jt3 = jr_send(mut rt, jt1, Z_jm__getParameter_1, [jt2])
@@ -236,9 +256,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -257,9 +279,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -278,9 +302,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -299,9 +325,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -320,9 +348,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -341,9 +371,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -362,9 +394,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -383,9 +417,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -404,9 +440,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -425,9 +463,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -446,9 +486,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -467,9 +509,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -488,9 +532,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -509,9 +555,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -530,9 +578,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -551,9 +601,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -572,9 +624,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -593,9 +647,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getFormData_0(mut rt: Rt, jthis: JV) 
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE]
     jt4 = jr_send(mut rt, jt2, Z_jm__getParameter_1, [jt3])
@@ -675,9 +731,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__ONE__ITEM]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionItem)
@@ -692,9 +750,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__ONE__VALUE]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionValue)
@@ -709,9 +769,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__TWO__ITEM]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionItem)
@@ -726,9 +788,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__TWO__VALUE]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionValue)
@@ -743,9 +807,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__THREE__ITEM]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionItem)
@@ -760,9 +826,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__THREE__VALUE]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionValue)
@@ -777,9 +845,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__ITEM]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionItem)
@@ -794,9 +864,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FOUR__VALUE]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionValue)
@@ -811,9 +883,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__ITEM]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionItem)
@@ -828,9 +902,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__FIVE__VALUE]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionValue)
@@ -845,9 +921,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SIX__ITEM]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionItem)
@@ -862,9 +940,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SIX__VALUE]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionValue)
@@ -879,9 +959,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__ITEM]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionItem)
@@ -896,9 +978,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__SEVEN__VALUE]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionValue)
@@ -913,9 +997,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__ITEM]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionItem)
@@ -930,9 +1016,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__EIGHT__VALUE]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionValue)
@@ -947,9 +1035,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__NINE__ITEM]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionItem)
@@ -964,9 +1054,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__getHashMap_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcBasicOptionItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE {
+        jss_JcBasicOptionItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicOptionItemData][X_JcBasicOptionItemData_f_OPTION__ONE__NINE__VALUE]
     jt2 = jr_getf(mut rt, jthis, Q_f__optionValue)
@@ -1150,9 +1242,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV
             break
         }
         v_l__success = jt9
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1217,9 +1311,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV
                 return JNULL
             }
             v_l__error = jt9
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1281,9 +1377,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV
             break
         }
         v_l__success = jr_s(mut rt, "Successfully deleted")
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1318,9 +1416,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to delete")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1383,9 +1483,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1469,9 +1571,11 @@ fn i_JcBasicOptionItemsRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV
                 return JNULL
             }
             v_l__error = jt5
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

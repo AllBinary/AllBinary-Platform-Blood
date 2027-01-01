@@ -11,12 +11,16 @@
 //@fld Q_f__baseNode
 //@fld Q_f__document
 const X_JcTransformHttpRequestDocument_f_language: u64 = 0
+const XK_JcTransformHttpRequestDocument_f_language: bool = true
 const X_JcTransformHttpRequestDocument_f_local: u64 = 1
+const XK_JcTransformHttpRequestDocument_f_local: bool = true
 fn jsd_JcTransformHttpRequestDocument(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "en")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "US")
+    jsv.push(jsd)
     rt.sv[K_JcTransformHttpRequestDocument] = jsv
 }
 fn jdesc_JcTransformHttpRequestDocument(mut rt: Rt) -> u64 {
@@ -58,14 +62,28 @@ fn jdisp_JcTransformHttpRequestDocument(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformHttpRequestDocument_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformHttpRequestDocument(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "en")
+    rt.sv[K_JcTransformHttpRequestDocument][X_JcTransformHttpRequestDocument_f_language] = jt1
+    jt1 = jr_s(mut rt, "US")
+    rt.sv[K_JcTransformHttpRequestDocument][X_JcTransformHttpRequestDocument_f_local] = jt1
+    JNULL
+}
+fn s_JcTransformHttpRequestDocument_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformHttpRequestDocument] {
+        let d: u64 = jdesc_JcTransformHttpRequestDocument(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformHttpRequestDocument] {
         rt.ci[K_JcTransformHttpRequestDocument] = true
-        jt1 = jr_s(mut rt, "en")
-        rt.sv[K_JcTransformHttpRequestDocument][X_JcTransformHttpRequestDocument_f_language] = jt1
-        jt1 = jr_s(mut rt, "US")
-        rt.sv[K_JcTransformHttpRequestDocument][X_JcTransformHttpRequestDocument_f_local] = jt1
+        let jdz: JV = jcb_JcTransformHttpRequestDocument(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTransformHttpRequestDocument] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -184,9 +202,11 @@ fn i_JcTransformHttpRequestDocument_m_jinit__JcTransformHttpRequestDocument_2(mu
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -230,9 +250,11 @@ fn i_JcTransformHttpRequestDocument_m_jinit__JcTransformHttpRequestDocument_2(mu
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -396,9 +418,11 @@ fn i_JcTransformHttpRequestDocument_m_jinit__JcTransformHttpRequestDocument_1(mu
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

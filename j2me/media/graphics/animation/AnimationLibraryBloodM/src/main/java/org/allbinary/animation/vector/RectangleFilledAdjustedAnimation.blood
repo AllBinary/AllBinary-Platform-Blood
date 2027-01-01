@@ -56,12 +56,26 @@ fn jdisp_JcRectangleFilledAdjustedAnimation(mut rt: Rt, s: i64, jthis: JV, a: Ve
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRectangleFilledAdjustedAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRectangleFilledAdjustedAnimation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRectangleFilledAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcRectangleFilledAdjustedAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRectangleFilledAdjustedAnimation] {
+        let d: u64 = jdesc_JcRectangleFilledAdjustedAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRectangleFilledAdjustedAnimation] {
         rt.ci[K_JcRectangleFilledAdjustedAnimation] = true
-        jt1 = s_JcRectangleFilledAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcRectangleFilledAdjustedAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcRectangleFilledAdjustedAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

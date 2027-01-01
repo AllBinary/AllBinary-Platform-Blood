@@ -3,20 +3,32 @@
 //@class JcNameSpaceRequestParamData class
 //@sel Z_jinit__JcNameSpaceRequestParamData_0
 const X_JcNameSpaceRequestParamData_f_NAME: u64 = 0
+const XK_JcNameSpaceRequestParamData_f_NAME: bool = true
 const X_JcNameSpaceRequestParamData_f_VALUE: u64 = 1
+const XK_JcNameSpaceRequestParamData_f_VALUE: bool = true
 const X_JcNameSpaceRequestParamData_f_PROPERTIES: u64 = 2
+const XK_JcNameSpaceRequestParamData_f_PROPERTIES: bool = true
 const X_JcNameSpaceRequestParamData_f_SEP: u64 = 3
+const XK_JcNameSpaceRequestParamData_f_SEP: bool = true
 const X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR: u64 = 4
+const XK_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR: bool = true
 const X_JcNameSpaceRequestParamData_f_DOCUMENT: u64 = 5
+const XK_JcNameSpaceRequestParamData_f_DOCUMENT: bool = true
 fn jsd_JcNameSpaceRequestParamData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "NAMESPACE_REQUESTDATA_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "INPUT_VALUE")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "_PROPERTIES_")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "_DOT_")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "_PROPDOT_")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "NAMESPACE_REQUESTDATA_DOCUMENT")
+    jsv.push(jsd)
     rt.sv[K_JcNameSpaceRequestParamData] = jsv
 }
 fn jdesc_JcNameSpaceRequestParamData(mut rt: Rt) -> u64 {
@@ -48,22 +60,36 @@ fn jdisp_JcNameSpaceRequestParamData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNameSpaceRequestParamData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNameSpaceRequestParamData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "NAMESPACE_REQUESTDATA_NAME")
+    rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "INPUT_VALUE")
+    rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_VALUE] = jt1
+    jt1 = jr_s(mut rt, "_PROPERTIES_")
+    rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_PROPERTIES] = jt1
+    jt1 = jr_s(mut rt, "_DOT_")
+    rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_SEP] = jt1
+    jt1 = jr_s(mut rt, "_PROPDOT_")
+    rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR] = jt1
+    jt1 = jr_s(mut rt, "NAMESPACE_REQUESTDATA_DOCUMENT")
+    rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_DOCUMENT] = jt1
+    JNULL
+}
+fn s_JcNameSpaceRequestParamData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNameSpaceRequestParamData] {
+        let d: u64 = jdesc_JcNameSpaceRequestParamData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNameSpaceRequestParamData] {
         rt.ci[K_JcNameSpaceRequestParamData] = true
-        jt1 = jr_s(mut rt, "NAMESPACE_REQUESTDATA_NAME")
-        rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "INPUT_VALUE")
-        rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_VALUE] = jt1
-        jt1 = jr_s(mut rt, "_PROPERTIES_")
-        rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_PROPERTIES] = jt1
-        jt1 = jr_s(mut rt, "_DOT_")
-        rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_SEP] = jt1
-        jt1 = jr_s(mut rt, "_PROPDOT_")
-        rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_PROPERTIESSEPARATOR] = jt1
-        jt1 = jr_s(mut rt, "NAMESPACE_REQUESTDATA_DOCUMENT")
-        rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_DOCUMENT] = jt1
+        let jdz: JV = jcb_JcNameSpaceRequestParamData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcNameSpaceRequestParamData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

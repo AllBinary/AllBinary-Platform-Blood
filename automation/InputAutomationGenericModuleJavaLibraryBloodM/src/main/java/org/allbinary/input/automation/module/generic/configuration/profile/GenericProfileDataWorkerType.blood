@@ -8,10 +8,15 @@
 //@sel Z_jm__toString_0
 //@fld Q_f__name
 const X_JcGenericProfileDataWorkerType_f_hashMap: u64 = 0
+const XK_JcGenericProfileDataWorkerType_f_hashMap: bool = false
 const X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE: u64 = 1
+const XK_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE: bool = false
 const X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE: u64 = 2
+const XK_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE: bool = false
 const X_JcGenericProfileDataWorkerType_f_COMPARISON: u64 = 3
+const XK_JcGenericProfileDataWorkerType_f_COMPARISON: bool = false
 const X_JcGenericProfileDataWorkerType_f_MOTION: u64 = 4
+const XK_JcGenericProfileDataWorkerType_f_MOTION: bool = false
 fn jsd_JcGenericProfileDataWorkerType(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -58,80 +63,102 @@ fn jdisp_JcGenericProfileDataWorkerType(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericProfileDataWorkerType_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericProfileDataWorkerType(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    if !rt.ci[K_JcGenericProfileDataWorkerType] {
-        rt.ci[K_JcGenericProfileDataWorkerType] = true
-        jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_hashMap] = jt2
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_hashMap] = jt2
+    if !XK_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE {
         jss_JcSavedCaptureGenericProfileDataWorkerType(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcSavedCaptureGenericProfileDataWorkerType][X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE]
-        rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE] = jt1
-        jt1 = jr_s(mut rt, "Screen ")
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
+    }
+    jt1 = rt.sv[K_JcSavedCaptureGenericProfileDataWorkerType][X_JcSavedCaptureGenericProfileDataWorkerType_f_SAVED__CAPTURE]
+    rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SAVED__CAPTURE] = jt1
+    jt1 = jr_s(mut rt, "Screen ")
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcInputImageType_f_CAPTURE {
         jss_JcInputImageType(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt3 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_CAPTURE]
-        jt4 = jr_send(mut rt, jt3, Z_jm__getName_0, [])
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_str(mut rt, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        jt6 = jr_cat(mut rt, jt2, jt5)
-        if rt.xp {
-            return JNULL
-        }
-        jt7 = s_JcGenericProfileDataWorkerType_m_jnew_1(mut rt, jt6)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE] = jt7
+    }
+    jt3 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_CAPTURE]
+    jt4 = jr_send(mut rt, jt3, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_str(mut rt, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_cat(mut rt, jt2, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = s_JcGenericProfileDataWorkerType_m_jnew_1(mut rt, jt6)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_SCREEN__CAPTURE] = jt7
+    if !XK_JcInputImageType_f_COMPARISON {
         jss_JcInputImageType(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_COMPARISON]
-        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = s_JcGenericProfileDataWorkerType_m_jnew_1(mut rt, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_COMPARISON] = jt3
+    }
+    jt1 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_COMPARISON]
+    jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcGenericProfileDataWorkerType_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_COMPARISON] = jt3
+    if !XK_JcInputImageType_f_MOTION {
         jss_JcInputImageType(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_MOTION]
-        jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+    }
+    jt1 = rt.sv[K_JcInputImageType][X_JcInputImageType_f_MOTION]
+    jt2 = jr_send(mut rt, jt1, Z_jm__getName_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcGenericProfileDataWorkerType_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_MOTION] = jt3
+    JNULL
+}
+fn s_JcGenericProfileDataWorkerType_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericProfileDataWorkerType] {
+        let d: u64 = jdesc_JcGenericProfileDataWorkerType(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcGenericProfileDataWorkerType] {
+        rt.ci[K_JcGenericProfileDataWorkerType] = true
+        let jdz: JV = jcb_JcGenericProfileDataWorkerType(mut rt)
         if rt.xp {
+            rt.cf[K_JcGenericProfileDataWorkerType] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt3 = s_JcGenericProfileDataWorkerType_m_jnew_1(mut rt, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGenericProfileDataWorkerType][X_JcGenericProfileDataWorkerType_f_MOTION] = jt3
     }
     JNULL
 }
@@ -197,9 +224,11 @@ fn i_JcGenericProfileDataWorkerType_m_jm__setName_1(mut rt: Rt, jthis: JV, a1: J
 fn i_JcGenericProfileDataWorkerType_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcGenericProfileDataWorkerData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileDataWorkerData_f_NAME {
+        jss_JcGenericProfileDataWorkerData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileDataWorkerData][X_JcGenericProfileDataWorkerData_f_NAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__name)

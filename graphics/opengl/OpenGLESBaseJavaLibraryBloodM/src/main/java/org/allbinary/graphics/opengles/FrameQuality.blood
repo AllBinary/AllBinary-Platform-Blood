@@ -16,32 +16,44 @@
 //@fld Q_f__averageMs
 //@fld Q_f__latePercent
 const X_JcFrameQuality_f_LEGACY: u64 = 0
+const XK_JcFrameQuality_f_LEGACY: bool = true
 const X_JcFrameQuality_f_LOW: u64 = 1
+const XK_JcFrameQuality_f_LOW: bool = true
 const X_JcFrameQuality_f_MEDIUM: u64 = 2
+const XK_JcFrameQuality_f_MEDIUM: bool = true
 const X_JcFrameQuality_f_HIGH: u64 = 3
+const XK_JcFrameQuality_f_HIGH: bool = true
 const X_JcFrameQuality_f_ULTRA: u64 = 4
+const XK_JcFrameQuality_f_ULTRA: bool = true
 const X_JcFrameQuality_f_NONE: u64 = 5
+const XK_JcFrameQuality_f_NONE: bool = true
 const X_JcFrameQuality_f_DEMO: u64 = 6
+const XK_JcFrameQuality_f_DEMO: bool = true
 const X_JcFrameQuality_f_GAME__START: u64 = 7
+const XK_JcFrameQuality_f_GAME__START: bool = true
 const X_JcFrameQuality_f_NAMES: u64 = 8
+const XK_JcFrameQuality_f_NAMES: bool = false
 const X_JcFrameQuality_f_WINDOW__MS: u64 = 9
+const XK_JcFrameQuality_f_WINDOW__MS: bool = true
 const X_JcFrameQuality_f_CLOCK__TOLERANCE__MS: u64 = 10
+const XK_JcFrameQuality_f_CLOCK__TOLERANCE__MS: bool = true
 const X_JcFrameQuality_f_LATE__LIMIT__PERCENT: u64 = 11
+const XK_JcFrameQuality_f_LATE__LIMIT__PERCENT: bool = true
 fn jsd_JcFrameQuality(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(jI(0))
+    jsv.push(jI(1))
+    jsv.push(jI(2))
+    jsv.push(jI(3))
+    jsv.push(jI(4))
     jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
+    jsv.push(jI(1))
+    jsv.push(jI(2))
     jsv.push(JNULL)
-    jsv.push(jI(0))
-    jsv.push(jI(0))
-    jsv.push(jI(0))
+    jsv.push(jI(3000))
+    jsv.push(jI(1))
+    jsv.push(jI(20))
     rt.sv[K_JcFrameQuality] = jsv
 }
 fn jdesc_JcFrameQuality(mut rt: Rt) -> u64 {
@@ -90,28 +102,42 @@ fn jdisp_JcFrameQuality(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFrameQuality_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFrameQuality(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LEGACY] = jI(0)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LOW] = jI(1)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_MEDIUM] = jI(2)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_HIGH] = jI(3)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_ULTRA] = jI(4)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NONE] = jI(0)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_DEMO] = jI(1)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_GAME__START] = jI(2)
+    jt1 = jr_s(mut rt, "Legacy")
+    jt2 = jr_s(mut rt, "Low")
+    jt3 = jr_s(mut rt, "Medium")
+    jt4 = jr_s(mut rt, "High")
+    jt5 = jr_s(mut rt, "Ultra")
+    jt6 = jr_arr(mut rt, [jt1, jt2, jt3, jt4, jt5])
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NAMES] = jt6
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_WINDOW__MS] = jI(3000)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_CLOCK__TOLERANCE__MS] = jI(1)
+    rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LATE__LIMIT__PERCENT] = jI(20)
+    JNULL
+}
+fn s_JcFrameQuality_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFrameQuality] {
+        let d: u64 = jdesc_JcFrameQuality(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFrameQuality] {
         rt.ci[K_JcFrameQuality] = true
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LEGACY] = jI(0)
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LOW] = jI(1)
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_MEDIUM] = jI(2)
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_HIGH] = jI(3)
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_ULTRA] = jI(4)
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NONE] = jI(0)
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_DEMO] = jI(1)
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_GAME__START] = jI(2)
-        jt1 = jr_s(mut rt, "Legacy")
-        jt2 = jr_s(mut rt, "Low")
-        jt3 = jr_s(mut rt, "Medium")
-        jt4 = jr_s(mut rt, "High")
-        jt5 = jr_s(mut rt, "Ultra")
-        jt6 = jr_arr(mut rt, [jt1, jt2, jt3, jt4, jt5])
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_NAMES] = jt6
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_WINDOW__MS] = jI(3000)
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_CLOCK__TOLERANCE__MS] = jI(1)
-        rt.sv[K_JcFrameQuality][X_JcFrameQuality_f_LATE__LIMIT__PERCENT] = jI(20)
+        let jdz: JV = jcb_JcFrameQuality(mut rt)
+        if rt.xp {
+            rt.cf[K_JcFrameQuality] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

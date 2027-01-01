@@ -3,6 +3,7 @@
 //@class JcBufferedImagePoolSingleton class
 //@sel Z_jinit__JcBufferedImagePoolSingleton_0
 const X_JcBufferedImagePoolSingleton_f_poolInterface: u64 = 0
+const XK_JcBufferedImagePoolSingleton_f_poolInterface: bool = false
 fn jsd_JcBufferedImagePoolSingleton(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,13 +39,27 @@ fn jdisp_JcBufferedImagePoolSingleton(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcBufferedImagePoolSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcBufferedImagePoolSingleton(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    rt.sv[K_JcBufferedImagePoolSingleton][X_JcBufferedImagePoolSingleton_f_poolInterface] = JNULL
+    jt1 = s_JcBufferedImagePoolSingleton_m_jclinitBlock1_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcBufferedImagePoolSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcBufferedImagePoolSingleton] {
+        let d: u64 = jdesc_JcBufferedImagePoolSingleton(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcBufferedImagePoolSingleton] {
         rt.ci[K_JcBufferedImagePoolSingleton] = true
-        rt.sv[K_JcBufferedImagePoolSingleton][X_JcBufferedImagePoolSingleton_f_poolInterface] = JNULL
-        jt1 = s_JcBufferedImagePoolSingleton_m_jclinitBlock1_0(mut rt)
+        let jdz: JV = jcb_JcBufferedImagePoolSingleton(mut rt)
         if rt.xp {
+            rt.cf[K_JcBufferedImagePoolSingleton] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

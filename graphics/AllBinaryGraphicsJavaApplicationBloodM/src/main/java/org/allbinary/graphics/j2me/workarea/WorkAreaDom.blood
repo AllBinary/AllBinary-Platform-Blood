@@ -7,14 +7,20 @@
 //@fld Q_f__name
 //@fld Q_f__canvasNodeList
 const X_JcWorkAreaDom_f_WORKAREA: u64 = 0
+const XK_JcWorkAreaDom_f_WORKAREA: bool = true
 const X_JcWorkAreaDom_f_NAME: u64 = 1
+const XK_JcWorkAreaDom_f_NAME: bool = true
 const X_JcWorkAreaDom_f_FRAMES: u64 = 2
+const XK_JcWorkAreaDom_f_FRAMES: bool = true
 fn jsd_JcWorkAreaDom(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "workArea")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "name")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "frames")
+    jsv.push(jsd)
     rt.sv[K_JcWorkAreaDom] = jsv
 }
 fn jdesc_JcWorkAreaDom(mut rt: Rt) -> u64 {
@@ -49,16 +55,30 @@ fn jdisp_JcWorkAreaDom(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWorkAreaDom_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWorkAreaDom(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "workArea")
+    rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_WORKAREA] = jt1
+    jt1 = jr_s(mut rt, "name")
+    rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "frames")
+    rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_FRAMES] = jt1
+    JNULL
+}
+fn s_JcWorkAreaDom_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWorkAreaDom] {
+        let d: u64 = jdesc_JcWorkAreaDom(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWorkAreaDom] {
         rt.ci[K_JcWorkAreaDom] = true
-        jt1 = jr_s(mut rt, "workArea")
-        rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_WORKAREA] = jt1
-        jt1 = jr_s(mut rt, "name")
-        rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "frames")
-        rt.sv[K_JcWorkAreaDom][X_JcWorkAreaDom_f_FRAMES] = jt1
+        let jdz: JV = jcb_JcWorkAreaDom(mut rt)
+        if rt.xp {
+            rt.cf[K_JcWorkAreaDom] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

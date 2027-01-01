@@ -40,10 +40,24 @@ fn jdisp_JcFallingPickupLayerFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFallingPickupLayerFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFallingPickupLayerFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcFallingPickupLayerFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFallingPickupLayerFactory] {
+        let d: u64 = jdesc_JcFallingPickupLayerFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFallingPickupLayerFactory] {
         rt.ci[K_JcFallingPickupLayerFactory] = true
+        let jdz: JV = jcb_JcFallingPickupLayerFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcFallingPickupLayerFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -75,9 +89,11 @@ fn i_JcFallingPickupLayerFactory_m_jinit__JcFallingPickupLayerFactory_0(mut rt: 
 }
 fn i_JcFallingPickupLayerFactory_m_jm__getInstance_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
-    jss_JcRemoteInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcRemoteInfo_f_REMOTE__INFO {
+        jss_JcRemoteInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcRemoteInfo][X_JcRemoteInfo_f_REMOTE__INFO]
     jt2 = s_JcFallingPickupLayer_m_jnew_1(mut rt, jt1)

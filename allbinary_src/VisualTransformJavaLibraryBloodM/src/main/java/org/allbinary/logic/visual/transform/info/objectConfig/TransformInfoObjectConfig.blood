@@ -119,10 +119,24 @@ fn jdisp_JcTransformInfoObjectConfig(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformInfoObjectConfig_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformInfoObjectConfig(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcTransformInfoObjectConfig_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformInfoObjectConfig] {
+        let d: u64 = jdesc_JcTransformInfoObjectConfig(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformInfoObjectConfig] {
         rt.ci[K_JcTransformInfoObjectConfig] = true
+        let jdz: JV = jcb_JcTransformInfoObjectConfig(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTransformInfoObjectConfig] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -176,9 +190,11 @@ fn i_JcTransformInfoObjectConfig_m_jinit__JcTransformInfoObjectConfig_1(mut rt: 
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -340,9 +356,11 @@ fn i_JcTransformInfoObjectConfig_m_jinit__JcTransformInfoObjectConfig_2(mut rt: 
             return JNULL
         }
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -521,9 +539,11 @@ fn i_JcTransformInfoObjectConfig_m_jinit__JcTransformInfoObjectConfig_3(mut rt: 
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -889,9 +909,11 @@ fn i_JcTransformInfoObjectConfig_m_jm__getNodeVector_1(mut rt: Rt, jthis: JV, a1
             return JNULL
         }
         v_l__numberOfViews = jt1
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1058,9 +1080,11 @@ fn i_JcTransformInfoObjectConfig_m_jm__getTransforms_1(mut rt: Rt, jthis: JV, a1
 fn i_JcTransformInfoObjectConfig_m_jm__getTransformsGroup_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__group: JV = a1
     let (v_l__viewVector, v_l__GROUP, v_l__componentsNodeList, v_l__componentsNode, v_l__length, v_l__index, v_l__node, v_l__attributes, v_l__attrNode, v_l__value, v_l__viewNodeVector, v_l__numberOfViews, v_l__size, v_l__viewNode, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jb1, jb2, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1210,9 +1234,11 @@ fn i_JcTransformInfoObjectConfig_m_jm__getTransformsGroup_1(mut rt: Rt, jthis: J
             return JNULL
         }
         v_l__numberOfViews = jt1
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1285,9 +1311,11 @@ fn i_JcTransformInfoObjectConfig_m_jm__getTransformsGroup_1(mut rt: Rt, jthis: J
             }
         }
     } else {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1559,9 +1587,11 @@ fn i_JcTransformInfoObjectConfig_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

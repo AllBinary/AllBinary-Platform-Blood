@@ -10,6 +10,7 @@
 //@sel Z_jm__getFontWidths_2
 //@fld Q_f__fontImage
 const X_JcTrueTypeFontUtil_f_instance: u64 = 0
+const XK_JcTrueTypeFontUtil_f_instance: bool = false
 fn jsd_JcTrueTypeFontUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -58,19 +59,33 @@ fn jdisp_JcTrueTypeFontUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTrueTypeFontUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTrueTypeFontUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTrueTypeFontUtilBase_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcTrueTypeFontUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTrueTypeFontUtil][X_JcTrueTypeFontUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcTrueTypeFontUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTrueTypeFontUtil] {
+        let d: u64 = jdesc_JcTrueTypeFontUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTrueTypeFontUtil] {
         rt.ci[K_JcTrueTypeFontUtil] = true
-        jt1 = s_JcTrueTypeFontUtilBase_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTrueTypeFontUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcTrueTypeFontUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcTrueTypeFontUtil_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcTrueTypeFontUtil][X_JcTrueTypeFontUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -108,9 +123,11 @@ fn i_JcTrueTypeFontUtil_m_jinit__JcTrueTypeFontUtil_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcOpenGLESImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOpenGLESImage_f_NULL__OPENGL__IMAGE {
+        jss_JcOpenGLESImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOpenGLESImage][X_JcOpenGLESImage_f_NULL__OPENGL__IMAGE]
     jdz = jr_setf(mut rt, jthis, Q_f__fontImage, jt1)

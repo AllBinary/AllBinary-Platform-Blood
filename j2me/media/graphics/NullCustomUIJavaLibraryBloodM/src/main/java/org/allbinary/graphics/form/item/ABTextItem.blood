@@ -55,12 +55,26 @@ fn jdisp_JcABTextItem(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcABTextItem_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcABTextItem(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryCustomCustomItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcABTextItem_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcABTextItem] {
+        let d: u64 = jdesc_JcABTextItem(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcABTextItem] {
         rt.ci[K_JcABTextItem] = true
-        jt1 = s_JcAllBinaryCustomCustomItem_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcABTextItem(mut rt)
         if rt.xp {
+            rt.cf[K_JcABTextItem] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -116,9 +130,11 @@ fn i_JcABTextItem_m_jm__paintUnselected_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
 }
 fn i_JcABTextItem_m_jm__getLabelStringComponent_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    jss_JcABStringComponent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcABStringComponent_f_NULL__STRING__COMPONENT {
+        jss_JcABStringComponent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcABStringComponent][X_JcABStringComponent_f_NULL__STRING__COMPONENT]
     return jt1

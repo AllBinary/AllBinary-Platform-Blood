@@ -9,6 +9,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__userName
 const X_JcUserName_f_instance: u64 = 0
+const XK_JcUserName_f_instance: bool = false
 fn jsd_JcUserName(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -54,15 +55,29 @@ fn jdisp_JcUserName(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserName_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserName(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcUserName_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcUserName][X_JcUserName_f_instance] = jt1
+    JNULL
+}
+fn s_JcUserName_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserName] {
+        let d: u64 = jdesc_JcUserName(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserName] {
         rt.ci[K_JcUserName] = true
-        jt1 = s_JcUserName_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcUserName(mut rt)
         if rt.xp {
+            rt.cf[K_JcUserName] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcUserName][X_JcUserName_f_instance] = jt1
     }
     JNULL
 }
@@ -144,9 +159,11 @@ fn i_JcUserName_m_jinit__JcUserName_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_USERNAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_USERNAME]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -178,9 +195,11 @@ fn i_JcUserName_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -243,9 +262,11 @@ fn i_JcUserName_m_jm__isValid_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             break
         }
         v_l__valid = jt1
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -291,9 +312,11 @@ fn i_JcUserName_m_jm__isValid_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcUserData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcUserData_f_MAXLEN {
+            jss_JcUserData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN]
         jt3 = jr_send(mut rt, jt1, Z_jm__isValidRequired_3, [v_l__aUserName, jI(5), jt2])
@@ -301,9 +324,11 @@ fn i_JcUserName_m_jm__isValid_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             break
         }
         if !(jr_tb(mut rt, jt3)) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -347,9 +372,11 @@ fn i_JcUserName_m_jm__isValid_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -398,9 +425,11 @@ fn s_JcUserName_m_jm__getValidationInfo_1(mut rt: Rt, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_MAXLEN {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcUserData][X_JcUserData_f_MAXLEN]
     jt3 = jr_send(mut rt, jt1, Z_jm__isValidRequired_3, [v_l__aUserName, jI(5), jt2])

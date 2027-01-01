@@ -11,12 +11,16 @@
 //@fld Q_f__portion
 //@fld Q_f__commonPhoneStrings
 const X_JcStoreFrontsHelper_f_CLASS: u64 = 0
+const XK_JcStoreFrontsHelper_f_CLASS: bool = true
 const X_JcStoreFrontsHelper_f_TEXT: u64 = 1
+const XK_JcStoreFrontsHelper_f_TEXT: bool = true
 fn jsd_JcStoreFrontsHelper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "class")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "text")
+    jsv.push(jsd)
     rt.sv[K_JcStoreFrontsHelper] = jsv
 }
 fn jdesc_JcStoreFrontsHelper(mut rt: Rt) -> u64 {
@@ -58,18 +62,32 @@ fn jdisp_JcStoreFrontsHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStoreFrontsHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStoreFrontsHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicTable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "class")
+    rt.sv[K_JcStoreFrontsHelper][X_JcStoreFrontsHelper_f_CLASS] = jt1
+    jt1 = jr_s(mut rt, "text")
+    rt.sv[K_JcStoreFrontsHelper][X_JcStoreFrontsHelper_f_TEXT] = jt1
+    JNULL
+}
+fn s_JcStoreFrontsHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStoreFrontsHelper] {
+        let d: u64 = jdesc_JcStoreFrontsHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStoreFrontsHelper] {
         rt.ci[K_JcStoreFrontsHelper] = true
-        jt1 = s_JcBasicTable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcStoreFrontsHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcStoreFrontsHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "class")
-        rt.sv[K_JcStoreFrontsHelper][X_JcStoreFrontsHelper_f_CLASS] = jt1
-        jt1 = jr_s(mut rt, "text")
-        rt.sv[K_JcStoreFrontsHelper][X_JcStoreFrontsHelper_f_TEXT] = jt1
     }
     JNULL
 }
@@ -143,9 +161,11 @@ fn i_JcStoreFrontsHelper_m_jm__drop_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__success = jt3
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -187,9 +207,11 @@ fn i_JcStoreFrontsHelper_m_jm__drop_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to drop storefronts table")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -254,9 +276,11 @@ fn i_JcStoreFrontsHelper_m_jm__create_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__success = jt3
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -291,9 +315,11 @@ fn i_JcStoreFrontsHelper_m_jm__create_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to create new storefronts table")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -360,9 +386,11 @@ fn i_JcStoreFrontsHelper_m_jm__restore_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__result = jt5
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -397,9 +425,11 @@ fn i_JcStoreFrontsHelper_m_jm__restore_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to restore backup")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -462,9 +492,11 @@ fn i_JcStoreFrontsHelper_m_jm__backup_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__result = jt4
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -499,9 +531,11 @@ fn i_JcStoreFrontsHelper_m_jm__backup_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to make backup")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -656,9 +690,11 @@ fn i_JcStoreFrontsHelper_m_jm__generateSelect_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__success = jt3
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -693,9 +729,11 @@ fn i_JcStoreFrontsHelper_m_jm__generateSelect_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to generate storefronts select")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

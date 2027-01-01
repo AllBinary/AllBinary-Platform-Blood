@@ -191,12 +191,26 @@ fn jdisp_JcGameMidlet(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameMidlet_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameMidlet(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcProgressMidlet_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcGameMidlet_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameMidlet] {
+        let d: u64 = jdesc_JcGameMidlet(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameMidlet] {
         rt.ci[K_JcGameMidlet] = true
-        jt1 = s_JcProgressMidlet_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameMidlet(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameMidlet] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -407,18 +421,22 @@ fn i_JcGameMidlet_m_jinit__JcGameMidlet_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcNullGameCanvasRunnable(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE {
+        jss_JcNullGameCanvasRunnable(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE]
     jdz = jr_setf(mut rt, jthis, Q_f__allbinaryGameCanvasRunnableInterface, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcNullThread(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullThread_f_NULL__THREAD {
+        jss_JcNullThread(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullThread][X_JcNullThread_f_NULL__THREAD]
     jdz = jr_setf(mut rt, jthis, Q_f__thread, jt1)
@@ -608,9 +626,11 @@ fn i_JcGameMidlet_m_jm__pauseAppBackground_1(mut rt: Rt, jthis: JV, a1: JV) -> J
     if rt.xp {
         return JNULL
     }
-    jss_JcNullGameCanvasRunnable(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE {
+        jss_JcNullGameCanvasRunnable(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE]
     if !jr_jeq(mut rt, jt1, jt2) {
@@ -708,9 +728,11 @@ fn i_JcGameMidlet_m_jm__unPauseAppBackground_1(mut rt: Rt, jthis: JV, a1: JV) ->
         return JNULL
     }
     v_l__gameCanvasRunnableInterface = jt1
-    jss_JcNullGameCanvasRunnable(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE {
+        jss_JcNullGameCanvasRunnable(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE]
     if !jr_jeq(mut rt, v_l__gameCanvasRunnableInterface, jt1) {
@@ -817,9 +839,11 @@ fn i_JcGameMidlet_m_jm__destroyApp_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcNullGameCanvasRunnable(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE {
+                jss_JcNullGameCanvasRunnable(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE]
             jt2 = jr_send(mut rt, jthis, Z_jm__setGameCanvasRunnableInterface_1, [jt1])
@@ -945,9 +969,11 @@ fn i_JcGameMidlet_m_jm__startApp_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__gameCanvasRunnableInterface = jt1
-        jss_JcNullGameCanvasRunnable(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE {
+            jss_JcNullGameCanvasRunnable(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE]
         if jr_jeq(mut rt, v_l__gameCanvasRunnableInterface, jt1) {
@@ -1142,9 +1168,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                 if rt.xp {
                     break
                 }
-                jss_JcNullGameCanvasRunnable(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE {
+                    jss_JcNullGameCanvasRunnable(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt4 = rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE]
                 jt5 = jr_send(mut rt, jt4, Z_jm__getType_0, [])
@@ -1639,9 +1667,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                     }
                                                                 }
                                                             } else {
-                                                                jss_JcGameInputMappingInstructionsCanvas(mut rt)
-                                                                if rt.xp {
-                                                                    break
+                                                                if !XK_JcGameInputMappingInstructionsCanvas_f_DISPLAY {
+                                                                    jss_JcGameInputMappingInstructionsCanvas(mut rt)
+                                                                    if rt.xp {
+                                                                        break
+                                                                    }
                                                                 }
                                                                 jt1 = rt.sv[K_JcGameInputMappingInstructionsCanvas][X_JcGameInputMappingInstructionsCanvas_f_DISPLAY]
                                                                 if jr_jeq(mut rt, v_l__command, jt1) {
@@ -1706,9 +1736,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                                 break
                                                                             }
                                                                         } else {
-                                                                            jss_JcGameInputMappingInstructionsCanvas(mut rt)
-                                                                            if rt.xp {
-                                                                                break
+                                                                            if !XK_JcGameInputMappingInstructionsCanvas_f_CLOSE {
+                                                                                jss_JcGameInputMappingInstructionsCanvas(mut rt)
+                                                                                if rt.xp {
+                                                                                    break
+                                                                                }
                                                                             }
                                                                             jt1 = rt.sv[K_JcGameInputMappingInstructionsCanvas][X_JcGameInputMappingInstructionsCanvas_f_CLOSE]
                                                                             if jr_jeq(mut rt, v_l__command, jt1) {
@@ -1717,14 +1749,18 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                                 if rt.xp {
                                                                                     break
                                                                                 }
-                                                                                jss_JcGameInputMappingCanvas(mut rt)
-                                                                                if rt.xp {
-                                                                                    break
+                                                                                if !XK_JcGameInputMappingCanvas_f_DISPLAY {
+                                                                                    jss_JcGameInputMappingCanvas(mut rt)
+                                                                                    if rt.xp {
+                                                                                        break
+                                                                                    }
                                                                                 }
                                                                                 jt1 = rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DISPLAY]
-                                                                                jss_JcNullCanvas(mut rt)
-                                                                                if rt.xp {
-                                                                                    break
+                                                                                if !XK_JcNullCanvas_f_NULL__CANVAS {
+                                                                                    jss_JcNullCanvas(mut rt)
+                                                                                    if rt.xp {
+                                                                                        break
+                                                                                    }
                                                                                 }
                                                                                 jt2 = rt.sv[K_JcNullCanvas][X_JcNullCanvas_f_NULL__CANVAS]
                                                                                 jt3 = jr_send(mut rt, jthis, Z_jm__commandAction_2, [jt1, jt2])
@@ -1732,9 +1768,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                                     break
                                                                                 }
                                                                             } else {
-                                                                                jss_JcGameInputMappingCanvas(mut rt)
-                                                                                if rt.xp {
-                                                                                    break
+                                                                                if !XK_JcGameInputMappingCanvas_f_DISPLAY {
+                                                                                    jss_JcGameInputMappingCanvas(mut rt)
+                                                                                    if rt.xp {
+                                                                                        break
+                                                                                    }
                                                                                 }
                                                                                 jt1 = rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DISPLAY]
                                                                                 if jr_jeq(mut rt, v_l__command, jt1) {
@@ -1761,9 +1799,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                                         break
                                                                                     }
                                                                                 } else {
-                                                                                    jss_JcGameInputMappingCanvas(mut rt)
-                                                                                    if rt.xp {
-                                                                                        break
+                                                                                    if !XK_JcGameInputMappingCanvas_f_DEFAULT {
+                                                                                        jss_JcGameInputMappingCanvas(mut rt)
+                                                                                        if rt.xp {
+                                                                                            break
+                                                                                        }
                                                                                     }
                                                                                     jt1 = rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DEFAULT]
                                                                                     if jr_jeq(mut rt, v_l__command, jt1) {
@@ -1776,9 +1816,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                                             }
                                                                                         }
                                                                                     } else {
-                                                                                        jss_JcInGameOptionsForm(mut rt)
-                                                                                        if rt.xp {
-                                                                                            break
+                                                                                        if !XK_JcInGameOptionsForm_f_DISPLAY {
+                                                                                            jss_JcInGameOptionsForm(mut rt)
+                                                                                            if rt.xp {
+                                                                                                break
+                                                                                            }
                                                                                         }
                                                                                         jt1 = rt.sv[K_JcInGameOptionsForm][X_JcInGameOptionsForm_f_DISPLAY]
                                                                                         if jr_jeq(mut rt, v_l__command, jt1) {
@@ -1841,9 +1883,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                                                 break
                                                                                             }
                                                                                         } else {
-                                                                                            jss_JcInGameOptionsForm(mut rt)
-                                                                                            if rt.xp {
-                                                                                                break
+                                                                                            if !XK_JcInGameOptionsForm_f_DEFAULT {
+                                                                                                jss_JcInGameOptionsForm(mut rt)
+                                                                                                if rt.xp {
+                                                                                                    break
+                                                                                                }
                                                                                             }
                                                                                             jt1 = rt.sv[K_JcInGameOptionsForm][X_JcInGameOptionsForm_f_DEFAULT]
                                                                                             if jr_jeq(mut rt, v_l__command, jt1) {
@@ -2177,9 +2221,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                                                                     if rt.xp {
                                                                                                                         break
                                                                                                                     }
-                                                                                                                    jss_JcNullCanvas(mut rt)
-                                                                                                                    if rt.xp {
-                                                                                                                        break
+                                                                                                                    if !XK_JcNullCanvas_f_NULL__CANVAS {
+                                                                                                                        jss_JcNullCanvas(mut rt)
+                                                                                                                        if rt.xp {
+                                                                                                                            break
+                                                                                                                        }
                                                                                                                     }
                                                                                                                     jt2 = rt.sv[K_JcNullCanvas][X_JcNullCanvas_f_NULL__CANVAS]
                                                                                                                     jt3 = jr_send(mut rt, jthis, Z_jm__commandAction_2, [jt1, jt2])
@@ -2290,9 +2336,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                                                                             break
                                                                                                                         }
                                                                                                                     } else {
-                                                                                                                        jss_JcHighScoreUtil(mut rt)
-                                                                                                                        if rt.xp {
-                                                                                                                            break
+                                                                                                                        if !XK_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND {
+                                                                                                                            jss_JcHighScoreUtil(mut rt)
+                                                                                                                            if rt.xp {
+                                                                                                                                break
+                                                                                                                            }
                                                                                                                         }
                                                                                                                         jt1 = rt.sv[K_JcHighScoreUtil][X_JcHighScoreUtil_f_SUBMIT__TEXTBOX__COMMAND]
                                                                                                                         if jr_jeq(mut rt, v_l__command, jt1) {
@@ -2364,9 +2412,11 @@ fn i_JcGameMidlet_m_jm__commandAction_2_jo1(mut rt: Rt, jthis: JV, mut v_l__comm
                                                                                                                                     if rt.xp {
                                                                                                                                         break
                                                                                                                                     }
-                                                                                                                                    jss_JcNullCanvas(mut rt)
-                                                                                                                                    if rt.xp {
-                                                                                                                                        break
+                                                                                                                                    if !XK_JcNullCanvas_f_NULL__CANVAS {
+                                                                                                                                        jss_JcNullCanvas(mut rt)
+                                                                                                                                        if rt.xp {
+                                                                                                                                            break
+                                                                                                                                        }
                                                                                                                                     }
                                                                                                                                     jt3 = rt.sv[K_JcNullCanvas][X_JcNullCanvas_f_NULL__CANVAS]
                                                                                                                                     jt4 = jr_send(mut rt, jt1, Z_jm__process_3, [jthis, jt2, jt3])
@@ -2866,9 +2916,11 @@ fn i_JcGameMidlet_m_jm__stopGameCanvasRunnableInterface_0(mut rt: Rt, jthis: JV)
         return JNULL
     }
     v_l__gameCanvasRunnableInterface = jt1
-    jss_JcNullGameCanvasRunnable(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE {
+        jss_JcNullGameCanvasRunnable(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE]
     if !jr_jeq(mut rt, v_l__gameCanvasRunnableInterface, jt1) {
@@ -3032,9 +3084,11 @@ fn i_JcGameMidlet_m_jm__createGameLayerManager_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcGameMode(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameMode_f_SERVER {
+        jss_JcGameMode(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcGameMode][X_JcGameMode_f_SERVER]
     jt4 = s_JcPlayerTypesFactory_m_jm__getInstance_0(mut rt)
@@ -3177,9 +3231,11 @@ fn i_JcGameMidlet_m_jm__getCurrentStateHashtable_0(mut rt: Rt, jthis: JV) -> JV 
     if rt.xp {
         return JNULL
     }
-    jss_JcNullGameCanvasRunnable(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE {
+        jss_JcNullGameCanvasRunnable(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcNullGameCanvasRunnable][X_JcNullGameCanvasRunnable_f_NULL__GAME__CANVAS__RUNNABLE]
     if !jr_jeq(mut rt, jt1, jt2) {

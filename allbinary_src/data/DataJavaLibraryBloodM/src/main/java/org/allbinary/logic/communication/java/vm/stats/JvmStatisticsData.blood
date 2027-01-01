@@ -3,21 +3,34 @@
 //@class JcJvmStatisticsData class
 //@sel Z_jinit__JcJvmStatisticsData_0
 const X_JcJvmStatisticsData_f_JVM__STATISTICS: u64 = 0
+const XK_JcJvmStatisticsData_f_JVM__STATISTICS: bool = true
 const X_JcJvmStatisticsData_f_NAME: u64 = 1
+const XK_JcJvmStatisticsData_f_NAME: bool = false
 const X_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES: u64 = 2
+const XK_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES: bool = false
 const X_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES: u64 = 3
+const XK_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES: bool = false
 const X_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES: u64 = 4
+const XK_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES: bool = false
 const X_JcJvmStatisticsData_f_FREE__MEMORY__BYTES: u64 = 5
+const XK_JcJvmStatisticsData_f_FREE__MEMORY__BYTES: bool = false
 const X_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES: u64 = 6
+const XK_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES: bool = false
 const X_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES: u64 = 7
+const XK_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES: bool = false
 const X_JcJvmStatisticsData_f_MAX__MEMORY__BYTES: u64 = 8
+const XK_JcJvmStatisticsData_f_MAX__MEMORY__BYTES: bool = false
 const X_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES: u64 = 9
+const XK_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES: bool = false
 const X_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES: u64 = 10
+const XK_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES: bool = false
 const X_JcJvmStatisticsData_f_NUMBER__OF__THREADS: u64 = 11
+const XK_JcJvmStatisticsData_f_NUMBER__OF__THREADS: bool = false
 fn jsd_JcJvmStatisticsData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "JVM_STATISTICS_")
+    jsv.push(jsd)
     jsv.push(JNULL)
     jsv.push(JNULL)
     jsv.push(JNULL)
@@ -60,177 +73,191 @@ fn jdisp_JcJvmStatisticsData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcJvmStatisticsData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcJvmStatisticsData(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jbk, jdz): (JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "JVM_STATISTICS_")
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS] = jt1
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "NAME")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_NAME] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "TOTAL_MEMORY_BYTES")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "TOTAL_MEMORY_KILOBYTES")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "TOTAL_MEMORY_MEGABYTES")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "FREE_MEMORY_BYTES")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_FREE__MEMORY__BYTES] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "FREE_MEMORY_KILOBYTES")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "FREE_MEMORY_MEGABYTES")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "MAX_MEMORY_BYTES")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_MAX__MEMORY__BYTES] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "MAX_MEMORY_KILOBYTES")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "MAX_MEMORY_MEGABYTES")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES] = jt5
+    jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "NUMBER_OF_THREADS")
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_NUMBER__OF__THREADS] = jt5
+    JNULL
+}
+fn s_JcJvmStatisticsData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcJvmStatisticsData] {
+        let d: u64 = jdesc_JcJvmStatisticsData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcJvmStatisticsData] {
         rt.ci[K_JcJvmStatisticsData] = true
-        jt1 = jr_s(mut rt, "JVM_STATISTICS_")
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS] = jt1
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
+        let jdz: JV = jcb_JcJvmStatisticsData(mut rt)
         if rt.xp {
+            rt.cf[K_JcJvmStatisticsData] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt3 = jr_s(mut rt, "NAME")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_NAME] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "TOTAL_MEMORY_BYTES")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_TOTAL__MEMORY__BYTES] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "TOTAL_MEMORY_KILOBYTES")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_TOTAL__MEMORY__KILOBYTES] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "TOTAL_MEMORY_MEGABYTES")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_TOTAL__MEMORY__MEGABYTES] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "FREE_MEMORY_BYTES")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_FREE__MEMORY__BYTES] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "FREE_MEMORY_KILOBYTES")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_FREE__MEMORY__KILOBYTES] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "FREE_MEMORY_MEGABYTES")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_FREE__MEMORY__MEGABYTES] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "MAX_MEMORY_BYTES")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_MAX__MEMORY__BYTES] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "MAX_MEMORY_KILOBYTES")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_MAX__MEMORY__KILOBYTES] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "MAX_MEMORY_MEGABYTES")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_MAX__MEMORY__MEGABYTES] = jt5
-        jt1 = rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_JVM__STATISTICS]
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = jr_s(mut rt, "NUMBER_OF_THREADS")
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcJvmStatisticsData][X_JcJvmStatisticsData_f_NUMBER__OF__THREADS] = jt5
     }
     JNULL
 }

@@ -15,10 +15,12 @@
 //@fld Q_f__alwaysActionScriptConditionJPanel
 //@fld Q_f__isOn
 const X_JcAlwaysActionScriptCondition_f_NAME: u64 = 0
+const XK_JcAlwaysActionScriptCondition_f_NAME: bool = true
 fn jsd_JcAlwaysActionScriptCondition(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Always On/Off")
+    jsv.push(jsd)
     rt.sv[K_JcAlwaysActionScriptCondition] = jsv
 }
 fn jdesc_JcAlwaysActionScriptCondition(mut rt: Rt) -> u64 {
@@ -72,16 +74,30 @@ fn jdisp_JcAlwaysActionScriptCondition(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAlwaysActionScriptCondition_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAlwaysActionScriptCondition(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Always On/Off")
+    rt.sv[K_JcAlwaysActionScriptCondition][X_JcAlwaysActionScriptCondition_f_NAME] = jt1
+    JNULL
+}
+fn s_JcAlwaysActionScriptCondition_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAlwaysActionScriptCondition] {
+        let d: u64 = jdesc_JcAlwaysActionScriptCondition(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAlwaysActionScriptCondition] {
         rt.ci[K_JcAlwaysActionScriptCondition] = true
-        jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAlwaysActionScriptCondition(mut rt)
         if rt.xp {
+            rt.cf[K_JcAlwaysActionScriptCondition] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Always On/Off")
-        rt.sv[K_JcAlwaysActionScriptCondition][X_JcAlwaysActionScriptCondition_f_NAME] = jt1
     }
     JNULL
 }
@@ -120,9 +136,11 @@ fn i_JcAlwaysActionScriptCondition_m_jinit__JcAlwaysActionScriptCondition_1(mut 
     if rt.xp {
         return JNULL
     }
-    jss_JcAlwaysActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAlwaysActionScriptConditionData_f_NAME {
+        jss_JcAlwaysActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAlwaysActionScriptConditionData][X_JcAlwaysActionScriptConditionData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -163,9 +181,11 @@ fn i_JcAlwaysActionScriptCondition_m_jinit__JcAlwaysActionScriptCondition_1(mut 
             if rt.xp {
                 return JNULL
             }
-            jss_JcAlwaysActionScriptConditionData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcAlwaysActionScriptConditionData_f_IS__ON {
+                jss_JcAlwaysActionScriptConditionData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcAlwaysActionScriptConditionData][X_JcAlwaysActionScriptConditionData_f_IS__ON]
             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -315,9 +335,11 @@ fn i_JcAlwaysActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> J
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcAlwaysActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAlwaysActionScriptConditionData_f_IS__ON {
+        jss_JcAlwaysActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAlwaysActionScriptConditionData][X_JcAlwaysActionScriptConditionData_f_IS__ON]
     jt2 = jr_send(mut rt, jthis, Z_jm__isIsOn_0, [])
@@ -376,9 +398,11 @@ fn i_JcAlwaysActionScriptCondition_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: 
         return JNULL
     }
     v_l__node = jt1
-    jss_JcAlwaysActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAlwaysActionScriptConditionData_f_NAME {
+        jss_JcAlwaysActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAlwaysActionScriptConditionData][X_JcAlwaysActionScriptConditionData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__toHashMap_0, [])

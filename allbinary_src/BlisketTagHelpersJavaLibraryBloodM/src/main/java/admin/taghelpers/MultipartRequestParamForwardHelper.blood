@@ -54,10 +54,24 @@ fn jdisp_JcMultipartRequestParamForwardHelper(mut rt: Rt, s: i64, jthis: JV, a: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMultipartRequestParamForwardHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMultipartRequestParamForwardHelper(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMultipartRequestParamForwardHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMultipartRequestParamForwardHelper] {
+        let d: u64 = jdesc_JcMultipartRequestParamForwardHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMultipartRequestParamForwardHelper] {
         rt.ci[K_JcMultipartRequestParamForwardHelper] = true
+        let jdz: JV = jcb_JcMultipartRequestParamForwardHelper(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMultipartRequestParamForwardHelper] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -188,9 +202,11 @@ fn i_JcMultipartRequestParamForwardHelper_m_jm__forward_0(mut rt: Rt, jthis: JV)
                 return JNULL
             }
             v_l__commonStrings = jt1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -342,9 +358,11 @@ fn i_JcMultipartRequestParamForwardHelper_m_jm__shouldForward_0(mut rt: Rt, jthi
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcGLOBALS2(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGLOBALS2_f_ADMINCOMMAND {
+        jss_JcGLOBALS2(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGLOBALS2][X_JcGLOBALS2_f_ADMINCOMMAND]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])

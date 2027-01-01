@@ -33,10 +33,24 @@ fn jdisp_JcCurrentGeographicMapCellPositionInterface(mut rt: Rt, s: i64, jthis: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCurrentGeographicMapCellPositionInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCurrentGeographicMapCellPositionInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCurrentGeographicMapCellPositionInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCurrentGeographicMapCellPositionInterface] {
+        let d: u64 = jdesc_JcCurrentGeographicMapCellPositionInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCurrentGeographicMapCellPositionInterface] {
         rt.ci[K_JcCurrentGeographicMapCellPositionInterface] = true
+        let jdz: JV = jcb_JcCurrentGeographicMapCellPositionInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCurrentGeographicMapCellPositionInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

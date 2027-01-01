@@ -50,10 +50,24 @@ fn jdisp_JcScoreComparator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcScoreComparator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcScoreComparator(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcScoreComparator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcScoreComparator] {
+        let d: u64 = jdesc_JcScoreComparator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcScoreComparator] {
         rt.ci[K_JcScoreComparator] = true
+        let jdz: JV = jcb_JcScoreComparator(mut rt)
+        if rt.xp {
+            rt.cf[K_JcScoreComparator] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -104,9 +118,11 @@ fn i_JcScoreComparator_m_jm__getBestScore_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     if jr_tb(mut rt, jt1) {
-        jss_JcLong(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLong_f_MAX__VALUE {
+            jss_JcLong(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcLong][X_JcLong_f_MAX__VALUE]
         jt2 = jt3
@@ -261,9 +277,11 @@ fn i_JcScoreComparator_m_jm__getHighTooLow_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
         return JNULL
     }
     if jb1 {
-        jss_JcRecordComparator(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcRecordComparator_f_PRECEDES {
+            jss_JcRecordComparator(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_PRECEDES]
         return jt1
@@ -273,16 +291,20 @@ fn i_JcScoreComparator_m_jm__getHighTooLow_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
             return JNULL
         }
         if jb1 {
-            jss_JcRecordComparator(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcRecordComparator_f_FOLLOWS {
+                jss_JcRecordComparator(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_FOLLOWS]
             return jt1
         } else {
-            jss_JcRecordComparator(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcRecordComparator_f_EQUIVALENT {
+                jss_JcRecordComparator(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_EQUIVALENT]
             return jt1
@@ -299,9 +321,11 @@ fn i_JcScoreComparator_m_jm__getLowTooHigh_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
         return JNULL
     }
     if jb1 {
-        jss_JcRecordComparator(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcRecordComparator_f_PRECEDES {
+            jss_JcRecordComparator(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_PRECEDES]
         return jt1
@@ -311,16 +335,20 @@ fn i_JcScoreComparator_m_jm__getLowTooHigh_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
             return JNULL
         }
         if jb1 {
-            jss_JcRecordComparator(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcRecordComparator_f_FOLLOWS {
+                jss_JcRecordComparator(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_FOLLOWS]
             return jt1
         } else {
-            jss_JcRecordComparator(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcRecordComparator_f_EQUIVALENT {
+                jss_JcRecordComparator(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcRecordComparator][X_JcRecordComparator_f_EQUIVALENT]
             return jt1

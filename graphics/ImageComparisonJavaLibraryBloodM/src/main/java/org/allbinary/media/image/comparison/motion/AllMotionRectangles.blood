@@ -8,10 +8,12 @@
 //@sel Z_jm__shouldPixelDeltaPartOfMotionRectangle_2
 //@sel Z_jm__isPixelDeltaLikelyPartOfMotionRectangle_2
 const X_JcAllMotionRectangles_f_NAME: u64 = 0
+const XK_JcAllMotionRectangles_f_NAME: bool = true
 fn jsd_JcAllMotionRectangles(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "allMotionRectangles_")
+    jsv.push(jsd)
     rt.sv[K_JcAllMotionRectangles] = jsv
 }
 fn jdesc_JcAllMotionRectangles(mut rt: Rt) -> u64 {
@@ -50,16 +52,30 @@ fn jdisp_JcAllMotionRectangles(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllMotionRectangles_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllMotionRectangles(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMotionRectangles_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "allMotionRectangles_")
+    rt.sv[K_JcAllMotionRectangles][X_JcAllMotionRectangles_f_NAME] = jt1
+    JNULL
+}
+fn s_JcAllMotionRectangles_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllMotionRectangles] {
+        let d: u64 = jdesc_JcAllMotionRectangles(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllMotionRectangles] {
         rt.ci[K_JcAllMotionRectangles] = true
-        jt1 = s_JcMotionRectangles_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllMotionRectangles(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllMotionRectangles] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "allMotionRectangles_")
-        rt.sv[K_JcAllMotionRectangles][X_JcAllMotionRectangles_f_NAME] = jt1
     }
     JNULL
 }

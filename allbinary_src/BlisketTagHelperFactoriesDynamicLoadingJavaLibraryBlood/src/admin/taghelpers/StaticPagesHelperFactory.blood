@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcStaticPagesHelperFactory_0
 //@sel Z_jm__getInstance_2
 const X_JcStaticPagesHelperFactory_f_CLASSNAME: u64 = 0
+const XK_JcStaticPagesHelperFactory_f_CLASSNAME: bool = true
 const X_JcStaticPagesHelperFactory_f_FACTORYNAME: u64 = 1
+const XK_JcStaticPagesHelperFactory_f_FACTORYNAME: bool = true
 fn jsd_JcStaticPagesHelperFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "admin.taghelpers.StaticPagesHelper")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "StaticPagesHelperFactory")
+    jsv.push(jsd)
     rt.sv[K_JcStaticPagesHelperFactory] = jsv
 }
 fn jdesc_JcStaticPagesHelperFactory(mut rt: Rt) -> u64 {
@@ -44,14 +48,28 @@ fn jdisp_JcStaticPagesHelperFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStaticPagesHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStaticPagesHelperFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "admin.taghelpers.StaticPagesHelper")
+    rt.sv[K_JcStaticPagesHelperFactory][X_JcStaticPagesHelperFactory_f_CLASSNAME] = jt1
+    jt1 = jr_s(mut rt, "StaticPagesHelperFactory")
+    rt.sv[K_JcStaticPagesHelperFactory][X_JcStaticPagesHelperFactory_f_FACTORYNAME] = jt1
+    JNULL
+}
+fn s_JcStaticPagesHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStaticPagesHelperFactory] {
+        let d: u64 = jdesc_JcStaticPagesHelperFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStaticPagesHelperFactory] {
         rt.ci[K_JcStaticPagesHelperFactory] = true
-        jt1 = jr_s(mut rt, "admin.taghelpers.StaticPagesHelper")
-        rt.sv[K_JcStaticPagesHelperFactory][X_JcStaticPagesHelperFactory_f_CLASSNAME] = jt1
-        jt1 = jr_s(mut rt, "StaticPagesHelperFactory")
-        rt.sv[K_JcStaticPagesHelperFactory][X_JcStaticPagesHelperFactory_f_FACTORYNAME] = jt1
+        let jdz: JV = jcb_JcStaticPagesHelperFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcStaticPagesHelperFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

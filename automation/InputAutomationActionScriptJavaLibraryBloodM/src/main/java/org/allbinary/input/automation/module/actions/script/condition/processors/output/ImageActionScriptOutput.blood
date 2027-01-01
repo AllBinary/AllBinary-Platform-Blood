@@ -22,10 +22,12 @@
 //@fld Q_f__imageTypes
 //@fld Q_f__actionScriptOutputJPanel
 const X_JcImageActionScriptOutput_f_NAME: u64 = 0
+const XK_JcImageActionScriptOutput_f_NAME: bool = true
 fn jsd_JcImageActionScriptOutput(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Captures")
+    jsv.push(jsd)
     rt.sv[K_JcImageActionScriptOutput] = jsv
 }
 fn jdesc_JcImageActionScriptOutput(mut rt: Rt) -> u64 {
@@ -91,16 +93,30 @@ fn jdisp_JcImageActionScriptOutput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageActionScriptOutput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageActionScriptOutput(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicProfileActionScriptOutput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Captures")
+    rt.sv[K_JcImageActionScriptOutput][X_JcImageActionScriptOutput_f_NAME] = jt1
+    JNULL
+}
+fn s_JcImageActionScriptOutput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageActionScriptOutput] {
+        let d: u64 = jdesc_JcImageActionScriptOutput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageActionScriptOutput] {
         rt.ci[K_JcImageActionScriptOutput] = true
-        jt1 = s_JcBasicProfileActionScriptOutput_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcImageActionScriptOutput(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageActionScriptOutput] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Captures")
-        rt.sv[K_JcImageActionScriptOutput][X_JcImageActionScriptOutput_f_NAME] = jt1
     }
     JNULL
 }
@@ -171,9 +187,11 @@ fn i_JcImageActionScriptOutput_m_jinit__JcImageActionScriptOutput_1(mut rt: Rt, 
     if rt.xp {
         return JNULL
     }
-    jss_JcImageActionScriptOutputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcImageActionScriptOutputData_f_NAME {
+        jss_JcImageActionScriptOutputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -214,9 +232,11 @@ fn i_JcImageActionScriptOutput_m_jinit__JcImageActionScriptOutput_1(mut rt: Rt, 
             if rt.xp {
                 return JNULL
             }
-            jss_JcImageActionScriptOutputData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcImageActionScriptOutputData_f_SAVE {
+                jss_JcImageActionScriptOutputData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_SAVE]
             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -242,9 +262,11 @@ fn i_JcImageActionScriptOutput_m_jinit__JcImageActionScriptOutput_1(mut rt: Rt, 
                 if rt.xp {
                     return JNULL
                 }
-                jss_JcImageActionScriptOutputData(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcImageActionScriptOutputData_f_DISPLAY {
+                    jss_JcImageActionScriptOutputData(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt2 = rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_DISPLAY]
                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -270,9 +292,11 @@ fn i_JcImageActionScriptOutput_m_jinit__JcImageActionScriptOutput_1(mut rt: Rt, 
                     if rt.xp {
                         return JNULL
                     }
-                    jss_JcImageActionScriptOutputData(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcImageActionScriptOutputData_f_TYPES {
+                        jss_JcImageActionScriptOutputData(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt2 = rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_TYPES]
                     jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -414,9 +438,11 @@ fn i_JcImageActionScriptOutput_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcImageActionScriptOutputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcImageActionScriptOutputData_f_DISPLAY {
+        jss_JcImageActionScriptOutputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_DISPLAY]
     jt2 = jr_send(mut rt, jthis, Z_jm__isDisplay_0, [])
@@ -431,9 +457,11 @@ fn i_JcImageActionScriptOutput_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcImageActionScriptOutputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcImageActionScriptOutputData_f_SAVE {
+        jss_JcImageActionScriptOutputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_SAVE]
     jt2 = jr_send(mut rt, jthis, Z_jm__isSaved_0, [])
@@ -492,9 +520,11 @@ fn i_JcImageActionScriptOutput_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) 
         return JNULL
     }
     v_l__node = jt1
-    jss_JcImageActionScriptOutputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcImageActionScriptOutputData_f_NAME {
+        jss_JcImageActionScriptOutputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__toHashMap_0, [])

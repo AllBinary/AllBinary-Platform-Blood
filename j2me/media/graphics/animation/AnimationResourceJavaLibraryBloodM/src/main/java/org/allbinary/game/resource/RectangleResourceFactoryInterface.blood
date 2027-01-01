@@ -36,10 +36,24 @@ fn jdisp_JcRectangleResourceFactoryInterface(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRectangleResourceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRectangleResourceFactoryInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcRectangleResourceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRectangleResourceFactoryInterface] {
+        let d: u64 = jdesc_JcRectangleResourceFactoryInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRectangleResourceFactoryInterface] {
         rt.ci[K_JcRectangleResourceFactoryInterface] = true
+        let jdz: JV = jcb_JcRectangleResourceFactoryInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcRectangleResourceFactoryInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

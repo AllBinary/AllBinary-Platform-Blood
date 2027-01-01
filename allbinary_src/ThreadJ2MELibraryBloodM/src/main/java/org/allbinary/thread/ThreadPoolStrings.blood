@@ -6,6 +6,7 @@
 //@fld Q_f__START__TASK
 //@fld Q_f__COMPLETE__TASK
 const X_JcThreadPoolStrings_f_instance: u64 = 0
+const XK_JcThreadPoolStrings_f_instance: bool = false
 fn jsd_JcThreadPoolStrings(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,15 +45,29 @@ fn jdisp_JcThreadPoolStrings(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcThreadPoolStrings_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcThreadPoolStrings(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcThreadPoolStrings_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcThreadPoolStrings][X_JcThreadPoolStrings_f_instance] = jt1
+    JNULL
+}
+fn s_JcThreadPoolStrings_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcThreadPoolStrings] {
+        let d: u64 = jdesc_JcThreadPoolStrings(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcThreadPoolStrings] {
         rt.ci[K_JcThreadPoolStrings] = true
-        jt1 = s_JcThreadPoolStrings_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcThreadPoolStrings(mut rt)
         if rt.xp {
+            rt.cf[K_JcThreadPoolStrings] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcThreadPoolStrings][X_JcThreadPoolStrings_f_instance] = jt1
     }
     JNULL
 }

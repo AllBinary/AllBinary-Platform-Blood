@@ -49,10 +49,24 @@ fn jdisp_JcDownloadableItemView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDownloadableItemView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDownloadableItemView(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcDownloadableItemView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDownloadableItemView] {
+        let d: u64 = jdesc_JcDownloadableItemView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDownloadableItemView] {
         rt.ci[K_JcDownloadableItemView] = true
+        let jdz: JV = jcb_JcDownloadableItemView(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDownloadableItemView] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -107,9 +121,11 @@ fn i_JcDownloadableItemView_m_jinit__JcDownloadableItemView_1(mut rt: Rt, jthis:
 fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__hashMap, v_l__totalTime, v_l__calendar, v_l__year, v_l__month, v_l__day, v_l__hour, v_l__minute, v_l__second, v_l__yearDelta, v_l__monthDelta, v_l__dayDelta, v_l__hourDelta, v_l__minuteDelta, v_l__secondDelta, v_l__keySet, v_l__node, v_l__stringUtil, v_l__nameArray, v_l__size, v_l__index, v_l__name, v_l__value, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -170,9 +186,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__calendar = jt1
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_YEAR {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_YEAR]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -180,9 +198,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__year = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_MONTH {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_MONTH]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -190,9 +210,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__month = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_DAY__OF__MONTH {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_DAY__OF__MONTH]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -200,9 +222,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__day = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_HOUR {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_HOUR]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -210,9 +234,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__hour = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_MINUTE {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_MINUTE]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -220,9 +246,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__minute = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_SECOND {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_SECOND]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -242,9 +270,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_YEAR {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_YEAR]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -252,9 +282,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__yearDelta = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_MONTH {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_MONTH]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -262,9 +294,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__monthDelta = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_DAY__OF__MONTH {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_DAY__OF__MONTH]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -272,9 +306,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__dayDelta = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_HOUR {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_HOUR]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -282,9 +318,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__hourDelta = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_MINUTE {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_MINUTE]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -292,9 +330,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__minuteDelta = jt2
-    jss_JcCalendar(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCalendar_f_SECOND {
+        jss_JcCalendar(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCalendar][X_JcCalendar_f_SECOND]
     jt2 = jr_send(mut rt, v_l__calendar, Z_jm__get_1, [jt1])
@@ -302,9 +342,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__secondDelta = jt2
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VALID__TIME__YEARS {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__YEARS]
     jt2 = jr_op_sub_i(mut rt, v_l__yearDelta, v_l__year)
@@ -315,9 +357,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VALID__TIME__MONTHS {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__MONTHS]
     jt2 = jr_op_sub_i(mut rt, v_l__monthDelta, v_l__month)
@@ -328,9 +372,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VALID__TIME__DAYS {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__DAYS]
     jt2 = jr_op_sub_i(mut rt, v_l__dayDelta, v_l__day)
@@ -341,9 +387,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VALID__TIME__HOURS {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__HOURS]
     jt2 = jr_op_sub_i(mut rt, v_l__hourDelta, v_l__hour)
@@ -354,9 +402,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VALID__TIME__MINUTES {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__MINUTES]
     jt2 = jr_op_sub_i(mut rt, v_l__minuteDelta, v_l__minute)
@@ -367,9 +417,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VALID__TIME__SECONDS {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__SECONDS]
     jt2 = jr_op_sub_i(mut rt, v_l__secondDelta, v_l__second)
@@ -385,9 +437,11 @@ fn i_JcDownloadableItemView_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__keySet = jt1
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_NAME {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_NAME]
     jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])

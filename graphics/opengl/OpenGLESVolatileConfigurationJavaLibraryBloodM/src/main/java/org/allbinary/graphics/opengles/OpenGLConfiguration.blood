@@ -24,6 +24,7 @@
 //@fld Q_f__color
 //@fld Q_f__versionSelector
 const X_JcOpenGLConfiguration_f_instance: u64 = 0
+const XK_JcOpenGLConfiguration_f_instance: bool = false
 fn jsd_JcOpenGLConfiguration(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -94,19 +95,33 @@ fn jdisp_JcOpenGLConfiguration(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLConfiguration_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLConfiguration(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcOpenGLConfiguration][X_JcOpenGLConfiguration_f_instance] = jt2
+    JNULL
+}
+fn s_JcOpenGLConfiguration_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLConfiguration] {
+        let d: u64 = jdesc_JcOpenGLConfiguration(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLConfiguration] {
         rt.ci[K_JcOpenGLConfiguration] = true
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcOpenGLConfiguration(mut rt)
         if rt.xp {
+            rt.cf[K_JcOpenGLConfiguration] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcOpenGLConfiguration][X_JcOpenGLConfiguration_f_instance] = jt2
     }
     JNULL
 }

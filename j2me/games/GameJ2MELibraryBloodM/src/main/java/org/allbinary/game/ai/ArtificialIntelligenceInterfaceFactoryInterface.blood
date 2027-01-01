@@ -33,10 +33,24 @@ fn jdisp_JcArtificialIntelligenceInterfaceFactoryInterface(mut rt: Rt, s: i64, j
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcArtificialIntelligenceInterfaceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcArtificialIntelligenceInterfaceFactoryInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcArtificialIntelligenceInterfaceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcArtificialIntelligenceInterfaceFactoryInterface] {
+        let d: u64 = jdesc_JcArtificialIntelligenceInterfaceFactoryInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcArtificialIntelligenceInterfaceFactoryInterface] {
         rt.ci[K_JcArtificialIntelligenceInterfaceFactoryInterface] = true
+        let jdz: JV = jcb_JcArtificialIntelligenceInterfaceFactoryInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcArtificialIntelligenceInterfaceFactoryInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

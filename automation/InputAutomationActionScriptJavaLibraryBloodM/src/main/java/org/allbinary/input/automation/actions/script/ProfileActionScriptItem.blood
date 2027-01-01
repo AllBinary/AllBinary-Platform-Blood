@@ -13,32 +13,56 @@
 //@fld Q_f__commonStrings
 //@fld Q_f__jPopupMenu
 const X_JcProfileActionScriptItem_f_EDIT: u64 = 0
+const XK_JcProfileActionScriptItem_f_EDIT: bool = true
 const X_JcProfileActionScriptItem_f_DELETE: u64 = 1
+const XK_JcProfileActionScriptItem_f_DELETE: bool = true
 const X_JcProfileActionScriptItem_f_NEW__CONDITION: u64 = 2
+const XK_JcProfileActionScriptItem_f_NEW__CONDITION: bool = true
 const X_JcProfileActionScriptItem_f_NEW__INPUT: u64 = 3
+const XK_JcProfileActionScriptItem_f_NEW__INPUT: bool = true
 const X_JcProfileActionScriptItem_f_NEW__OUTPUT: u64 = 4
+const XK_JcProfileActionScriptItem_f_NEW__OUTPUT: bool = true
 const X_JcProfileActionScriptItem_f_NEW__COLOR__AT: u64 = 5
+const XK_JcProfileActionScriptItem_f_NEW__COLOR__AT: bool = true
 const X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL: u64 = 6
+const XK_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL: bool = true
 const X_JcProfileActionScriptItem_f_NEW__ALWAYS: u64 = 7
+const XK_JcProfileActionScriptItem_f_NEW__ALWAYS: bool = true
 const X_JcProfileActionScriptItem_f_NEW__KEY__INPUT: u64 = 8
+const XK_JcProfileActionScriptItem_f_NEW__KEY__INPUT: bool = true
 const X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT: u64 = 9
+const XK_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT: bool = true
 const X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT: u64 = 10
+const XK_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT: bool = true
 const X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT: u64 = 11
+const XK_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT: bool = true
 fn jsd_JcProfileActionScriptItem(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Edit")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Delete")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "New Condition")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "New Input")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "New Output")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Color At")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Time Interval")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Always On/Off")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Key")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Mouse")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Joystick")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "Image")
+    jsv.push(jsd)
     rt.sv[K_JcProfileActionScriptItem] = jsv
 }
 fn jdesc_JcProfileActionScriptItem(mut rt: Rt) -> u64 {
@@ -86,38 +110,52 @@ fn jdisp_JcProfileActionScriptItem(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcProfileActionScriptItem_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcProfileActionScriptItem(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDefaultMutableTreeNode_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Edit")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_EDIT] = jt1
+    jt1 = jr_s(mut rt, "Delete")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_DELETE] = jt1
+    jt1 = jr_s(mut rt, "New Condition")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__CONDITION] = jt1
+    jt1 = jr_s(mut rt, "New Input")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__INPUT] = jt1
+    jt1 = jr_s(mut rt, "New Output")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__OUTPUT] = jt1
+    jt1 = jr_s(mut rt, "Color At")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__COLOR__AT] = jt1
+    jt1 = jr_s(mut rt, "Time Interval")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL] = jt1
+    jt1 = jr_s(mut rt, "Always On/Off")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__ALWAYS] = jt1
+    jt1 = jr_s(mut rt, "Key")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__KEY__INPUT] = jt1
+    jt1 = jr_s(mut rt, "Mouse")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT] = jt1
+    jt1 = jr_s(mut rt, "Joystick")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT] = jt1
+    jt1 = jr_s(mut rt, "Image")
+    rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT] = jt1
+    JNULL
+}
+fn s_JcProfileActionScriptItem_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcProfileActionScriptItem] {
+        let d: u64 = jdesc_JcProfileActionScriptItem(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcProfileActionScriptItem] {
         rt.ci[K_JcProfileActionScriptItem] = true
-        jt1 = s_JcDefaultMutableTreeNode_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcProfileActionScriptItem(mut rt)
         if rt.xp {
+            rt.cf[K_JcProfileActionScriptItem] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Edit")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_EDIT] = jt1
-        jt1 = jr_s(mut rt, "Delete")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_DELETE] = jt1
-        jt1 = jr_s(mut rt, "New Condition")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__CONDITION] = jt1
-        jt1 = jr_s(mut rt, "New Input")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__INPUT] = jt1
-        jt1 = jr_s(mut rt, "New Output")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__OUTPUT] = jt1
-        jt1 = jr_s(mut rt, "Color At")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__COLOR__AT] = jt1
-        jt1 = jr_s(mut rt, "Time Interval")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__TIME__INTERVAL] = jt1
-        jt1 = jr_s(mut rt, "Always On/Off")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__ALWAYS] = jt1
-        jt1 = jr_s(mut rt, "Key")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__KEY__INPUT] = jt1
-        jt1 = jr_s(mut rt, "Mouse")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__MOUSE__INPUT] = jt1
-        jt1 = jr_s(mut rt, "Joystick")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__JOYSTICK__INPUT] = jt1
-        jt1 = jr_s(mut rt, "Image")
-        rt.sv[K_JcProfileActionScriptItem][X_JcProfileActionScriptItem_f_NEW__IMAGE__OUTPUT] = jt1
     }
     JNULL
 }

@@ -8,6 +8,7 @@
 //@fld Q_f__LOG__ERROR
 //@fld Q_f__IMAGE
 const X_JcOpenGLLogUtil_f_instance: u64 = 0
+const XK_JcOpenGLLogUtil_f_instance: bool = false
 fn jsd_JcOpenGLLogUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -50,15 +51,29 @@ fn jdisp_JcOpenGLLogUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLLogUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLLogUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcOpenGLLogUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcOpenGLLogUtil][X_JcOpenGLLogUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcOpenGLLogUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLLogUtil] {
+        let d: u64 = jdesc_JcOpenGLLogUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLLogUtil] {
         rt.ci[K_JcOpenGLLogUtil] = true
-        jt1 = s_JcOpenGLLogUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcOpenGLLogUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcOpenGLLogUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcOpenGLLogUtil][X_JcOpenGLLogUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -121,9 +136,11 @@ fn i_JcOpenGLLogUtil_m_jm__logError_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__error = jt1
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__NO__ERROR {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__NO__ERROR]
     if !jr_jeq(mut rt, v_l__error, jt1) {
@@ -162,9 +179,11 @@ fn i_JcOpenGLLogUtil_m_jm__logError_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 return JNULL
             }
             v_l__maxTextureSize = jt1
-            jss_JcGL10(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGL10_f_GL__MAX__TEXTURE__SIZE {
+                jss_JcGL10(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__MAX__TEXTURE__SIZE]
             jt2 = jr_send(mut rt, v_l__gl, Z_jm__glGetIntegerv_3, [jt1, v_l__maxTextureSize, jI(0)])
@@ -219,9 +238,11 @@ fn i_JcOpenGLLogUtil_m_jm__logError_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> 
         return JNULL
     }
     v_l__error = jt1
-    jss_JcGL10(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGL10_f_GL__NO__ERROR {
+        jss_JcGL10(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__NO__ERROR]
     if !jr_jeq(mut rt, v_l__error, jt1) {
@@ -260,9 +281,11 @@ fn i_JcOpenGLLogUtil_m_jm__logError_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> 
                 return JNULL
             }
             v_l__maxTextureSize = jt1
-            jss_JcGL10(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcGL10_f_GL__MAX__TEXTURE__SIZE {
+                jss_JcGL10(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcGL10][X_JcGL10_f_GL__MAX__TEXTURE__SIZE]
             jt2 = jr_send(mut rt, v_l__gl, Z_jm__glGetIntegerv_3, [jt1, v_l__maxTextureSize, jI(0)])

@@ -8,6 +8,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__hashtable
 const X_JcCommandUriAction_f_instance: u64 = 0
+const XK_JcCommandUriAction_f_instance: bool = false
 fn jsd_JcCommandUriAction(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -51,15 +52,29 @@ fn jdisp_JcCommandUriAction(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCommandUriAction_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCommandUriAction(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCommandUriAction_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCommandUriAction][X_JcCommandUriAction_f_instance] = jt1
+    JNULL
+}
+fn s_JcCommandUriAction_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCommandUriAction] {
+        let d: u64 = jdesc_JcCommandUriAction(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCommandUriAction] {
         rt.ci[K_JcCommandUriAction] = true
-        jt1 = s_JcCommandUriAction_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcCommandUriAction(mut rt)
         if rt.xp {
+            rt.cf[K_JcCommandUriAction] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcCommandUriAction][X_JcCommandUriAction_f_instance] = jt1
     }
     JNULL
 }
@@ -206,9 +221,11 @@ fn i_JcCommandUriAction_m_jm__getIntent_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__uri = jt1
-    jss_JcIntent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcIntent_f_ACTION__VIEW {
+        jss_JcIntent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcIntent][X_JcIntent_f_ACTION__VIEW]
     jt2 = s_JcIntent_m_jnew_2(mut rt, jt1, v_l__uri)

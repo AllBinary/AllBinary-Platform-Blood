@@ -36,10 +36,24 @@ fn jdisp_JcJ2MEUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcJ2MEUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcJ2MEUtil(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcJ2MEUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcJ2MEUtil] {
+        let d: u64 = jdesc_JcJ2MEUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcJ2MEUtil] {
         rt.ci[K_JcJ2MEUtil] = true
+        let jdz: JV = jcb_JcJ2MEUtil(mut rt)
+        if rt.xp {
+            rt.cf[K_JcJ2MEUtil] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

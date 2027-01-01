@@ -3,7 +3,9 @@
 //@class JcInputAutomationModuleData class
 //@sel Z_jinit__JcInputAutomationModuleData_0
 const X_JcInputAutomationModuleData_f_NAME: u64 = 0
+const XK_JcInputAutomationModuleData_f_NAME: bool = false
 const X_JcInputAutomationModuleData_f_MODULE__NAME__END: u64 = 1
+const XK_JcInputAutomationModuleData_f_MODULE__NAME__END: bool = false
 fn jsd_JcInputAutomationModuleData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,14 +42,28 @@ fn jdisp_JcInputAutomationModuleData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputAutomationModuleData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputAutomationModuleData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "INPUT_AUTOMATION_MODULE")
+    rt.sv[K_JcInputAutomationModuleData][X_JcInputAutomationModuleData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, " Module")
+    rt.sv[K_JcInputAutomationModuleData][X_JcInputAutomationModuleData_f_MODULE__NAME__END] = jt1
+    JNULL
+}
+fn s_JcInputAutomationModuleData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputAutomationModuleData] {
+        let d: u64 = jdesc_JcInputAutomationModuleData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputAutomationModuleData] {
         rt.ci[K_JcInputAutomationModuleData] = true
-        jt1 = jr_s(mut rt, "INPUT_AUTOMATION_MODULE")
-        rt.sv[K_JcInputAutomationModuleData][X_JcInputAutomationModuleData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, " Module")
-        rt.sv[K_JcInputAutomationModuleData][X_JcInputAutomationModuleData_f_MODULE__NAME__END] = jt1
+        let jdz: JV = jcb_JcInputAutomationModuleData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInputAutomationModuleData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -66,10 +66,24 @@ fn jdisp_JcDisplayInBrowserContraints(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDisplayInBrowserContraints_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDisplayInBrowserContraints(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcDisplayInBrowserContraints_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDisplayInBrowserContraints] {
+        let d: u64 = jdesc_JcDisplayInBrowserContraints(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDisplayInBrowserContraints] {
         rt.ci[K_JcDisplayInBrowserContraints] = true
+        let jdz: JV = jcb_JcDisplayInBrowserContraints(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDisplayInBrowserContraints] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

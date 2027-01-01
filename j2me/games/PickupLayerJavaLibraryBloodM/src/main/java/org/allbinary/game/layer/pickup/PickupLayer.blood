@@ -74,12 +74,26 @@ fn jdisp_JcPickupLayer(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPickupLayer_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPickupLayer(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPickupLayer_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPickupLayer] {
+        let d: u64 = jdesc_JcPickupLayer(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPickupLayer] {
         rt.ci[K_JcPickupLayer] = true
-        jt1 = s_JcMultiPlayerGameLayer_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcPickupLayer(mut rt)
         if rt.xp {
+            rt.cf[K_JcPickupLayer] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -131,9 +145,11 @@ fn i_JcPickupLayer_m_jinit__JcPickupLayer_7(mut rt: Rt, jthis: JV, a1: JV, a2: J
     if rt.xp {
         return JNULL
     }
-    jss_JcCountedPickedUpLayerInterfaceFactory(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY {
+        jss_JcCountedPickedUpLayerInterfaceFactory(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCountedPickedUpLayerInterfaceFactory][X_JcCountedPickedUpLayerInterfaceFactory_f_NULL__COUNTED__PICKUP__LAYER__FACTORY]
     jdz = jr_setf(mut rt, jthis, Q_f__pickedUpLayerInterfaceFactoryInterface, jt1)

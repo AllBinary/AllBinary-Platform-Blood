@@ -69,12 +69,26 @@ fn jdisp_JcWaypointRTSFormInput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcWaypointRTSFormInput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcWaypointRTSFormInput(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRTSFormInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcWaypointRTSFormInput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcWaypointRTSFormInput] {
+        let d: u64 = jdesc_JcWaypointRTSFormInput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcWaypointRTSFormInput] {
         rt.ci[K_JcWaypointRTSFormInput] = true
-        jt1 = s_JcRTSFormInput_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcWaypointRTSFormInput(mut rt)
         if rt.xp {
+            rt.cf[K_JcWaypointRTSFormInput] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -108,9 +122,11 @@ fn i_JcWaypointRTSFormInput_m_jinit__JcWaypointRTSFormInput_2(mut rt: Rt, jthis:
     if rt.xp {
         return JNULL
     }
-    jss_JcNullRTSLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullRTSLayer_f_NULL__RTS__LAYER {
+        jss_JcNullRTSLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullRTSLayer][X_JcNullRTSLayer_f_NULL__RTS__LAYER]
     jt2 = s_JcRTSLayerEvent_m_jnew_1(mut rt, jt1)
@@ -121,9 +137,11 @@ fn i_JcWaypointRTSFormInput_m_jinit__JcWaypointRTSFormInput_2(mut rt: Rt, jthis:
     if rt.xp {
         return JNULL
     }
-    jss_JcNullPathFindingLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER {
+        jss_JcNullPathFindingLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullPathFindingLayer][X_JcNullPathFindingLayer_f_NULL__PATH__FINDING__LAYER]
     jdz = jr_setf(mut rt, jthis, Q_f__stickyAssociatedRtsLayer, jt1)
@@ -734,9 +752,11 @@ fn i_JcWaypointRTSFormInput_m_jm__processStickyGameSpecific_5(mut rt: Rt, jthis:
     if rt.xp {
         return JNULL
     }
-    jss_JcLayer(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLayer_f_ID {
+        jss_JcLayer(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcLayer][X_JcLayer_f_ID]
     jt3 = jr_send(mut rt, jt1, Z_jm__put_2, [jt2, v_l__associatedRtsLayer])

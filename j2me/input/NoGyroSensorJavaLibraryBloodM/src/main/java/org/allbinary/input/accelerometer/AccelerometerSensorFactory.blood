@@ -3,6 +3,7 @@
 //@class JcAccelerometerSensorFactory class
 //@sel Z_jinit__JcAccelerometerSensorFactory_0
 const X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor: u64 = 0
+const XK_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor: bool = false
 fn jsd_JcAccelerometerSensorFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,16 +39,32 @@ fn jdisp_JcAccelerometerSensorFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAccelerometerSensorFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAccelerometerSensorFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    if !rt.ci[K_JcAccelerometerSensorFactory] {
-        rt.ci[K_JcAccelerometerSensorFactory] = true
+    if !XK_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR {
         jss_JcAllBinaryOrientationSensor(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcAllBinaryOrientationSensor][X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR]
-        rt.sv[K_JcAccelerometerSensorFactory][X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor] = jt1
+    }
+    jt1 = rt.sv[K_JcAllBinaryOrientationSensor][X_JcAllBinaryOrientationSensor_f_NULL__ALLBINARY__ORIENTATION__SENSOR]
+    rt.sv[K_JcAccelerometerSensorFactory][X_JcAccelerometerSensorFactory_f_allBinaryAccelerometerSensor] = jt1
+    JNULL
+}
+fn s_JcAccelerometerSensorFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAccelerometerSensorFactory] {
+        let d: u64 = jdesc_JcAccelerometerSensorFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcAccelerometerSensorFactory] {
+        rt.ci[K_JcAccelerometerSensorFactory] = true
+        let jdz: JV = jcb_JcAccelerometerSensorFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAccelerometerSensorFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

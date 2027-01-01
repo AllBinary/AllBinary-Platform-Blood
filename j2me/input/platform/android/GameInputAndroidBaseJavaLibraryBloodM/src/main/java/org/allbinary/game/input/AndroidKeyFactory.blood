@@ -297,12 +297,26 @@ fn jdisp_JcAndroidKeyFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidKeyFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidKeyFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcActivityFractureUtil_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAndroidKeyFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidKeyFactory] {
+        let d: u64 = jdesc_JcAndroidKeyFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidKeyFactory] {
         rt.ci[K_JcAndroidKeyFactory] = true
-        jt1 = s_JcActivityFractureUtil_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAndroidKeyFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcAndroidKeyFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -340,9 +354,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__UNKNOWN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__UNKNOWN]
     jt2 = jr_s(mut rt, "UNKNOWN")
@@ -602,9 +618,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__SOFT__LEFT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__SOFT__LEFT]
     jt2 = jr_s(mut rt, "SOFT_LEFT")
@@ -616,9 +634,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__SOFT__RIGHT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__SOFT__RIGHT]
     jt2 = jr_s(mut rt, "SOFT_RIGHT")
@@ -630,9 +650,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__HOME {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__HOME]
     jt2 = jr_s(mut rt, "HOME")
@@ -644,9 +666,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BACK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BACK]
     jt2 = jr_s(mut rt, "BACK")
@@ -658,9 +682,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__CALL {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__CALL]
     jt2 = jr_s(mut rt, "CALL")
@@ -672,9 +698,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__ENDCALL {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__ENDCALL]
     jt2 = jr_s(mut rt, "ENDCALL")
@@ -686,9 +714,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__0 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__0]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -707,9 +737,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__1 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__1]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -728,9 +760,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__2 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__2]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -749,9 +783,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__3 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__3]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -770,9 +806,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__4 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__4]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -791,9 +829,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__5 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__5]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -812,9 +852,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__6 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__6]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -833,9 +875,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__7 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__7]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -854,9 +898,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__8 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__8]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -875,9 +921,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__9 {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__9]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -896,9 +944,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__STAR {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__STAR]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -917,9 +967,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__POUND {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__POUND]
     jt2 = s_JcCommonPhoneStrings_m_jm__getInstance_0(mut rt)
@@ -938,9 +990,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__DPAD__UP {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__DPAD__UP]
     jt2 = jr_s(mut rt, "UP")
@@ -952,9 +1006,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__DPAD__DOWN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__DPAD__DOWN]
     jt2 = jr_s(mut rt, "DOWN")
@@ -966,9 +1022,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__DPAD__LEFT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__DPAD__LEFT]
     jt2 = jr_s(mut rt, "LEFT")
@@ -980,9 +1038,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__DPAD__RIGHT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__DPAD__RIGHT]
     jt2 = jr_s(mut rt, "RIGHT")
@@ -994,9 +1054,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__DPAD__CENTER {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__DPAD__CENTER]
     jt2 = jr_s(mut rt, "CENTER")
@@ -1008,9 +1070,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__VOLUME__UP {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__VOLUME__UP]
     jt2 = jr_s(mut rt, "VOLUME_UP")
@@ -1022,9 +1086,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__VOLUME__DOWN {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__VOLUME__DOWN]
     jt2 = jr_s(mut rt, "VOLUME_DOWN")
@@ -1036,9 +1102,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__POWER {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__POWER]
     jt2 = jr_s(mut rt, "POWER")
@@ -1050,9 +1118,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__CAMERA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__CAMERA]
     jt2 = jr_s(mut rt, "CAMERA")
@@ -1064,9 +1134,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__CLEAR {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__CLEAR]
     jt2 = jr_s(mut rt, "CLEAR")
@@ -1078,9 +1150,15 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    JNULL
+}
+fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    if !XK_JcKeyEvent_f_KEYCODE__A {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__A]
     jt2 = jr_s(mut rt, "A")
@@ -1092,9 +1170,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__B {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__B]
     jt2 = jr_s(mut rt, "B")
@@ -1106,9 +1186,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__C {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__C]
     jt2 = jr_s(mut rt, "C")
@@ -1120,9 +1202,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__D {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__D]
     jt2 = jr_s(mut rt, "D")
@@ -1134,13 +1218,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo1(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    JNULL
-}
-fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: JV) -> JV {
-    let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__E {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__E]
     jt2 = jr_s(mut rt, "E")
@@ -1152,9 +1234,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__F {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__F]
     jt2 = jr_s(mut rt, "F")
@@ -1166,9 +1250,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__G {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__G]
     jt2 = jr_s(mut rt, "G")
@@ -1180,9 +1266,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__H {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__H]
     jt2 = jr_s(mut rt, "H")
@@ -1194,9 +1282,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__I {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__I]
     jt2 = jr_s(mut rt, "I")
@@ -1208,9 +1298,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__J {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__J]
     jt2 = jr_s(mut rt, "J")
@@ -1222,9 +1314,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__K {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__K]
     jt2 = jr_s(mut rt, "K")
@@ -1236,9 +1330,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__L {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__L]
     jt2 = jr_s(mut rt, "L")
@@ -1250,9 +1346,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__M {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__M]
     jt2 = jr_s(mut rt, "M")
@@ -1264,9 +1362,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__N {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__N]
     jt2 = jr_s(mut rt, "N")
@@ -1278,9 +1378,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__O {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__O]
     jt2 = jr_s(mut rt, "O")
@@ -1292,9 +1394,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__P {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__P]
     jt2 = jr_s(mut rt, "P")
@@ -1306,9 +1410,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__Q {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__Q]
     jt2 = jr_s(mut rt, "Q")
@@ -1320,9 +1426,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__R {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__R]
     jt2 = jr_s(mut rt, "R")
@@ -1334,9 +1442,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__S {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__S]
     jt2 = jr_s(mut rt, "S")
@@ -1348,9 +1458,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__T {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__T]
     jt2 = jr_s(mut rt, "T")
@@ -1362,9 +1474,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__U {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__U]
     jt2 = jr_s(mut rt, "U")
@@ -1376,9 +1490,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__V {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__V]
     jt2 = jr_s(mut rt, "V")
@@ -1390,9 +1506,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__W {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__W]
     jt2 = jr_s(mut rt, "W")
@@ -1404,9 +1522,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__X {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__X]
     jt2 = jr_s(mut rt, "X")
@@ -1418,9 +1538,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__Y {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__Y]
     jt2 = jr_s(mut rt, "Y")
@@ -1432,9 +1554,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__Z {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__Z]
     jt2 = jr_s(mut rt, "Z")
@@ -1446,9 +1570,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__COMMA {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__COMMA]
     jt2 = jr_s(mut rt, "COMMA")
@@ -1460,9 +1586,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__PERIOD {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__PERIOD]
     jt2 = s_JcAbPathData_m_jm__getInstance_0(mut rt)
@@ -1481,9 +1609,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__ALT__LEFT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__ALT__LEFT]
     jt2 = jr_s(mut rt, "ALT_LEFT")
@@ -1495,9 +1625,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__ALT__RIGHT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__ALT__RIGHT]
     jt2 = jr_s(mut rt, "ALT_RIGHT")
@@ -1509,9 +1641,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__SHIFT__LEFT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__SHIFT__LEFT]
     jt2 = jr_s(mut rt, "SHIFT_LEFT")
@@ -1523,9 +1657,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__SHIFT__RIGHT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__SHIFT__RIGHT]
     jt2 = jr_s(mut rt, "SHIFT_RIGHT")
@@ -1537,9 +1673,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__TAB {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__TAB]
     jt2 = jr_s(mut rt, "TAB")
@@ -1551,9 +1689,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__SPACE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__SPACE]
     jt2 = jr_s(mut rt, "SPACE")
@@ -1565,9 +1705,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__SYM {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__SYM]
     jt2 = jr_s(mut rt, "SYM")
@@ -1579,9 +1721,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__EXPLORER {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__EXPLORER]
     jt2 = jr_s(mut rt, "EXPLORER")
@@ -1593,9 +1737,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__ENVELOPE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__ENVELOPE]
     jt2 = jr_s(mut rt, "ENVELOPE")
@@ -1607,9 +1753,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__ENTER {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__ENTER]
     jt2 = jr_s(mut rt, "ENTER")
@@ -1621,9 +1769,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__DEL {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__DEL]
     jt2 = jr_s(mut rt, "DEL")
@@ -1635,9 +1785,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__GRAVE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__GRAVE]
     jt2 = jr_s(mut rt, "GRAVE")
@@ -1649,9 +1801,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__MINUS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__MINUS]
     jt2 = jr_s(mut rt, "MINUS")
@@ -1663,9 +1817,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__EQUALS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__EQUALS]
     jt2 = jr_s(mut rt, "EQUALS")
@@ -1677,9 +1833,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__LEFT__BRACKET {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__LEFT__BRACKET]
     jt2 = jr_s(mut rt, "LEFT_BRACKET")
@@ -1691,9 +1849,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__RIGHT__BRACKET {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__RIGHT__BRACKET]
     jt2 = jr_s(mut rt, "RIGHT_BRACKET")
@@ -1705,9 +1865,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__BACKSLASH {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__BACKSLASH]
     jt2 = jr_s(mut rt, "BACKSLASH")
@@ -1719,9 +1881,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__SEMICOLON {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__SEMICOLON]
     jt2 = jr_s(mut rt, "SEMICOLON")
@@ -1733,9 +1897,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__APOSTROPHE {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__APOSTROPHE]
     jt2 = jr_s(mut rt, "APOSTROPHE")
@@ -1747,9 +1913,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__SLASH {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__SLASH]
     jt2 = jr_s(mut rt, "SLASH")
@@ -1761,9 +1929,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__AT {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__AT]
     jt2 = jr_s(mut rt, "AT")
@@ -1775,9 +1945,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__NUM {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__NUM]
     jt2 = jr_s(mut rt, "NUM")
@@ -1789,9 +1961,15 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    JNULL
+}
+fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo3(mut rt: Rt, jthis: JV) -> JV {
+    let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    if !XK_JcKeyEvent_f_KEYCODE__HEADSETHOOK {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__HEADSETHOOK]
     jt2 = jr_s(mut rt, "HEADSETHOOK")
@@ -1803,9 +1981,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__FOCUS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__FOCUS]
     jt2 = jr_s(mut rt, "FOCUS")
@@ -1817,9 +1997,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__PLUS {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__PLUS]
     jt2 = jr_s(mut rt, "PLUS")
@@ -1831,9 +2013,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__MENU {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__MENU]
     jt2 = jr_s(mut rt, "MENU")
@@ -1845,9 +2029,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__NOTIFICATION {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__NOTIFICATION]
     jt2 = jr_s(mut rt, "NOTIFICATION")
@@ -1859,9 +2045,11 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcKeyEvent(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcKeyEvent_f_KEYCODE__SEARCH {
+        jss_JcKeyEvent(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcKeyEvent][X_JcKeyEvent_f_KEYCODE__SEARCH]
     jt2 = jr_s(mut rt, "SEARCH")
@@ -1886,6 +2074,14 @@ fn i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0(mut rt: Rt, jthis: JV) -
         return jt1
     }
     jt1 = i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo2(mut rt, jthis)
+    if rt.xp {
+        return JNULL
+    }
+    if rt.jret {
+        rt.jret = false
+        return jt1
+    }
+    jt1 = i_JcAndroidKeyFactory_m_jinit__JcAndroidKeyFactory_0_jo3(mut rt, jthis)
     if rt.xp {
         return JNULL
     }

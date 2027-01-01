@@ -52,10 +52,24 @@ fn jdisp_JcAdvertisementThumbnail(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvertisementThumbnail_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementThumbnail(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAdvertisementThumbnail_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementThumbnail] {
+        let d: u64 = jdesc_JcAdvertisementThumbnail(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementThumbnail] {
         rt.ci[K_JcAdvertisementThumbnail] = true
+        let jdz: JV = jcb_JcAdvertisementThumbnail(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAdvertisementThumbnail] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

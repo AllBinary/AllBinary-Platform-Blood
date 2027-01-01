@@ -5,6 +5,7 @@
 //@sel Z_jm__encrypt_1
 //@sel Z_jm__decrypt_1
 const X_JcSuperCrypt_f_KEYMAX: u64 = 0
+const XK_JcSuperCrypt_f_KEYMAX: bool = false
 fn jsd_JcSuperCrypt(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,11 +42,25 @@ fn jdisp_JcSuperCrypt(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSuperCrypt_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSuperCrypt(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    rt.sv[K_JcSuperCrypt][X_JcSuperCrypt_f_KEYMAX] = jI(0)
+    JNULL
+}
+fn s_JcSuperCrypt_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSuperCrypt] {
+        let d: u64 = jdesc_JcSuperCrypt(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSuperCrypt] {
         rt.ci[K_JcSuperCrypt] = true
-        rt.sv[K_JcSuperCrypt][X_JcSuperCrypt_f_KEYMAX] = jI(0)
+        let jdz: JV = jcb_JcSuperCrypt(mut rt)
+        if rt.xp {
+            rt.cf[K_JcSuperCrypt] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

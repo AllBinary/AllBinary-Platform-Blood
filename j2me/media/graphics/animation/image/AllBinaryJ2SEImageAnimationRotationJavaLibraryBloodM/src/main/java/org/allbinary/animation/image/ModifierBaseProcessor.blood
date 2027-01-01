@@ -5,6 +5,7 @@
 //@sel Z_jm__updateColor_5
 //@sel Z_jm__updateAlpha_5
 const X_JcModifierBaseProcessor_f_instance: u64 = 0
+const XK_JcModifierBaseProcessor_f_instance: bool = false
 fn jsd_JcModifierBaseProcessor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,15 +45,29 @@ fn jdisp_JcModifierBaseProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcModifierBaseProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcModifierBaseProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcModifierBaseProcessor_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcModifierBaseProcessor][X_JcModifierBaseProcessor_f_instance] = jt1
+    JNULL
+}
+fn s_JcModifierBaseProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcModifierBaseProcessor] {
+        let d: u64 = jdesc_JcModifierBaseProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcModifierBaseProcessor] {
         rt.ci[K_JcModifierBaseProcessor] = true
-        jt1 = s_JcModifierBaseProcessor_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcModifierBaseProcessor(mut rt)
         if rt.xp {
+            rt.cf[K_JcModifierBaseProcessor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcModifierBaseProcessor][X_JcModifierBaseProcessor_f_instance] = jt1
     }
     JNULL
 }

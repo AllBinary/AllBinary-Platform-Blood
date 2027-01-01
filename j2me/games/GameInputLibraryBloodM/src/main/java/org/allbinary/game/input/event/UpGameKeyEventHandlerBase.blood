@@ -11,12 +11,16 @@
 //@sel Z_jm__toString_0
 //@fld Q_f__list
 const X_JcUpGameKeyEventHandlerBase_f_TOTAL__LISTENERS: u64 = 0
+const XK_JcUpGameKeyEventHandlerBase_f_TOTAL__LISTENERS: bool = true
 const X_JcUpGameKeyEventHandlerBase_f_LISTENER__LABEL: u64 = 1
+const XK_JcUpGameKeyEventHandlerBase_f_LISTENER__LABEL: bool = true
 fn jsd_JcUpGameKeyEventHandlerBase(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, " Total PlayerGameInput Listeners: ")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, " PlayerGameInput Listener: ")
+    jsv.push(jsd)
     rt.sv[K_JcUpGameKeyEventHandlerBase] = jsv
 }
 fn jdesc_JcUpGameKeyEventHandlerBase(mut rt: Rt) -> u64 {
@@ -63,18 +67,32 @@ fn jdisp_JcUpGameKeyEventHandlerBase(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUpGameKeyEventHandlerBase_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUpGameKeyEventHandlerBase(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, " Total PlayerGameInput Listeners: ")
+    rt.sv[K_JcUpGameKeyEventHandlerBase][X_JcUpGameKeyEventHandlerBase_f_TOTAL__LISTENERS] = jt1
+    jt1 = jr_s(mut rt, " PlayerGameInput Listener: ")
+    rt.sv[K_JcUpGameKeyEventHandlerBase][X_JcUpGameKeyEventHandlerBase_f_LISTENER__LABEL] = jt1
+    JNULL
+}
+fn s_JcUpGameKeyEventHandlerBase_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUpGameKeyEventHandlerBase] {
+        let d: u64 = jdesc_JcUpGameKeyEventHandlerBase(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUpGameKeyEventHandlerBase] {
         rt.ci[K_JcUpGameKeyEventHandlerBase] = true
-        jt1 = s_JcBasicEventHandler_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcUpGameKeyEventHandlerBase(mut rt)
         if rt.xp {
+            rt.cf[K_JcUpGameKeyEventHandlerBase] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, " Total PlayerGameInput Listeners: ")
-        rt.sv[K_JcUpGameKeyEventHandlerBase][X_JcUpGameKeyEventHandlerBase_f_TOTAL__LISTENERS] = jt1
-        jt1 = jr_s(mut rt, " PlayerGameInput Listener: ")
-        rt.sv[K_JcUpGameKeyEventHandlerBase][X_JcUpGameKeyEventHandlerBase_f_LISTENER__LABEL] = jt1
     }
     JNULL
 }

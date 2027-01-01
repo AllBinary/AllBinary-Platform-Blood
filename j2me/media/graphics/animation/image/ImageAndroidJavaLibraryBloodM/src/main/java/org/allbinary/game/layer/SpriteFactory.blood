@@ -5,6 +5,7 @@
 //@sel Z_jm__createSprite_3
 //@fld Q_f__logUtil
 const X_JcSpriteFactory_f_instance: u64 = 0
+const XK_JcSpriteFactory_f_instance: bool = false
 fn jsd_JcSpriteFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,15 +45,29 @@ fn jdisp_JcSpriteFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSpriteFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSpriteFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSpriteFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSpriteFactory][X_JcSpriteFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcSpriteFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSpriteFactory] {
+        let d: u64 = jdesc_JcSpriteFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSpriteFactory] {
         rt.ci[K_JcSpriteFactory] = true
-        jt1 = s_JcSpriteFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcSpriteFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcSpriteFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcSpriteFactory][X_JcSpriteFactory_f_instance] = jt1
     }
     JNULL
 }

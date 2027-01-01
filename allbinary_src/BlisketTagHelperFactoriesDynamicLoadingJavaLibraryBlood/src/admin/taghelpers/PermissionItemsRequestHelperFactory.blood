@@ -4,12 +4,16 @@
 //@sel Z_jinit__JcPermissionItemsRequestHelperFactory_0
 //@sel Z_jm__getInstance_2
 const X_JcPermissionItemsRequestHelperFactory_f_CLASSNAME: u64 = 0
+const XK_JcPermissionItemsRequestHelperFactory_f_CLASSNAME: bool = true
 const X_JcPermissionItemsRequestHelperFactory_f_FACTORYNAME: u64 = 1
+const XK_JcPermissionItemsRequestHelperFactory_f_FACTORYNAME: bool = true
 fn jsd_JcPermissionItemsRequestHelperFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "admin.taghelpers.PermissionItemsRequestHelper")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "PermissionItemsRequestHelperFactory")
+    jsv.push(jsd)
     rt.sv[K_JcPermissionItemsRequestHelperFactory] = jsv
 }
 fn jdesc_JcPermissionItemsRequestHelperFactory(mut rt: Rt) -> u64 {
@@ -44,14 +48,28 @@ fn jdisp_JcPermissionItemsRequestHelperFactory(mut rt: Rt, s: i64, jthis: JV, a:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPermissionItemsRequestHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPermissionItemsRequestHelperFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "admin.taghelpers.PermissionItemsRequestHelper")
+    rt.sv[K_JcPermissionItemsRequestHelperFactory][X_JcPermissionItemsRequestHelperFactory_f_CLASSNAME] = jt1
+    jt1 = jr_s(mut rt, "PermissionItemsRequestHelperFactory")
+    rt.sv[K_JcPermissionItemsRequestHelperFactory][X_JcPermissionItemsRequestHelperFactory_f_FACTORYNAME] = jt1
+    JNULL
+}
+fn s_JcPermissionItemsRequestHelperFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPermissionItemsRequestHelperFactory] {
+        let d: u64 = jdesc_JcPermissionItemsRequestHelperFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPermissionItemsRequestHelperFactory] {
         rt.ci[K_JcPermissionItemsRequestHelperFactory] = true
-        jt1 = jr_s(mut rt, "admin.taghelpers.PermissionItemsRequestHelper")
-        rt.sv[K_JcPermissionItemsRequestHelperFactory][X_JcPermissionItemsRequestHelperFactory_f_CLASSNAME] = jt1
-        jt1 = jr_s(mut rt, "PermissionItemsRequestHelperFactory")
-        rt.sv[K_JcPermissionItemsRequestHelperFactory][X_JcPermissionItemsRequestHelperFactory_f_FACTORYNAME] = jt1
+        let jdz: JV = jcb_JcPermissionItemsRequestHelperFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPermissionItemsRequestHelperFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

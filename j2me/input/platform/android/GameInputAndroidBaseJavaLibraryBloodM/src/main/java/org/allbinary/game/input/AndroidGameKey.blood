@@ -36,12 +36,26 @@ fn jdisp_JcAndroidGameKey(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAndroidGameKey_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAndroidGameKey(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcAndroidGameKey_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAndroidGameKey] {
+        let d: u64 = jdesc_JcAndroidGameKey(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAndroidGameKey] {
         rt.ci[K_JcAndroidGameKey] = true
-        jt1 = s_JcInput_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAndroidGameKey(mut rt)
         if rt.xp {
+            rt.cf[K_JcAndroidGameKey] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

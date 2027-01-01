@@ -34,10 +34,24 @@ fn jdisp_JcKeyInputViewCompositeInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcKeyInputViewCompositeInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcKeyInputViewCompositeInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcKeyInputViewCompositeInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcKeyInputViewCompositeInterface] {
+        let d: u64 = jdesc_JcKeyInputViewCompositeInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcKeyInputViewCompositeInterface] {
         rt.ci[K_JcKeyInputViewCompositeInterface] = true
+        let jdz: JV = jcb_JcKeyInputViewCompositeInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcKeyInputViewCompositeInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

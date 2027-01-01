@@ -12,6 +12,7 @@
 //@fld Q_f__trackPathSelectionSkill
 //@fld Q_f__aggression
 const X_JcDriver_f_NULL__DRIVER: u64 = 0
+const XK_JcDriver_f_NULL__DRIVER: bool = false
 fn jsd_JcDriver(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -59,59 +60,73 @@ fn jdisp_JcDriver(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDriver_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDriver(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_send(mut rt, jt3, Z_jm__getAt_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt5, Z_jm__getAt_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt8 = jr_send(mut rt, jt7, Z_jm__getAt_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt10 = jr_send(mut rt, jt9, Z_jm__getAt_1, [jI(0)])
+    if rt.xp {
+        return JNULL
+    }
+    jt11 = s_JcAggression_m_jnew_3(mut rt, jt6, jt8, jt10)
+    if rt.xp {
+        return JNULL
+    }
+    jt12 = s_JcDriver_m_jnew_3(mut rt, jt2, jt4, jt11)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcDriver][X_JcDriver_f_NULL__DRIVER] = jt12
+    JNULL
+}
+fn s_JcDriver_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDriver] {
+        let d: u64 = jdesc_JcDriver(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDriver] {
         rt.ci[K_JcDriver] = true
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcDriver(mut rt)
         if rt.xp {
+            rt.cf[K_JcDriver] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(0)])
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = jr_send(mut rt, jt3, Z_jm__getAt_1, [jI(0)])
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt6 = jr_send(mut rt, jt5, Z_jm__getAt_1, [jI(0)])
-        if rt.xp {
-            return JNULL
-        }
-        jt7 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt8 = jr_send(mut rt, jt7, Z_jm__getAt_1, [jI(0)])
-        if rt.xp {
-            return JNULL
-        }
-        jt9 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt10 = jr_send(mut rt, jt9, Z_jm__getAt_1, [jI(0)])
-        if rt.xp {
-            return JNULL
-        }
-        jt11 = s_JcAggression_m_jnew_3(mut rt, jt6, jt8, jt10)
-        if rt.xp {
-            return JNULL
-        }
-        jt12 = s_JcDriver_m_jnew_3(mut rt, jt2, jt4, jt11)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcDriver][X_JcDriver_f_NULL__DRIVER] = jt12
     }
     JNULL
 }

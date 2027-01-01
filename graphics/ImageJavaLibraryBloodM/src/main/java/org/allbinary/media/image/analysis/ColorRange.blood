@@ -91,10 +91,24 @@ fn jdisp_JcColorRange(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcColorRange_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcColorRange(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcColorRange_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcColorRange] {
+        let d: u64 = jdesc_JcColorRange(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcColorRange] {
         rt.ci[K_JcColorRange] = true
+        let jdz: JV = jcb_JcColorRange(mut rt)
+        if rt.xp {
+            rt.cf[K_JcColorRange] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

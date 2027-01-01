@@ -49,10 +49,24 @@ fn jdisp_JcCryptServiceFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCryptServiceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCryptServiceFactory(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCryptServiceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCryptServiceFactory] {
+        let d: u64 = jdesc_JcCryptServiceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCryptServiceFactory] {
         rt.ci[K_JcCryptServiceFactory] = true
+        let jdz: JV = jcb_JcCryptServiceFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCryptServiceFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

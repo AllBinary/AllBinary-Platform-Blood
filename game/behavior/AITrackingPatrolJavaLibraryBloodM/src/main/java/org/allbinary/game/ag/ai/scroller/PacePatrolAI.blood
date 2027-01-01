@@ -61,12 +61,26 @@ fn jdisp_JcPacePatrolAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPacePatrolAI_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPacePatrolAI(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasePatrolAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPacePatrolAI_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPacePatrolAI] {
+        let d: u64 = jdesc_JcPacePatrolAI(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPacePatrolAI] {
         rt.ci[K_JcPacePatrolAI] = true
-        jt1 = s_JcBasePatrolAI_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcPacePatrolAI(mut rt)
         if rt.xp {
+            rt.cf[K_JcPacePatrolAI] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -163,9 +177,11 @@ fn i_JcPacePatrolAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             jb1 = !(jr_tb(mut rt, jt3))
         }
         if jb1 {
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_LEFT {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
             jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasePatrolAI, Z_jm__processKeyAI_1, [jt1])
@@ -173,9 +189,11 @@ fn i_JcPacePatrolAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 return JNULL
             }
         }
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_LEFT {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
         jdz = jr_setf(mut rt, jthis, Q_f__keyDirection, jt1)
@@ -194,9 +212,11 @@ fn i_JcPacePatrolAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_KEY__NUM1 {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM1]
         jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasePatrolAI, Z_jm__processKeyAI_1, [jt1])
@@ -226,9 +246,11 @@ fn i_JcPacePatrolAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 jb1 = !(jr_tb(mut rt, jt3))
             }
             if jb1 {
-                jss_JcCanvas(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcCanvas_f_RIGHT {
+                    jss_JcCanvas(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
                 jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasePatrolAI, Z_jm__processKeyAI_1, [jt1])
@@ -236,9 +258,11 @@ fn i_JcPacePatrolAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                     return JNULL
                 }
             }
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_RIGHT {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
             jdz = jr_setf(mut rt, jthis, Q_f__keyDirection, jt1)
@@ -257,9 +281,11 @@ fn i_JcPacePatrolAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             if rt.xp {
                 return JNULL
             }
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_KEY__NUM1 {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM1]
             jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasePatrolAI, Z_jm__processKeyAI_1, [jt1])

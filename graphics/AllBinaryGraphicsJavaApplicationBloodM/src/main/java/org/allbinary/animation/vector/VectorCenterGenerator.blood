@@ -77,10 +77,24 @@ fn jdisp_JcVectorCenterGenerator(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcVectorCenterGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcVectorCenterGenerator(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcVectorCenterGenerator_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcVectorCenterGenerator] {
+        let d: u64 = jdesc_JcVectorCenterGenerator(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcVectorCenterGenerator] {
         rt.ci[K_JcVectorCenterGenerator] = true
+        let jdz: JV = jcb_JcVectorCenterGenerator(mut rt)
+        if rt.xp {
+            rt.cf[K_JcVectorCenterGenerator] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -124,36 +138,44 @@ fn i_JcVectorCenterGenerator_m_jinit__JcVectorCenterGenerator_0(mut rt: Rt, jthi
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jdz = jr_setf(mut rt, jthis, Q_f__minX, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jdz = jr_setf(mut rt, jthis, Q_f__minY, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MIN__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MIN__VALUE]
     jdz = jr_setf(mut rt, jthis, Q_f__maxX, jt1)
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MIN__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MIN__VALUE]
     jdz = jr_setf(mut rt, jthis, Q_f__maxY, jt1)

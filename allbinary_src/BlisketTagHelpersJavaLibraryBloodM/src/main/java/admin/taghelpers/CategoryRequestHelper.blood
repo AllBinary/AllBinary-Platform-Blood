@@ -18,6 +18,7 @@
 //@fld Q_f__childCategoryInterface
 //@fld Q_f__transformInfoInterface
 const X_JcCategoryRequestHelper_f_categoryRequest: u64 = 0
+const XK_JcCategoryRequestHelper_f_categoryRequest: bool = false
 fn jsd_JcCategoryRequestHelper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -72,45 +73,59 @@ fn jdisp_JcCategoryRequestHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCategoryRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCategoryRequestHelper(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcStringMaker_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_s(mut rt, "<")
+    jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = s_JcCategoryData_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_getf(mut rt, jt4, Q_f__REQUEST)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_send(mut rt, jt3, Z_jm__append_1, [jt5])
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = jr_s(mut rt, ">")
+    jt8 = jr_send(mut rt, jt6, Z_jm__append_1, [jt7])
+    if rt.xp {
+        return JNULL
+    }
+    jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCategoryRequestHelper][X_JcCategoryRequestHelper_f_categoryRequest] = jt9
+    JNULL
+}
+fn s_JcCategoryRequestHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCategoryRequestHelper] {
+        let d: u64 = jdesc_JcCategoryRequestHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCategoryRequestHelper] {
         rt.ci[K_JcCategoryRequestHelper] = true
-        jt1 = s_JcModifyTable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcCategoryRequestHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcCategoryRequestHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcStringMaker_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_s(mut rt, "<")
-        jt3 = jr_send(mut rt, jt1, Z_jm__append_1, [jt2])
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = s_JcCategoryData_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_getf(mut rt, jt4, Q_f__REQUEST)
-        if rt.xp {
-            return JNULL
-        }
-        jt6 = jr_send(mut rt, jt3, Z_jm__append_1, [jt5])
-        if rt.xp {
-            return JNULL
-        }
-        jt7 = jr_s(mut rt, ">")
-        jt8 = jr_send(mut rt, jt6, Z_jm__append_1, [jt7])
-        if rt.xp {
-            return JNULL
-        }
-        jt9 = jr_send(mut rt, jt8, Z_jm__toString_0, [])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcCategoryRequestHelper][X_JcCategoryRequestHelper_f_categoryRequest] = jt9
     }
     JNULL
 }
@@ -178,9 +193,11 @@ fn i_JcCategoryRequestHelper_m_jinit__JcCategoryRequestHelper_2(mut rt: Rt, jthi
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -298,9 +315,11 @@ fn i_JcCategoryRequestHelper_m_jm__getXmlData_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -344,9 +363,11 @@ fn i_JcCategoryRequestHelper_m_jm__getXmlData_0(mut rt: Rt, jthis: JV) -> JV {
                 break
             }
             v_l__requestNode = jt3
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -438,9 +459,11 @@ fn i_JcCategoryRequestHelper_m_jm__getXmlData_0(mut rt: Rt, jthis: JV) -> JV {
             if rt.xp {
                 break
             }
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -489,9 +512,11 @@ fn i_JcCategoryRequestHelper_m_jm__getXmlData_0(mut rt: Rt, jthis: JV) -> JV {
             }
             v_l__childCategoryNode = jt3
             if !jr_jeq(mut rt, v_l__childCategoryNode, JNULL) {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -534,9 +559,11 @@ fn i_JcCategoryRequestHelper_m_jm__getXmlData_0(mut rt: Rt, jthis: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -589,9 +616,11 @@ fn i_JcCategoryRequestHelper_m_jm__getXmlData_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -742,9 +771,11 @@ fn i_JcCategoryRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__success, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
         v_l__success = jr_s(mut rt, "Successfully Added the following to the Category table")
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -787,9 +818,11 @@ fn i_JcCategoryRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -824,9 +857,11 @@ fn i_JcCategoryRequestHelper_m_jm__insert_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to add item to Category")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -926,9 +961,11 @@ fn i_JcCategoryRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__success = jt15
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -971,9 +1008,11 @@ fn i_JcCategoryRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1030,9 +1069,11 @@ fn i_JcCategoryRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV {
                     break
                 }
                 v_l__error = jt6
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1075,9 +1116,11 @@ fn i_JcCategoryRequestHelper_m_jm__delete_0(mut rt: Rt, jthis: JV) -> JV {
                     jr_clear(mut rt)
                     v_l__e2 = jex2
                     v_l__error = jr_s(mut rt, "Failed to remove category and show the path of the failed category")
-                    jss_JcLogConfigTypes(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1145,9 +1188,11 @@ fn i_JcCategoryRequestHelper_m_jm__viewCategory_0(mut rt: Rt, jthis: JV) -> JV {
             break
         }
         v_l__xmlString = jt1
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1182,9 +1227,11 @@ fn i_JcCategoryRequestHelper_m_jm__viewCategory_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to get Category")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1238,9 +1285,11 @@ fn i_JcCategoryRequestHelper_m_jm__viewCategories_0(mut rt: Rt, jthis: JV) -> JV
             break
         }
         v_l__success = jt2
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1275,9 +1324,11 @@ fn i_JcCategoryRequestHelper_m_jm__viewCategories_0(mut rt: Rt, jthis: JV) -> JV
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to view Categories table")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1323,9 +1374,11 @@ fn i_JcCategoryRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__success, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
         v_l__success = jr_s(mut rt, "New Item Successfully added")
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1360,9 +1413,11 @@ fn i_JcCategoryRequestHelper_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
             jr_clear(mut rt)
             v_l__e = jex1
             v_l__error = jr_s(mut rt, "Failed to add Item")
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

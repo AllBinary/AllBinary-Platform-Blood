@@ -13,6 +13,7 @@
 //@fld Q_f__noDecimalTan
 //@fld Q_f__SCALE
 const X_JcNoDecimalTrigTable_f_instance: u64 = 0
+const XK_JcNoDecimalTrigTable_f_instance: bool = false
 fn jsd_JcNoDecimalTrigTable(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -63,15 +64,29 @@ fn jdisp_JcNoDecimalTrigTable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNoDecimalTrigTable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNoDecimalTrigTable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNoDecimalTrigTable_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNoDecimalTrigTable][X_JcNoDecimalTrigTable_f_instance] = jt1
+    JNULL
+}
+fn s_JcNoDecimalTrigTable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNoDecimalTrigTable] {
+        let d: u64 = jdesc_JcNoDecimalTrigTable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNoDecimalTrigTable] {
         rt.ci[K_JcNoDecimalTrigTable] = true
-        jt1 = s_JcNoDecimalTrigTable_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNoDecimalTrigTable(mut rt)
         if rt.xp {
+            rt.cf[K_JcNoDecimalTrigTable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNoDecimalTrigTable][X_JcNoDecimalTrigTable_f_instance] = jt1
     }
     JNULL
 }
@@ -134,9 +149,11 @@ fn i_JcNoDecimalTrigTable_m_jinit__JcNoDecimalTrigTable_0_jo1(mut rt: Rt, jthis:
         return JNULL
     }
     v_l__TOTAL__ANGLE = jt3
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jt2 = jr_conv(mut rt, jt1, 'l')
@@ -13368,9 +13385,11 @@ fn i_JcNoDecimalTrigTable_m_jm__antiTan_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV)
     let v_l__dx: JV = a1
     let v_l__dy: JV = a2
     let (v_l__MAX__VALUE, v_l__MIN__VALUE, v_l__ratio, v_l__dxl, v_l__index, v_l__stringBuffer, jt1, jt2, jt3, jt4, jt5, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jt2 = jr_conv(mut rt, jt1, 'l')
@@ -13378,9 +13397,11 @@ fn i_JcNoDecimalTrigTable_m_jm__antiTan_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV)
         return JNULL
     }
     v_l__MAX__VALUE = jt2
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MIN__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MIN__VALUE]
     jt2 = jr_conv(mut rt, jt1, 'l')

@@ -131,10 +131,24 @@ fn jdisp_JcJvmStatistics(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcJvmStatistics_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcJvmStatistics(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcJvmStatistics_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcJvmStatistics] {
+        let d: u64 = jdesc_JcJvmStatistics(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcJvmStatistics] {
         rt.ci[K_JcJvmStatistics] = true
+        let jdz: JV = jcb_JcJvmStatistics(mut rt)
+        if rt.xp {
+            rt.cf[K_JcJvmStatistics] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -3,10 +3,15 @@
 //@class JcImageActionScriptOutputData class
 //@sel Z_jinit__JcImageActionScriptOutputData_0
 const X_JcImageActionScriptOutputData_f_NAME: u64 = 0
+const XK_JcImageActionScriptOutputData_f_NAME: bool = false
 const X_JcImageActionScriptOutputData_f_SAVE: u64 = 1
+const XK_JcImageActionScriptOutputData_f_SAVE: bool = false
 const X_JcImageActionScriptOutputData_f_DISPLAY: u64 = 2
+const XK_JcImageActionScriptOutputData_f_DISPLAY: bool = false
 const X_JcImageActionScriptOutputData_f_TYPE: u64 = 3
+const XK_JcImageActionScriptOutputData_f_TYPE: bool = false
 const X_JcImageActionScriptOutputData_f_TYPES: u64 = 4
+const XK_JcImageActionScriptOutputData_f_TYPES: bool = false
 fn jsd_JcImageActionScriptOutputData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,20 +51,34 @@ fn jdisp_JcImageActionScriptOutputData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageActionScriptOutputData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageActionScriptOutputData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "IMAGE_ACTION_OUTPUT_NAME")
+    rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "SAVE_IMAGE_ACTION_OUTPUT_NAME")
+    rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_SAVE] = jt1
+    jt1 = jr_s(mut rt, "DISPLAY_IMAGE_ACTION_OUTPUT_NAME")
+    rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_DISPLAY] = jt1
+    jt1 = jr_s(mut rt, "TYPE_IMAGE_ACTION_OUTPUT_NAME")
+    rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_TYPE] = jt1
+    jt1 = jr_s(mut rt, "TYPES_IMAGE_ACTION_OUTPUT_NAME")
+    rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_TYPES] = jt1
+    JNULL
+}
+fn s_JcImageActionScriptOutputData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageActionScriptOutputData] {
+        let d: u64 = jdesc_JcImageActionScriptOutputData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageActionScriptOutputData] {
         rt.ci[K_JcImageActionScriptOutputData] = true
-        jt1 = jr_s(mut rt, "IMAGE_ACTION_OUTPUT_NAME")
-        rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "SAVE_IMAGE_ACTION_OUTPUT_NAME")
-        rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_SAVE] = jt1
-        jt1 = jr_s(mut rt, "DISPLAY_IMAGE_ACTION_OUTPUT_NAME")
-        rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_DISPLAY] = jt1
-        jt1 = jr_s(mut rt, "TYPE_IMAGE_ACTION_OUTPUT_NAME")
-        rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_TYPE] = jt1
-        jt1 = jr_s(mut rt, "TYPES_IMAGE_ACTION_OUTPUT_NAME")
-        rt.sv[K_JcImageActionScriptOutputData][X_JcImageActionScriptOutputData_f_TYPES] = jt1
+        let jdz: JV = jcb_JcImageActionScriptOutputData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcImageActionScriptOutputData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

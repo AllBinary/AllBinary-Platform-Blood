@@ -3,6 +3,7 @@
 //@class JcGameConfigurationPersistanceSingleton class
 //@sel Z_jinit__JcGameConfigurationPersistanceSingleton_0
 const X_JcGameConfigurationPersistanceSingleton_f_GAME__PERSISTANCE: u64 = 0
+const XK_JcGameConfigurationPersistanceSingleton_f_GAME__PERSISTANCE: bool = false
 fn jsd_JcGameConfigurationPersistanceSingleton(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,19 +39,33 @@ fn jdisp_JcGameConfigurationPersistanceSingleton(mut rt: Rt, s: i64, jthis: JV, 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameConfigurationPersistanceSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameConfigurationPersistanceSingleton(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcKeyValuePersistance_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameConfigurationPersistanceSingleton_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameConfigurationPersistanceSingleton][X_JcGameConfigurationPersistanceSingleton_f_GAME__PERSISTANCE] = jt1
+    JNULL
+}
+fn s_JcGameConfigurationPersistanceSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameConfigurationPersistanceSingleton] {
+        let d: u64 = jdesc_JcGameConfigurationPersistanceSingleton(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameConfigurationPersistanceSingleton] {
         rt.ci[K_JcGameConfigurationPersistanceSingleton] = true
-        jt1 = s_JcKeyValuePersistance_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameConfigurationPersistanceSingleton(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameConfigurationPersistanceSingleton] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcGameConfigurationPersistanceSingleton_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameConfigurationPersistanceSingleton][X_JcGameConfigurationPersistanceSingleton_f_GAME__PERSISTANCE] = jt1
     }
     JNULL
 }

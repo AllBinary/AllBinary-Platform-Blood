@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcSWTProcessorUtil_0
 //@fld Q_f__swtProcessor
 const X_JcSWTProcessorUtil_f_instance: u64 = 0
+const XK_JcSWTProcessorUtil_f_instance: bool = false
 fn jsd_JcSWTProcessorUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,15 +41,29 @@ fn jdisp_JcSWTProcessorUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSWTProcessorUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSWTProcessorUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSWTProcessorUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSWTProcessorUtil][X_JcSWTProcessorUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcSWTProcessorUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSWTProcessorUtil] {
+        let d: u64 = jdesc_JcSWTProcessorUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSWTProcessorUtil] {
         rt.ci[K_JcSWTProcessorUtil] = true
-        jt1 = s_JcSWTProcessorUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcSWTProcessorUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcSWTProcessorUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcSWTProcessorUtil][X_JcSWTProcessorUtil_f_instance] = jt1
     }
     JNULL
 }

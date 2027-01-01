@@ -7,6 +7,7 @@
 //@sel Z_jm__add_1
 //@fld Q_f__list
 const X_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_f_SINGLETON: u64 = 0
+const XK_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_f_SINGLETON: bool = false
 fn jsd_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -49,15 +50,29 @@ fn jdisp_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory(mut rt: Rt, s:
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory][X_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory] {
+        let d: u64 = jdesc_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory] {
         rt.ci[K_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory] = true
-        jt1 = s_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory][X_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_f_SINGLETON] = jt1
     }
     JNULL
 }
@@ -124,9 +139,11 @@ fn s_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jm__getInstance_
 fn i_JcArtificialIntelligenceInterfaceFactoryInterfaceFactory_m_jm__getInstanceFromCollection_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__hashtable: JV = a1
     let (v_l__typeInteger, v_l__type, v_l__artificialIntelligenceInterfaceFactoryInterface, jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcBasicAI(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcBasicAI_f_ID {
+        jss_JcBasicAI(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcBasicAI][X_JcBasicAI_f_ID]
     jt2 = jr_send(mut rt, v_l__hashtable, Z_jm__get_1, [jt1])

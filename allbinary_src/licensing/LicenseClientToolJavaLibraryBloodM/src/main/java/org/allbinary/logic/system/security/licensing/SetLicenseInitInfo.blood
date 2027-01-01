@@ -6,6 +6,7 @@
 //@sel Z_jm__createNewLicenseInitInfo_1
 //@fld Q_f__vector
 const X_JcSetLicenseInitInfo_f_stdinput: u64 = 0
+const XK_JcSetLicenseInitInfo_f_stdinput: bool = false
 fn jsd_JcSetLicenseInitInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,24 +44,40 @@ fn jdisp_JcSetLicenseInitInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSetLicenseInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSetLicenseInitInfo(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
-    if !rt.ci[K_JcSetLicenseInitInfo] {
-        rt.ci[K_JcSetLicenseInitInfo] = true
+    if !XK_JcSystem_f_in {
         jss_JcSystem(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcSystem][X_JcSystem_f_in]
-        jt2 = s_JcInputStreamReader_m_jnew_1(mut rt, jt1)
+    }
+    jt1 = rt.sv[K_JcSystem][X_JcSystem_f_in]
+    jt2 = s_JcInputStreamReader_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcBufferedReader_m_jnew_1(mut rt, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSetLicenseInitInfo][X_JcSetLicenseInitInfo_f_stdinput] = jt3
+    JNULL
+}
+fn s_JcSetLicenseInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSetLicenseInitInfo] {
+        let d: u64 = jdesc_JcSetLicenseInitInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcSetLicenseInitInfo] {
+        rt.ci[K_JcSetLicenseInitInfo] = true
+        let jdz: JV = jcb_JcSetLicenseInitInfo(mut rt)
         if rt.xp {
+            rt.cf[K_JcSetLicenseInitInfo] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt3 = s_JcBufferedReader_m_jnew_1(mut rt, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcSetLicenseInitInfo][X_JcSetLicenseInitInfo_f_stdinput] = jt3
     }
     JNULL
 }
@@ -102,9 +119,11 @@ fn i_JcSetLicenseInitInfo_m_jinit__JcSetLicenseInitInfo_1(mut rt: Rt, jthis: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcPrintLicenseInitInfo(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPrintLicenseInitInfo_f_PATH {
+        jss_JcPrintLicenseInitInfo(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcPrintLicenseInitInfo][X_JcPrintLicenseInitInfo_f_PATH]
     jt3 = jr_str(mut rt, jt2)
@@ -231,9 +250,11 @@ fn i_JcSetLicenseInitInfo_m_jm__createNewLicenseInitInfo_1(mut rt: Rt, jthis: JV
         if rt.xp {
             break
         }
-        jss_JcPrintLicenseInitInfo(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcPrintLicenseInitInfo_f_PATH {
+            jss_JcPrintLicenseInitInfo(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcPrintLicenseInitInfo][X_JcPrintLicenseInitInfo_f_PATH]
         jt2 = jr_str(mut rt, jt1)

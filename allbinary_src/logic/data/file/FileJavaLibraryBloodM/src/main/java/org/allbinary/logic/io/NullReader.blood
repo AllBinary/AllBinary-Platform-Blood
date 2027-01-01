@@ -8,6 +8,7 @@
 //@sel Z_jm__skip_1
 //@sel Z_jm__close_0
 const X_JcNullReader_f_NULL__READER: u64 = 0
+const XK_JcNullReader_f_NULL__READER: bool = false
 fn jsd_JcNullReader(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -53,19 +54,33 @@ fn jdisp_JcNullReader(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullReader_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullReader(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcReader_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullReader_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullReader][X_JcNullReader_f_NULL__READER] = jt1
+    JNULL
+}
+fn s_JcNullReader_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullReader] {
+        let d: u64 = jdesc_JcNullReader(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullReader] {
         rt.ci[K_JcNullReader] = true
-        jt1 = s_JcReader_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNullReader(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullReader] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullReader_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNullReader][X_JcNullReader_f_NULL__READER] = jt1
     }
     JNULL
 }

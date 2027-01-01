@@ -8,6 +8,7 @@
 //@sel Z_jm__get_1
 //@sel Z_jm__getBasicAnimationInterfaceFactoryInstance_1
 const X_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_f_INSTANCE: u64 = 0
+const XK_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_f_INSTANCE: bool = false
 fn jsd_JcFeaturedAnimationInterfaceFactoryInterfaceFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -53,19 +54,33 @@ fn jdisp_JcFeaturedAnimationInterfaceFactoryInterfaceFactory(mut rt: Rt, s: i64,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFeaturedAnimationInterfaceFactoryInterfaceFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcFeaturedResourceFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFeaturedAnimationInterfaceFactoryInterfaceFactory][X_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_f_INSTANCE] = jt1
+    JNULL
+}
+fn s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFeaturedAnimationInterfaceFactoryInterfaceFactory] {
+        let d: u64 = jdesc_JcFeaturedAnimationInterfaceFactoryInterfaceFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFeaturedAnimationInterfaceFactoryInterfaceFactory] {
         rt.ci[K_JcFeaturedAnimationInterfaceFactoryInterfaceFactory] = true
-        jt1 = s_JcFeaturedResourceFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcFeaturedAnimationInterfaceFactoryInterfaceFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcFeaturedAnimationInterfaceFactoryInterfaceFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFeaturedAnimationInterfaceFactoryInterfaceFactory][X_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_f_INSTANCE] = jt1
     }
     JNULL
 }
@@ -185,9 +200,11 @@ fn i_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jm__getRectangleXY_3(
                 return JNULL
             }
             v_l__rectangle = jt1
-            jss_JcRectangleFactory(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcRectangleFactory_f_SINGLETON {
+                jss_JcRectangleFactory(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcRectangleFactory][X_JcRectangleFactory_f_SINGLETON]
             if !jr_jeq(mut rt, v_l__rectangle, jt1) {
@@ -335,9 +352,11 @@ fn i_JcFeaturedAnimationInterfaceFactoryInterfaceFactory_m_jm__getBasicAnimation
                 return JNULL
             }
             v_l__animationInterfaceFactoryInterface = jt1
-            jss_JcNullAnimationFactory(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY {
+                jss_JcNullAnimationFactory(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcNullAnimationFactory][X_JcNullAnimationFactory_f_NULL__NOT__FOR__USE__ANIMATION__FACTORY]
             if !jr_jeq(mut rt, v_l__animationInterfaceFactoryInterface, jt1) {

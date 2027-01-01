@@ -8,6 +8,7 @@
 //@fld Q_f__graphicItems
 //@fld Q_f__DEFAULT
 const X_JcGraphicItemFactory_f_instance: u64 = 0
+const XK_JcGraphicItemFactory_f_instance: bool = false
 fn jsd_JcGraphicItemFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -51,15 +52,29 @@ fn jdisp_JcGraphicItemFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGraphicItemFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGraphicItemFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGraphicItemFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGraphicItemFactory][X_JcGraphicItemFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcGraphicItemFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGraphicItemFactory] {
+        let d: u64 = jdesc_JcGraphicItemFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGraphicItemFactory] {
         rt.ci[K_JcGraphicItemFactory] = true
-        jt1 = s_JcGraphicItemFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcGraphicItemFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcGraphicItemFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGraphicItemFactory][X_JcGraphicItemFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -184,9 +199,11 @@ fn i_JcGraphicItemFactory_m_jm__getInstance____2_1(mut rt: Rt, jthis: JV, a1: JV
         return JNULL
     }
     v_l__graphicItemHashMap = jt2
-    jss_JcLOGGING(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLOGGING_f_MENUEVENT {
+        jss_JcLOGGING(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLOGGING][X_JcLOGGING_f_MENUEVENT]
     jt2 = s_JcLOGGING_m_jm__contains_1(mut rt, jt1)

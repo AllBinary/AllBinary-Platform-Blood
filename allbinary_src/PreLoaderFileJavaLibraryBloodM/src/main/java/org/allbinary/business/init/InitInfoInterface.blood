@@ -60,10 +60,24 @@ fn jdisp_JcInitInfoInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInitInfoInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInitInfoInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcInitInfoInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInitInfoInterface] {
+        let d: u64 = jdesc_JcInitInfoInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInitInfoInterface] {
         rt.ci[K_JcInitInfoInterface] = true
+        let jdz: JV = jcb_JcInitInfoInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcInitInfoInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

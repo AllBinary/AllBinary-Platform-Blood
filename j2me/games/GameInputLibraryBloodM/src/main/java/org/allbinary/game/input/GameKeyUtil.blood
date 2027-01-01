@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcGameKeyUtil_0
 //@sel Z_jm__isDirectionKey_1
 const X_JcGameKeyUtil_f_instance: u64 = 0
+const XK_JcGameKeyUtil_f_instance: bool = false
 fn jsd_JcGameKeyUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,15 +42,29 @@ fn jdisp_JcGameKeyUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameKeyUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameKeyUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGameKeyUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameKeyUtil][X_JcGameKeyUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcGameKeyUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameKeyUtil] {
+        let d: u64 = jdesc_JcGameKeyUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameKeyUtil] {
         rt.ci[K_JcGameKeyUtil] = true
-        jt1 = s_JcGameKeyUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcGameKeyUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameKeyUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGameKeyUtil][X_JcGameKeyUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -82,34 +97,42 @@ fn i_JcGameKeyUtil_m_jinit__JcGameKeyUtil_0(mut rt: Rt, jthis: JV) -> JV {
 fn i_JcGameKeyUtil_m_jm__isDirectionKey_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__key: JV = a1
     let (jt1, jt2, jt3, jt4, jb1, jb2, jb3, jbk, jdz): (JV, JV, JV, JV, bool, bool, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, false, false, 0, JNULL)
-    jss_JcCanvas(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcCanvas_f_UP {
+        jss_JcCanvas(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
     jb1 = jr_jeq(mut rt, v_l__key, jt1)
     if !jb1 {
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_DOWN {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcCanvas][X_JcCanvas_f_DOWN]
         jb1 = jr_jeq(mut rt, v_l__key, jt2)
     }
     jb2 = jb1
     if !jb2 {
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_LEFT {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcCanvas][X_JcCanvas_f_LEFT]
         jb2 = jr_jeq(mut rt, v_l__key, jt3)
     }
     jb3 = jb2
     if !jb3 {
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_RIGHT {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt4 = rt.sv[K_JcCanvas][X_JcCanvas_f_RIGHT]
         jb3 = jr_jeq(mut rt, v_l__key, jt4)

@@ -9,6 +9,7 @@
 //@sel Z_jm__close_0
 //@sel Z_jm__process_0
 const X_JcSpecialAnimation_f_NULL__SPECIAL__ANIMATION: u64 = 0
+const XK_JcSpecialAnimation_f_NULL__SPECIAL__ANIMATION: bool = false
 fn jsd_JcSpecialAnimation(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -54,23 +55,37 @@ fn jdisp_JcSpecialAnimation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSpecialAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSpecialAnimation(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcIndexedAnimationBehavior_m_jnew_2(mut rt, jI(1), jI(250))
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = s_JcSpecialAnimation_m_jnew_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcSpecialAnimation][X_JcSpecialAnimation_f_NULL__SPECIAL__ANIMATION] = jt2
+    JNULL
+}
+fn s_JcSpecialAnimation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSpecialAnimation] {
+        let d: u64 = jdesc_JcSpecialAnimation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSpecialAnimation] {
         rt.ci[K_JcSpecialAnimation] = true
-        jt1 = s_JcIndexedAnimation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcSpecialAnimation(mut rt)
         if rt.xp {
+            rt.cf[K_JcSpecialAnimation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcIndexedAnimationBehavior_m_jnew_2(mut rt, jI(1), jI(250))
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = s_JcSpecialAnimation_m_jnew_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcSpecialAnimation][X_JcSpecialAnimation_f_NULL__SPECIAL__ANIMATION] = jt2
     }
     JNULL
 }

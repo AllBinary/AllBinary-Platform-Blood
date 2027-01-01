@@ -3,12 +3,16 @@
 //@class JcTaxData class
 //@sel Z_jinit__JcTaxData_0
 const X_JcTaxData_f_NAME: u64 = 0
+const XK_JcTaxData_f_NAME: bool = true
 const X_JcTaxData_f_RATE: u64 = 1
+const XK_JcTaxData_f_RATE: bool = true
 fn jsd_JcTaxData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "TAX_NAME")
+    jsv.push(jsd)
+    jsd = jr_s(mut rt, "TAX_RATE")
+    jsv.push(jsd)
     rt.sv[K_JcTaxData] = jsv
 }
 fn jdesc_JcTaxData(mut rt: Rt) -> u64 {
@@ -40,14 +44,28 @@ fn jdisp_JcTaxData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTaxData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTaxData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "TAX_NAME")
+    rt.sv[K_JcTaxData][X_JcTaxData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "TAX_RATE")
+    rt.sv[K_JcTaxData][X_JcTaxData_f_RATE] = jt1
+    JNULL
+}
+fn s_JcTaxData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTaxData] {
+        let d: u64 = jdesc_JcTaxData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTaxData] {
         rt.ci[K_JcTaxData] = true
-        jt1 = jr_s(mut rt, "TAX_NAME")
-        rt.sv[K_JcTaxData][X_JcTaxData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "TAX_RATE")
-        rt.sv[K_JcTaxData][X_JcTaxData_f_RATE] = jt1
+        let jdz: JV = jcb_JcTaxData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcTaxData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

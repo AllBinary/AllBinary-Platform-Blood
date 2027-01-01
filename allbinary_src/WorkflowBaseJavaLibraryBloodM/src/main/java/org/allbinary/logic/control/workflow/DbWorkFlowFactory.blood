@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_2
 //@fld Q_f__logUtil
 const X_JcDbWorkFlowFactory_f_instance: u64 = 0
+const XK_JcDbWorkFlowFactory_f_instance: bool = false
 fn jsd_JcDbWorkFlowFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -43,15 +44,29 @@ fn jdisp_JcDbWorkFlowFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDbWorkFlowFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDbWorkFlowFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDbWorkFlowFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcDbWorkFlowFactory][X_JcDbWorkFlowFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcDbWorkFlowFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDbWorkFlowFactory] {
+        let d: u64 = jdesc_JcDbWorkFlowFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDbWorkFlowFactory] {
         rt.ci[K_JcDbWorkFlowFactory] = true
-        jt1 = s_JcDbWorkFlowFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcDbWorkFlowFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcDbWorkFlowFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcDbWorkFlowFactory][X_JcDbWorkFlowFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -104,9 +119,11 @@ fn i_JcDbWorkFlowFactory_m_jm__getInstance_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
     let v_l__hashMap: JV = a2
     let (v_l__className, v_l__params, v_l__classes, v_l__anyType, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
-        jss_JcDynamicObjectData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcDynamicObjectData_f_NAME {
+            jss_JcDynamicObjectData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcDynamicObjectData][X_JcDynamicObjectData_f_NAME]
         jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -157,9 +174,11 @@ fn i_JcDbWorkFlowFactory_m_jm__getInstance_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
         if jr_catch_match(mut rt, jex1, ["JcLicensingException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -201,9 +220,11 @@ fn i_JcDbWorkFlowFactory_m_jm__getInstance_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
         } else if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

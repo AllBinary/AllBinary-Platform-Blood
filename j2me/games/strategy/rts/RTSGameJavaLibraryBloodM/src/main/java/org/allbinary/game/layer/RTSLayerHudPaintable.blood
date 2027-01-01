@@ -13,6 +13,7 @@
 //@fld Q_f__costY1
 //@fld Q_f__fontHeight
 const X_JcRTSLayerHudPaintable_f_instance: u64 = 0
+const XK_JcRTSLayerHudPaintable_f_instance: bool = false
 fn jsd_JcRTSLayerHudPaintable(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -64,19 +65,33 @@ fn jdisp_JcRTSLayerHudPaintable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRTSLayerHudPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRTSLayerHudPaintable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcSelectionHudPaintable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcRTSLayerHudPaintable_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRTSLayerHudPaintable][X_JcRTSLayerHudPaintable_f_instance] = jt1
+    JNULL
+}
+fn s_JcRTSLayerHudPaintable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRTSLayerHudPaintable] {
+        let d: u64 = jdesc_JcRTSLayerHudPaintable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRTSLayerHudPaintable] {
         rt.ci[K_JcRTSLayerHudPaintable] = true
-        jt1 = s_JcSelectionHudPaintable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcRTSLayerHudPaintable(mut rt)
         if rt.xp {
+            rt.cf[K_JcRTSLayerHudPaintable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcRTSLayerHudPaintable_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcRTSLayerHudPaintable][X_JcRTSLayerHudPaintable_f_instance] = jt1
     }
     JNULL
 }

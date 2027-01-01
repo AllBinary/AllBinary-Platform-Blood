@@ -5,7 +5,9 @@
 //@sel Z_jm__add_1
 //@sel Z_jm__toString_0
 //@fld Q_f__stringBuffer
+//@fld Q_f__lockObject
 const X_JcGameStatisticsFactory_f_instance: u64 = 0
+const XK_JcGameStatisticsFactory_f_instance: bool = false
 fn jsd_JcGameStatisticsFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -21,6 +23,7 @@ fn jdesc_JcGameStatisticsFactory(mut rt: Rt) -> u64 {
     jr_set_super(mut rt, K_JcGameStatisticsFactory, jsup)
     let jdv: JV = JNULL
     jr_add_slot(mut rt, K_JcGameStatisticsFactory, Q_f__stringBuffer, JNULL)
+    jr_add_slot(mut rt, K_JcGameStatisticsFactory, Q_f__lockObject, JNULL)
     jr_link(mut rt, K_JcGameStatisticsFactory)
     K_JcGameStatisticsFactory
 }
@@ -46,19 +49,33 @@ fn jdisp_JcGameStatisticsFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameStatisticsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameStatisticsFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBaseGameStatistics_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGameStatisticsFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameStatisticsFactory][X_JcGameStatisticsFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcGameStatisticsFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameStatisticsFactory] {
+        let d: u64 = jdesc_JcGameStatisticsFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameStatisticsFactory] {
         rt.ci[K_JcGameStatisticsFactory] = true
-        jt1 = s_JcBaseGameStatistics_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameStatisticsFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameStatisticsFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcGameStatisticsFactory_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameStatisticsFactory][X_JcGameStatisticsFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -94,6 +111,14 @@ fn i_JcGameStatisticsFactory_m_jinit__JcGameStatisticsFactory_0(mut rt: Rt, jthi
     if rt.xp {
         return JNULL
     }
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__lockObject, jt1)
+    if rt.xp {
+        return JNULL
+    }
     JNULL
 }
 fn s_JcGameStatisticsFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
@@ -109,6 +134,10 @@ fn s_JcGameStatisticsFactory_m_jm__getInstance_0(mut rt: Rt) -> JV {
 fn i_JcGameStatisticsFactory_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__string: JV = a1
     let (jt1, jt2, jt3, jt4, jb1, jbk, jdz): (JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
     jt1 = jr_getf(mut rt, jthis, Q_f__stringBuffer)
     if rt.xp {
         return JNULL
@@ -160,6 +189,10 @@ fn i_JcGameStatisticsFactory_m_jm__add_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
 }
 fn i_JcGameStatisticsFactory_m_jm__toString_0(mut rt: Rt, jthis: JV) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_getf(mut rt, jthis, Q_f__lockObject)
+    if rt.xp {
+        return JNULL
+    }
     jt1 = s_JcStringMaker_m_jnew_0(mut rt)
     if rt.xp {
         return JNULL

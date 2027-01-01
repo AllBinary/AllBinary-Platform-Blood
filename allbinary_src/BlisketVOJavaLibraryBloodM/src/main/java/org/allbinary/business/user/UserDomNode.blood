@@ -45,10 +45,24 @@ fn jdisp_JcUserDomNode(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserDomNode_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserDomNode(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcUserDomNode_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserDomNode] {
+        let d: u64 = jdesc_JcUserDomNode(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserDomNode] {
         rt.ci[K_JcUserDomNode] = true
+        let jdz: JV = jcb_JcUserDomNode(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserDomNode] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -129,18 +143,22 @@ fn i_JcUserDomNode_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_PASSWORD {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_PASSWORD]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, v_l__EMPTY__STRING])
     if rt.xp {
         return JNULL
     }
-    jss_JcUserData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcUserData_f_NAME {
+        jss_JcUserData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcUserData][X_JcUserData_f_NAME]
     jt2 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, v_l__hashMap)

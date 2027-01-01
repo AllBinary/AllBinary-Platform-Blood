@@ -42,10 +42,24 @@ fn jdisp_JcMotionEventCircularPool(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMotionEventCircularPool_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMotionEventCircularPool(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMotionEventCircularPool_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMotionEventCircularPool] {
+        let d: u64 = jdesc_JcMotionEventCircularPool(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMotionEventCircularPool] {
         rt.ci[K_JcMotionEventCircularPool] = true
+        let jdz: JV = jcb_JcMotionEventCircularPool(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMotionEventCircularPool] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

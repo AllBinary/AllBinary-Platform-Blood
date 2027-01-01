@@ -10,6 +10,7 @@
 //@fld Q_f__ERROR
 //@fld Q_f__EQUAL
 const X_JcGeographicMapDirectionUtil_f_instance: u64 = 0
+const XK_JcGeographicMapDirectionUtil_f_instance: bool = false
 fn jsd_JcGeographicMapDirectionUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -56,15 +57,29 @@ fn jdisp_JcGeographicMapDirectionUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGeographicMapDirectionUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGeographicMapDirectionUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGeographicMapDirectionUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGeographicMapDirectionUtil][X_JcGeographicMapDirectionUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcGeographicMapDirectionUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGeographicMapDirectionUtil] {
+        let d: u64 = jdesc_JcGeographicMapDirectionUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGeographicMapDirectionUtil] {
         rt.ci[K_JcGeographicMapDirectionUtil] = true
-        jt1 = s_JcGeographicMapDirectionUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcGeographicMapDirectionUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcGeographicMapDirectionUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGeographicMapDirectionUtil][X_JcGeographicMapDirectionUtil_f_instance] = jt1
     }
     JNULL
 }

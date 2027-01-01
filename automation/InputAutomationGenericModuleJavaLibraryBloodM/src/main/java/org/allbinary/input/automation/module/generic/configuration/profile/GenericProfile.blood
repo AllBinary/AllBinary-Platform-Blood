@@ -71,10 +71,24 @@ fn jdisp_JcGenericProfile(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericProfile_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericProfile(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcGenericProfile_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericProfile] {
+        let d: u64 = jdesc_JcGenericProfile(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGenericProfile] {
         rt.ci[K_JcGenericProfile] = true
+        let jdz: JV = jcb_JcGenericProfile(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGenericProfile] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -221,9 +235,11 @@ fn i_JcGenericProfile_m_jinit__JcGenericProfile____1_1(mut rt: Rt, jthis: JV, a1
         if rt.xp {
             return JNULL
         }
-        jss_JcGenericProfileDataWorkerData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGenericProfileDataWorkerData_f_NAME {
+            jss_JcGenericProfileDataWorkerData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt2 = rt.sv[K_JcGenericProfileDataWorkerData][X_JcGenericProfileDataWorkerData_f_NAME]
         jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -355,9 +371,11 @@ fn i_JcGenericProfile_m_jm__remove_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
 fn i_JcGenericProfile_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, v_l__size, v_l__index, v_l__genericProfileDataWorkerType, jt1, jt2, jt3, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcGenericProfileData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGenericProfileData_f_NAME {
+        jss_JcGenericProfileData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGenericProfileData][X_JcGenericProfileData_f_NAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__name)

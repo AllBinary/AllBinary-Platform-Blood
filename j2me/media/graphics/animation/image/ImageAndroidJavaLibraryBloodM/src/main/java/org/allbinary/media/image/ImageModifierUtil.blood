@@ -56,10 +56,24 @@ fn jdisp_JcImageModifierUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageModifierUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageModifierUtil(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcImageModifierUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageModifierUtil] {
+        let d: u64 = jdesc_JcImageModifierUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageModifierUtil] {
         rt.ci[K_JcImageModifierUtil] = true
+        let jdz: JV = jcb_JcImageModifierUtil(mut rt)
+        if rt.xp {
+            rt.cf[K_JcImageModifierUtil] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -87,9 +101,11 @@ fn i_JcImageModifierUtil_m_jinit__JcImageModifierUtil_0(mut rt: Rt, jthis: JV) -
     if rt.xp {
         return JNULL
     }
-    jss_JcPaint(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPaint_f_ANTI__ALIAS__FLAG {
+        jss_JcPaint(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcPaint][X_JcPaint_f_ANTI__ALIAS__FLAG]
     jt2 = s_JcPaint_m_jnew_1(mut rt, jt1)
@@ -129,9 +145,11 @@ fn i_JcImageModifierUtil_m_jm__setColor_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV,
     if rt.xp {
         return JNULL
     }
-    jss_JcPorterDuff(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPorterDuff_f_Mode {
+        jss_JcPorterDuff(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcPorterDuff][X_JcPorterDuff_f_Mode]
     jt4 = jr_getf(mut rt, jt3, Q_f__SRC__IN)
@@ -162,9 +180,11 @@ fn i_JcImageModifierUtil_m_jm__changeColor_4(mut rt: Rt, jthis: JV, a1: JV, a2: 
     if rt.xp {
         return JNULL
     }
-    jss_JcPorterDuff(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcPorterDuff_f_Mode {
+        jss_JcPorterDuff(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcPorterDuff][X_JcPorterDuff_f_Mode]
     jt4 = jr_getf(mut rt, jt3, Q_f__SRC__IN)

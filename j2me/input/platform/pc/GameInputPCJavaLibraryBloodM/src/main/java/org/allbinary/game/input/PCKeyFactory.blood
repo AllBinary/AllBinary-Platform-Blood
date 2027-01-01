@@ -92,6 +92,7 @@
 //@fld Q_f__ESCAPE
 //@fld Q_f__BACK__SPACE
 const X_JcPCKeyFactory_f_SINGLETON: u64 = 0
+const XK_JcPCKeyFactory_f_SINGLETON: bool = false
 fn jsd_JcPCKeyFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -224,15 +225,29 @@ fn jdisp_JcPCKeyFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPCKeyFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPCKeyFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcPCKeyFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcPCKeyFactory][X_JcPCKeyFactory_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcPCKeyFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPCKeyFactory] {
+        let d: u64 = jdesc_JcPCKeyFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPCKeyFactory] {
         rt.ci[K_JcPCKeyFactory] = true
-        jt1 = s_JcPCKeyFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcPCKeyFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcPCKeyFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcPCKeyFactory][X_JcPCKeyFactory_f_SINGLETON] = jt1
     }
     JNULL
 }
@@ -285,12 +300,20 @@ fn i_JcPCKeyFactory_m_jinit__JcPCKeyFactory_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jt1 = jr_s(mut rt, "Enter")
-    jt2 = s_JcPCGameKey_m_jnew_2(mut rt, jI(5), jt1)
+    jt1 = jr_getf(mut rt, jthis, Q_f__keyEventWrapper)
     if rt.xp {
         return JNULL
     }
-    jdz = jr_setf(mut rt, jthis, Q_f__ENTER, jt2)
+    jt2 = jr_getf(mut rt, jt1, Q_f__VK__ENTER)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = jr_s(mut rt, "Enter")
+    jt4 = s_JcPCGameKey_m_jnew_2(mut rt, jt2, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jdz = jr_setf(mut rt, jthis, Q_f__ENTER, jt4)
     if rt.xp {
         return JNULL
     }

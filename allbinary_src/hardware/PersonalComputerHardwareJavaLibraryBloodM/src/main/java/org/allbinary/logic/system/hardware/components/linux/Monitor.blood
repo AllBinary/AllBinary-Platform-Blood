@@ -43,10 +43,24 @@ fn jdisp_JcMonitor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMonitor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMonitor(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcMonitor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMonitor] {
+        let d: u64 = jdesc_JcMonitor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMonitor] {
         rt.ci[K_JcMonitor] = true
+        let jdz: JV = jcb_JcMonitor(mut rt)
+        if rt.xp {
+            rt.cf[K_JcMonitor] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

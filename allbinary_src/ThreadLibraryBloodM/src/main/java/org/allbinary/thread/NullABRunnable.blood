@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcNullABRunnable_0
 //@sel Z_jm__isRunning_0
 const X_JcNullABRunnable_f_instance: u64 = 0
+const XK_JcNullABRunnable_f_instance: bool = false
 fn jsd_JcNullABRunnable(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,19 +42,33 @@ fn jdisp_JcNullABRunnable(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullABRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullABRunnable(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcABRunnable_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullABRunnable_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullABRunnable][X_JcNullABRunnable_f_instance] = jt1
+    JNULL
+}
+fn s_JcNullABRunnable_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullABRunnable] {
+        let d: u64 = jdesc_JcNullABRunnable(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullABRunnable] {
         rt.ci[K_JcNullABRunnable] = true
-        jt1 = s_JcABRunnable_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNullABRunnable(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullABRunnable] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullABRunnable_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcNullABRunnable][X_JcNullABRunnable_f_instance] = jt1
     }
     JNULL
 }

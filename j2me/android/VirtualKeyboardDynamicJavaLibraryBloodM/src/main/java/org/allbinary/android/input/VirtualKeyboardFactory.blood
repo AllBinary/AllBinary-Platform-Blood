@@ -3,6 +3,7 @@
 //@class JcVirtualKeyboardFactory class
 //@sel Z_jinit__JcVirtualKeyboardFactory_0
 const X_JcVirtualKeyboardFactory_f_virtualKeyboard: u64 = 0
+const XK_JcVirtualKeyboardFactory_f_virtualKeyboard: bool = false
 fn jsd_JcVirtualKeyboardFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,16 +39,32 @@ fn jdisp_JcVirtualKeyboardFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcVirtualKeyboardFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcVirtualKeyboardFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    if !rt.ci[K_JcVirtualKeyboardFactory] {
-        rt.ci[K_JcVirtualKeyboardFactory] = true
+    if !XK_JcVirtualKeyboard_f_NULL__VIRTUAL__KEYBOARD {
         jss_JcVirtualKeyboard(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcVirtualKeyboard][X_JcVirtualKeyboard_f_NULL__VIRTUAL__KEYBOARD]
-        rt.sv[K_JcVirtualKeyboardFactory][X_JcVirtualKeyboardFactory_f_virtualKeyboard] = jt1
+    }
+    jt1 = rt.sv[K_JcVirtualKeyboard][X_JcVirtualKeyboard_f_NULL__VIRTUAL__KEYBOARD]
+    rt.sv[K_JcVirtualKeyboardFactory][X_JcVirtualKeyboardFactory_f_virtualKeyboard] = jt1
+    JNULL
+}
+fn s_JcVirtualKeyboardFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcVirtualKeyboardFactory] {
+        let d: u64 = jdesc_JcVirtualKeyboardFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcVirtualKeyboardFactory] {
+        rt.ci[K_JcVirtualKeyboardFactory] = true
+        let jdz: JV = jcb_JcVirtualKeyboardFactory(mut rt)
+        if rt.xp {
+            rt.cf[K_JcVirtualKeyboardFactory] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

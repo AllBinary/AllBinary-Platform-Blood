@@ -3,6 +3,7 @@
 //@class JcAppletUtil class
 //@sel Z_jinit__JcAppletUtil_0
 const X_JcAppletUtil_f_applet: u64 = 0
+const XK_JcAppletUtil_f_applet: bool = false
 fn jsd_JcAppletUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,11 +39,25 @@ fn jdisp_JcAppletUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAppletUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAppletUtil(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    rt.sv[K_JcAppletUtil][X_JcAppletUtil_f_applet] = jB(false)
+    JNULL
+}
+fn s_JcAppletUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAppletUtil] {
+        let d: u64 = jdesc_JcAppletUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAppletUtil] {
         rt.ci[K_JcAppletUtil] = true
-        rt.sv[K_JcAppletUtil][X_JcAppletUtil_f_applet] = jB(false)
+        let jdz: JV = jcb_JcAppletUtil(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAppletUtil] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

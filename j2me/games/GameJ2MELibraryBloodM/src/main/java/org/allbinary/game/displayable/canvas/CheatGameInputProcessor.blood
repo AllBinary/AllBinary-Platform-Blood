@@ -7,6 +7,7 @@
 //@fld Q_f__gameCanvas
 //@fld Q_f__gameKeyFactory
 const X_JcCheatGameInputProcessor_f_inputProcessor: u64 = 0
+const XK_JcCheatGameInputProcessor_f_inputProcessor: bool = false
 fn jsd_JcCheatGameInputProcessor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,20 +45,36 @@ fn jdisp_JcCheatGameInputProcessor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCheatGameInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCheatGameInputProcessor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
-    if !rt.ci[K_JcCheatGameInputProcessor] {
-        rt.ci[K_JcCheatGameInputProcessor] = true
-        jt1 = s_JcPlayerGameInput_m_jclinit_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
+    jt1 = s_JcPlayerGameInput_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    if !XK_JcSpecialGameInputFactory_f_NO__SPECIAL__GAME__INPUT {
         jss_JcSpecialGameInputFactory(mut rt)
         if rt.xp {
             return JNULL
         }
-        jt1 = rt.sv[K_JcSpecialGameInputFactory][X_JcSpecialGameInputFactory_f_NO__SPECIAL__GAME__INPUT]
-        rt.sv[K_JcCheatGameInputProcessor][X_JcCheatGameInputProcessor_f_inputProcessor] = jt1
+    }
+    jt1 = rt.sv[K_JcSpecialGameInputFactory][X_JcSpecialGameInputFactory_f_NO__SPECIAL__GAME__INPUT]
+    rt.sv[K_JcCheatGameInputProcessor][X_JcCheatGameInputProcessor_f_inputProcessor] = jt1
+    JNULL
+}
+fn s_JcCheatGameInputProcessor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCheatGameInputProcessor] {
+        let d: u64 = jdesc_JcCheatGameInputProcessor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
+    if !rt.ci[K_JcCheatGameInputProcessor] {
+        rt.ci[K_JcCheatGameInputProcessor] = true
+        let jdz: JV = jcb_JcCheatGameInputProcessor(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCheatGameInputProcessor] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -303,9 +320,11 @@ fn i_JcCheatGameInputProcessor_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
                             }
                             if jr_jeq(mut rt, v_l__key, jt3) {
                                 jt1 = rt.sv[K_JcCheatGameInputProcessor][X_JcCheatGameInputProcessor_f_inputProcessor]
-                                jss_JcGameKeyEvent(mut rt)
-                                if rt.xp {
-                                    break
+                                if !XK_JcGameKeyEvent_f_NONE {
+                                    jss_JcGameKeyEvent(mut rt)
+                                    if rt.xp {
+                                        break
+                                    }
                                 }
                                 jt2 = rt.sv[K_JcGameKeyEvent][X_JcGameKeyEvent_f_NONE]
                                 jt3 = jr_send(mut rt, jt1, Z_jm__special1_2, [v_l__gameLayerManager, jt2])
@@ -328,9 +347,11 @@ fn i_JcCheatGameInputProcessor_m_jm__update_0(mut rt: Rt, jthis: JV) -> JV {
                                 }
                                 if jr_jeq(mut rt, v_l__key, jt3) {
                                     jt1 = rt.sv[K_JcCheatGameInputProcessor][X_JcCheatGameInputProcessor_f_inputProcessor]
-                                    jss_JcGameKeyEvent(mut rt)
-                                    if rt.xp {
-                                        break
+                                    if !XK_JcGameKeyEvent_f_NONE {
+                                        jss_JcGameKeyEvent(mut rt)
+                                        if rt.xp {
+                                            break
+                                        }
                                     }
                                     jt2 = rt.sv[K_JcGameKeyEvent][X_JcGameKeyEvent_f_NONE]
                                     jt3 = jr_send(mut rt, jt1, Z_jm__special2_2, [v_l__gameLayerManager, jt2])

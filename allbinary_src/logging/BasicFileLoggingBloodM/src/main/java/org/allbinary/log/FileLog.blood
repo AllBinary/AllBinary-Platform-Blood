@@ -3,29 +3,44 @@
 //@class JcFileLog class
 //@sel Z_jinit__JcFileLog_0
 const X_JcFileLog_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcFileLog_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcFileLog_f_stringUtil: u64 = 1
+const XK_JcFileLog_f_stringUtil: bool = false
 const X_JcFileLog_f_logLength: u64 = 2
+const XK_JcFileLog_f_logLength: bool = true
 const X_JcFileLog_f_logPath: u64 = 3
+const XK_JcFileLog_f_logPath: bool = true
 const X_JcFileLog_f_extension: u64 = 4
+const XK_JcFileLog_f_extension: bool = false
 const X_JcFileLog_f_fileName: u64 = 5
+const XK_JcFileLog_f_fileName: bool = false
 const X_JcFileLog_f_backupFileName: u64 = 6
+const XK_JcFileLog_f_backupFileName: bool = false
 const X_JcFileLog_f_ORG__ALLBINARY: u64 = 7
+const XK_JcFileLog_f_ORG__ALLBINARY: bool = true
 const X_JcFileLog_f_firstTime: u64 = 8
+const XK_JcFileLog_f_firstTime: bool = false
 const X_JcFileLog_f_logFile: u64 = 9
+const XK_JcFileLog_f_logFile: bool = false
 const X_JcFileLog_f_logFileBak: u64 = 10
+const XK_JcFileLog_f_logFileBak: bool = false
 const X_JcFileLog_f_fileOut: u64 = 11
+const XK_JcFileLog_f_fileOut: bool = false
 const X_JcFileLog_f_backupIndex: u64 = 12
+const XK_JcFileLog_f_backupIndex: bool = false
 fn jsd_JcFileLog(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
     jsv.push(JNULL)
-    jsv.push(jI(0))
+    jsv.push(jI(33000000))
+    jsd = jr_s(mut rt, "g:\\log\\")
+    jsv.push(jsd)
     jsv.push(JNULL)
     jsv.push(JNULL)
     jsv.push(JNULL)
-    jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "org.allbinary: ")
+    jsv.push(jsd)
     jsv.push(jB(false))
     jsv.push(JNULL)
     jsv.push(JNULL)
@@ -62,65 +77,79 @@ fn jdisp_JcFileLog(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFileLog_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFileLog(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileLog][X_JcFileLog_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileLog][X_JcFileLog_f_stringUtil] = jt1
+    rt.sv[K_JcFileLog][X_JcFileLog_f_logLength] = jI(33000000)
+    jt1 = jr_s(mut rt, "g:\\log\\")
+    rt.sv[K_JcFileLog][X_JcFileLog_f_logPath] = jt1
+    jt1 = jr_s(mut rt, "dat")
+    jt2 = jr_rt_newString_1(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileLog][X_JcFileLog_f_extension] = jt2
+    jt1 = jr_s(mut rt, "log.")
+    jt2 = jr_str(mut rt, jt1)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = rt.sv[K_JcFileLog][X_JcFileLog_f_extension]
+    jt4 = jr_str(mut rt, jt3)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = jr_cat(mut rt, jt2, jt4)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_rt_newString_1(mut rt, jt5)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileLog][X_JcFileLog_f_fileName] = jt6
+    jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileName]
+    jt2 = jr_s(mut rt, ".bak")
+    jt3 = jr_send(mut rt, jt1, Z_jm__concat_1, [jt2])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileLog][X_JcFileLog_f_backupFileName] = jt3
+    jt1 = jr_s(mut rt, "org.allbinary: ")
+    rt.sv[K_JcFileLog][X_JcFileLog_f_ORG__ALLBINARY] = jt1
+    rt.sv[K_JcFileLog][X_JcFileLog_f_firstTime] = jB(true)
+    jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logPath]
+    jt2 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileName]
+    jt3 = s_JcFile_m_jnew_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileLog][X_JcFileLog_f_logFile] = jt3
+    JNULL
+}
+fn s_JcFileLog_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFileLog] {
+        let d: u64 = jdesc_JcFileLog(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFileLog] {
         rt.ci[K_JcFileLog] = true
-        jt1 = s_JObject_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcFileLog(mut rt)
         if rt.xp {
+            rt.cf[K_JcFileLog] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcFileLog][X_JcFileLog_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = s_JcStringUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFileLog][X_JcFileLog_f_stringUtil] = jt1
-        rt.sv[K_JcFileLog][X_JcFileLog_f_logLength] = jI(33000000)
-        jt1 = jr_s(mut rt, "g:\\log\\")
-        rt.sv[K_JcFileLog][X_JcFileLog_f_logPath] = jt1
-        jt1 = jr_s(mut rt, "dat")
-        jt2 = jr_rt_newString_1(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFileLog][X_JcFileLog_f_extension] = jt2
-        jt1 = jr_s(mut rt, "log.")
-        jt2 = jr_str(mut rt, jt1)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = rt.sv[K_JcFileLog][X_JcFileLog_f_extension]
-        jt4 = jr_str(mut rt, jt3)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = jr_cat(mut rt, jt2, jt4)
-        if rt.xp {
-            return JNULL
-        }
-        jt6 = jr_rt_newString_1(mut rt, jt5)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFileLog][X_JcFileLog_f_fileName] = jt6
-        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileName]
-        jt2 = jr_s(mut rt, ".bak")
-        jt3 = jr_send(mut rt, jt1, Z_jm__concat_1, [jt2])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFileLog][X_JcFileLog_f_backupFileName] = jt3
-        jt1 = jr_s(mut rt, "org.allbinary: ")
-        rt.sv[K_JcFileLog][X_JcFileLog_f_ORG__ALLBINARY] = jt1
-        rt.sv[K_JcFileLog][X_JcFileLog_f_firstTime] = jB(true)
-        jt1 = rt.sv[K_JcFileLog][X_JcFileLog_f_logPath]
-        jt2 = rt.sv[K_JcFileLog][X_JcFileLog_f_fileName]
-        jt3 = s_JcFile_m_jnew_2(mut rt, jt1, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcFileLog][X_JcFileLog_f_logFile] = jt3
     }
     JNULL
 }

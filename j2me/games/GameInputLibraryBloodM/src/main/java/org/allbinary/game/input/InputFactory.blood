@@ -12,6 +12,7 @@
 //@fld Q_f__inputIntegerArray
 //@fld Q_f__NO__INPUT
 const X_JcInputFactory_f_instance: u64 = 0
+const XK_JcInputFactory_f_instance: bool = false
 fn jsd_JcInputFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -58,19 +59,33 @@ fn jdisp_JcInputFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputFactory(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcInputFactory][X_JcInputFactory_f_instance] = jt2
+    JNULL
+}
+fn s_JcInputFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputFactory] {
+        let d: u64 = jdesc_JcInputFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputFactory] {
         rt.ci[K_JcInputFactory] = true
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcInputFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcInputFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcInputFactory][X_JcInputFactory_f_instance] = jt2
     }
     JNULL
 }

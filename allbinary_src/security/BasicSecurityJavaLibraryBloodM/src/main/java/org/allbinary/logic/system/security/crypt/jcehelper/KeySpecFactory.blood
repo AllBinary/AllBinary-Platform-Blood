@@ -7,6 +7,7 @@
 //@fld Q_f__DESEDE
 //@fld Q_f__BLOWFISH
 const X_JcKeySpecFactory_f_instance: u64 = 0
+const XK_JcKeySpecFactory_f_instance: bool = false
 fn jsd_JcKeySpecFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -47,15 +48,29 @@ fn jdisp_JcKeySpecFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcKeySpecFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcKeySpecFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcKeySpecFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcKeySpecFactory][X_JcKeySpecFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcKeySpecFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcKeySpecFactory] {
+        let d: u64 = jdesc_JcKeySpecFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcKeySpecFactory] {
         rt.ci[K_JcKeySpecFactory] = true
-        jt1 = s_JcKeySpecFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcKeySpecFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcKeySpecFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcKeySpecFactory][X_JcKeySpecFactory_f_instance] = jt1
     }
     JNULL
 }

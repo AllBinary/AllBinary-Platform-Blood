@@ -22,10 +22,11 @@
 //@fld Q_f__logUtil
 //@fld Q_f__category
 const X_JcCategoryProperties_f_MAXDEPTH: u64 = 0
+const XK_JcCategoryProperties_f_MAXDEPTH: bool = true
 fn jsd_JcCategoryProperties(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(jI(0))
+    jsv.push(jI(100))
     rt.sv[K_JcCategoryProperties] = jsv
 }
 fn jdesc_JcCategoryProperties(mut rt: Rt) -> u64 {
@@ -91,11 +92,25 @@ fn jdisp_JcCategoryProperties(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCategoryProperties_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCategoryProperties(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    rt.sv[K_JcCategoryProperties][X_JcCategoryProperties_f_MAXDEPTH] = jI(100)
+    JNULL
+}
+fn s_JcCategoryProperties_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCategoryProperties] {
+        let d: u64 = jdesc_JcCategoryProperties(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCategoryProperties] {
         rt.ci[K_JcCategoryProperties] = true
-        rt.sv[K_JcCategoryProperties][X_JcCategoryProperties_f_MAXDEPTH] = jI(100)
+        let jdz: JV = jcb_JcCategoryProperties(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCategoryProperties] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -444,9 +459,11 @@ fn i_JcCategoryProperties_m_jm__getPath_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -590,9 +607,11 @@ fn i_JcCategoryProperties_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcAbSqlData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAbSqlData_f_MAXSTRING {
+        jss_JcAbSqlData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt3 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXSTRING]
     jt4 = jr_send(mut rt, jt1, Z_jm__isValidRequired_3, [jt2, jI(1), jt3])

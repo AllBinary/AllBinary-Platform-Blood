@@ -33,6 +33,7 @@
 //@fld Q_f__DATA__LABEL
 //@fld Q_f__WRITE__METHOD
 const X_JcFileUtil_f_instance: u64 = 0
+const XK_JcFileUtil_f_instance: bool = false
 fn jsd_JcFileUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -119,15 +120,29 @@ fn jdisp_JcFileUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFileUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFileUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcFileUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFileUtil][X_JcFileUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcFileUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFileUtil] {
+        let d: u64 = jdesc_JcFileUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFileUtil] {
         rt.ci[K_JcFileUtil] = true
-        jt1 = s_JcFileUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcFileUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcFileUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcFileUtil][X_JcFileUtil_f_instance] = jt1
     }
     JNULL
 }
@@ -489,9 +504,11 @@ fn i_JcFileUtil_m_jm__fixPath_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, a
         return JNULL
     }
     v_l__string = jt1
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -580,9 +597,11 @@ fn i_JcFileUtil_m_jm__copyToCloud_6(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: J
         if !(jr_tb(mut rt, jt1)) {
             return JNULL
         } else {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -678,9 +697,11 @@ fn i_JcFileUtil_m_jm__copyToCloud_6(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: J
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -777,9 +798,11 @@ fn i_JcFileUtil_m_jm__copyToCloud____2_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, 
         if !(jr_tb(mut rt, jt1)) {
             return JNULL
         } else {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -878,9 +901,11 @@ fn i_JcFileUtil_m_jm__copyToCloud____2_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, 
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -965,9 +990,11 @@ fn i_JcFileUtil_m_jm__copyPrepare_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: J
         }
         v_l__stringBuffer = jt1
         if jr_tb(mut rt, v_l__overwriteAll) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -1044,9 +1071,11 @@ fn i_JcFileUtil_m_jm__copyPrepare_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: J
                 return JNULL
             }
             if (jb1 && jr_tb(mut rt, v_l__overwriteNewer)) {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -1136,9 +1165,11 @@ fn i_JcFileUtil_m_jm__copyPrepare_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: J
                     return JNULL
                 }
             } else {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -1247,9 +1278,11 @@ fn i_JcFileUtil_m_jm__copyFile_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, 
     let v_l__overwriteAll: JV = a4
     let (v_l__stringBuffer, v_l__dataOutputStream, v_l__fileInputStream, v_l__e, jt1, jt2, jt3, jt4, jt5, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -1363,9 +1396,11 @@ fn i_JcFileUtil_m_jm__copyFile_4(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV, 
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -1655,9 +1690,11 @@ fn i_JcFileUtil_m_jm__copyDirectoryPortion_6(mut rt: Rt, jthis: JV, a1: JV, a2: 
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -1841,9 +1878,11 @@ fn i_JcFileUtil_m_jm__copyDirectory_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> 
     let v_l__to: JV = a2
     let (v_l__stringBuffer, v_l__newDirectory, v_l__newDirectoryAbPath, v_l__fileArray, v_l__size, v_l__file, v_l__index, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
     while true {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2007,9 +2046,11 @@ fn i_JcFileUtil_m_jm__copyDirectory_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> 
             break
         }
         v_l__size = jt1
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2161,9 +2202,11 @@ fn i_JcFileUtil_m_jm__copyDirectory_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> 
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2249,9 +2292,11 @@ fn i_JcFileUtil_m_jm__copy____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
     }
     v_l__COPY = jr_s(mut rt, "copy")
     while true {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2370,9 +2415,11 @@ fn i_JcFileUtil_m_jm__copy____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2454,9 +2501,11 @@ fn i_JcFileUtil_m_jm__copy____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2560,15 +2609,19 @@ fn i_JcFileUtil_m_jm__copy____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcFile(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcFile_f_separatorChar {
+                    jss_JcFile(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt6 = rt.sv[K_JcFile][X_JcFile_f_separatorChar]
                 if jr_jeq(mut rt, jt5, jt6) {
-                    jss_JcLogConfigTypes(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                     jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2674,9 +2727,11 @@ fn i_JcFileUtil_m_jm__copy____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                     if rt.xp {
                         break
                     }
-                    jss_JcLogConfigTypes(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                     jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2707,9 +2762,11 @@ fn i_JcFileUtil_m_jm__copy____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                         }
                     }
                 } else {
-                    jss_JcLogConfigTypes(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                     jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2743,9 +2800,11 @@ fn i_JcFileUtil_m_jm__copy____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
                     if rt.xp {
                         break
                     }
-                    jss_JcLogConfigTypes(mut rt)
-                    if rt.xp {
-                        break
+                    if !XK_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes(mut rt)
+                        if rt.xp {
+                            break
+                        }
                     }
                     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                     jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)
@@ -2786,9 +2845,11 @@ fn i_JcFileUtil_m_jm__copy____2_2(mut rt: Rt, jthis: JV, a1: JV, a2: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = jr_getf(mut rt, jthis, Q_f__logConfigTypeFactory)

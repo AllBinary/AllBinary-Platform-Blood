@@ -43,12 +43,26 @@ fn jdisp_JcThrustAIVisitor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcThrustAIVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcThrustAIVisitor(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcVisitor_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcThrustAIVisitor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcThrustAIVisitor] {
+        let d: u64 = jdesc_JcThrustAIVisitor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcThrustAIVisitor] {
         rt.ci[K_JcThrustAIVisitor] = true
-        jt1 = s_JcVisitor_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcThrustAIVisitor(mut rt)
         if rt.xp {
+            rt.cf[K_JcThrustAIVisitor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -105,9 +119,11 @@ fn i_JcThrustAIVisitor_m_jm__visit_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let (v_l__basicAI, v_l__e, v_l__commonStrings, jt1, jt2, jt3, jt4, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
         v_l__basicAI = v_l__anyType
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcCanvas_f_UP {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_UP]
         jt2 = jr_send(mut rt, v_l__basicAI, Z_jm__processKeyAI_1, [jt1])

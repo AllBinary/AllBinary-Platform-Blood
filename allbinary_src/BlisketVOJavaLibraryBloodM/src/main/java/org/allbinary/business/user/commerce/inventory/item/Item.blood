@@ -96,12 +96,26 @@ fn jdisp_JcItem(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcItem_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcItem(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicItem_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcItem_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcItem] {
+        let d: u64 = jdesc_JcItem(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcItem] {
         rt.ci[K_JcItem] = true
-        jt1 = s_JcBasicItem_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcItem(mut rt)
         if rt.xp {
+            rt.cf[K_JcItem] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -201,9 +215,11 @@ fn i_JcItem_m_jinit__JcItem_0(mut rt: Rt, jthis: JV) -> JV {
 fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__itemHashMap: JV = a1
     let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcShippingMethodData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingMethodData_f_GROUP {
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_GROUP]
     jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
@@ -214,9 +230,11 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_TAX {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_TAX]
     jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
@@ -227,9 +245,11 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingMethodData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingMethodData_f_NAME {
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME]
     jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
@@ -240,9 +260,11 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingMethodData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingMethodData_f_COST {
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_COST]
     jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
@@ -253,9 +275,11 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_SHIPPEDDATE {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPEDDATE]
     jt2 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt1])
@@ -266,14 +290,18 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_NAME {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_NAME]
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_NAME {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_NAME]
     jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
@@ -284,14 +312,18 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STREET {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STREET]
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_STREET {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STREET]
     jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
@@ -302,14 +334,18 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CITY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CITY]
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_CITY {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CITY]
     jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
@@ -320,14 +356,18 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_STATE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_STATE]
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_STATE {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_STATE]
     jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
@@ -338,14 +378,18 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_CODE {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_CODE]
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_CODE {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_CODE]
     jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
@@ -356,14 +400,18 @@ fn i_JcItem_m_jm__setData_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcStreetAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcStreetAddressData_f_COUNTRY {
+        jss_JcStreetAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcStreetAddressData][X_JcStreetAddressData_f_COUNTRY]
-    jss_JcShippingAddressData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingAddressData_f_COUNTRY {
+        jss_JcShippingAddressData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcShippingAddressData][X_JcShippingAddressData_f_COUNTRY]
     jt3 = jr_send(mut rt, v_l__itemHashMap, Z_jm__get_1, [jt2])
@@ -499,9 +547,11 @@ fn i_JcItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__hashMap = jt1
-    jss_JcShippingMethodData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingMethodData_f_GROUP {
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_GROUP]
     jt2 = jr_getf(mut rt, jthis, Q_f__group)
@@ -512,9 +562,11 @@ fn i_JcItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_TAX {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_TAX]
     jt2 = jr_getf(mut rt, jthis, Q_f__tax)
@@ -525,9 +577,11 @@ fn i_JcItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingMethodData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingMethodData_f_NAME {
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_NAME]
     jt2 = jr_getf(mut rt, jthis, Q_f__shippingType)
@@ -538,9 +592,11 @@ fn i_JcItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcShippingMethodData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcShippingMethodData_f_COST {
+        jss_JcShippingMethodData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcShippingMethodData][X_JcShippingMethodData_f_COST]
     jt2 = jr_getf(mut rt, jthis, Q_f__shippingCost)
@@ -551,9 +607,11 @@ fn i_JcItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcOrderHistoryData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcOrderHistoryData_f_SHIPPEDDATE {
+        jss_JcOrderHistoryData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcOrderHistoryData][X_JcOrderHistoryData_f_SHIPPEDDATE]
     jt2 = jr_getf(mut rt, jthis, Q_f__shippedDate)

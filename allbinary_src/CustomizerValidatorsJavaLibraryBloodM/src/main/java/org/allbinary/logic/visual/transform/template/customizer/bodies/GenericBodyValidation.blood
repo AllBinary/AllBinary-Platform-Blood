@@ -68,12 +68,26 @@ fn jdisp_JcGenericBodyValidation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> J
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericBodyValidation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericBodyValidation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcValidation_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcGenericBodyValidation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericBodyValidation] {
+        let d: u64 = jdesc_JcGenericBodyValidation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGenericBodyValidation] {
         rt.ci[K_JcGenericBodyValidation] = true
-        jt1 = s_JcValidation_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGenericBodyValidation(mut rt)
         if rt.xp {
+            rt.cf[K_JcGenericBodyValidation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -201,9 +215,11 @@ fn i_JcGenericBodyValidation_m_jinit__JcGenericBodyValidation____1_1(mut rt: Rt,
             return JNULL
         }
         v_l__aBodyNode = jt1
-        jss_JcDomData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDomData_f_VALUE {
+            jss_JcDomData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDomData][X_JcDomData_f_VALUE]
         jt2 = jr_send(mut rt, v_l__aBodyNode, Z_jm__getChildNodes_0, [])
@@ -276,9 +292,11 @@ fn i_JcGenericBodyValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
     let (v_l__isValid, v_l__e, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL, JNULL)
     while true {
         v_l__isValid = jB(true)
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -335,9 +353,11 @@ fn i_JcGenericBodyValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcAbSqlData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcAbSqlData_f_MAXBLOB {
+            jss_JcAbSqlData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt5 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
         jt6 = jr_send(mut rt, jt1, Z_jm__isValidNotRequired_3, [jt2, jt4, jt5])
@@ -347,9 +367,11 @@ fn i_JcGenericBodyValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if !(jr_tb(mut rt, jt6)) {
             v_l__isValid = jB(false)
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -403,9 +425,11 @@ fn i_JcGenericBodyValidation_m_jm__isValid_0(mut rt: Rt, jthis: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -477,9 +501,11 @@ fn i_JcGenericBodyValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
         if rt.xp {
             break
         }
-        jss_JcAbSqlData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcAbSqlData_f_MAXBLOB {
+            jss_JcAbSqlData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcAbSqlData][X_JcAbSqlData_f_MAXBLOB]
         jt2 = jr_send(mut rt, v_l__stringBuffer, Z_jm__appendint_1, [jt1])
@@ -498,9 +524,11 @@ fn i_JcGenericBodyValidation_m_jm__validationInfo_0(mut rt: Rt, jthis: JV) -> JV
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

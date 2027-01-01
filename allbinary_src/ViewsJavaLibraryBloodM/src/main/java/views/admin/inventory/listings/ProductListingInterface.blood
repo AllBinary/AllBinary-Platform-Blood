@@ -36,10 +36,24 @@ fn jdisp_JcProductListingInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) ->
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcProductListingInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcProductListingInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcProductListingInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcProductListingInterface] {
+        let d: u64 = jdesc_JcProductListingInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcProductListingInterface] {
         rt.ci[K_JcProductListingInterface] = true
+        let jdz: JV = jcb_JcProductListingInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcProductListingInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

@@ -42,10 +42,24 @@ fn jdisp_JcContextConfigurationDomDocumentMapping(mut rt: Rt, s: i64, jthis: JV,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcContextConfigurationDomDocumentMapping_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcContextConfigurationDomDocumentMapping(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcContextConfigurationDomDocumentMapping_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcContextConfigurationDomDocumentMapping] {
+        let d: u64 = jdesc_JcContextConfigurationDomDocumentMapping(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcContextConfigurationDomDocumentMapping] {
         rt.ci[K_JcContextConfigurationDomDocumentMapping] = true
+        let jdz: JV = jcb_JcContextConfigurationDomDocumentMapping(mut rt)
+        if rt.xp {
+            rt.cf[K_JcContextConfigurationDomDocumentMapping] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

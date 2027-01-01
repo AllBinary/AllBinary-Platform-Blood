@@ -6,6 +6,7 @@
 //@sel Z_jm__getFrameAngle_2
 //@sel Z_jm__adjustAngleToFrameAngle_1
 const X_JcFrameUtil_f_instance: u64 = 0
+const XK_JcFrameUtil_f_instance: bool = false
 fn jsd_JcFrameUtil(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -47,15 +48,29 @@ fn jdisp_JcFrameUtil(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcFrameUtil_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcFrameUtil(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcFrameUtil_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcFrameUtil][X_JcFrameUtil_f_instance] = jt1
+    JNULL
+}
+fn s_JcFrameUtil_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcFrameUtil] {
+        let d: u64 = jdesc_JcFrameUtil(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcFrameUtil] {
         rt.ci[K_JcFrameUtil] = true
-        jt1 = s_JcFrameUtil_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcFrameUtil(mut rt)
         if rt.xp {
+            rt.cf[K_JcFrameUtil] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcFrameUtil][X_JcFrameUtil_f_instance] = jt1
     }
     JNULL
 }

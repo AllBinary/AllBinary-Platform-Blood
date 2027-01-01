@@ -11,6 +11,7 @@
 //@fld Q_f__type
 //@fld Q_f__extension
 const X_JcMediaData_f_hashMap: u64 = 0
+const XK_JcMediaData_f_hashMap: bool = false
 fn jsd_JcMediaData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -56,19 +57,33 @@ fn jdisp_JcMediaData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcMediaData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcMediaData(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcMediaData][X_JcMediaData_f_hashMap] = jt2
+    JNULL
+}
+fn s_JcMediaData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcMediaData] {
+        let d: u64 = jdesc_JcMediaData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcMediaData] {
         rt.ci[K_JcMediaData] = true
-        jt1 = s_JcStdUtil_m_jm__getInstance_0(mut rt)
+        let jdz: JV = jcb_JcMediaData(mut rt)
         if rt.xp {
+            rt.cf[K_JcMediaData] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt2 = jr_send(mut rt, jt1, Z_jm__createHashMap_0, [])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcMediaData][X_JcMediaData_f_hashMap] = jt2
     }
     JNULL
 }

@@ -11,6 +11,7 @@
 //@fld Q_f__METHOD__NAME
 //@fld Q_f__lastGameNotificationEvent
 const X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION: u64 = 0
+const XK_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION: bool = false
 fn jsd_JcGameNotificationHud(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -58,43 +59,57 @@ fn jdisp_JcGameNotificationHud(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameNotificationHud_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameNotificationHud(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jt4, jt5, jt6, jt7, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcBasicHud_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcBasicHudFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__TOPCENTER)
+    if rt.xp {
+        return JNULL
+    }
+    jt3 = s_JcBasicHudFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt4 = jr_getf(mut rt, jt3, Q_f__HORIZONTAL)
+    if rt.xp {
+        return JNULL
+    }
+    jt5 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt6 = jr_getf(mut rt, jt5, Q_f__RED)
+    if rt.xp {
+        return JNULL
+    }
+    jt7 = s_JcGameNotificationHud_m_jnew_4(mut rt, jt2, jt4, jI(0), jt6)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameNotificationHud][X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION] = jt7
+    JNULL
+}
+fn s_JcGameNotificationHud_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameNotificationHud] {
+        let d: u64 = jdesc_JcGameNotificationHud(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameNotificationHud] {
         rt.ci[K_JcGameNotificationHud] = true
-        jt1 = s_JcBasicHud_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGameNotificationHud(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameNotificationHud] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcBasicHudFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__TOPCENTER)
-        if rt.xp {
-            return JNULL
-        }
-        jt3 = s_JcBasicHudFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt4 = jr_getf(mut rt, jt3, Q_f__HORIZONTAL)
-        if rt.xp {
-            return JNULL
-        }
-        jt5 = s_JcBasicColorFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt6 = jr_getf(mut rt, jt5, Q_f__RED)
-        if rt.xp {
-            return JNULL
-        }
-        jt7 = s_JcGameNotificationHud_m_jnew_4(mut rt, jt2, jt4, jI(0), jt6)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGameNotificationHud][X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION] = jt7
     }
     JNULL
 }
@@ -135,9 +150,11 @@ fn i_JcGameNotificationHud_m_jinit__JcGameNotificationHud_4(mut rt: Rt, jthis: J
     if rt.xp {
         return JNULL
     }
-    jss_JcGameNotification(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameNotification_f_NULL__GAME__NOTIFICATION__EVENT {
+        jss_JcGameNotification(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGameNotification][X_JcGameNotification_f_NULL__GAME__NOTIFICATION__EVENT]
     jdz = jr_setf(mut rt, jthis, Q_f__lastGameNotificationEvent, jt1)

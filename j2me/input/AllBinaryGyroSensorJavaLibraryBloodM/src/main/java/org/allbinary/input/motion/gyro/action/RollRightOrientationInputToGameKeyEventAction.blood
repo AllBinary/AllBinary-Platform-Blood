@@ -3,6 +3,7 @@
 //@class JcRollRightOrientationInputToGameKeyEventAction class
 //@sel Z_jinit__JcRollRightOrientationInputToGameKeyEventAction_0
 const X_JcRollRightOrientationInputToGameKeyEventAction_f_instance: u64 = 0
+const XK_JcRollRightOrientationInputToGameKeyEventAction_f_instance: bool = false
 fn jsd_JcRollRightOrientationInputToGameKeyEventAction(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,23 +39,37 @@ fn jdisp_JcRollRightOrientationInputToGameKeyEventAction(mut rt: Rt, s: i64, jth
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcRollRightOrientationInputToGameKeyEventAction_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcRollRightOrientationInputToGameKeyEventAction(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcRollRightOrientationInputToGameKeyEventAction][X_JcRollRightOrientationInputToGameKeyEventAction_f_instance] = jt2
+    JNULL
+}
+fn s_JcRollRightOrientationInputToGameKeyEventAction_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcRollRightOrientationInputToGameKeyEventAction] {
+        let d: u64 = jdesc_JcRollRightOrientationInputToGameKeyEventAction(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcRollRightOrientationInputToGameKeyEventAction] {
         rt.ci[K_JcRollRightOrientationInputToGameKeyEventAction] = true
-        jt1 = s_JcGameKeyCompleteMotionGestureInputEvent_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcRollRightOrientationInputToGameKeyEventAction(mut rt)
         if rt.xp {
+            rt.cf[K_JcRollRightOrientationInputToGameKeyEventAction] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcRollRightOrientationInputToGameKeyEventAction][X_JcRollRightOrientationInputToGameKeyEventAction_f_instance] = jt2
     }
     JNULL
 }

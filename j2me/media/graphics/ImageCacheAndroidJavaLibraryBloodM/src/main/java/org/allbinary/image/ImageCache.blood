@@ -12,6 +12,7 @@
 //@fld Q_f__systemWrapper
 //@fld Q_f__tsUtil
 const X_JcImageCache_f_NULL__IMAGE__CACHE: u64 = 0
+const XK_JcImageCache_f_NULL__IMAGE__CACHE: bool = false
 fn jsd_JcImageCache(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -62,19 +63,33 @@ fn jdisp_JcImageCache(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcImageCache_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcImageCache(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcImageCacheBase_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcImageCache_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcImageCache][X_JcImageCache_f_NULL__IMAGE__CACHE] = jt1
+    JNULL
+}
+fn s_JcImageCache_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcImageCache] {
+        let d: u64 = jdesc_JcImageCache(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcImageCache] {
         rt.ci[K_JcImageCache] = true
-        jt1 = s_JcImageCacheBase_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcImageCache(mut rt)
         if rt.xp {
+            rt.cf[K_JcImageCache] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcImageCache_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcImageCache][X_JcImageCache_f_NULL__IMAGE__CACHE] = jt1
     }
     JNULL
 }
@@ -239,9 +254,11 @@ fn i_JcImageCache_m_jm__get_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -> 
         return JNULL
     }
     v_l__image = jt1
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     if jr_jeq(mut rt, v_l__image, jt1) {
@@ -361,9 +378,11 @@ fn i_JcImageCache_m_jm__getWithKey_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__image = jt1
-    jss_JcNullImage(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullImage_f_NULL__IMAGE {
+        jss_JcNullImage(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullImage][X_JcNullImage_f_NULL__IMAGE]
     if jr_jeq(mut rt, v_l__image, jt1) {

@@ -54,12 +54,26 @@ fn jdisp_JcEditValidationView(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcEditValidationView_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcEditValidationView(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDownloadableInventoryItemView_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcEditValidationView_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcEditValidationView] {
+        let d: u64 = jdesc_JcEditValidationView(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcEditValidationView] {
         rt.ci[K_JcEditValidationView] = true
-        jt1 = s_JcDownloadableInventoryItemView_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcEditValidationView(mut rt)
         if rt.xp {
+            rt.cf[K_JcEditValidationView] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -147,9 +161,11 @@ fn i_JcEditValidationView_m_jm__getFormData_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_ID]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])

@@ -177,12 +177,26 @@ fn jdisp_JcJOGL11(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcJOGL11_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcJOGL11(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcJOGL10_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcJOGL11_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcJOGL11] {
+        let d: u64 = jdesc_JcJOGL11(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcJOGL11] {
         rt.ci[K_JcJOGL11] = true
-        jt1 = s_JcJOGL10_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcJOGL11(mut rt)
         if rt.xp {
+            rt.cf[K_JcJOGL11] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }

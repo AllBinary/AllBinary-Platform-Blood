@@ -38,10 +38,24 @@ fn jdisp_JcCountedPickedUpLayerInterfaceFactoryInterface(mut rt: Rt, s: i64, jth
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCountedPickedUpLayerInterfaceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCountedPickedUpLayerInterfaceFactoryInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCountedPickedUpLayerInterfaceFactoryInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCountedPickedUpLayerInterfaceFactoryInterface] {
+        let d: u64 = jdesc_JcCountedPickedUpLayerInterfaceFactoryInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCountedPickedUpLayerInterfaceFactoryInterface] {
         rt.ci[K_JcCountedPickedUpLayerInterfaceFactoryInterface] = true
+        let jdz: JV = jcb_JcCountedPickedUpLayerInterfaceFactoryInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCountedPickedUpLayerInterfaceFactoryInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

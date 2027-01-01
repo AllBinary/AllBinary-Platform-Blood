@@ -5,6 +5,7 @@
 //@sel Z_jm__getInstance_1
 //@fld Q_f__logUtil
 const X_JcTransformInfoObjectConfigGeneratorFactory_f_instance: u64 = 0
+const XK_JcTransformInfoObjectConfigGeneratorFactory_f_instance: bool = false
 fn jsd_JcTransformInfoObjectConfigGeneratorFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -44,15 +45,29 @@ fn jdisp_JcTransformInfoObjectConfigGeneratorFactory(mut rt: Rt, s: i64, jthis: 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTransformInfoObjectConfigGeneratorFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTransformInfoObjectConfigGeneratorFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcTransformInfoObjectConfigGeneratorFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcTransformInfoObjectConfigGeneratorFactory][X_JcTransformInfoObjectConfigGeneratorFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcTransformInfoObjectConfigGeneratorFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTransformInfoObjectConfigGeneratorFactory] {
+        let d: u64 = jdesc_JcTransformInfoObjectConfigGeneratorFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTransformInfoObjectConfigGeneratorFactory] {
         rt.ci[K_JcTransformInfoObjectConfigGeneratorFactory] = true
-        jt1 = s_JcTransformInfoObjectConfigGeneratorFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcTransformInfoObjectConfigGeneratorFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcTransformInfoObjectConfigGeneratorFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcTransformInfoObjectConfigGeneratorFactory][X_JcTransformInfoObjectConfigGeneratorFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -112,9 +127,11 @@ fn i_JcTransformInfoObjectConfigGeneratorFactory_m_jm__getInstance_1(mut rt: Rt,
         return JNULL
     }
     v_l__type = jt2
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

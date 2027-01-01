@@ -7,6 +7,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__currentGameState
 const X_JcGameMidletStateFactory_f_INSTANCE: u64 = 0
+const XK_JcGameMidletStateFactory_f_INSTANCE: bool = false
 fn jsd_JcGameMidletStateFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -48,15 +49,29 @@ fn jdisp_JcGameMidletStateFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGameMidletStateFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGameMidletStateFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcGameMidletStateFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGameMidletStateFactory][X_JcGameMidletStateFactory_f_INSTANCE] = jt1
+    JNULL
+}
+fn s_JcGameMidletStateFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGameMidletStateFactory] {
+        let d: u64 = jdesc_JcGameMidletStateFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGameMidletStateFactory] {
         rt.ci[K_JcGameMidletStateFactory] = true
-        jt1 = s_JcGameMidletStateFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcGameMidletStateFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcGameMidletStateFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcGameMidletStateFactory][X_JcGameMidletStateFactory_f_INSTANCE] = jt1
     }
     JNULL
 }

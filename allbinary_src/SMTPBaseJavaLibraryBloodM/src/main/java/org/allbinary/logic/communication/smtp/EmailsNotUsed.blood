@@ -46,10 +46,24 @@ fn jdisp_JcEmailsNotUsed(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcEmailsNotUsed_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcEmailsNotUsed(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcEmailsNotUsed_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcEmailsNotUsed] {
+        let d: u64 = jdesc_JcEmailsNotUsed(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcEmailsNotUsed] {
         rt.ci[K_JcEmailsNotUsed] = true
+        let jdz: JV = jcb_JcEmailsNotUsed(mut rt)
+        if rt.xp {
+            rt.cf[K_JcEmailsNotUsed] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -107,9 +121,11 @@ fn i_JcEmailsNotUsed_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__node, v_l__size, v_l__index, v_l__email, v_l__emailNode, v_l__e, v_l__error, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz, jex1): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL, JNULL)
     while true {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -143,9 +159,11 @@ fn i_JcEmailsNotUsed_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
                 break
             }
         }
-        jss_JcEmailData(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcEmailData_f_NAME {
+            jss_JcEmailData(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcEmailData][X_JcEmailData_f_NAME]
         jt2 = jr_send(mut rt, v_l__document, Z_jm__createElement_1, [jt1])
@@ -200,9 +218,11 @@ fn i_JcEmailsNotUsed_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -244,9 +264,11 @@ fn i_JcEmailsNotUsed_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if jr_catch_match(mut rt, jex1, ["JcException"]) {
             jr_clear(mut rt)
             v_l__e = jex1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

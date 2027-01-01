@@ -105,10 +105,24 @@ fn jdisp_JcSearchParams(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcSearchParams_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcSearchParams(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcSearchParams_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcSearchParams] {
+        let d: u64 = jdesc_JcSearchParams(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcSearchParams] {
         rt.ci[K_JcSearchParams] = true
+        let jdz: JV = jcb_JcSearchParams(mut rt)
+        if rt.xp {
+            rt.cf[K_JcSearchParams] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -150,9 +164,11 @@ fn i_JcSearchParams_m_jinit__JcSearchParams_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_LENGTH {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_LENGTH]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -163,9 +179,11 @@ fn i_JcSearchParams_m_jinit__JcSearchParams_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_ORDER {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_ORDER]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -176,9 +194,11 @@ fn i_JcSearchParams_m_jinit__JcSearchParams_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_PAGE {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_PAGE]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -194,9 +214,11 @@ fn i_JcSearchParams_m_jinit__JcSearchParams_1(mut rt: Rt, jthis: JV, a1: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_SORTBY {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_SORTBY]
     jt2 = jr_send(mut rt, v_l__request, Z_jm__getParameter_1, [jt1])
@@ -208,9 +230,11 @@ fn i_JcSearchParams_m_jinit__JcSearchParams_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__index = jI(0)
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_COLUMNNAME {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_COLUMNNAME]
     jt2 = jr_str(mut rt, jt1)
@@ -231,9 +255,11 @@ fn i_JcSearchParams_m_jinit__JcSearchParams_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         return JNULL
     }
     v_l__columnName = jt6
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_COLUMNVALUE {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_COLUMNVALUE]
     jt2 = jr_str(mut rt, jt1)
@@ -266,9 +292,11 @@ fn i_JcSearchParams_m_jinit__JcSearchParams_1(mut rt: Rt, jthis: JV, a1: JV) -> 
         if rt.xp {
             return JNULL
         }
-        jss_JcSearchData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcSearchData_f_COLUMNNAME {
+            jss_JcSearchData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_COLUMNNAME]
         jt2 = jr_str(mut rt, jt1)
@@ -314,9 +342,11 @@ fn i_JcSearchParams_m_jinit__JcSearchParams_1(mut rt: Rt, jthis: JV, a1: JV) -> 
             return JNULL
         }
         v_l__columnName = jt13
-        jss_JcSearchData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcSearchData_f_COLUMNVALUE {
+            jss_JcSearchData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_COLUMNVALUE]
         jt2 = jr_str(mut rt, jt1)
@@ -532,14 +562,18 @@ fn i_JcSearchParams_m_jm__getEndPageInt_0(mut rt: Rt, jthis: JV) -> JV {
 fn i_JcSearchParams_m_jm__getParamsNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__paramsNode, jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_PARAMS {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_PARAMS]
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_PARAMS {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcSearchData][X_JcSearchData_f_PARAMS]
     jt3 = s_JcModDomHelper_m_jm__createNameValueNodes_3(mut rt, v_l__document, jt1, jt2)
@@ -585,9 +619,11 @@ fn i_JcSearchParams_m_jm__getParamsNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
 fn i_JcSearchParams_m_jm__getFieldsNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (v_l__fieldsNode, v_l__set, v_l__searchValueArray, v_l__size, v_l__index, v_l__key, v_l__searchValue, jt1, jt2, jt3, jt4, jt5, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_FIELDS {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_FIELDS]
     jt2 = jr_getf(mut rt, jthis, Q_f__columnsAndSearchValues)
@@ -650,9 +686,11 @@ fn i_JcSearchParams_m_jm__getFieldsNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             return JNULL
         }
         v_l__searchValue = jt2
-        jss_JcSearchData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcSearchData_f_FIELD {
+            jss_JcSearchData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_FIELD]
         jt2 = s_JcToDomHelper_m_jm__convertNull_1(mut rt, v_l__searchValue)
@@ -678,9 +716,11 @@ fn i_JcSearchParams_m_jm__getFieldsNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
 fn i_JcSearchParams_m_jm__getOrderNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_ORDER {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_ORDER]
     jt2 = jr_send(mut rt, jthis, Z_jm__getOrder_0, [])
@@ -701,9 +741,11 @@ fn i_JcSearchParams_m_jm__getOrderNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
 fn i_JcSearchParams_m_jm__getSortByNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_SORTBY {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_SORTBY]
     jt2 = jr_send(mut rt, jthis, Z_jm__getSortBy_0, [])
@@ -724,9 +766,11 @@ fn i_JcSearchParams_m_jm__getSortByNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
 fn i_JcSearchParams_m_jm__getLengthNode_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__document: JV = a1
     let (jt1, jt2, jt3, jt4, jbk, jdz): (JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcSearchData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcSearchData_f_LENGTH {
+        jss_JcSearchData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcSearchData][X_JcSearchData_f_LENGTH]
     jt2 = jr_send(mut rt, jthis, Z_jm__getLength_0, [])

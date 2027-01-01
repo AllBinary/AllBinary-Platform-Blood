@@ -12,6 +12,7 @@
 //@fld Q_f__basicGeographicMapPathFinder
 //@fld Q_f__pathFinderGraphVisitorFactoryInterface
 const X_JcPathFindingInfoFactory_f_instance: u64 = 0
+const XK_JcPathFindingInfoFactory_f_instance: bool = false
 fn jsd_JcPathFindingInfoFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -57,12 +58,26 @@ fn jdisp_JcPathFindingInfoFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPathFindingInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPathFindingInfoFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasePathFindingInfoFactory_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcPathFindingInfoFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPathFindingInfoFactory] {
+        let d: u64 = jdesc_JcPathFindingInfoFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPathFindingInfoFactory] {
         rt.ci[K_JcPathFindingInfoFactory] = true
-        jt1 = s_JcBasePathFindingInfoFactory_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcPathFindingInfoFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcPathFindingInfoFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -85,9 +100,11 @@ fn s_JcPathFindingInfoFactory_m_jm__initMax_1(mut rt: Rt, a1: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcInteger(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcInteger_f_MAX__VALUE {
+        jss_JcInteger(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcInteger][X_JcInteger_f_MAX__VALUE]
     jt2 = s_JcSimplePathFinderGraphVisitorFactory_m_jnew_3(mut rt, jI(1), jI(1), jt1)

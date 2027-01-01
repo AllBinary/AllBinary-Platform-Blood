@@ -15,10 +15,12 @@
 //@fld Q_f__timeIntervalActionScriptConditionJPanel
 //@fld Q_f__timeHelper
 const X_JcTimeIntervalActionScriptCondition_f_NAME: u64 = 0
+const XK_JcTimeIntervalActionScriptCondition_f_NAME: bool = true
 fn jsd_JcTimeIntervalActionScriptCondition(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Time Interval")
+    jsv.push(jsd)
     rt.sv[K_JcTimeIntervalActionScriptCondition] = jsv
 }
 fn jdesc_JcTimeIntervalActionScriptCondition(mut rt: Rt) -> u64 {
@@ -72,16 +74,30 @@ fn jdisp_JcTimeIntervalActionScriptCondition(mut rt: Rt, s: i64, jthis: JV, a: V
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcTimeIntervalActionScriptCondition_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcTimeIntervalActionScriptCondition(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "Time Interval")
+    rt.sv[K_JcTimeIntervalActionScriptCondition][X_JcTimeIntervalActionScriptCondition_f_NAME] = jt1
+    JNULL
+}
+fn s_JcTimeIntervalActionScriptCondition_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcTimeIntervalActionScriptCondition] {
+        let d: u64 = jdesc_JcTimeIntervalActionScriptCondition(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcTimeIntervalActionScriptCondition] {
         rt.ci[K_JcTimeIntervalActionScriptCondition] = true
-        jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcTimeIntervalActionScriptCondition(mut rt)
         if rt.xp {
+            rt.cf[K_JcTimeIntervalActionScriptCondition] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "Time Interval")
-        rt.sv[K_JcTimeIntervalActionScriptCondition][X_JcTimeIntervalActionScriptCondition_f_NAME] = jt1
     }
     JNULL
 }
@@ -120,9 +136,11 @@ fn i_JcTimeIntervalActionScriptCondition_m_jinit__JcTimeIntervalActionScriptCond
     if rt.xp {
         return JNULL
     }
-    jss_JcTimeIntervalActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTimeIntervalActionScriptConditionData_f_NAME {
+        jss_JcTimeIntervalActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcTimeIntervalActionScriptConditionData][X_JcTimeIntervalActionScriptConditionData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -163,9 +181,11 @@ fn i_JcTimeIntervalActionScriptCondition_m_jinit__JcTimeIntervalActionScriptCond
             if rt.xp {
                 return JNULL
             }
-            jss_JcTimeIntervalActionScriptConditionData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcTimeIntervalActionScriptConditionData_f_TIME {
+                jss_JcTimeIntervalActionScriptConditionData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcTimeIntervalActionScriptConditionData][X_JcTimeIntervalActionScriptConditionData_f_TIME]
             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -309,9 +329,11 @@ fn i_JcTimeIntervalActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcTimeIntervalActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTimeIntervalActionScriptConditionData_f_TIME {
+        jss_JcTimeIntervalActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcTimeIntervalActionScriptConditionData][X_JcTimeIntervalActionScriptConditionData_f_TIME]
     jt2 = jr_getf(mut rt, jthis, Q_f__timeHelper)
@@ -374,9 +396,11 @@ fn i_JcTimeIntervalActionScriptCondition_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV
         return JNULL
     }
     v_l__node = jt1
-    jss_JcTimeIntervalActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcTimeIntervalActionScriptConditionData_f_NAME {
+        jss_JcTimeIntervalActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcTimeIntervalActionScriptConditionData][X_JcTimeIntervalActionScriptConditionData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__toHashMap_0, [])

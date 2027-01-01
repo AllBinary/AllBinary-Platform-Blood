@@ -3,7 +3,9 @@
 //@class JcGenericProfileActionData class
 //@sel Z_jinit__JcGenericProfileActionData_0
 const X_JcGenericProfileActionData_f_NAME: u64 = 0
+const XK_JcGenericProfileActionData_f_NAME: bool = false
 const X_JcGenericProfileActionData_f_SCRIPT: u64 = 1
+const XK_JcGenericProfileActionData_f_SCRIPT: bool = false
 fn jsd_JcGenericProfileActionData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -40,14 +42,28 @@ fn jdisp_JcGenericProfileActionData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericProfileActionData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericProfileActionData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "GENERIC_CONFIGURATION_PROFILE_ACTION_NAME")
+    rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_NAME] = jt1
+    jt1 = jr_s(mut rt, "GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT")
+    rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_SCRIPT] = jt1
+    JNULL
+}
+fn s_JcGenericProfileActionData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericProfileActionData] {
+        let d: u64 = jdesc_JcGenericProfileActionData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGenericProfileActionData] {
         rt.ci[K_JcGenericProfileActionData] = true
-        jt1 = jr_s(mut rt, "GENERIC_CONFIGURATION_PROFILE_ACTION_NAME")
-        rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_NAME] = jt1
-        jt1 = jr_s(mut rt, "GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT")
-        rt.sv[K_JcGenericProfileActionData][X_JcGenericProfileActionData_f_SCRIPT] = jt1
+        let jdz: JV = jcb_JcGenericProfileActionData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcGenericProfileActionData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

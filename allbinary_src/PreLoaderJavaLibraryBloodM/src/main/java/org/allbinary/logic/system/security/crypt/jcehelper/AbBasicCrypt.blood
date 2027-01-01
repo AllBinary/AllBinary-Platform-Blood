@@ -51,10 +51,24 @@ fn jdisp_JcAbBasicCrypt(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAbBasicCrypt_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAbBasicCrypt(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAbBasicCrypt_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAbBasicCrypt] {
+        let d: u64 = jdesc_JcAbBasicCrypt(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAbBasicCrypt] {
         rt.ci[K_JcAbBasicCrypt] = true
+        let jdz: JV = jcb_JcAbBasicCrypt(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAbBasicCrypt] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -225,9 +239,11 @@ fn i_JcAbBasicCrypt_m_jm__encrypt_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcCipher(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcCipher_f_ENCRYPT__MODE {
+            jss_JcCipher(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcCipher][X_JcCipher_f_ENCRYPT__MODE]
         jt3 = jr_getf(mut rt, jthis, Q_f__secretKey)
@@ -393,9 +409,11 @@ fn i_JcAbBasicCrypt_m_jm__decrypt_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         if rt.xp {
             break
         }
-        jss_JcCipher(mut rt)
-        if rt.xp {
-            break
+        if !XK_JcCipher_f_DECRYPT__MODE {
+            jss_JcCipher(mut rt)
+            if rt.xp {
+                break
+            }
         }
         jt2 = rt.sv[K_JcCipher][X_JcCipher_f_DECRYPT__MODE]
         jt3 = jr_getf(mut rt, jthis, Q_f__secretKey)

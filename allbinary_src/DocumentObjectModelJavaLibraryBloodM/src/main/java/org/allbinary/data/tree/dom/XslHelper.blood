@@ -16,6 +16,7 @@
 //@sel Z_jm__export_3
 //@fld Q_f__processor
 const X_JcXslHelper_f_instance: u64 = 0
+const XK_JcXslHelper_f_instance: bool = false
 fn jsd_JcXslHelper(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -76,15 +77,29 @@ fn jdisp_JcXslHelper(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcXslHelper_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcXslHelper(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcXslHelper_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcXslHelper][X_JcXslHelper_f_instance] = jt1
+    JNULL
+}
+fn s_JcXslHelper_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcXslHelper] {
+        let d: u64 = jdesc_JcXslHelper(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcXslHelper] {
         rt.ci[K_JcXslHelper] = true
-        jt1 = s_JcXslHelper_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcXslHelper(mut rt)
         if rt.xp {
+            rt.cf[K_JcXslHelper] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcXslHelper][X_JcXslHelper_f_instance] = jt1
     }
     JNULL
 }
@@ -157,9 +172,11 @@ fn i_JcXslHelper_m_jinit__JcXslHelper_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcXslHelper__Processor(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcXslHelper__Processor_f_JAXP {
+        jss_JcXslHelper__Processor(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_JAXP]
     jdz = jr_setf(mut rt, jthis, Q_f__processor, jt1)
@@ -528,16 +545,24 @@ fn i_JcXslHelper_m_jm__export_3(mut rt: Rt, jthis: JV, a1: JV, a2: JV, a3: JV) -
 //@fld Q_f__name
 //@fld Q_f__factory
 const X_JcXslHelper__Processor_f_QUIXSLT__FACTORY__PROPERTY: u64 = 0
+const XK_JcXslHelper__Processor_f_QUIXSLT__FACTORY__PROPERTY: bool = true
 const X_JcXslHelper__Processor_f_GAE: u64 = 1
+const XK_JcXslHelper__Processor_f_GAE: bool = false
 const X_JcXslHelper__Processor_f_JAXP: u64 = 2
+const XK_JcXslHelper__Processor_f_JAXP: bool = false
 const X_JcXslHelper__Processor_f_JDK__XSLTC: u64 = 3
+const XK_JcXslHelper__Processor_f_JDK__XSLTC: bool = false
 const X_JcXslHelper__Processor_f_SAXON: u64 = 4
+const XK_JcXslHelper__Processor_f_SAXON: bool = false
 const X_JcXslHelper__Processor_f_XALAN: u64 = 5
+const XK_JcXslHelper__Processor_f_XALAN: bool = false
 const X_JcXslHelper__Processor_f_QUIXSLT: u64 = 6
+const XK_JcXslHelper__Processor_f_QUIXSLT: bool = false
 fn jsd_JcXslHelper__Processor(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "allbinary.xslt.quixslt.factory")
+    jsv.push(jsd)
     jsv.push(JNULL)
     jsv.push(JNULL)
     jsv.push(JNULL)
@@ -578,54 +603,68 @@ fn jdisp_JcXslHelper__Processor(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcXslHelper__Processor_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcXslHelper__Processor(mut rt: Rt) -> JV {
     let (jt1, jt2, jt3, jbk, jdz): (JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "allbinary.xslt.quixslt.factory")
+    rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_QUIXSLT__FACTORY__PROPERTY] = jt1
+    jt1 = jr_s(mut rt, "GAE")
+    jt2 = jr_s(mut rt, "org.apache.xalan.processor.TransformerFactoryImpl")
+    jt3 = s_JcXslHelper__Processor_m_jm__named_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_GAE] = jt3
+    jt1 = jr_s(mut rt, "JAXP")
+    unsupported_java_form() // unsupported('Otherwise - expression - MethodReferenceExpr')
+    jt2 = s_JcXslHelper__Processor_m_jnew_2(mut rt, jt1, JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_JAXP] = jt2
+    jt1 = jr_s(mut rt, "JDK_XSLTC")
+    jt2 = jr_s(mut rt, "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")
+    jt3 = s_JcXslHelper__Processor_m_jm__named_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_JDK__XSLTC] = jt3
+    jt1 = jr_s(mut rt, "SAXON")
+    jt2 = jr_s(mut rt, "net.sf.saxon.TransformerFactoryImpl")
+    jt3 = s_JcXslHelper__Processor_m_jm__named_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_SAXON] = jt3
+    jt1 = jr_s(mut rt, "XALAN")
+    jt2 = jr_s(mut rt, "org.apache.xalan.xsltc.trax.TransformerFactoryImpl")
+    jt3 = s_JcXslHelper__Processor_m_jm__named_2(mut rt, jt1, jt2)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_XALAN] = jt3
+    jt1 = jr_s(mut rt, "QUIXSLT")
+    unsupported_java_form() // unsupported('Otherwise - expression - MethodReferenceExpr')
+    jt2 = s_JcXslHelper__Processor_m_jnew_2(mut rt, jt1, JNULL)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_QUIXSLT] = jt2
+    JNULL
+}
+fn s_JcXslHelper__Processor_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcXslHelper__Processor] {
+        let d: u64 = jdesc_JcXslHelper__Processor(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcXslHelper__Processor] {
         rt.ci[K_JcXslHelper__Processor] = true
-        jt1 = jr_s(mut rt, "allbinary.xslt.quixslt.factory")
-        rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_QUIXSLT__FACTORY__PROPERTY] = jt1
-        jt1 = jr_s(mut rt, "GAE")
-        jt2 = jr_s(mut rt, "org.apache.xalan.processor.TransformerFactoryImpl")
-        jt3 = s_JcXslHelper__Processor_m_jm__named_2(mut rt, jt1, jt2)
+        let jdz: JV = jcb_JcXslHelper__Processor(mut rt)
         if rt.xp {
+            rt.cf[K_JcXslHelper__Processor] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_GAE] = jt3
-        jt1 = jr_s(mut rt, "JAXP")
-        unsupported_java_form() // unsupported('Otherwise - expression - MethodReferenceExpr')
-        jt2 = s_JcXslHelper__Processor_m_jnew_2(mut rt, jt1, JNULL)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_JAXP] = jt2
-        jt1 = jr_s(mut rt, "JDK_XSLTC")
-        jt2 = jr_s(mut rt, "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl")
-        jt3 = s_JcXslHelper__Processor_m_jm__named_2(mut rt, jt1, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_JDK__XSLTC] = jt3
-        jt1 = jr_s(mut rt, "SAXON")
-        jt2 = jr_s(mut rt, "net.sf.saxon.TransformerFactoryImpl")
-        jt3 = s_JcXslHelper__Processor_m_jm__named_2(mut rt, jt1, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_SAXON] = jt3
-        jt1 = jr_s(mut rt, "XALAN")
-        jt2 = jr_s(mut rt, "org.apache.xalan.xsltc.trax.TransformerFactoryImpl")
-        jt3 = s_JcXslHelper__Processor_m_jm__named_2(mut rt, jt1, jt2)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_XALAN] = jt3
-        jt1 = jr_s(mut rt, "QUIXSLT")
-        unsupported_java_form() // unsupported('Otherwise - expression - MethodReferenceExpr')
-        jt2 = s_JcXslHelper__Processor_m_jnew_2(mut rt, jt1, JNULL)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcXslHelper__Processor][X_JcXslHelper__Processor_f_QUIXSLT] = jt2
     }
     JNULL
 }
@@ -837,10 +876,24 @@ fn jdisp_JcXslHelper__TemplatesCache(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcXslHelper__TemplatesCache_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcXslHelper__TemplatesCache(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcXslHelper__TemplatesCache_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcXslHelper__TemplatesCache] {
+        let d: u64 = jdesc_JcXslHelper__TemplatesCache(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcXslHelper__TemplatesCache] {
         rt.ci[K_JcXslHelper__TemplatesCache] = true
+        let jdz: JV = jcb_JcXslHelper__TemplatesCache(mut rt)
+        if rt.xp {
+            rt.cf[K_JcXslHelper__TemplatesCache] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

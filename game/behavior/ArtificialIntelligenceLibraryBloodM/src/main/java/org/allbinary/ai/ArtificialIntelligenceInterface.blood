@@ -34,10 +34,24 @@ fn jdisp_JcArtificialIntelligenceInterface(mut rt: Rt, s: i64, jthis: JV, a: Vec
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcArtificialIntelligenceInterface_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcArtificialIntelligenceInterface(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcArtificialIntelligenceInterface_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcArtificialIntelligenceInterface] {
+        let d: u64 = jdesc_JcArtificialIntelligenceInterface(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcArtificialIntelligenceInterface] {
         rt.ci[K_JcArtificialIntelligenceInterface] = true
+        let jdz: JV = jcb_JcArtificialIntelligenceInterface(mut rt)
+        if rt.xp {
+            rt.cf[K_JcArtificialIntelligenceInterface] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

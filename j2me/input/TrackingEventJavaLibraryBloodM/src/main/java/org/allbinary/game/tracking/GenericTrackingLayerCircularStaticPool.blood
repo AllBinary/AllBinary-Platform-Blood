@@ -3,6 +3,7 @@
 //@class JcGenericTrackingLayerCircularStaticPool class
 //@sel Z_jinit__JcGenericTrackingLayerCircularStaticPool_0
 const X_JcGenericTrackingLayerCircularStaticPool_f_SINGLETON: u64 = 0
+const XK_JcGenericTrackingLayerCircularStaticPool_f_SINGLETON: bool = false
 fn jsd_JcGenericTrackingLayerCircularStaticPool(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -38,19 +39,33 @@ fn jdisp_JcGenericTrackingLayerCircularStaticPool(mut rt: Rt, s: i64, jthis: JV,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcGenericTrackingLayerCircularStaticPool_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcGenericTrackingLayerCircularStaticPool(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcGenericTrackingLayerCircularStaticPool_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcGenericTrackingLayerCircularStaticPool][X_JcGenericTrackingLayerCircularStaticPool_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcGenericTrackingLayerCircularStaticPool_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcGenericTrackingLayerCircularStaticPool] {
+        let d: u64 = jdesc_JcGenericTrackingLayerCircularStaticPool(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcGenericTrackingLayerCircularStaticPool] {
         rt.ci[K_JcGenericTrackingLayerCircularStaticPool] = true
-        jt1 = s_JcAllBinaryLayerCircularPool_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcGenericTrackingLayerCircularStaticPool(mut rt)
         if rt.xp {
+            rt.cf[K_JcGenericTrackingLayerCircularStaticPool] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcGenericTrackingLayerCircularStaticPool_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcGenericTrackingLayerCircularStaticPool][X_JcGenericTrackingLayerCircularStaticPool_f_SINGLETON] = jt1
     }
     JNULL
 }

@@ -74,12 +74,26 @@ fn jdisp_JcNameSpaceRequestParams(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNameSpaceRequestParams_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNameSpaceRequestParams(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRequestParams_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcNameSpaceRequestParams_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNameSpaceRequestParams] {
+        let d: u64 = jdesc_JcNameSpaceRequestParams(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNameSpaceRequestParams] {
         rt.ci[K_JcNameSpaceRequestParams] = true
-        jt1 = s_JcRequestParams_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcNameSpaceRequestParams(mut rt)
         if rt.xp {
+            rt.cf[K_JcNameSpaceRequestParams] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -117,9 +131,11 @@ fn i_JcNameSpaceRequestParams_m_jinit__JcNameSpaceRequestParams_0(mut rt: Rt, jt
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -199,9 +215,11 @@ fn i_JcNameSpaceRequestParams_m_jinit__JcNameSpaceRequestParams____1_1(mut rt: R
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -252,9 +270,11 @@ fn i_JcNameSpaceRequestParams_m_jinit__JcNameSpaceRequestParams____2_1(mut rt: R
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -390,9 +410,11 @@ fn i_JcNameSpaceRequestParams_m_jm__createPackageMultiNode_4(mut rt: Rt, jthis: 
         return JNULL
     }
     v_l__selectedValue = jt1
-    jss_JcDomData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDomData_f_VALUE {
+        jss_JcDomData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDomData][X_JcDomData_f_VALUE]
     jt2 = jr_send(mut rt, v_l__packagePropertiesHashMap, Z_jm__get_1, [jt1])
@@ -400,9 +422,11 @@ fn i_JcNameSpaceRequestParams_m_jm__createPackageMultiNode_4(mut rt: Rt, jthis: 
         return JNULL
     }
     v_l__propertyValue = jt2
-    jss_JcNameSpaceRequestParamData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNameSpaceRequestParamData_f_VALUE {
+        jss_JcNameSpaceRequestParamData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_VALUE]
     jt2 = jr_send(mut rt, v_l__propertyValue, Z_jm__compareTo_1, [jt1])
@@ -412,9 +436,11 @@ fn i_JcNameSpaceRequestParams_m_jm__createPackageMultiNode_4(mut rt: Rt, jthis: 
     if !jr_jeq(mut rt, jt2, jI(0)) {
         v_l__selectedValue = v_l__propertyValue
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -508,9 +534,11 @@ fn i_JcNameSpaceRequestParams_m_jm__createPackageMultiNode_4(mut rt: Rt, jthis: 
         return JNULL
     }
     v_l__nextNode = jt1
-    jss_JcDomData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDomData_f_INDEX {
+        jss_JcDomData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDomData][X_JcDomData_f_INDEX]
     jt2 = s_JcModDomHelper_m_jm__createTextNode_3(mut rt, v_l__document, jt1, v_l__indexValue)
@@ -540,9 +568,11 @@ fn i_JcNameSpaceRequestParams_m_jm__getRootNode_3(mut rt: Rt, jthis: JV, a1: JV,
     }
     v_l__rootNode = jt2
     if jr_jeq(mut rt, v_l__rootNode, JNULL) {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -632,9 +662,11 @@ fn i_JcNameSpaceRequestParams_m_jm__getRootNode_3(mut rt: Rt, jthis: JV, a1: JV,
         if rt.xp {
             return JNULL
         }
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -679,9 +711,11 @@ fn i_JcNameSpaceRequestParams_m_jm__getRootNode_3(mut rt: Rt, jthis: JV, a1: JV,
         }
         return v_l__node
     } else {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -717,9 +751,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addNewProperties_3(mut rt: Rt, jthis: JV, a1
     let v_l__node: JV = a2
     let v_l__nextPackagePropertiesHashMap: JV = a3
     let (v_l__propertyNameSet, v_l__propertyNameSetArray, v_l__size, v_l__index, v_l__nextPropertyName, v_l__propertyValue, v_l__valueNode, v_l__existingElementNodeTextNodeValue, v_l__newPropertyNode, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jt17, jt18, jt19, jt20, jt21, jt22, jt23, jt24, jt25, jt26, jt27, jt28, jt29, jt30, jt31, jt32, jt33, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -837,9 +873,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addNewProperties_3(mut rt: Rt, jthis: JV, a1
                 return JNULL
             }
             v_l__existingElementNodeTextNodeValue = jt1
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -975,9 +1013,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addNewProperties_3(mut rt: Rt, jthis: JV, a1
                 return JNULL
             }
             if !jr_jeq(mut rt, jt1, jI(0)) {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1015,9 +1055,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addNewProperties_3(mut rt: Rt, jthis: JV, a1
                 }
             }
         } else {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1103,9 +1145,11 @@ fn i_JcNameSpaceRequestParams_m_jm__isElementValueTextNodeEqual_2(mut rt: Rt, jt
     let v_l__nextPackagePropertiesHashMap: JV = a1
     let v_l__node: JV = a2
     let (v_l__propertyValue, v_l__valueNode, v_l__existingElementNodeTextNodeValue, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jt13, jt14, jt15, jt16, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1177,9 +1221,11 @@ fn i_JcNameSpaceRequestParams_m_jm__isElementValueTextNodeEqual_2(mut rt: Rt, jt
             return JNULL
         }
     }
-    jss_JcDomData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDomData_f_VALUE {
+        jss_JcDomData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDomData][X_JcDomData_f_VALUE]
     jt2 = jr_send(mut rt, v_l__nextPackagePropertiesHashMap, Z_jm__get_1, [jt1])
@@ -1187,9 +1233,11 @@ fn i_JcNameSpaceRequestParams_m_jm__isElementValueTextNodeEqual_2(mut rt: Rt, jt
         return JNULL
     }
     v_l__propertyValue = jt2
-    jss_JcDomData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDomData_f_VALUE {
+        jss_JcDomData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDomData][X_JcDomData_f_VALUE]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -1212,9 +1260,11 @@ fn i_JcNameSpaceRequestParams_m_jm__isElementValueTextNodeEqual_2(mut rt: Rt, jt
             return JNULL
         }
         if jr_jeq(mut rt, jt1, jI(0)) {
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1253,9 +1303,11 @@ fn i_JcNameSpaceRequestParams_m_jm__isElementValueTextNodeUnique_2(mut rt: Rt, j
     let v_l__nextPackagePropertiesHashMap: JV = a1
     let v_l__elementNodeVector: JV = a2
     let (v_l__size, v_l__index, v_l__existingElementNode, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jt12, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1381,9 +1433,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addChildren_3(mut rt: Rt, jthis: JV, a1: JV,
             return JNULL
         }
         v_l__nextPackageName = jt1
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1453,9 +1507,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addChildren_3(mut rt: Rt, jthis: JV, a1: JV,
             return JNULL
         }
         v_l__elementNodeVector = jt2
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1555,9 +1611,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addChildren_3(mut rt: Rt, jthis: JV, a1: JV,
                 return JNULL
             }
             v_l__node = v_l__nextNode
-            jss_JcLogConfigTypes(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcLogConfigTypes_f_LOGGING {
+                jss_JcLogConfigTypes(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
             jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1640,9 +1698,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addChildren_3(mut rt: Rt, jthis: JV, a1: JV,
                 return JNULL
             }
             if jr_tb(mut rt, jt3) {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1679,9 +1739,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addChildren_3(mut rt: Rt, jthis: JV, a1: JV,
                     return JNULL
                 }
                 v_l__node = v_l__nextNode
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1725,9 +1787,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addChildren_3(mut rt: Rt, jthis: JV, a1: JV,
                     }
                 }
             } else {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1764,9 +1828,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addChildren_3(mut rt: Rt, jthis: JV, a1: JV,
                     return JNULL
                 }
                 v_l__node = jt1
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1808,9 +1874,11 @@ fn i_JcNameSpaceRequestParams_m_jm__addNameSpace_3(mut rt: Rt, jthis: JV, a1: JV
     let v_l__value: JV = a2
     let v_l__document: JV = a3
     let (v_l__nameSpaceRequestParam, v_l__packageVector, v_l__size, v_l__index, v_l__packageName, v_l__packagePropertiesHashMap, v_l__rootNode, jt1, jt2, jt3, jt4, jt5, jt6, jt7, jt8, jt9, jt10, jt11, jb1, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -1964,9 +2032,11 @@ fn i_JcNameSpaceRequestParams_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__keySize = jt1
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -2042,9 +2112,11 @@ fn i_JcNameSpaceRequestParams_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
             return JNULL
         }
         v_l__className = jt2
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -2101,9 +2173,11 @@ fn i_JcNameSpaceRequestParams_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                 return JNULL
             }
             v_l__value = jt2
-            jss_JcNameSpaceRequestParamData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcNameSpaceRequestParamData_f_NAME {
+                jss_JcNameSpaceRequestParamData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_NAME]
             jt2 = jr_send(mut rt, v_l__key, Z_jm__indexOf_1, [jt1])
@@ -2115,9 +2189,11 @@ fn i_JcNameSpaceRequestParams_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                 return JNULL
             }
             if jb1 {
-                jss_JcLogConfigTypes(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcLogConfigTypes_f_LOGGING {
+                    jss_JcLogConfigTypes(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                 jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -2227,9 +2303,11 @@ fn i_JcNameSpaceRequestParams_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                     return JNULL
                 }
                 v_l__values = jt2
-                jss_JcNameSpaceRequestParamData(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcNameSpaceRequestParamData_f_NAME {
+                    jss_JcNameSpaceRequestParamData(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt1 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_NAME]
                 jt2 = jr_send(mut rt, v_l__key, Z_jm__indexOf_1, [jt1])
@@ -2241,9 +2319,11 @@ fn i_JcNameSpaceRequestParams_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
                     return JNULL
                 }
                 if jb1 {
-                    jss_JcLogConfigTypes(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcLogConfigTypes_f_LOGGING {
+                        jss_JcLogConfigTypes(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
                     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -2353,9 +2433,11 @@ fn i_JcNameSpaceRequestParams_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
             return JNULL
         }
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -2460,9 +2542,11 @@ fn i_JcNameSpaceRequestParams_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
             return JNULL
         }
     }
-    jss_JcNameSpaceRequestParamData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNameSpaceRequestParamData_f_DOCUMENT {
+        jss_JcNameSpaceRequestParamData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNameSpaceRequestParamData][X_JcNameSpaceRequestParamData_f_DOCUMENT]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__put_2, [jt1, v_l__document])

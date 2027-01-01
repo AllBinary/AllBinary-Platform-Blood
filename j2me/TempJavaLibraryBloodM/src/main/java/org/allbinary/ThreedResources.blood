@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcThreedResources_0
 //@sel Z_jm__add_0
 const X_JcThreedResources_f_threedResources: u64 = 0
+const XK_JcThreedResources_f_threedResources: bool = false
 fn jsd_JcThreedResources(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,15 +42,29 @@ fn jdisp_JcThreedResources(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcThreedResources_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcThreedResources(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcThreedResources_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcThreedResources][X_JcThreedResources_f_threedResources] = jt1
+    JNULL
+}
+fn s_JcThreedResources_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcThreedResources] {
+        let d: u64 = jdesc_JcThreedResources(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcThreedResources] {
         rt.ci[K_JcThreedResources] = true
-        jt1 = s_JcThreedResources_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcThreedResources(mut rt)
         if rt.xp {
+            rt.cf[K_JcThreedResources] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcThreedResources][X_JcThreedResources_f_threedResources] = jt1
     }
     JNULL
 }

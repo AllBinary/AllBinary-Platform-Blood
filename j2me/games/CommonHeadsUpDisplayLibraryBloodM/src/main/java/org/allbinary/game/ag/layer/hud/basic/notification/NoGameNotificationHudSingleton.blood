@@ -6,6 +6,7 @@
 //@fld Q_f__logUtil
 //@fld Q_f__gameNotificationHud
 const X_JcNoGameNotificationHudSingleton_f_instance: u64 = 0
+const XK_JcNoGameNotificationHudSingleton_f_instance: bool = false
 fn jsd_JcNoGameNotificationHudSingleton(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -45,15 +46,29 @@ fn jdisp_JcNoGameNotificationHudSingleton(mut rt: Rt, s: i64, jthis: JV, a: Vec<
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNoGameNotificationHudSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNoGameNotificationHudSingleton(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNoGameNotificationHudSingleton_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNoGameNotificationHudSingleton][X_JcNoGameNotificationHudSingleton_f_instance] = jt1
+    JNULL
+}
+fn s_JcNoGameNotificationHudSingleton_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNoGameNotificationHudSingleton] {
+        let d: u64 = jdesc_JcNoGameNotificationHudSingleton(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNoGameNotificationHudSingleton] {
         rt.ci[K_JcNoGameNotificationHudSingleton] = true
-        jt1 = s_JcNoGameNotificationHudSingleton_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNoGameNotificationHudSingleton(mut rt)
         if rt.xp {
+            rt.cf[K_JcNoGameNotificationHudSingleton] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNoGameNotificationHudSingleton][X_JcNoGameNotificationHudSingleton_f_instance] = jt1
     }
     JNULL
 }
@@ -99,9 +114,11 @@ fn i_JcNoGameNotificationHudSingleton_m_jinit__JcNoGameNotificationHudSingleton_
     if rt.xp {
         return JNULL
     }
-    jss_JcGameNotificationHud(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION {
+        jss_JcGameNotificationHud(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcGameNotificationHud][X_JcGameNotificationHud_f_NULL__GAME__NOTIFICATION]
     jdz = jr_setf(mut rt, jthis, Q_f__gameNotificationHud, jt1)

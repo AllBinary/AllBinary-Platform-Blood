@@ -6,15 +6,21 @@
 //@sel Z_jm__getNumberOfLogConfigs_0
 //@sel Z_jm__toString_0
 const X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT: u64 = 0
+const XK_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT: bool = false
 const X_JcLoggingInitInfo_f_INITFILENAME: u64 = 1
+const XK_JcLoggingInitInfo_f_INITFILENAME: bool = true
 const X_JcLoggingInitInfo_f_PACKAGE: u64 = 2
+const XK_JcLoggingInitInfo_f_PACKAGE: bool = false
 const X_JcLoggingInitInfo_f_logConfigInfoList: u64 = 3
+const XK_JcLoggingInitInfo_f_logConfigInfoList: bool = false
 const X_JcLoggingInitInfo_f_hasRead: u64 = 4
+const XK_JcLoggingInitInfo_f_hasRead: bool = false
 fn jsd_JcLoggingInitInfo(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(JNULL)
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "logConfig.xml")
+    jsv.push(jsd)
     jsv.push(JNULL)
     jsv.push(JNULL)
     jsv.push(jB(false))
@@ -55,28 +61,42 @@ fn jdisp_JcLoggingInitInfo(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLoggingInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLoggingInitInfo(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JObject_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT] = jt1
+    jt1 = jr_s(mut rt, "logConfig.xml")
+    rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_INITFILENAME] = jt1
+    jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__INIT__PATH)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_PACKAGE] = jt2
+    rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_logConfigInfoList] = JNULL
+    rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_hasRead] = jB(false)
+    JNULL
+}
+fn s_JcLoggingInitInfo_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLoggingInitInfo] {
+        let d: u64 = jdesc_JcLoggingInitInfo(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLoggingInitInfo] {
         rt.ci[K_JcLoggingInitInfo] = true
-        jt1 = s_JObject_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcLoggingInitInfo(mut rt)
         if rt.xp {
+            rt.cf[K_JcLoggingInitInfo] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_CLASS__LOCK__OBJECT] = jt1
-        jt1 = jr_s(mut rt, "logConfig.xml")
-        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_INITFILENAME] = jt1
-        jt1 = s_JcPATH__GLOBALS_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__INIT__PATH)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_PACKAGE] = jt2
-        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_logConfigInfoList] = JNULL
-        rt.sv[K_JcLoggingInitInfo][X_JcLoggingInitInfo_f_hasRead] = jB(false)
     }
     JNULL
 }

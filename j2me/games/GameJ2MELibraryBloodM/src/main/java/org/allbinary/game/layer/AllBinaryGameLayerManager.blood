@@ -18,7 +18,9 @@
 //@fld Q_f__gameInfo
 //@fld Q_f__playerGameInputCompositeInterface
 const X_JcAllBinaryGameLayerManager_f_NULL__ALLBINARY__LAYER__MANAGER: u64 = 0
+const XK_JcAllBinaryGameLayerManager_f_NULL__ALLBINARY__LAYER__MANAGER: bool = false
 const X_JcAllBinaryGameLayerManager_f_ID: u64 = 1
+const XK_JcAllBinaryGameLayerManager_f_ID: bool = false
 fn jsd_JcAllBinaryGameLayerManager(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -78,32 +80,46 @@ fn jdisp_JcAllBinaryGameLayerManager(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAllBinaryGameLayerManager_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAllBinaryGameLayerManager(mut rt: Rt) -> JV {
     let (jt1, jt2, jbk, jdz): (JV, JV, i64, JV) = (JNULL, JNULL, 0, JNULL)
+    jt1 = s_JcAllBinaryLayerManager_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAllBinaryGameLayerManager][X_JcAllBinaryGameLayerManager_f_NULL__ALLBINARY__LAYER__MANAGER] = jt2
+    jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(22)])
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAllBinaryGameLayerManager][X_JcAllBinaryGameLayerManager_f_ID] = jt2
+    JNULL
+}
+fn s_JcAllBinaryGameLayerManager_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAllBinaryGameLayerManager] {
+        let d: u64 = jdesc_JcAllBinaryGameLayerManager(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAllBinaryGameLayerManager] {
         rt.ci[K_JcAllBinaryGameLayerManager] = true
-        jt1 = s_JcAllBinaryLayerManager_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcAllBinaryGameLayerManager(mut rt)
         if rt.xp {
+            rt.cf[K_JcAllBinaryGameLayerManager] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcNullUtil_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_getf(mut rt, jt1, Q_f__NULL__OBJECT)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcAllBinaryGameLayerManager][X_JcAllBinaryGameLayerManager_f_NULL__ALLBINARY__LAYER__MANAGER] = jt2
-        jt1 = s_JcSmallIntegerSingletonFactory_m_jm__getInstance_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        jt2 = jr_send(mut rt, jt1, Z_jm__getAt_1, [jI(22)])
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcAllBinaryGameLayerManager][X_JcAllBinaryGameLayerManager_f_ID] = jt2
     }
     JNULL
 }
@@ -139,9 +155,11 @@ fn s_JcAllBinaryGameLayerManager_m_jm__getNullInstance_0(mut rt: Rt) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcGameInfo(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGameInfo_f_NONE {
+            jss_JcGameInfo(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt5 = rt.sv[K_JcGameInfo][X_JcGameInfo_f_NONE]
         jt6 = s_JcAllBinaryGameLayerManager_m_jnew_3(mut rt, jt2, jt4, jt5)
@@ -184,9 +202,11 @@ fn i_JcAllBinaryGameLayerManager_m_jinit__JcAllBinaryGameLayerManager_3(mut rt: 
     if rt.xp {
         return JNULL
     }
-    jss_JcNullPlayerGameInputComposite(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullPlayerGameInputComposite_f_NULL__PLAYER__GAME__INPUT__COMPOSITE {
+        jss_JcNullPlayerGameInputComposite(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullPlayerGameInputComposite][X_JcNullPlayerGameInputComposite_f_NULL__PLAYER__GAME__INPUT__COMPOSITE]
     jdz = jr_setf(mut rt, jthis, Q_f__playerGameInputCompositeInterface, jt1)

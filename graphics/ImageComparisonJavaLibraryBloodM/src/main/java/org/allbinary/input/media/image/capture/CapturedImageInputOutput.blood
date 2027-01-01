@@ -45,10 +45,24 @@ fn jdisp_JcCapturedImageInputOutput(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCapturedImageInputOutput_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCapturedImageInputOutput(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcCapturedImageInputOutput_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCapturedImageInputOutput] {
+        let d: u64 = jdesc_JcCapturedImageInputOutput(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCapturedImageInputOutput] {
         rt.ci[K_JcCapturedImageInputOutput] = true
+        let jdz: JV = jcb_JcCapturedImageInputOutput(mut rt)
+        if rt.xp {
+            rt.cf[K_JcCapturedImageInputOutput] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -161,9 +175,11 @@ fn i_JcCapturedImageInputOutput_m_jm__save_2(mut rt: Rt, jthis: JV, a1: JV, a2: 
         return JNULL
     }
     v_l__filePathStringBuffer = jt1
-    jss_JcImageOutputData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcImageOutputData_f_SAVE__PATH {
+        jss_JcImageOutputData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcImageOutputData][X_JcImageOutputData_f_SAVE__PATH]
     jt2 = jr_send(mut rt, v_l__filePathStringBuffer, Z_jm__append_1, [jt1])

@@ -74,10 +74,24 @@ fn jdisp_JcAdvertisementArea(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdvertisementArea_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdvertisementArea(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcAdvertisementArea_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdvertisementArea] {
+        let d: u64 = jdesc_JcAdvertisementArea(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdvertisementArea] {
         rt.ci[K_JcAdvertisementArea] = true
+        let jdz: JV = jcb_JcAdvertisementArea(mut rt)
+        if rt.xp {
+            rt.cf[K_JcAdvertisementArea] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

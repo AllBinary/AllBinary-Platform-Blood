@@ -43,10 +43,24 @@ fn jdisp_JcPCI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcPCI_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcPCI(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcPCI_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcPCI] {
+        let d: u64 = jdesc_JcPCI(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcPCI] {
         rt.ci[K_JcPCI] = true
+        let jdz: JV = jcb_JcPCI(mut rt)
+        if rt.xp {
+            rt.cf[K_JcPCI] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

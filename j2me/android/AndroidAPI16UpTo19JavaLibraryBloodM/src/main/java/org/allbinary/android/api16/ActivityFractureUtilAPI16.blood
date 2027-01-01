@@ -4,6 +4,7 @@
 //@sel Z_jinit__JcActivityFractureUtilAPI16_0
 //@sel Z_jm__setFullScreen_1
 const X_JcActivityFractureUtilAPI16_f_instance16: u64 = 0
+const XK_JcActivityFractureUtilAPI16_f_instance16: bool = false
 fn jsd_JcActivityFractureUtilAPI16(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -41,19 +42,33 @@ fn jdisp_JcActivityFractureUtilAPI16(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) 
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcActivityFractureUtilAPI16_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcActivityFractureUtilAPI16(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcActivityFractureUtilAPI5_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = s_JcActivityFractureUtilAPI16_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcActivityFractureUtilAPI16][X_JcActivityFractureUtilAPI16_f_instance16] = jt1
+    JNULL
+}
+fn s_JcActivityFractureUtilAPI16_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcActivityFractureUtilAPI16] {
+        let d: u64 = jdesc_JcActivityFractureUtilAPI16(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcActivityFractureUtilAPI16] {
         rt.ci[K_JcActivityFractureUtilAPI16] = true
-        jt1 = s_JcActivityFractureUtilAPI5_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcActivityFractureUtilAPI16(mut rt)
         if rt.xp {
+            rt.cf[K_JcActivityFractureUtilAPI16] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = s_JcActivityFractureUtilAPI16_m_jnew_0(mut rt)
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcActivityFractureUtilAPI16][X_JcActivityFractureUtilAPI16_f_instance16] = jt1
     }
     JNULL
 }
@@ -105,14 +120,18 @@ fn i_JcActivityFractureUtilAPI16_m_jm__setFullScreen_1(mut rt: Rt, jthis: JV, a1
         return JNULL
     }
     v_l__decorView = jt2
-    jss_JcView(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcView_f_SYSTEM__UI__FLAG__HIDE__NAVIGATION {
+        jss_JcView(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcView][X_JcView_f_SYSTEM__UI__FLAG__HIDE__NAVIGATION]
-    jss_JcView(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcView_f_SYSTEM__UI__FLAG__FULLSCREEN {
+        jss_JcView(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcView][X_JcView_f_SYSTEM__UI__FLAG__FULLSCREEN]
     jt3 = jr_op_or_i(mut rt, jt1, jt2)

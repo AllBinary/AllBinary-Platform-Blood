@@ -7,6 +7,7 @@
 //@sel Z_jm__getList_0
 //@fld Q_f__list
 const X_JcAnalogLocationInputFactory_f_instance: u64 = 0
+const XK_JcAnalogLocationInputFactory_f_instance: bool = false
 fn jsd_JcAnalogLocationInputFactory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -49,15 +50,29 @@ fn jdisp_JcAnalogLocationInputFactory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAnalogLocationInputFactory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAnalogLocationInputFactory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAnalogLocationInputFactory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAnalogLocationInputFactory][X_JcAnalogLocationInputFactory_f_instance] = jt1
+    JNULL
+}
+fn s_JcAnalogLocationInputFactory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAnalogLocationInputFactory] {
+        let d: u64 = jdesc_JcAnalogLocationInputFactory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAnalogLocationInputFactory] {
         rt.ci[K_JcAnalogLocationInputFactory] = true
-        jt1 = s_JcAnalogLocationInputFactory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcAnalogLocationInputFactory(mut rt)
         if rt.xp {
+            rt.cf[K_JcAnalogLocationInputFactory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAnalogLocationInputFactory][X_JcAnalogLocationInputFactory_f_instance] = jt1
     }
     JNULL
 }
@@ -108,9 +123,11 @@ fn i_JcAnalogLocationInputFactory_m_jinit__JcAnalogLocationInputFactory_0(mut rt
 fn i_JcAnalogLocationInputFactory_m_jm__addPlayer_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
     let v_l__playerInputId: JV = a1
     let (v_l__analogLocationInput, jt1, jt2, jb1, jbk, jdz): (JV, JV, JV, bool, i64, JV) = (JNULL, JNULL, JNULL, false, 0, JNULL)
-    jss_JcAnalogLocationInput(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT {
+        jss_JcAnalogLocationInput(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnalogLocationInput][X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT]
     v_l__analogLocationInput = jt1
@@ -137,9 +154,11 @@ fn i_JcAnalogLocationInputFactory_m_jm__addPlayer_1(mut rt: Rt, jthis: JV, a1: J
         }
         v_l__analogLocationInput = jt2
     }
-    jss_JcAnalogLocationInput(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT {
+        jss_JcAnalogLocationInput(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcAnalogLocationInput][X_JcAnalogLocationInput_f_NULL__ANALOG__LOCATION__INPUT]
     if jr_jeq(mut rt, v_l__analogLocationInput, jt1) {

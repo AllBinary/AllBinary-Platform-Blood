@@ -110,12 +110,15 @@
 //@fld Q_f__SET__STATE
 //@fld Q_f__baseGameStatistics
 const X_JcStartCanvas_f_id: u64 = 0
+const XK_JcStartCanvas_f_id: bool = true
 const X_JcStartCanvas_f_BOT__GAME__STATS: u64 = 1
+const XK_JcStartCanvas_f_BOT__GAME__STATS: bool = true
 fn jsd_JcStartCanvas(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
     jsv.push(jI(0))
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "Bot Game Statistics: ")
+    jsv.push(jsd)
     rt.sv[K_JcStartCanvas] = jsv
 }
 fn jdesc_JcStartCanvas(mut rt: Rt) -> u64 {
@@ -327,17 +330,31 @@ fn jdisp_JcStartCanvas(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcStartCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcStartCanvas(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcRunnableCanvas_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcStartCanvas][X_JcStartCanvas_f_id] = jI(0)
+    jt1 = jr_s(mut rt, "Bot Game Statistics: ")
+    rt.sv[K_JcStartCanvas][X_JcStartCanvas_f_BOT__GAME__STATS] = jt1
+    JNULL
+}
+fn s_JcStartCanvas_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcStartCanvas] {
+        let d: u64 = jdesc_JcStartCanvas(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcStartCanvas] {
         rt.ci[K_JcStartCanvas] = true
-        jt1 = s_JcRunnableCanvas_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcStartCanvas(mut rt)
         if rt.xp {
+            rt.cf[K_JcStartCanvas] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcStartCanvas][X_JcStartCanvas_f_id] = jI(0)
-        jt1 = jr_s(mut rt, "Bot Game Statistics: ")
-        rt.sv[K_JcStartCanvas][X_JcStartCanvas_f_BOT__GAME__STATS] = jt1
     }
     JNULL
 }
@@ -866,9 +883,11 @@ fn i_JcStartCanvas_m_jm__getCustomCommands_0(mut rt: Rt, jthis: JV) -> JV {
         if rt.xp {
             return JNULL
         }
-        jss_JcGameInputMappingCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcGameInputMappingCanvas_f_DISPLAY {
+            jss_JcGameInputMappingCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt4 = rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DISPLAY]
         jt5 = jr_getf(mut rt, v_l__gameCommandsFactory, Q_f__DISPLAY__ABOUT)
@@ -968,15 +987,19 @@ fn i_JcStartCanvas_m_jm__getCustomCommands_0(mut rt: Rt, jthis: JV) -> JV {
                 break
             }
             v_l__isOverScan = jt3
-            jss_JcSWTUtil(mut rt)
-            if rt.xp {
-                break
+            if !XK_JcSWTUtil_f_isSWT {
+                jss_JcSWTUtil(mut rt)
+                if rt.xp {
+                    break
+                }
             }
             jt1 = rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_isSWT]
             if jr_tb(mut rt, jt1) {
-                jss_JcGameInputMappingCanvas(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcGameInputMappingCanvas_f_DISPLAY {
+                    jss_JcGameInputMappingCanvas(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DISPLAY]
                 jt2 = jr_send(mut rt, v_l__commandList, Z_jm__add_1, [jt1])
@@ -1000,9 +1023,11 @@ fn i_JcStartCanvas_m_jm__getCustomCommands_0(mut rt: Rt, jthis: JV) -> JV {
                 if rt.xp {
                     break
                 }
-                jss_JcGameInputMappingCanvas(mut rt)
-                if rt.xp {
-                    break
+                if !XK_JcGameInputMappingCanvas_f_DISPLAY {
+                    jss_JcGameInputMappingCanvas(mut rt)
+                    if rt.xp {
+                        break
+                    }
                 }
                 jt1 = rt.sv[K_JcGameInputMappingCanvas][X_JcGameInputMappingCanvas_f_DISPLAY]
                 jt2 = jr_send(mut rt, v_l__commandList, Z_jm__add_1, [jt1])
@@ -2750,9 +2775,11 @@ fn i_JcStartCanvas_m_jm__isSingleThread_0(mut rt: Rt, jthis: JV) -> JV {
     }
     jb1 = jr_tb(mut rt, jt2)
     if !jb1 {
-        jss_JcSWTUtil(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcSWTUtil_f_isSWT {
+            jss_JcSWTUtil(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt3 = rt.sv[K_JcSWTUtil][X_JcSWTUtil_f_isSWT]
         jb1 = jr_tb(mut rt, jt3)

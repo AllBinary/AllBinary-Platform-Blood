@@ -19,6 +19,7 @@
 //@sel Z_jm__search____4_2
 //@sel Z_jm__search____3_3
 const X_JcDirectory_f_instance: u64 = 0
+const XK_JcDirectory_f_instance: bool = false
 fn jsd_JcDirectory(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -86,15 +87,29 @@ fn jdisp_JcDirectory(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDirectory_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDirectory(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcDirectory_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcDirectory][X_JcDirectory_f_instance] = jt1
+    JNULL
+}
+fn s_JcDirectory_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDirectory] {
+        let d: u64 = jdesc_JcDirectory(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDirectory] {
         rt.ci[K_JcDirectory] = true
-        jt1 = s_JcDirectory_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcDirectory(mut rt)
         if rt.xp {
+            rt.cf[K_JcDirectory] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcDirectory][X_JcDirectory_f_instance] = jt1
     }
     JNULL
 }

@@ -3,6 +3,7 @@
 //@class JcNullGL10 class
 //@sel Z_jinit__JcNullGL10_0
 const X_JcNullGL10_f_NULL__GL10: u64 = 0
+const XK_JcNullGL10_f_NULL__GL10: bool = false
 fn jsd_JcNullGL10(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -39,15 +40,29 @@ fn jdisp_JcNullGL10(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcNullGL10_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcNullGL10(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcNullGL10_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcNullGL10][X_JcNullGL10_f_NULL__GL10] = jt1
+    JNULL
+}
+fn s_JcNullGL10_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcNullGL10] {
+        let d: u64 = jdesc_JcNullGL10(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcNullGL10] {
         rt.ci[K_JcNullGL10] = true
-        jt1 = s_JcNullGL10_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcNullGL10(mut rt)
         if rt.xp {
+            rt.cf[K_JcNullGL10] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcNullGL10][X_JcNullGL10_f_NULL__GL10] = jt1
     }
     JNULL
 }

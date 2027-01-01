@@ -104,10 +104,24 @@ fn jdisp_JcDownloadableItem(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcDownloadableItem_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcDownloadableItem(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcDownloadableItem_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcDownloadableItem] {
+        let d: u64 = jdesc_JcDownloadableItem(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcDownloadableItem] {
         rt.ci[K_JcDownloadableItem] = true
+        let jdz: JV = jcb_JcDownloadableItem(mut rt)
+        if rt.xp {
+            rt.cf[K_JcDownloadableItem] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }
@@ -235,9 +249,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_ID]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -280,9 +296,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_SYSTEM {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_SYSTEM]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -293,9 +311,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_PLATFORM {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_PLATFORM]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -306,9 +326,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_SPECIAL__NAME {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_SPECIAL__NAME]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -319,9 +341,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VERSION {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VERSION]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -332,9 +356,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_CHANGES {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_CHANGES]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -345,9 +371,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_LICENSE__FILE {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_LICENSE__FILE]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -358,9 +386,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_FILE {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_FILE]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -371,9 +401,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_SIZE {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_SIZE]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -404,9 +436,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
             return JNULL
         }
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VALID__TIME {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -432,9 +466,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
             return JNULL
         }
     } else {
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDownloadItemData_f_VALID__TIME__YEARS {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__YEARS]
         jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -442,9 +478,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
             return JNULL
         }
         v_l__totalYears = jt2
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDownloadItemData_f_VALID__TIME__MONTHS {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__MONTHS]
         jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -452,9 +490,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
             return JNULL
         }
         v_l__totalMonths = jt2
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDownloadItemData_f_VALID__TIME__DAYS {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__DAYS]
         jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -462,9 +502,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
             return JNULL
         }
         v_l__totalDays = jt2
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDownloadItemData_f_VALID__TIME__HOURS {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__HOURS]
         jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -472,9 +514,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
             return JNULL
         }
         v_l__totalHours = jt2
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDownloadItemData_f_VALID__TIME__MINUTES {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__MINUTES]
         jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -482,9 +526,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
             return JNULL
         }
         v_l__totalMinutes = jt2
-        jss_JcDownloadItemData(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcDownloadItemData_f_VALID__TIME__SECONDS {
+            jss_JcDownloadItemData(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME__SECONDS]
         jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -506,9 +552,11 @@ fn i_JcDownloadableItem_m_jinit__JcDownloadableItem____2_1(mut rt: Rt, jthis: JV
             return JNULL
         }
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_RETRIES {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_RETRIES]
     jt2 = jr_send(mut rt, v_l__hashMap, Z_jm__get_1, [jt1])
@@ -676,9 +724,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
         return JNULL
     }
     v_l__values = jt2
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_ID {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_ID]
     jt2 = jr_send(mut rt, jthis, Z_jm__getId_0, [])
@@ -721,9 +771,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_SYSTEM {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_SYSTEM]
     jt2 = jr_send(mut rt, jthis, Z_jm__getSystem_0, [])
@@ -734,9 +786,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_PLATFORM {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_PLATFORM]
     jt2 = jr_send(mut rt, jthis, Z_jm__getPlatform_0, [])
@@ -747,9 +801,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_SPECIAL__NAME {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_SPECIAL__NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__getSpecialName_0, [])
@@ -760,9 +816,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VERSION {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VERSION]
     jt2 = jr_send(mut rt, jthis, Z_jm__getVersion_0, [])
@@ -773,9 +831,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_CHANGES {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_CHANGES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getChanges_0, [])
@@ -786,9 +846,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_LICENSE__FILE {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_LICENSE__FILE]
     jt2 = jr_send(mut rt, jthis, Z_jm__getLicenseFile_0, [])
@@ -799,9 +861,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_FILE {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_FILE]
     jt2 = jr_send(mut rt, jthis, Z_jm__getFile_0, [])
@@ -812,9 +876,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_SIZE {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_SIZE]
     jt2 = jr_send(mut rt, jthis, Z_jm__getSize_0, [])
@@ -829,9 +895,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_VALID__TIME {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_VALID__TIME]
     jt2 = jr_send(mut rt, jthis, Z_jm__getValidTime_0, [])
@@ -846,9 +914,11 @@ fn i_JcDownloadableItem_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> JV {
     if rt.xp {
         return JNULL
     }
-    jss_JcDownloadItemData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcDownloadItemData_f_RETRIES {
+        jss_JcDownloadItemData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcDownloadItemData][X_JcDownloadItemData_f_RETRIES]
     jt2 = jr_send(mut rt, jthis, Z_jm__getRetries_0, [])

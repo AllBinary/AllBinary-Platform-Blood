@@ -5,6 +5,7 @@
 //@fld Q_f__GL__ERROR__LABEL
 //@fld Q_f__SET
 const X_JcOpenGLStrings_f_instance: u64 = 0
+const XK_JcOpenGLStrings_f_instance: bool = false
 fn jsd_JcOpenGLStrings(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -42,15 +43,29 @@ fn jdisp_JcOpenGLStrings(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOpenGLStrings_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOpenGLStrings(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcOpenGLStrings_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcOpenGLStrings][X_JcOpenGLStrings_f_instance] = jt1
+    JNULL
+}
+fn s_JcOpenGLStrings_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOpenGLStrings] {
+        let d: u64 = jdesc_JcOpenGLStrings(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOpenGLStrings] {
         rt.ci[K_JcOpenGLStrings] = true
-        jt1 = s_JcOpenGLStrings_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcOpenGLStrings(mut rt)
         if rt.xp {
+            rt.cf[K_JcOpenGLStrings] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcOpenGLStrings][X_JcOpenGLStrings_f_instance] = jt1
     }
     JNULL
 }

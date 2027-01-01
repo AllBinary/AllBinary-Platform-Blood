@@ -7,7 +7,9 @@
 //@fld Q_f__pitch
 //@fld Q_f__roll
 const X_JcOrientation_f_NONE: u64 = 0
+const XK_JcOrientation_f_NONE: bool = false
 const X_JcOrientation_f_SINGLETON: u64 = 1
+const XK_JcOrientation_f_SINGLETON: bool = false
 fn jsd_JcOrientation(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -46,20 +48,34 @@ fn jdisp_JcOrientation(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcOrientation_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcOrientation(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcOrientation_m_jnew_3(mut rt, jI(0), jI(0), jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcOrientation][X_JcOrientation_f_NONE] = jt1
+    jt1 = s_JcOrientation_m_jnew_3(mut rt, jI(0), jI(0), jI(0))
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcOrientation][X_JcOrientation_f_SINGLETON] = jt1
+    JNULL
+}
+fn s_JcOrientation_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcOrientation] {
+        let d: u64 = jdesc_JcOrientation(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcOrientation] {
         rt.ci[K_JcOrientation] = true
-        jt1 = s_JcOrientation_m_jnew_3(mut rt, jI(0), jI(0), jI(0))
+        let jdz: JV = jcb_JcOrientation(mut rt)
         if rt.xp {
+            rt.cf[K_JcOrientation] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcOrientation][X_JcOrientation_f_NONE] = jt1
-        jt1 = s_JcOrientation_m_jnew_3(mut rt, jI(0), jI(0), jI(0))
-        if rt.xp {
-            return JNULL
-        }
-        rt.sv[K_JcOrientation][X_JcOrientation_f_SINGLETON] = jt1
     }
     JNULL
 }

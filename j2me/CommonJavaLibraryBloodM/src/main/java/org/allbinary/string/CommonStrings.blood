@@ -55,6 +55,7 @@
 //@fld Q_f__REMOVE__LISTENER
 //@fld Q_f__SIZE
 const X_JcCommonStrings_f_instance: u64 = 0
+const XK_JcCommonStrings_f_instance: bool = false
 fn jsd_JcCommonStrings(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -142,15 +143,29 @@ fn jdisp_JcCommonStrings(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcCommonStrings_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcCommonStrings(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcCommonStrings_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcCommonStrings][X_JcCommonStrings_f_instance] = jt1
+    JNULL
+}
+fn s_JcCommonStrings_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcCommonStrings] {
+        let d: u64 = jdesc_JcCommonStrings(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcCommonStrings] {
         rt.ci[K_JcCommonStrings] = true
-        jt1 = s_JcCommonStrings_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcCommonStrings(mut rt)
         if rt.xp {
+            rt.cf[K_JcCommonStrings] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcCommonStrings][X_JcCommonStrings_f_instance] = jt1
     }
     JNULL
 }

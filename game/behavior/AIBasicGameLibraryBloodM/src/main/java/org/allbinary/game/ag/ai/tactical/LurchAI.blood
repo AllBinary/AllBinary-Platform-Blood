@@ -49,12 +49,26 @@ fn jdisp_JcLurchAI(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcLurchAI_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcLurchAI(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcLurchAI_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcLurchAI] {
+        let d: u64 = jdesc_JcLurchAI(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcLurchAI] {
         rt.ci[K_JcLurchAI] = true
-        jt1 = s_JcBasicAI_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcLurchAI(mut rt)
         if rt.xp {
+            rt.cf[K_JcLurchAI] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -249,9 +263,11 @@ fn i_JcLurchAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     if jr_jeq(mut rt, jt1, jI(0)) {
-        jss_JcCanvas(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcCanvas_f_KEY__NUM0 {
+            jss_JcCanvas(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__NUM0]
         jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processKeyAI_1, [jt1])
@@ -264,9 +280,11 @@ fn i_JcLurchAI_m_jm__processAI_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
             return JNULL
         }
         if jr_jeq(mut rt, jt1, jI(180)) {
-            jss_JcCanvas(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcCanvas_f_KEY__POUND {
+                jss_JcCanvas(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt1 = rt.sv[K_JcCanvas][X_JcCanvas_f_KEY__POUND]
             jt2 = jr_supsend(mut rt, jthis, jdesc_JcBasicAI, Z_jm__processKeyAI_1, [jt1])

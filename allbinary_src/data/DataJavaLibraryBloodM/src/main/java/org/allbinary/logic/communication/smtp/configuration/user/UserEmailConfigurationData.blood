@@ -3,10 +3,12 @@
 //@class JcUserEmailConfigurationData class
 //@sel Z_jinit__JcUserEmailConfigurationData_0
 const X_JcUserEmailConfigurationData_f_NAME: u64 = 0
+const XK_JcUserEmailConfigurationData_f_NAME: bool = true
 fn jsd_JcUserEmailConfigurationData(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "USER_EMAIL_CONFIGURATION_NAME")
+    jsv.push(jsd)
     rt.sv[K_JcUserEmailConfigurationData] = jsv
 }
 fn jdesc_JcUserEmailConfigurationData(mut rt: Rt) -> u64 {
@@ -38,12 +40,26 @@ fn jdisp_JcUserEmailConfigurationData(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>)
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcUserEmailConfigurationData_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcUserEmailConfigurationData(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = jr_s(mut rt, "USER_EMAIL_CONFIGURATION_NAME")
+    rt.sv[K_JcUserEmailConfigurationData][X_JcUserEmailConfigurationData_f_NAME] = jt1
+    JNULL
+}
+fn s_JcUserEmailConfigurationData_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcUserEmailConfigurationData] {
+        let d: u64 = jdesc_JcUserEmailConfigurationData(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcUserEmailConfigurationData] {
         rt.ci[K_JcUserEmailConfigurationData] = true
-        jt1 = jr_s(mut rt, "USER_EMAIL_CONFIGURATION_NAME")
-        rt.sv[K_JcUserEmailConfigurationData][X_JcUserEmailConfigurationData_f_NAME] = jt1
+        let jdz: JV = jcb_JcUserEmailConfigurationData(mut rt)
+        if rt.xp {
+            rt.cf[K_JcUserEmailConfigurationData] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

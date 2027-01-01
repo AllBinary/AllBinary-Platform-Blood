@@ -7,6 +7,7 @@
 //@fld Q_f__commonStrings
 //@fld Q_f__userEmailEventHandlerHashMap
 const X_JcAdminUserEmailEventHandlerSingletons_f_instance: u64 = 0
+const XK_JcAdminUserEmailEventHandlerSingletons_f_instance: bool = false
 fn jsd_JcAdminUserEmailEventHandlerSingletons(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
@@ -47,15 +48,29 @@ fn jdisp_JcAdminUserEmailEventHandlerSingletons(mut rt: Rt, s: i64, jthis: JV, a
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcAdminUserEmailEventHandlerSingletons_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcAdminUserEmailEventHandlerSingletons(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcAdminUserEmailEventHandlerSingletons_m_jnew_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    rt.sv[K_JcAdminUserEmailEventHandlerSingletons][X_JcAdminUserEmailEventHandlerSingletons_f_instance] = jt1
+    JNULL
+}
+fn s_JcAdminUserEmailEventHandlerSingletons_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcAdminUserEmailEventHandlerSingletons] {
+        let d: u64 = jdesc_JcAdminUserEmailEventHandlerSingletons(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcAdminUserEmailEventHandlerSingletons] {
         rt.ci[K_JcAdminUserEmailEventHandlerSingletons] = true
-        jt1 = s_JcAdminUserEmailEventHandlerSingletons_m_jnew_0(mut rt)
+        let jdz: JV = jcb_JcAdminUserEmailEventHandlerSingletons(mut rt)
         if rt.xp {
+            rt.cf[K_JcAdminUserEmailEventHandlerSingletons] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        rt.sv[K_JcAdminUserEmailEventHandlerSingletons][X_JcAdminUserEmailEventHandlerSingletons_f_instance] = jt1
     }
     JNULL
 }
@@ -121,9 +136,11 @@ fn i_JcAdminUserEmailEventHandlerSingletons_m_jinit__JcAdminUserEmailEventHandle
     if rt.xp {
         return JNULL
     }
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -170,9 +187,11 @@ fn i_JcAdminUserEmailEventHandlerSingletons_m_jm__getInstance_2(mut rt: Rt, jthi
     let v_l__abeClientInformation: JV = a1
     let v_l__userEmailEventNameData: JV = a2
     let (v_l__userEmailEventHandler, v_l__userVector, v_l__newUserEmailEventHandler, jt1, jt2, jt3, jt4, jt5, jt6, jbk, jdz): (JV, JV, JV, JV, JV, JV, JV, JV, JV, i64, JV) = (JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, JNULL, 0, JNULL)
-    jss_JcLogConfigTypes(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcLogConfigTypes_f_LOGGING {
+        jss_JcLogConfigTypes(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
     jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -223,9 +242,11 @@ fn i_JcAdminUserEmailEventHandlerSingletons_m_jm__getInstance_2(mut rt: Rt, jthi
     }
     v_l__userEmailEventHandler = jt2
     if jr_jeq(mut rt, v_l__userEmailEventHandler, JNULL) {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)
@@ -287,9 +308,11 @@ fn i_JcAdminUserEmailEventHandlerSingletons_m_jm__getInstance_2(mut rt: Rt, jthi
         }
         return v_l__newUserEmailEventHandler
     } else {
-        jss_JcLogConfigTypes(mut rt)
-        if rt.xp {
-            return JNULL
+        if !XK_JcLogConfigTypes_f_LOGGING {
+            jss_JcLogConfigTypes(mut rt)
+            if rt.xp {
+                return JNULL
+            }
         }
         jt1 = rt.sv[K_JcLogConfigTypes][X_JcLogConfigTypes_f_LOGGING]
         jt2 = s_JcLogConfigTypeFactory_m_jm__getInstance_0(mut rt)

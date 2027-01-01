@@ -85,10 +85,24 @@ fn jdisp_JcReleaseControlledMotionGestureListener(mut rt: Rt, s: i64, jthis: JV,
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcReleaseControlledMotionGestureListener_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcReleaseControlledMotionGestureListener(mut rt: Rt) -> JV {
     let (jbk, jdz): (i64, JV) = (0, JNULL)
+    JNULL
+}
+fn s_JcReleaseControlledMotionGestureListener_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcReleaseControlledMotionGestureListener] {
+        let d: u64 = jdesc_JcReleaseControlledMotionGestureListener(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcReleaseControlledMotionGestureListener] {
         rt.ci[K_JcReleaseControlledMotionGestureListener] = true
+        let jdz: JV = jcb_JcReleaseControlledMotionGestureListener(mut rt)
+        if rt.xp {
+            rt.cf[K_JcReleaseControlledMotionGestureListener] = true
+            jr_init_error(mut rt)
+            return JNULL
+        }
     }
     JNULL
 }

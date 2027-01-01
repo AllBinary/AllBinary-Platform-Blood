@@ -18,10 +18,12 @@
 //@fld Q_f__point
 //@fld Q_f__colorRangeInterface
 const X_JcColorAtActionScriptCondition_f_NAME: u64 = 0
+const XK_JcColorAtActionScriptCondition_f_NAME: bool = true
 fn jsd_JcColorAtActionScriptCondition(mut rt: Rt) {
     let jsv: Vec<JV> = []
     let jsd: JV = JNULL
-    jsv.push(JNULL)
+    jsd = jr_s(mut rt, "If Color At")
+    jsv.push(jsd)
     rt.sv[K_JcColorAtActionScriptCondition] = jsv
 }
 fn jdesc_JcColorAtActionScriptCondition(mut rt: Rt) -> u64 {
@@ -80,16 +82,30 @@ fn jdisp_JcColorAtActionScriptCondition(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcColorAtActionScriptCondition_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcColorAtActionScriptCondition(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    jt1 = jr_s(mut rt, "If Color At")
+    rt.sv[K_JcColorAtActionScriptCondition][X_JcColorAtActionScriptCondition_f_NAME] = jt1
+    JNULL
+}
+fn s_JcColorAtActionScriptCondition_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcColorAtActionScriptCondition] {
+        let d: u64 = jdesc_JcColorAtActionScriptCondition(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcColorAtActionScriptCondition] {
         rt.ci[K_JcColorAtActionScriptCondition] = true
-        jt1 = s_JcBasicProfileActionScriptCondition_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcColorAtActionScriptCondition(mut rt)
         if rt.xp {
+            rt.cf[K_JcColorAtActionScriptCondition] = true
+            jr_init_error(mut rt)
             return JNULL
         }
-        jt1 = jr_s(mut rt, "If Color At")
-        rt.sv[K_JcColorAtActionScriptCondition][X_JcColorAtActionScriptCondition_f_NAME] = jt1
     }
     JNULL
 }
@@ -144,9 +160,11 @@ fn i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1(mu
     if rt.xp {
         return JNULL
     }
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_NAME {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_NAME]
     jt2 = jr_send(mut rt, v_l__node, Z_jm__getChildNodes_0, [])
@@ -187,9 +205,11 @@ fn i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1(mu
             if rt.xp {
                 return JNULL
             }
-            jss_JcColorAtActionScriptConditionData(mut rt)
-            if rt.xp {
-                return JNULL
+            if !XK_JcColorAtActionScriptConditionData_f_LOCATION__X {
+                jss_JcColorAtActionScriptConditionData(mut rt)
+                if rt.xp {
+                    return JNULL
+                }
             }
             jt2 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_LOCATION__X]
             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -219,9 +239,11 @@ fn i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1(mu
                 if rt.xp {
                     return JNULL
                 }
-                jss_JcColorAtActionScriptConditionData(mut rt)
-                if rt.xp {
-                    return JNULL
+                if !XK_JcColorAtActionScriptConditionData_f_LOCATION__Y {
+                    jss_JcColorAtActionScriptConditionData(mut rt)
+                    if rt.xp {
+                        return JNULL
+                    }
                 }
                 jt2 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_LOCATION__Y]
                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -251,9 +273,11 @@ fn i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1(mu
                     if rt.xp {
                         return JNULL
                     }
-                    jss_JcColorAtActionScriptConditionData(mut rt)
-                    if rt.xp {
-                        return JNULL
+                    if !XK_JcColorAtActionScriptConditionData_f_MIN__RED {
+                        jss_JcColorAtActionScriptConditionData(mut rt)
+                        if rt.xp {
+                            return JNULL
+                        }
                     }
                     jt2 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MIN__RED]
                     jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -283,9 +307,11 @@ fn i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1(mu
                         if rt.xp {
                             return JNULL
                         }
-                        jss_JcColorAtActionScriptConditionData(mut rt)
-                        if rt.xp {
-                            return JNULL
+                        if !XK_JcColorAtActionScriptConditionData_f_MAX__RED {
+                            jss_JcColorAtActionScriptConditionData(mut rt)
+                            if rt.xp {
+                                return JNULL
+                            }
                         }
                         jt2 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MAX__RED]
                         jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -315,9 +341,11 @@ fn i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1(mu
                             if rt.xp {
                                 return JNULL
                             }
-                            jss_JcColorAtActionScriptConditionData(mut rt)
-                            if rt.xp {
-                                return JNULL
+                            if !XK_JcColorAtActionScriptConditionData_f_MIN__GREEN {
+                                jss_JcColorAtActionScriptConditionData(mut rt)
+                                if rt.xp {
+                                    return JNULL
+                                }
                             }
                             jt2 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MIN__GREEN]
                             jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -347,9 +375,11 @@ fn i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1(mu
                                 if rt.xp {
                                     return JNULL
                                 }
-                                jss_JcColorAtActionScriptConditionData(mut rt)
-                                if rt.xp {
-                                    return JNULL
+                                if !XK_JcColorAtActionScriptConditionData_f_MAX__GREEN {
+                                    jss_JcColorAtActionScriptConditionData(mut rt)
+                                    if rt.xp {
+                                        return JNULL
+                                    }
                                 }
                                 jt2 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MAX__GREEN]
                                 jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -379,9 +409,11 @@ fn i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1(mu
                                     if rt.xp {
                                         return JNULL
                                     }
-                                    jss_JcColorAtActionScriptConditionData(mut rt)
-                                    if rt.xp {
-                                        return JNULL
+                                    if !XK_JcColorAtActionScriptConditionData_f_MIN__BLUE {
+                                        jss_JcColorAtActionScriptConditionData(mut rt)
+                                        if rt.xp {
+                                            return JNULL
+                                        }
                                     }
                                     jt2 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MIN__BLUE]
                                     jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -411,9 +443,11 @@ fn i_JcColorAtActionScriptCondition_m_jinit__JcColorAtActionScriptCondition_1(mu
                                         if rt.xp {
                                             return JNULL
                                         }
-                                        jss_JcColorAtActionScriptConditionData(mut rt)
-                                        if rt.xp {
-                                            return JNULL
+                                        if !XK_JcColorAtActionScriptConditionData_f_MAX__BLUE {
+                                            jss_JcColorAtActionScriptConditionData(mut rt)
+                                            if rt.xp {
+                                                return JNULL
+                                            }
                                         }
                                         jt2 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MAX__BLUE]
                                         jt3 = jr_send(mut rt, jt1, Z_jm__compareTo_1, [jt2])
@@ -580,9 +614,11 @@ fn i_JcColorAtActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> 
         return JNULL
     }
     v_l__hashMap = jt2
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_LOCATION__X {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_LOCATION__X]
     jt2 = jr_send(mut rt, jthis, Z_jm__getPoint_0, [])
@@ -601,9 +637,11 @@ fn i_JcColorAtActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_LOCATION__Y {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_LOCATION__Y]
     jt2 = jr_send(mut rt, jthis, Z_jm__getPoint_0, [])
@@ -622,9 +660,11 @@ fn i_JcColorAtActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_MIN__RED {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MIN__RED]
     jt2 = jr_send(mut rt, jthis, Z_jm__getColorRangeInterface_0, [])
@@ -643,9 +683,11 @@ fn i_JcColorAtActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_MAX__RED {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MAX__RED]
     jt2 = jr_send(mut rt, jthis, Z_jm__getColorRangeInterface_0, [])
@@ -664,9 +706,11 @@ fn i_JcColorAtActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_MIN__GREEN {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MIN__GREEN]
     jt2 = jr_send(mut rt, jthis, Z_jm__getColorRangeInterface_0, [])
@@ -685,9 +729,11 @@ fn i_JcColorAtActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_MAX__GREEN {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MAX__GREEN]
     jt2 = jr_send(mut rt, jthis, Z_jm__getColorRangeInterface_0, [])
@@ -706,9 +752,11 @@ fn i_JcColorAtActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_MIN__BLUE {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MIN__BLUE]
     jt2 = jr_send(mut rt, jthis, Z_jm__getColorRangeInterface_0, [])
@@ -727,9 +775,11 @@ fn i_JcColorAtActionScriptCondition_m_jm__toHashMap_0(mut rt: Rt, jthis: JV) -> 
     if rt.xp {
         return JNULL
     }
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_MAX__BLUE {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_MAX__BLUE]
     jt2 = jr_send(mut rt, jthis, Z_jm__getColorRangeInterface_0, [])
@@ -792,9 +842,11 @@ fn i_JcColorAtActionScriptCondition_m_jm__toXmlNode_1(mut rt: Rt, jthis: JV, a1:
         return JNULL
     }
     v_l__node = jt1
-    jss_JcColorAtActionScriptConditionData(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcColorAtActionScriptConditionData_f_NAME {
+        jss_JcColorAtActionScriptConditionData(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcColorAtActionScriptConditionData][X_JcColorAtActionScriptConditionData_f_NAME]
     jt2 = jr_send(mut rt, jthis, Z_jm__toHashMap_0, [])

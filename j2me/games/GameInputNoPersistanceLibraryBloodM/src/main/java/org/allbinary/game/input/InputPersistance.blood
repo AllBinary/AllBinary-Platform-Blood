@@ -41,12 +41,26 @@ fn jdisp_JcInputPersistance(mut rt: Rt, s: i64, jthis: JV, a: Vec<JV>) -> JV {
         _ => jr_no_method(mut rt, jthis, s)
     }
 }
-fn s_JcInputPersistance_m_jclinit_0(mut rt: Rt) -> JV {
+fn jcb_JcInputPersistance(mut rt: Rt) -> JV {
     let (jt1, jbk, jdz): (JV, i64, JV) = (JNULL, 0, JNULL)
+    jt1 = s_JcBasicPersitance_m_jclinit_0(mut rt)
+    if rt.xp {
+        return JNULL
+    }
+    JNULL
+}
+fn s_JcInputPersistance_m_jclinit_0(mut rt: Rt) -> JV {
+    if rt.cf[K_JcInputPersistance] {
+        let d: u64 = jdesc_JcInputPersistance(mut rt)
+        jr_init_failed(mut rt, d)
+        return JNULL
+    }
     if !rt.ci[K_JcInputPersistance] {
         rt.ci[K_JcInputPersistance] = true
-        jt1 = s_JcBasicPersitance_m_jclinit_0(mut rt)
+        let jdz: JV = jcb_JcInputPersistance(mut rt)
         if rt.xp {
+            rt.cf[K_JcInputPersistance] = true
+            jr_init_error(mut rt)
             return JNULL
         }
     }
@@ -100,14 +114,18 @@ fn i_JcInputPersistance_m_jm__loadAll_1(mut rt: Rt, jthis: JV, a1: JV) -> JV {
         return JNULL
     }
     v_l__recordStore = jt2
-    jss_JcNullRecordFilter(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullRecordFilter_f_NULL__RECORD__FILTER {
+        jss_JcNullRecordFilter(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt1 = rt.sv[K_JcNullRecordFilter][X_JcNullRecordFilter_f_NULL__RECORD__FILTER]
-    jss_JcNullRecordComparator(mut rt)
-    if rt.xp {
-        return JNULL
+    if !XK_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR {
+        jss_JcNullRecordComparator(mut rt)
+        if rt.xp {
+            return JNULL
+        }
     }
     jt2 = rt.sv[K_JcNullRecordComparator][X_JcNullRecordComparator_f_NULL__RECORD__COMPARATOR]
     jt3 = jr_send(mut rt, v_l__recordStore, Z_jm__enumerateRecords_3, [jt1, jt2, jB(true)])
